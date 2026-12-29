@@ -166,7 +166,6 @@ namespace RBX
 			Ogre::RbxSubMesh* getShadowSubMesh() const { return subMesh; }
 			int getMeshKind() const { return meshKind; }
 		public:
-			void* sub_0054a9c0(unsigned int flags);   // INFERRED: 0054a9c0, placeholder name (identity tier), body byte-proved (Inferred_0054a9c0.cpp)
 		};
 	}
 }

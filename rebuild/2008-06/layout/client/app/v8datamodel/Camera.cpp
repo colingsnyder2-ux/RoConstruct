@@ -4,6 +4,34 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ICharacterSubject.h"
 #include "v8datamodel/PartInstance.h"
+#include "v8world/ContactManager.h"
+#include "v8world/Primitive.h"
+#include "v8datamodel/Filters.h" // FilterCharacterOcclusion 00660210 (testOcclusion)
+#include "v8tree/ServiceFind.h"
+#include "v8datamodel/BrickColor.h"
+#include "humanoid/Humanoid.h"
+#include "Network/Players.h"
+#include "v8datamodel/ModelInstance.h" // complete type for the askSetParent dynamic_cast
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/BodyColors.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/Seat.h"
+#include "util/Color.h"
+#include "v8datamodel/Value.h"
+#include "util/Sound.h"
+#include "LuaHtmlBinder.h" // first: MFC/ATL before windows.h; CLuaFunction
+#include "LuaArgs.h"
+#include "v8datamodel/DataModel.h"
+#include "script/ScriptContext.h"
+#include "util/MeshId.h"
+#include "LogReports.h"
+#include "reflection/signal.inl"
+#include "LogManager.h"
+#include <atlsafe.h>
+#include "v8datamodel/ScriptMouseCommand.h"
+#include "v8datamodel/Mouse.h"
+#include "v8datamodel/Teams.h"
 
 namespace RBX
 {
@@ -657,15 +685,7 @@ namespace RBX
 			cameraIgnoreParts.push_back(ptr);
 		}
 	}
-}
 
-#include "v8world/ContactManager.h"
-#include "v8world/Primitive.h"
-#include "v8datamodel/Filters.h" // FilterCharacterOcclusion 00660210 (testOcclusion)
-#include "v8tree/ServiceFind.h"
-
-namespace RBX
-{
 	ICharacterSubject::ICharacterSubject()
 	    : lastOffset(G3D::Vector3::ZERO),
 	      cursorLocked(false),
@@ -847,18 +867,7 @@ namespace RBX
 
 		cameraSetWalkOrientation(angle, !cursorLocked);
 	}
-}
 
-#include "v8datamodel/BrickColor.h"
-#include "humanoid/Humanoid.h"
-#include "Network/Players.h"
-
-#include "v8datamodel/ModelInstance.h" // complete type for the askSetParent dynamic_cast
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/BodyColors.h"
-
-namespace RBX
-{
 	const char sShirt[] = "Shirt";
 	const char sPants[] = "Pants";
 	const char sShirtGraphic[] = "ShirtGraphic";
@@ -1183,11 +1192,6 @@ void __cdecl initialize(void)
 #pragma float_control(pop)
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/Seat.h"
-#include "util/Color.h"
 
 namespace RBX
 {
@@ -1613,23 +1617,9 @@ namespace RBX
 		static G3D::Color3 c(255 / 255.0f, 205 / 255.0f, 243 / 255.0f);
 		return c;
 	}
-}
 
-#include "v8datamodel/Value.h"
-#include "util/Sound.h"
-#include "LuaHtmlBinder.h" // first: MFC/ATL before windows.h; CLuaFunction
-#include "LuaArgs.h"
-#include "v8datamodel/DataModel.h"
-#include "script/ScriptContext.h"
-#include "util/MeshId.h"
-namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<MeshId>() { return Type::singleton<ContentId>(); } } }
-#include "LogReports.h"
-#include "reflection/signal.inl"
-#include "LogManager.h"
-#include <atlsafe.h>
+ namespace Reflection { template<> inline const Type& Type::singleton<MeshId>() { return Type::singleton<ContentId>(); } }
 
-namespace RBX
-{
 	char sIntValue[] = "IntValue";
 	char sBoolValue[] = "BoolValue";
 	char sDoubleValue[] = "NumberValue";
@@ -1865,9 +1855,6 @@ namespace RBX
 }
 #pragma float_control(pop)
 
-#include "v8datamodel/ScriptMouseCommand.h"
-#include "v8datamodel/Mouse.h"
-
 namespace RBX
 {
 	ScriptMouseCommand::~ScriptMouseCommand()
@@ -1920,12 +1907,7 @@ namespace RBX
 	{
 		return Name::declare<sMouse>();
 	}
-}
 
-#include "v8datamodel/Teams.h"
-
-namespace RBX
-{
 	const char sTeam[] = "Team";
 
 	static Reflection::PropDescriptor<Team, int> prop_Score(

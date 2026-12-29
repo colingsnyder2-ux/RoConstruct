@@ -4,7 +4,6 @@
 #include "v8datamodel/DebrisService.h"
 #include "v8datamodel/TimerService.h"
 #include "v8tree/ServiceFind.h"
-
 #include "humanoid/Humanoid.h"
 #include "v8datamodel/SpawnLocation.h"
 #include "v8datamodel/GeometryService.h"
@@ -54,6 +53,11 @@
 #include "v8datamodel/Rocket.h"
 #include "v8kernel/Kernel.h"
 #include "v8kernel/Body.h"
+#include "v8datamodel/JointInstance.h"
+#include "v8world/Joint.h"
+#include "v8datamodel/JointsService.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {
@@ -64,14 +68,7 @@ namespace RBX
 		force += _force;
 		torque += (worldPos - pv.position.translation).cross(_force);
 	}
-}
-#include "v8datamodel/JointInstance.h"
-#include "v8world/Joint.h"
-#include "v8datamodel/JointsService.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8tree/InstanceAncestry.h"
-namespace RBX
-{
+
 	char sDebrisService[] = "Debris";
 }
 

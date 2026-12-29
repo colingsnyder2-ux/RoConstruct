@@ -462,29 +462,17 @@ namespace RBX
 		public:
 			bool setIntValue(DescribedBase* instance, int intValue) const;   // INFERRED: 00448c20, placeholder name (identity tier), body byte-proved (Inferred_00448c20.cpp)
 		public:
-			std::string sub_005eebd0(const DescribedBase* instance) const;   // INFERRED: 005eebd0, placeholder name (identity tier), body byte-proved (Inferred_005eebd0.cpp)
 		public:
-			bool sub_005ed830(DescribedBase* instance, int intValue) const;   // INFERRED: 005ed830, placeholder name (identity tier), body byte-proved (Inferred_005ed830.cpp)
 		public:
-			std::string sub_005ee210(const DescribedBase* instance) const;   // INFERRED: 005ee210, placeholder name (identity tier), body byte-proved (Inferred_005ee210.cpp)
 		public:
-			bool sub_005ee860(RBX::Reflection::DescribedBase* instance, const RBX::Name& name) const;   // INFERRED: 005ee860, placeholder name (identity tier), body byte-proved (Inferred_005ee860.cpp)
 		public:
-			std::string sub_004483e0(const DescribedBase* instance) const;   // INFERRED: 004483e0, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
 		public:
-			bool sub_00448610(DescribedBase* instance, const Name& name) const;   // INFERRED: 00448610, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
 		public:
-			bool sub_004487a0(DescribedBase* instance, const std::string& text) const;   // INFERRED: 004487a0, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
 		public:
-			void sub_00448800(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const;   // INFERRED: 00448800, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
 		public:
-			void sub_00565970(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const;   // INFERRED: 00565970, placeholder name (ODR variant reading enumDescPtr; vt-batch1)
 		public:
-			size_t sub_004aaa80(const DescribedBase* instance) const;   // INFERRED: 004aaa80, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
 		public:
-			bool sub_005d0e60(DescribedBase* instance, unsigned index) const;   // INFERRED: 005d0e60, placeholder name (ODR variant of setIndexValue reading enumDescPtr +0x20; vt-batch2)
 		public:
-			bool sub_0060c120(DescribedBase* instance, const std::string& text) const;   // INFERRED: 0060c120, placeholder name (ODR variant of setStringValue(string) reading enumDescPtr +0x20; vt-batch2)
 		};
 
 		// BoundFuncDesc

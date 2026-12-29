@@ -252,9 +252,7 @@ namespace RBX
 		                                                 // externalEdgesDirty +0x14; callers SleepStage 0064a790 / 0064a950
 		                                                 // / 0064c470)
 	public:
-		void sub_005e6ba0(G3D::Array<const void*>& edges);   // INFERRED: 005e6ba0, placeholder name (identity tier), body byte-proved (Inferred_005e6ba0.cpp)
 	public:
-		void sub_005e6240(Assembly* value);   // INFERRED: 005e6240, placeholder name (identity tier), body byte-proved (Inferred_005e6240.cpp)
 	};
 
 	// INFERRED: the 2008 binary has no RTTI for an RBX::Assembly and the assembly object is its root Clump (Clump()

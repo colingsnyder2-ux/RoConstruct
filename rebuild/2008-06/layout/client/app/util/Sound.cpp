@@ -9,10 +9,8 @@
 #include "v8datamodel/DebugSettings.h"
 #include <fmod_errors.h>
 #include "DHTMLWindowService.h"
-namespace RBX { namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } } }
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
-
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
 #include "ViewNew/BrickMesh.h"
@@ -24,6 +22,9 @@ namespace RBX { namespace Soundscape { class SoundId; } namespace Reflection { t
 #include "v8datamodel/MouseCommand.h"
 #include "v8world/ContactManager.h"
 #include "util/IndexBox.h"
+
+namespace RBX { namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } } }
+
 char sStockSound[] = "StockSound";
 
 class StockSound : public RBX::DescribedCreatable<StockSound, RBX::Soundscape::SoundChannel, sStockSound>

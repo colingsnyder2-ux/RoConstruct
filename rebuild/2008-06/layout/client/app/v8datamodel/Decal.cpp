@@ -6,15 +6,12 @@
 #include "RenderLib/ViewBase.h"
 #include "RenderLib/Material.h"
 #include "util/TextureId.h"
-namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); } } // Type::singleton<TextureId> = singleton<ContentId>
- namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } } }
 #include "v8datamodel/Decal.h"
 #include "script/ScriptContext.h"
 #include "util/Sound.h"
 #include "AppDraw/DrawAdorn.h"
 #include "RenderLib/TextureProxy.h"
 #include "v8tree/ServiceFind.h"
-
 #include "v8datamodel/SpecialShape.h"
 #include "v8datamodel/PartInstance.h"
 #include "G3D/GImage.h"
@@ -55,9 +52,15 @@ namespace RBX { namespace Reflection { template<> inline const Type& Type::singl
 #include "v8datamodel/Backpack.h"
 #include "tool/DragUtilities.h"
 #include "v8datamodel/ScriptMouseCommand.h"
+#include "StandardVerbs.h"
+#include "tool/DecalTool.h"
+#include "v8datamodel/LocalBackpack.h"
+#include "v8datamodel/DataModel.h"
+#include "util/Debug.h"
 
-namespace RBX
-{
+namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); } } // Type::singleton<TextureId> = singleton<ContentId>
+ namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } }
+
 	extern char sToolMouseCommand[]; // 2008 RTTI names mangle the template arg as 3PADA (char[], .data), see ??_R0 Described<...>
 
 	class Tool;
@@ -84,14 +87,7 @@ namespace RBX
 	public:
 		MouseCommand* sub_0064df30(const UIEvent& uiEvent);   // INFERRED: 0064df30, placeholder name (identity tier), body byte-proved (Inferred_0064df30.cpp)
 	};
-}
-#include "StandardVerbs.h"
-#include "tool/DecalTool.h"
-#include "v8datamodel/LocalBackpack.h"
-#include "v8datamodel/DataModel.h"
-#include "util/Debug.h"
-namespace RBX
-{
+
 	char sDecal[] = "Decal";
 	char sTexture[] = "Texture";
 

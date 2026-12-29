@@ -176,11 +176,4 @@ boost::shared_ptr<RBX::DataModel> getActiveDocDataModel();
 int __cdecl mouseMessageToEventType(int code);
 // INFERRED: 00577460 is the DataModel member called by 00467a00 with (const UIEvent&); the
 // core header owner has not yet added the real declaration (proposal in header-fix-proposals.json).
-G3D::Vector2& sub_004672e0(G3D::Vector2& out, const G3D::Vector2& in, int n);  // 004672e0, cdecl
 int sdlKeyToDIK(SDLKey key);                                                   // 004697e0, cdecl
-void sub_00469320(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);                          // 00469320, cdecl
-void sub_004692f0(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);                          // 004692f0, cdecl
-void sub_0046a100(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a100, cdecl
-void sub_0046a130(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a130, cdecl
-void sub_0046a1b0(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a1b0, cdecl
-bool sub_00467d50();                                                                                             // 00467d50, cdecl, no arguments

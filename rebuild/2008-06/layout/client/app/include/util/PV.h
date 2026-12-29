@@ -61,5 +61,4 @@ namespace RBX {
 namespace RBX
 {
 	void recoveredFrameMultiply(const G3D::CoordinateFrame&, const G3D::CoordinateFrame&, G3D::CoordinateFrame&);
-	void recoveredPVLocalFrame(const PV&, const G3D::CoordinateFrame&, PV&);
 }

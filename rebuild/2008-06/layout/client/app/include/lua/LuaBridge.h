@@ -146,7 +146,6 @@ namespace RBX
                 return 1;
             }
         public:
-        	static int sub_005aad90(lua_State* L);   // INFERRED: 005aad90, placeholder name (identity tier), body byte-proved (Inferred_005aad90.cpp)
         };
 
         template <typename T>

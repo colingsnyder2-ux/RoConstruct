@@ -67,6 +67,5 @@ namespace RBX
 		void onEdgeRemovingNonJoint(Edge* e);   // INFERRED: 00669710 (cleanup for non-JOINT or jointType < ANCHOR_JOINT)
 	public:
 		Primitive* ascend(bool side, Primitive* edge, void* context0, void* context1);
-		void sub_00669090(Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1);   // INFERRED: 00669090, placeholder name (identity tier), body byte-proved (Inferred_00669090.cpp)
 };
 }

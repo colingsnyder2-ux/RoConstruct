@@ -185,10 +185,7 @@ namespace RBX
 		// and +0x160 / 5; the state argument is never read. INFERRED: name.
 		void wakeAssemblies(const AssemblySet& assemblies, int recurseDepth, Sim::AssemblyState state);
 	public:
-		void sub_0064b840(const std::vector<Joint*>& joints, Sim::EdgeState state);   // INFERRED: 0064b840, placeholder name (identity tier), body byte-proved (Inferred_0064b840.cpp)
 	public:
-		void sub_0064c230(const std::vector<Joint*>& joints, Sim::EdgeState newState);   // INFERRED: 0064c230, placeholder name (identity tier), body byte-proved (Inferred_0064c230.cpp)
 	public:
-		void sub_0064b7f0(const std::vector<RBX::Joint*>& joints, RBX::Sim::EdgeState state);   // INFERRED: 0064b7f0, placeholder name (identity tier), body byte-proved (Inferred_0064b7f0.cpp)
 	};
 }

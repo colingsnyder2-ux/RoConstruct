@@ -183,7 +183,6 @@ namespace RBX
 		static bool contextInWorkspace(const Instance* context);
 		static World* getMyWorldFast(const Instance* context);
 	public:
-		void sub_005a0e30();   // INFERRED: 005a0e30, placeholder name (identity tier), body byte-proved (Inferred_005a0e30.cpp)
 	};
 	
 	class WorkspaceStatsItem : public Stats::Item
