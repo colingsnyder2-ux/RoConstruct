@@ -1,7 +1,6 @@
 libraries_crt___ftol2_sse.cpp.obj
 client_win_LuaHtmlView.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
-client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_network_Replicator.cpp.obj
 client_network_InterpolatingPhysicsReceiver.cpp.obj
