@@ -79,7 +79,6 @@ private:
     mutable int m_nDCRefCount;   // +0x28
     mutable HBITMAP m_hOldBitmap; // +0x2c
 
-    friend struct RBXImageLayout;
 public:
 	void * destroy(unsigned int);
 };

@@ -18,7 +18,6 @@ namespace G3D
 namespace RBX
 {
 	class ModelInstance;
-	class Rect;
 	class Region2;
 	class Backpack;
 

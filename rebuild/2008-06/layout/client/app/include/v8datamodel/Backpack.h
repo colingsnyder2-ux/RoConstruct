@@ -12,7 +12,7 @@ namespace RBX
 					 public IScriptOwner
 	{
 	private:
-		virtual IScriptOwner* scriptShouldRun(Script* script);   // 005d18e0 (not attempted)
+		virtual IScriptOwner* scriptShouldRun(Script* script);   // 005d18e0
 	public:
 		Backpack();                                               // 005d1a80
 	};

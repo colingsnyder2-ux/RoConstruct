@@ -53,7 +53,6 @@ namespace Ogre { class VisualEngine; }
 // the bases and member offsets below. Names for members the constructor only
 // zeroes stay offset-based until their readers are recovered; no padding.
 // Inactive: not used by the shell. Native size 0x1f0. Size and offsets are checked by
-// tests/NativeViewLayout.cpp; see work/2008-06/shared-layouts/view-compile.json.
 // Unrecovered: CRobloxWnd bytes 0x8c-0x97 and 0xbc-0xbf are never written by the
 // constructor, and whether CRobloxWnd has 8-byte alignment (which would explain
 // the 4-byte gap before the window at View+0xb0). Fill from readers, not padding.

@@ -23,8 +23,6 @@
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 
-struct NativeReplicatorLayout;
-
 namespace RBX
 {
 	namespace Network
@@ -33,7 +31,6 @@ namespace RBX
 
 		class Marker : public DescribedNonCreatable<Marker, Reflection::DescribedBase, sMarker>, private boost::noncopyable
 		{
-			friend struct ::NativeReplicatorLayout; // tests/NativeReplicatorLayout.cpp offset asserts
 		private:
 			bool returned;                                                            // +0xc
 

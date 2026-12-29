@@ -5,7 +5,6 @@
 #include <set>
 #include <boost/shared_ptr.hpp>
 namespace RBX { class DataModel; class Instance; }
-// Inactive native interface: RTTI and ctor/dtor verify one virtual slot.
 // Activation 00405aa0 passes current/previous DataModels from CRobloxDoc::getDataModel.
 class ActiveDocView {
 public:

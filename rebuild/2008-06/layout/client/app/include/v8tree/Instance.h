@@ -42,12 +42,12 @@ protected:
 }
 
 class XmlElement;
+class XmlState;
 
 namespace RBX {
 class Instance;
 class ServiceProvider;
 class IReferenceBinder;
-class XmlState;
 class Name;
 class RaiseDescendentAdded2;
 struct ChildAdded;

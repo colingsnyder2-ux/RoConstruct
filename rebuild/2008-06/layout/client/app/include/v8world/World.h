@@ -21,7 +21,6 @@ namespace RBX
 	class Kernel;
 	class ContactManager;
 	class SleepStage;
-	class JointStage;
 	class CleanStage;
 	class SimJobStage;
 	class ClumpStage;

@@ -57,7 +57,6 @@ private:
                 std::string htmlElementId);               // 00417d10
     void doWithView(boost::function1<void, CLuaHtmlView*> function);   // 004185c0 function(view)
 
-    friend struct DHTMLWindowLayout;                      // tests/NativeAppLeaves2008DHTMLLayout.cpp offset probes
     boost::recursive_mutex viewLock;                      // +0x130 (0xc bytes)
     CLuaHtmlView* view;                                   // +0x13c
 };

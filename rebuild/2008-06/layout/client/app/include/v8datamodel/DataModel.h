@@ -27,7 +27,6 @@ class StarterPackService;
 class GuiRoot;
 class GuiTarget;
 class IMetric;
-class Selection;
 class ContentId;
 class Adorn;
 class Region2;

@@ -12,8 +12,6 @@
 #include <list>
 #include <string>
 
-class CBrowserViewExternal;
-
 class CBrowserView : public CXTPCommandBarsSiteBase<CSecureHtmlView> {
     DECLARE_DYNCREATE(CBrowserView)
     DECLARE_MESSAGE_MAP()

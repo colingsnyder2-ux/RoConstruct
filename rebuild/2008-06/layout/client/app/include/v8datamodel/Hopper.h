@@ -23,7 +23,7 @@ namespace RBX
 	{
 	public:
 		StarterPackService();                                        // 005d0fc0
-		virtual void render2d(Adorn* adorn);                         // 005cfcd0 (not attempted)
+		virtual void render2d(Adorn* adorn);                         // 005cfcd0
 	};
 
 	extern const char sLegacyHopperService[];
@@ -51,7 +51,7 @@ namespace RBX
 		virtual bool askAddChild(const Instance* instance) const;    // 00565ff0
 	protected:
 		virtual G3D::Vector2 getSize() const;                        // 005cf190 (/fp:fast)
-		virtual void render2d(Adorn*);                               // 005d05d0 (not attempted)
+		virtual void render2d(Adorn*);                               // 005d05d0
 		virtual bool isEnabled();                                    // 005cff30 (dynamic_cast<Backpack*>(parent))
 		int getBinId() const;
 	public:

@@ -9,7 +9,6 @@
 
 namespace RBX
 {
-	class Instance;
 	class IReferenceBinder;
 
 	namespace Reflection

@@ -15,7 +15,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		class Replicator;
 
 		extern const char sPeer[];
 

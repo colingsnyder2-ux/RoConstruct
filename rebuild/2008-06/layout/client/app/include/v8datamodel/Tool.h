@@ -104,7 +104,7 @@ namespace RBX
 
 		virtual void onLocalClicked();
 		virtual void onLocalOtherClicked();
-		virtual void render3dSelect(Adorn* adorn, SelectState selectState); // 005fdaf0 (not attempted)
+		virtual void render3dSelect(Adorn* adorn, SelectState selectState); // 005fdaf0
 	public:
 		Tool();                                             // 00600240
 		virtual ~Tool();                                    // 005fe4b0
