@@ -16,6 +16,10 @@
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/SpecialShape.h"
+#include "script/ScriptContext.h"
+#include "v8tree/ServiceFind.h"
+#include "util/Log.h"
+#include <boost/pool/singleton_pool.hpp>
 namespace RBX
 {
 	Joint* getJoint(Primitive* p, Joint::JointType jointType);
@@ -635,14 +639,7 @@ namespace RBX
 
 		Tuple::~Tuple() {}
 	}
-}
 
-#include "script/ScriptContext.h"
-#include "v8tree/ServiceFind.h"
-#include "util/Log.h"
-#include <boost/pool/singleton_pool.hpp>
-namespace RBX
-{
 	namespace Lua
 	{
 		// Creates a tracked registry reference to a Lua thread and links it into that state's ref list.

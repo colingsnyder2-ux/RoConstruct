@@ -22,6 +22,16 @@
 #include "tool/DragUtilities.h"
 #include "v8datamodel/PartInstance.h"
 #include "tool/Dragger.h"
+#include "v8world/Controller.h"
+#include "reflection/enumconverter.h"
+#include <G3D/Vector3int16.h>
+#include "v8kernel/Connector.h"
+#include "v8world/Joint.h"
+#include "v8world/World.h"
+#include "v8world/SimJob.h"
+#include "util/StlExtra.h"
+#include "v8world/Assembly.h"
+#include "v8kernel/Kernel.h"
 namespace RBX
 {
 	const char sMouse[] = "Mouse";
@@ -1898,21 +1908,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-#include "v8world/Controller.h"
-#include "reflection/enumconverter.h"
-
-#include <G3D/Vector3int16.h>
-#include "v8kernel/Connector.h"
-#include "v8world/Joint.h"
-#include "v8world/World.h"
-#include "v8world/SimJob.h"
-#include "util/StlExtra.h"
-#include "v8world/Assembly.h"
-#include "v8kernel/Kernel.h"
-namespace RBX
-{
 	Body* Body::worldBody;
 
 	static boost::once_flag worldBodyFlag = BOOST_ONCE_INIT; // 0097bed8 (call_once flag of getWorldBody)

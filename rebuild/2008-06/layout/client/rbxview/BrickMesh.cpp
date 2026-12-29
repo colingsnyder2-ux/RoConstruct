@@ -4,6 +4,24 @@
 #include "ViewNew/BrickMesh.h"
 #include "GlobalSettingsValues.h"
 #include "ViewNew/PBBMesh.h"
+#include "OgreRbx/RbxEntity.h"
+#include "OgreRbx/RbxSubEntity.h"
+#include "OgreRbx/RbxSubMesh.h"
+#include "OgreRbx/RbxSceneNode.h"
+#include "OgreRbx/VisualEngine.h"
+#include "OgreRbx/RbxSky.h"
+#include <OgreSceneManager.h>
+#include <OgreBillboardSet.h>
+#include <OgreBillboard.h>
+#include <OgreManualObject.h>
+#include <OgreMaterialManager.h>
+#include <OgreTextureManager.h>
+#include <OgreMeshManager.h>
+#include <OgreStringConverter.h>
+#include <OgreViewport.h>
+#include <G3D/BinaryInput.h>
+#include <G3D/fileutils.h>
+#include <GLG3D/LightingParameters.h>
 
 // G3D::Table hashes with ::hashCode(key) and compares keys with ==. The key is the 32-bit surface word itself
 // (the inline lookups in 004edb20 compare node->hashCode and node->key with the same register).
@@ -1192,25 +1210,7 @@ namespace RBX
 }
 
 #define NOMINMAX // VisualEngine.h pulls <windows.h>; std::max below
-#include "OgreRbx/RbxEntity.h"
-#include "OgreRbx/RbxSubEntity.h"
-#include "OgreRbx/RbxSubMesh.h"
-#include "OgreRbx/RbxSceneNode.h"
-#include "OgreRbx/VisualEngine.h"
 
-#include "OgreRbx/RbxSky.h"
-#include <OgreSceneManager.h>
-#include <OgreBillboardSet.h>
-#include <OgreBillboard.h>
-#include <OgreManualObject.h>
-#include <OgreMaterialManager.h>
-#include <OgreTextureManager.h>
-#include <OgreMeshManager.h>
-#include <OgreStringConverter.h>
-#include <OgreViewport.h>
-#include <G3D/BinaryInput.h>
-#include <G3D/fileutils.h>
-#include <GLG3D/LightingParameters.h>
 namespace Ogre
 {
 	// INFERRED spelling and derived argument.
