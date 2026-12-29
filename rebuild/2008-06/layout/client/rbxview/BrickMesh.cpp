@@ -1,5 +1,5 @@
 // BrickMesh.cpp
-// Ogre brick/bevel/part meshes and RbxEntity/RbxSubEntity/VisualEngine.
+// Ogre brick/bevel/part meshes, RbxEntity/RbxSubEntity/VisualEngine, and GUI widgets.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/BrickMesh.h"
 #include "GlobalSettingsValues.h"

@@ -1,3 +1,6 @@
+// ClumpStage.cpp
+// Clump/assembly/tree stages, reflection object descriptors, Lua ThreadRef, and InterpolatingPhysicsReceiver.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma float_control(precise, off, push)
 #include "../../libraries/raknet30-2008/Source/BitStream.h"
 #include "Network/PhysicsSenders.h"
@@ -10,16 +13,12 @@
 #include "v8world/Assembly.h"
 #include "v8datamodel/Backpack.h"
 #include "v8tree/InstanceAncestry.h"
-// ClumpStage.cpp
-// Clump/assembly/tree stages, reflection object descriptors, and Lua ThreadRef.
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/ClumpStage.h"
 #include "v8world/Joint.h"
 #include "v8world/Primitive.h"
 #include "v8world/SleepStage.h"
 #include "v8world/CleanStage.h"
 #include "v8world/JointStage.h"
-
 #include "v8world/AssemblyStage.h"
 #include "v8world/SimJobStage.h"
 #include "v8kernel/Kernel.h"

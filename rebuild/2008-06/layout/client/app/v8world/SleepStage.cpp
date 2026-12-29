@@ -1,5 +1,5 @@
 // SleepStage.cpp
-// Physics stage that decides which assemblies sleep or wake and which contacts are stepped.
+// Physics SleepStage and RunService/RunStateOwner.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SleepStage.h"
 #include "v8world/SimJobStage.h"
@@ -2412,15 +2412,9 @@ namespace RBX
 			answer.findEdgeOnNextPrimitive();
 		return answer;
 	}
-}
 
-namespace RBX
-{
 	double getRealTime();
-}
 
-namespace RBX
-{
 	extern const char sRunService[] = "RunService";
 
 	boost::function0<void> background_function(
@@ -4250,10 +4244,7 @@ namespace RBX
 	{
 		return std::max(std::max(fabs(x), fabs(y)), std::max(fabs(z), fabs(w)));
 	}
-}
 
-namespace RBX
-{
 	bool WordList::ContainsProfanity(std::string word)
 	{
 		boost::algorithm::to_lower(word);
