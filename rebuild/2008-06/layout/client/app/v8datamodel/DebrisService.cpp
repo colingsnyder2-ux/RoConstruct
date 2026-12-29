@@ -45,7 +45,7 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 #include "util/Sound.h"
-#include "NativeCameraCommands.h"
+#include "CameraCommands.h"
 #include "gui/Gui.h"
 #include "v8xml/SerializerV2.h"
 #include "v8datamodel/Feature.h"

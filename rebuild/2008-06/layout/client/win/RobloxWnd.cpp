@@ -113,7 +113,7 @@ protected:
 #include "v8datamodel/Accoutrement.h"
 #include "DHTMLWindow.h"
 #include "CRobloxApp.h"
-#include "CRobloxReportSubViews.h"
+#include "CRobloxReportView.h"
 #include "RBXImage.h"
 #include <G3D/GImage.h>
 #include "v8tree/Verb.h"
@@ -139,10 +139,9 @@ protected:
 #include "CRobloxDHtmlDialog.h"
 #include "util/LDrawParser.h"
 #include "ActiveDocView.h"
-#include "NativeCameraCommands.h"
+#include "CameraCommands.h"
 #include "ClipboardVerbs.h"
 #include "InsertObject.h"
-#include "CBrowserFrameWnd.h"
 #include "CBrowserDoc.h"
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()

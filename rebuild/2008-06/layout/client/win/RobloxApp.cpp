@@ -132,7 +132,6 @@ public:
 #include "util/Http.h"
 #include "EventHandler.h"
 #include "DHTMLWindow.h"
-#include "CBrowserFrameWnd.h"
 #include "CBrowserView.h"
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Backpack.h"
@@ -163,7 +162,7 @@ public:
 #include "util/standardout.h"
 #include "CChildFrame.h"
 #include "CRobloxView.h"
-#include "CRobloxReportSubViews.h"
+#include "CRobloxReportView.h"
 #include "CObjectBrowser.h"
 
 // Reports which scripting safety options the control supports.

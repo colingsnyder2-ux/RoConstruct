@@ -153,7 +153,6 @@ namespace RBX
 	void clearFileCache();
 }
 
-#include <iosfwd>
 #include "util/Name.h"
 
 namespace RBX {

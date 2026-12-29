@@ -1,4 +1,4 @@
-// NativeCameraCommands.h
+// CameraCommands.h
 // Declares CameraVerb, FixedCameraCommand, CameraPanLeftCommand, CameraPanRightCommand.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
