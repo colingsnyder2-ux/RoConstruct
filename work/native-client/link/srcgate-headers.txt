@@ -255,7 +255,6 @@ client/app/include/v8xml/XmlElement.h
 client/app/include/v8xml/XmlSerializer.h
 client/network/include/Network/API.h
 client/network/include/Network/Client.h
-client/network/include/Network/ClientProxy.h
 client/network/include/Network/CrashReporter.h
 client/network/include/Network/IdSerializer.h
 client/network/include/Network/NetworkSettings.h
@@ -266,7 +265,6 @@ client/network/include/Network/PhysicsSenders.h
 client/network/include/Network/Player.h
 client/network/include/Network/Players.h
 client/network/include/Network/Replicator.h
-client/network/include/Network/ReplicatorMarker.h
 client/network/include/Network/Server.h
 client/network/include/Network/SuperSafeChanged.h
 client/rbxgraphics/include/RbxGraphics/Adorn.h
@@ -279,7 +277,6 @@ client/rbxview/include/ViewNew/FileMesh.h
 client/rbxview/include/ViewNew/HeadMesh.h
 client/rbxview/include/ViewNew/MaterialFactory.h
 client/rbxview/include/ViewNew/MeshFactory.h
-client/rbxview/include/ViewNew/MeshFactoryCache.h
 client/rbxview/include/ViewNew/PBBMesh.h
 client/rbxview/include/ViewNew/PartChunk.h
 client/rbxview/include/ViewNew/QuadVolume.h
@@ -335,7 +332,6 @@ client/win/include/CApp.h
 client/win/include/CBrowserDoc.h
 client/win/include/CBrowserFrameWnd.h
 client/win/include/CBrowserView.h
-client/win/include/CBrowserViewExternal.h
 client/win/include/CChatPrompt.h
 client/win/include/CChildFrame.h
 client/win/include/CClassImages.h
@@ -343,11 +339,9 @@ client/win/include/CClassTreeView.h
 client/win/include/CContent.h
 client/win/include/CDataModelPropGrid.h
 client/win/include/CDeclarationView.h
-client/win/include/CFileVersionInfo.h
 client/win/include/CInsertObjectDialog.h
 client/win/include/CInstanceExplorer.h
 client/win/include/CMainFrame.h
-client/win/include/CMainFrameBases.h
 client/win/include/CMemberTreeView.h
 client/win/include/CMultiPlayerPane.h
 client/win/include/CObjectBrowser.h
@@ -371,7 +365,6 @@ client/win/include/CSelectionCaption.h
 client/win/include/CSelectionPropGrid.h
 client/win/include/CSelectionTreeCtrl.h
 client/win/include/CSettingsDialog.h
-client/win/include/CSettingsExplorer.h
 client/win/include/CSettingsPropGrid.h
 client/win/include/CUploadPlaceDialog.h
 client/win/include/CWebToolbox.h
@@ -383,7 +376,6 @@ client/win/include/DHTMLWindowService.h
 client/win/include/EventHandler.h
 client/win/include/GlobalSettingsValues.h
 client/win/include/InsertDecal.h
-client/win/include/InsertModelFromRobloxVerb.h
 client/win/include/InsertObject.h
 client/win/include/LogManager.h
 client/win/include/LogReports.h
@@ -394,15 +386,11 @@ client/win/include/LuaFunctionCom.h
 client/win/include/LuaHtmlBinder.h
 client/win/include/Marshaller.h
 client/win/include/NativeCameraCommands.h
-client/win/include/PropertyGridItems.h
 client/win/include/RBXImage.h
-client/win/include/RbxDocTemplates.h
-client/win/include/RobloxCrashReporter.h
 client/win/include/RobloxLib.h
 client/win/include/RobloxResource.h
 client/win/include/SelectionGroup.h
 client/win/include/StandardVerbs.h
 client/win/include/VerbBinder.h
-client/win/include/ViewVerbs.h
 client/win/include/WorkspaceSiteChecks.h
 client/win/include/decomp.h
