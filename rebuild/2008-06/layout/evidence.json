@@ -7723,7 +7723,8 @@
    "rebuild/2008-06/native-classes/ReplicatorOnReceiveTimestamp.cpp",
    "rebuild/2008-06/native-classes/ReplicatorAddReplicationContainer.cpp",
    "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp"
+   "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp",
+   "rebuild/2008-06/native-classes/UpdateLightFix2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
@@ -7770,81 +7771,6 @@
    "rebuild/2008-06/gated-sources/layout_trim_Streaming.cpp",
    "rebuild/2008-06/native-classes/IdSerializerTrySerializeId.cpp",
    "work/native-client/layout/roclib-units/00449440.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/AdornG3D.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AdornG3D.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006765b0.cpp",
-   "rebuild/2008-06/gated-sources/layout_n255_client_app_unclassified_AutoRecover_007f8fb0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// RBX::AdornG3D method bodies as compiled into the June 2008 client (inactive native recovery).",
-     "// Declarations: native-headers/AppDraw/AdornG3D2008.h, native-headers/RbxGraphics/Adorn2008.h.",
-     "// Verified by tests/record_native_adorn.py (VS2008 RTM 21022, document-swap flags + /fp:fast).",
-     "//",
-     "// createTextureProxy / setTexture / getTextureSize use the committed 2008 TextureProxyBase / Render::TextureProxy",
-     "// declarations (RbxGraphics/TextureProxyBase2008.h: resolve(RenderDevice*) is virtual slot 6, +0x18;",
-     "// RenderLib/TextureProxy2008.h: the TextureProxy(TextureManager&, const std::string&, bool) constructor 00551b30 is out",
-     "// of line, object size 0x54). TextureProxy2008.h needs the Ogre 1.4.5 client headers on the include path."
-    ]
-   },
-   {
-    "line": 158,
-    "text": [
-     "// RBX::DrawPrimitives (AppDraw/DrawPrimitives.cpp): the boundary map places 00677de0..00678301 in this unit.",
-     "// Static members declared in the donor AppDraw/DrawPrimitives.h; IndexBox is the native 2008 class",
-     "// (leaves2008/IndexBox2008.h: virtual destructor, hence the EH frame in rawBox)."
-    ]
-   },
-   {
-    "line": 163,
-    "text": [
-     "// 00677de0"
-    ]
-   },
-   {
-    "line": 176,
-    "text": [
-     "// 00677e20"
-    ]
-   },
-   {
-    "line": 209,
-    "text": [
-     "// 00677f60"
-    ]
-   },
-   {
-    "line": 233,
-    "text": [
-     "// 00678080"
-    ]
-   },
-   {
-    "line": 262,
-    "text": [
-     "// 006781f0"
-    ]
-   },
-   {
-    "line": 275,
-    "text": [
-     "// 00678280"
-    ]
-   },
-   {
-    "line": 288,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp": {
@@ -8088,7 +8014,10 @@
    "rebuild/2008-06/native-classes/ClassStaticsRenderStats2008.cpp",
    "rebuild/2008-06/native-classes/RenderSceneNew2008.cpp",
    "rebuild/2008-06/native-classes/RenderSceneAllocateProxies.cpp",
-   "rebuild/2008-06/native-classes/RenderSceneBase2008.cpp"
+   "rebuild/2008-06/native-classes/RenderSceneBase2008.cpp",
+   "rebuild/2008-06/native-classes/AdornG3D.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_006765b0.cpp",
+   "rebuild/2008-06/gated-sources/layout_n255_client_app_unclassified_AutoRecover_007f8fb0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/TextureProxy.cpp": {
@@ -8410,106 +8339,6 @@
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../layout/libraries/raknet30-2008/Source"
   }
- },
- "rebuild/2008-06/layout/client/win/CRobloxTreeCtrl.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxTreeCtrl.cpp",
-   "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp",
-   "rebuild/2008-06/native-classes/TreeNodeRefresh.cpp",
-   "rebuild/2008-06/native-classes/CRobloxTreeCtrlDblClk.cpp",
-   "rebuild/2008-06/native-classes/TreeNodeRemoveChildren.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 23,
-    "text": [
-     "// Saves a value, assigns a new one and restores it on scope exit (00422b40, 00422bd0, 00422d10 keep the reference",
-     "// and the old byte on the stack under an EH state). Name provisional."
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// File-scope helpers with external linkage (names provisional; the original linkage is not observable).",
-     "// 00423050: sort order of an instance's class in the tree (node +0x84; compared before names in insertItem).",
-     "// Calls Metadata::Class 004225b0, which the committed reflection/Metadata.h does not declare (pending header)."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// 00424b60: metadata image index of a class (0 without metadata). Name provisional."
-    ]
-   },
-   {
-    "line": 331,
-    "text": [
-     "// (relocations masked) in this unit once it compiles again (batch 42: CRobloxReportView.h include dropped); the earlier",
-     "// guarded variants 1-5 are superseded. TreeNodeAddChildren.cpp holds a second,",
-     "// non-exact copy (retirement proposal)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 0058c5c0 (CameraHistory.cpp): commits a ChangeHistoryService waypoint; not declared in a shared header."
-    ],
-    "source": "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
-   },
-   {
-    "line": 21,
-    "text": [
-     "// Saves a value, assigns a new one and restores it on scope exit (004230f0, 00426a80 keep the reference and the old",
-     "// byte on the stack under an EH state). Same helper as CRobloxTreeCtrl.cpp; name provisional."
-    ],
-    "source": "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
-   },
-   {
-    "line": 33,
-    "text": [
-     "// RTTI .?AVCEnabledCmdUI@@, vtable 0080fbfc: Enable 00422700, SetCheck/SetRadio/SetText empty (folded 0070bdf0).",
-     "// 00422720 constructs it on the stack (CCmdUI::CCmdUI, vptr, +0x28 = FALSE) and reads +0x28 after the update route."
-    ],
-    "source": "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
-   },
-   {
-    "line": 338,
-    "text": [
-     "// Original 00426900 (371 B). Draft, not exact (503 B, 2026-11-13 lf02): the target copies *it into `instance` as",
-     "// shared_count::operator= with pi_ known null (pn tracked in ebp from the loop-top xor; pn stored only when *it's count",
-     "// is non-null; no compare/release), frame 0x2c. This source re-reads instance.pn after do_lock and keeps the full",
-     "// compare/add_ref/release (frame 0x34). Same gap as CRobloxTreeCtrlNode::addChildren 00426450 (see CRobloxTreeCtrl.cpp,",
-     "// variants 1-5 there, incl. a swap-based copy); parked without a new variant."
-    ],
-    "source": "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
-   },
-   {
-    "line": 359,
-    "text": [
-     "// Needs CRobloxTreeCtrlNode::refreshText 00422650 and CRobloxTreeCtrlNode::removeChildren 00425520 (pending",
-     "// declarations in CRobloxTreeCtrl.h)."
-    ],
-    "source": "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
-   },
-   {
-    "line": 408,
-    "text": [
-     "// 00426db0: drop handler applied to every selected instance (name provisional; external linkage is not observable).",
-     "// Needs Instance::isDescendentOf 00422ae0 (pending declaration in v8tree/Instance.h)."
-    ],
-    "source": "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
-   },
-   {
-    "line": 423,
-    "text": [
-     "// 00423c40: node instance accepts the selection range (Selection::begin/end 00413d10/00413d40, Instance 00423700)."
-    ],
-    "source": "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/png/png.c": {
   "source": "rebuild/2008-06/native-classes/Png6png.cpp",
@@ -10556,18 +10385,6 @@
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
   }
  },
- "rebuild/2008-06/layout/client/rendering/appdraw/RbxEntity.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/OgreRbxEntityAppend2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntity.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntitySetMesh2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntityClear2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntityRemoveSubEntity2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/OgreRbxSceneManager.cpp",
@@ -10836,7 +10653,12 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n260_client_rbxview_BrickMesh__brickmesh__BrickMesh.cpp",
-   "rebuild/2008-06/native-classes/ViewNewBrickCacheRecovery2008.cpp"
+   "rebuild/2008-06/native-classes/ViewNewBrickCacheRecovery2008.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntityAppend2008.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntity.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntitySetMesh2008.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntityClear2008.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntityRemoveSubEntity2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/NetworkDevice.cpp": {
@@ -12532,12 +12354,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/network/InterpolatingPhysicsReceiver.cpp": {
-  "source": "rebuild/2008-06/native-classes/UpdateLightFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Stopwatch.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
@@ -12814,7 +12630,12 @@
    "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp",
    "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
    "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp",
-   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp"
+   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp",
+   "rebuild/2008-06/native-classes/CRobloxTreeCtrl.cpp",
+   "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp",
+   "rebuild/2008-06/native-classes/TreeNodeRefresh.cpp",
+   "rebuild/2008-06/native-classes/CRobloxTreeCtrlDblClk.cpp",
+   "rebuild/2008-06/native-classes/TreeNodeRemoveChildren.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/RobloxWnd.cpp": {
