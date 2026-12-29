@@ -265,12 +265,10 @@ client/rbxview/include/ViewNew/RenderBaseMesh.h
 client/rbxview/include/ViewNew/SphereMesh.h
 client/rbxview/include/ViewNew/TorsoMesh.h
 client/rbxview/include/ViewNew/WedgeMesh.h
-client/rbxview/include/rbxview/TextureProxyFactory.h
 client/rbxview/include/rbxview/ViewG3D.h
 client/rendering/appdraw/include/AppDraw/AdornG3D.h
 client/rendering/appdraw/include/AppDraw/Draw.h
 client/rendering/appdraw/include/AppDraw/DrawAdorn.h
-client/rendering/appdraw/include/AppDraw/Fonts.h
 client/rendering/appdraw/include/AppDraw/HitTest.h
 client/rendering/appdraw/include/AppDraw/Part.h
 client/rendering/appdraw/include/AppDraw/SelectState.h
@@ -334,8 +332,6 @@ client/win/include/CSelectionTreeCtrl.h
 client/win/include/CSettingsDialog.h
 client/win/include/CWebToolbox.h
 client/win/include/CWorkspace.h
-client/win/include/CameraHistory.h
-client/win/include/ContentPaths.h
 client/win/include/DHTMLWindow.h
 client/win/include/DHTMLWindowService.h
 client/win/include/EventHandler.h
@@ -343,9 +339,7 @@ client/win/include/GlobalSettingsValues.h
 client/win/include/InsertObject.h
 client/win/include/LogManager.h
 client/win/include/LogReports.h
-client/win/include/LoginRenewer.h
 client/win/include/LuaArgs.h
-client/win/include/LuaAtomicClassTags.h
 client/win/include/LuaHtmlBinder.h
 client/win/include/Marshaller.h
 client/win/include/NativeCameraCommands.h
