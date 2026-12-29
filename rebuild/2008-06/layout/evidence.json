@@ -5913,107 +5913,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/GUI.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// 2008-06 native RelativePanel / PercentPanel and Rect positioning helpers (inactive). TopMenuBar::render2d 00574050",
-     "// moved to UnifiedWidgetLayout.cpp (the original GUI.cpp unit beside GuiItem::getMyRect 00573310).",
-     "// Layouts: native-headers/gui/Gui.h (TopMenuBar backdropColor +0x144, layoutStyle +0x154; RelativePanel xLocation",
-     "// +0x15c, yLocation +0x160, offset +0x164; PercentPanel position +0x164) and util/Rect.h. GuiTarget::process 005732d0",
-     "// and TopMenuBar::isVisible 00573e00 are inline in-class bodies already (gui/GuiEvent.h, gui/Gui.h)."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 00573430 (registry placeholder func_00573430, cdecl): GuiRoot::render2dItem, called by the DataModel GUI",
-     "// render 0057a1b0 (0057a231) with the Adorn and the root GuiItem. Adorn getHeight (+0x18) / getWidth (+0x14)",
-     "// through Vector2int16 into canvasSize, then the item's render2d slot (+0x60). Statement shape of the 2007"
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 00573480: setName(\"RelativePanel\") through the Instance vtable, then the Layout fields in this order."
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// 005737e0: canvas Rect(GuiRoot::canvasSize) inset by offset, positionChild 005cef60 of Rect(getSize()).",
-     "// PARKED (225 of 241 bytes): the original copies the canvasSize temporary into canvas.high before getSize and",
-     "// reads the inset from that copy; this build forwards the temporary. Tried: the chained inset(...).positionChild",
-     "// expression, the two-argument Rect(Vector2::zero(), size) form (identical code), and insetting before getSize."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// 005738e0: GuiRoot::toPixelSize 005736f0 of position, then Rect::positionPoint 005cef00."
-    ]
-   },
-   {
-    "line": 53,
-    "text": [
-     "// Rect::positionPoint 005cef00 / positionChild 005cef60 live in RectPositioning.cpp (their own original unit)."
-    ]
-   },
-   {
-    "line": 65,
-    "text": [
-     "// Independently verified against 2008-06 address 00574570; inactive provider."
-    ]
-   },
-   {
-    "line": 152,
-    "text": [
-     "// 2008-06 native RBX::EquationDisplay unit (inactive): 00656a50..00656bf0.",
-     "// Layout and addresses in native-headers/gui/EquationDisplay.h; verified by tests/record_native_widget.py."
-    ]
-   },
-   {
-    "line": 165,
-    "text": [
-     "// 2008-06 native RBX::GuiRoot::render2d (placeholder func_00573c00, 167 B, `ret 4`), inactive; the GUI.cpp unit range",
-     "// beside GuiRoot() 00573b10. Identity: slot 24 of the GuiRoot vtable 0082f9fc (RTTI .?AVGuiRoot@RBX@@). Body: Adorn",
-     "// getHeight (+0x18) / getWidth (+0x14) through Vector2int16 into the GuiRoot::canvasSize static 00974d78 / 00974d7c",
-     "// (setCanvasSize has no out-of-line copy), then for each child (numChildren 0048ae20, children +0x108)",
-     "// dynamic_cast<GuiItem*> and the render2d slot (+0x60). Statement shape of the 2007 analog (gui/GUI.cpp); flags from",
-     "// the sibling gui unit GuiPanels.cpp without its widget-rect profile (no Rect use here)."
-    ]
-   },
-   {
-    "line": 174,
-    "text": [
-     "// 00573c00"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim_GUI.cpp",
-   "rebuild/2008-06/native-classes/GuiRootAskSetParent.cpp",
-   "rebuild/2008-06/native-classes/UnifiedWidgetLayout.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim3_client_app_gui_AddrRange_00572000_00573fff.cpp",
-   "rebuild/2008-06/native-classes/ClassStaticsGui2008.cpp",
-   "rebuild/2008-06/native-classes/GuiWidgets2008Chat.cpp",
-   "rebuild/2008-06/native-classes/WidgetChat.cpp",
-   "rebuild/2008-06/native-classes/RelativePanelLayoutCtor.cpp",
-   "rebuild/2008-06/native-classes/GuiHudBuilder2008.cpp",
-   "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/gui/ScoreHud.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -8157,7 +8056,14 @@
    "rebuild/2008-06/native-classes/Recovery_0064a740_SleepStageRecovery_0064a740.cpp",
    "rebuild/2008-06/native-classes/SleepStageStepContacts.cpp",
    "rebuild/2008-06/native-classes/SleepStageSub0064c8a0.cpp",
-   "rebuild/2008-06/native-classes/SleepStage2008.cpp"
+   "rebuild/2008-06/native-classes/SleepStage2008.cpp",
+   "rebuild/2008-06/native-classes/AppUnit54C_2008RunService.cpp",
+   "rebuild/2008-06/native-classes/Q3_RaiseHeartbeat.cpp",
+   "rebuild/2008-06/native-classes/RunServiceSubs.cpp",
+   "rebuild/2008-06/native-classes/Exact_RunServiceCpuStats2008.cpp",
+   "rebuild/2008-06/native-classes/Q5_RaiseStepped.cpp",
+   "rebuild/2008-06/native-classes/Exact_RunServiceRequestStop.cpp",
+   "rebuild/2008-06/native-classes/RunServiceCreate.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -9941,7 +9847,18 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n260_client_rbxview_BrickMesh__brickmesh__BrickMesh.cpp",
-   "rebuild/2008-06/native-classes/ViewNewBrickCacheRecovery2008.cpp"
+   "rebuild/2008-06/native-classes/ViewNewBrickCacheRecovery2008.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim_GUI.cpp",
+   "rebuild/2008-06/native-classes/GuiRootAskSetParent.cpp",
+   "rebuild/2008-06/native-classes/UnifiedWidgetLayout.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim3_client_app_gui_AddrRange_00572000_00573fff.cpp",
+   "rebuild/2008-06/native-classes/ClassStaticsGui2008.cpp",
+   "rebuild/2008-06/native-classes/GuiWidgets2008Chat.cpp",
+   "rebuild/2008-06/native-classes/WidgetChat.cpp",
+   "rebuild/2008-06/native-classes/RelativePanelLayoutCtor.cpp",
+   "rebuild/2008-06/native-classes/GuiHudBuilder2008.cpp",
+   "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp",
+   "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/NetworkDevice.cpp": {
@@ -10601,154 +10518,6 @@
      "// axis-vector-negation profile (codegen analog: Extents() high(-inf()) negates per component into high)."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/RunStateOwner.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// Inactive 2008-06 native RunService unit (util/RunStateOwner.cpp, original 00554330..00557310), recorded by",
-     "// tests/record_native_app_unit54c_2008.py. Built against the read-only native util/RunStateOwner.h (layout 0x2d8: the",
-     "// size create<RunService> 00405fbf passes to new; fields from the ctor 00556b00 and dtor 00555c00).",
-     "// Bodies follow the target bytes; the class and member names are those of the native header."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// INFERRED: native wrapper has priority parameter absent from donor header."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 00556520"
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 00556b00: Run Service name, framePeriod 1/30 (float constant 0082d634), state and timers zeroed, stopwatch tick."
-    ]
-   },
-   {
-    "line": 39,
-    "text": [
-     "// 00555c00: Stopwatch::tock 00511df0, then the member and base destructors."
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// 00555900: push_back under unknownMutex0x2ac (do_lock 00594ce0, deque push_back 00419ae0, do_unlock 00594d00)."
-    ]
-   },
-   {
-    "line": 74,
-    "text": [
-     "// 00554440: stopRequested +0x248, stateChangedCondition +0x264 notify_all (005f1d30)."
-    ]
-   },
-   {
-    "line": 84,
-    "text": [
-     "// 00554da0: guarded transitions; RS_NORMAL clears the game time +0x1b8; raises RunState (00554ae0) then",
-     "// RunTransition (00554a60) only when the state changes."
-    ]
-   },
-   {
-    "line": 111,
-    "text": [
-     "// 00555350: under viewMutex +0x280, invalidate every view of the map +0x288 and wake runViewsDoneCondition."
-    ]
-   },
-   {
-    "line": 129,
-    "text": [
-     "// 005555e0: under viewMutex, mark one invalidated view valid again; wake runViewsDoneCondition +0x24c when the",
-     "// last invalidated view reports."
-    ]
-   },
-   {
-    "line": 149,
-    "text": [
-     "// 005557c0: views[view] = true under viewMutex (map operator[] 005556d0)."
-    ]
-   },
-   {
-    "line": 156,
-    "text": [
-     "// 00555830: under viewMutex, runViewValid(view) (005555e0) then erase the key (ICF erase 00405ce0)."
-    ]
-   },
-   {
-    "line": 166,
-    "text": [
-     "// 00555190 (func_00555190, 437 B, ret 8): RunService::runProc, bound by start() 00556520 as \"rbx_runProc\". 2008 shape",
-     "// (not the donor timed_wait loop): getRealTime 005f2000; with throttleAt30Fps (bool 00946790, DebugSettings",
-     "// \"30FpsThrottle\") desiredTime = max(desiredTime, now - framePeriod) + framePeriod, else now; stopRequested +0x248",
-     "// checked after each step; 00554880 (DataModel::Lock 00411b40, DataModel::step(framePeriod) 00578e50, +0x1c8 time),",
-     "// 00554ed0, throttle = (desiredTime - now + throttle) * 0.5 (0081e738) to sub_005550a0 and, when positive, 00554e10;",
-     "// stopwatch +0x1e8 tock 00511df0 / tick 00511cf0; +0x1d8 = +0x1e0, +0x1e0 = 0.",
-     "// Blocked on core util/RunStateOwner.h (proposal): runThread belongs at +0x27c (stop 00554460 joins it through",
-     "// boost::thread::join 005a6850; start 00556520 stores it there) in place of the INFERRED `Workspace* workspace`, and",
-     "// the later scoped_ptr is removed, so unknownMutex0x2ac lands at +0x2ac; plus declarations of the three callees",
-     "// (placeholders sub_00554880(shared_ptr<DataModel>), sub_00554ed0(), sub_00554e10(double)). Batch 27 trial with that",
-     "// header copy: this body is byte-exact (exact, 437 B) and drainTasks 005559a0, enqueueTask 00555900,",
-     "// invalidateRunViews 00555350, runViewValid 005555e0, ~RunService 00555c00, start 00556520, RunService() 00556b00,",
-     "// 00554510, 005545d0 become exact too, with no baseline exact lost."
-    ]
-   },
-   {
-    "line": 218,
-    "text": [
-     "// 00554960 / 005549e0: the Heartbeat (+0x130) and Stepped (+0x150) notifier raises of this unit. Their callers",
-     "// 00557150 / 005571b0 take one float (ret 4), unlike the header's raiseHeartbeat/raiseStepped(float, float), so the",
-     "// raises are instantiated explicitly here."
-    ]
-   },
-   {
-    "line": 224,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 245,
-    "text": [
-     "// 00557150 (registry placeholder func_00557150, 96 B, ret 4) and 005571b0 (func_005571b0, 113 B, ret 4): the 2008",
-     "// one-float raiseHeartbeat / raiseStepped, called by DataModel 00578dfd / 00578da2. Heartbeat: drainTasks 005559a0,",
-     "// raise(Heartbeat(float(gameTime +0x1b8), step)) 00554960 on the +0x130 notifier, then event_Heartbeat (00973b40:",
-     "// findSignalInstance 0056b620 on the SignalSource +0x14, signal1<void(float)> 004937f0). Stepped: gameTime += step,",
-     "// raise(Stepped(time, step)) 005549e0 on +0x150, event_Stepped (00973bb8, signal2 00556eb0) with the same float time.",
-     "// Blocked by the core util/RunStateOwner.h, which declares raiseHeartbeat/raiseStepped(float time, float step) and no",
-     "// event_Heartbeat (proposal: 'void raiseHeartbeat(float step); void raiseStepped(float step);' and",
-     "// 'static Reflection::SignalDesc<RunService, void(float)> event_Heartbeat;'). Measured IDENTICAL (relocs masked) against",
-     "// a scratch copy of that header under this unit's /fp:fast flags; without /fp:fast raiseStepped reloads the float",
-     "// time (117 B), so /fp:fast is the unit's flag (the double -> float copies stay on the x87 stack)."
-    ]
-   },
-   {
-    "line": 275,
-    "text": [
-     "// 005550a0: RunService::sub_005550a0 (INFERRED name: placeholder from the identity tier, no original symbol).",
-     "// Under viewMutex, pass the throttle to every registered view (rw3: moved here from Inferred_005550a0.obj)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit54C_2008RunService.cpp",
-   "rebuild/2008-06/native-classes/Q3_RaiseHeartbeat.cpp",
-   "rebuild/2008-06/native-classes/RunServiceSubs.cpp",
-   "rebuild/2008-06/native-classes/Exact_RunServiceCpuStats2008.cpp",
-   "rebuild/2008-06/native-classes/Q5_RaiseStepped.cpp",
-   "rebuild/2008-06/native-classes/Exact_RunServiceRequestStop.cpp",
-   "rebuild/2008-06/native-classes/RunServiceCreate.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/humanoid/MovingNoPhysicsBase.cpp": {
