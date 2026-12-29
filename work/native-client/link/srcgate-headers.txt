@@ -213,7 +213,6 @@ client/app/include/v8datamodel/UserController.h
 client/app/include/v8datamodel/Value.h
 client/app/include/v8datamodel/Visit.h
 client/app/include/v8datamodel/Workspace.h
-client/app/include/v8datamodel/custommesh.h
 client/app/include/v8kernel/Body.h
 client/app/include/v8kernel/Connector.h
 client/app/include/v8kernel/Constants.h
@@ -256,7 +255,6 @@ client/app/include/v8world/Joint.h
 client/app/include/v8world/JointBuilder.h
 client/app/include/v8world/JointSort.h
 client/app/include/v8world/JointStage.h
-client/app/include/v8world/Mechanism.h
 client/app/include/v8world/MechanismTracker.h
 client/app/include/v8world/Primitive.h
 client/app/include/v8world/SimJob.h
@@ -338,7 +336,6 @@ client/rendering/renderlib/include/RenderLib/AggregateChunk.h
 client/rendering/renderlib/include/RenderLib/Clusterer.h
 client/rendering/renderlib/include/RenderLib/DepthBlur.h
 client/rendering/renderlib/include/RenderLib/Material.h
-client/rendering/renderlib/include/RenderLib/RenderEffects.h
 client/rendering/renderlib/include/RenderLib/RenderScene.h
 client/rendering/renderlib/include/RenderLib/RenderSceneNew.h
 client/rendering/renderlib/include/RenderLib/RenderSceneRender.h
