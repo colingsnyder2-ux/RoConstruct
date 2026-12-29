@@ -14,7 +14,6 @@
 #include "CRobloxApp.h"
 #include "util/scopedassign.h"
 #include "CameraHistory.h"
-#include "ActiveDocument.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 

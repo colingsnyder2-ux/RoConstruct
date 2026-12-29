@@ -6,7 +6,6 @@
 #include "script/ScriptContext.h"
 #include "v8datamodel/Feature.h"
 #include "v8tree/ServiceFind.h"
-#include "script/LuaMemory.h"
 #include "v8datamodel/Stats.h"
 #include <G3D/Stopwatch.h>
 #include "util/Log.h"

@@ -13,14 +13,12 @@
 #include "util/RunStateOwner.h"
 #include "CRobloxDoc.h"
 #include "CRobloxReportSubViews.h"
-#include "ActiveDocument.h"
 #include "v8tree/ServiceFind.h"
 #include "CSecureHtmlView.h"
 #include <mshtmdid.h>
 #include <atlutil.h>
 #include "util/Http.h"
 #include <G3D/format.h>
-#include "ApplicationBaseUrl.h"
 IMPLEMENT_DYNCREATE(CDeclarationView, CHtmlView)
 
 BEGIN_MESSAGE_MAP(CDeclarationView, CHtmlView)

@@ -5,7 +5,7 @@
 #include <boost/noncopyable.hpp>
 #include <G3D/System.h>
 #include <G3D/Vector3.h>
-#include "v8world/MechanismTracker.h" // RBX::MechanismTracker (2008 shape; was the global v8world/Mechanism.h stub)
+#include "v8world/Joint.h" // RBX::MechanismTracker (2008 shape; was the global v8world/Mechanism.h stub)
 
 struct NativeNetworkPhysicsLayout;
 

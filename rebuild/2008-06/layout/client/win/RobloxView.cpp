@@ -64,8 +64,6 @@ public:
 #include "Network/Players.h"
 #include "rbxview/ViewG3D.h"
 #include "CameraHistory.h"
-#include "ActiveDocument.h"
-#include "ApplicationBaseUrl.h"
 #include "v8tree/ServiceFind.h"
 
 #include "util/MarshaledListener.h"

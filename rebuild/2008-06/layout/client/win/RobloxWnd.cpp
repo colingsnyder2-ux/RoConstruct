@@ -140,8 +140,6 @@ protected:
 #include "CRobloxDHtmlDialog.h"
 #include "util/LDrawParser.h"
 #include "ActiveDocView.h"
-#include "ActiveDocument.h"
-#include "ApplicationBaseUrl.h"
 #include "NativeCameraCommands.h"
 #include "ClipboardVerbs.h"
 #include "InsertObject.h"

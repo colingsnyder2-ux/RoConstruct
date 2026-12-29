@@ -82,7 +82,7 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 #include "CBrowserDoc.h"
 #include <SensAPI.h>
 #include "util/Http.h"
-#include "ApplicationBaseUrl.h"
+#include "CRobloxDoc.h"
 #include "LogManager.h"
 
 #include "CChatPrompt.h"

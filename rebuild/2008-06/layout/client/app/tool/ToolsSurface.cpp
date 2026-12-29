@@ -24,7 +24,7 @@
 #include "v8datamodel/Explosion.h"
 #include "humanoid/Humanoid.h"
 #include "CameraHistory.h"
-#include "tool/HandleHitTest.h"
+#include "appdraw/HitTest.h"
 #include "v8tree/ServiceFind.h"
 
 #include "v8datamodel/ClickDetector.h"

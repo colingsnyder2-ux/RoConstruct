@@ -71,7 +71,6 @@ END_COM_MAP()
 #include "LuaArgs.h"
 #include "LogReports.h"
 #include "WorkspaceSiteChecks.h"
-#include "ApplicationBaseUrl.h"
 #include "v8tree/ServiceFind.h"
 
 // ATL/base constructors and both shared owners initialize themselves.

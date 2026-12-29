@@ -28,7 +28,6 @@
 #include "CChildFrame.h"
 #include "CMainFrame.h"
 #include "CRenderSettings.h"
-#include "CMultiPlayerPane.h"
 #include "CChatPrompt.h"
 #include <afxpriv.h>
 // Returns a machine ID hashed from the network adapter names.

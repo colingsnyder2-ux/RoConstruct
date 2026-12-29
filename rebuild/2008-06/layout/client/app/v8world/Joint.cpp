@@ -6,7 +6,6 @@
 #include "v8world/World.h"
 #include "util/Math.h"
 
-#include "v8world/MechanismTracker.h"
 #include "v8world/SimJob.h"
 #include "util/StlExtra.h"
 #include "v8world/AssemblyLayout.h"

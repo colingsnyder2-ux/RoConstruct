@@ -7,8 +7,7 @@
 #include <shlguid.h>
 #include "LogReports.h"
 #include "WorkspaceSiteChecks.h"
-#include "ActiveDocument.h"
-#include "ApplicationBaseUrl.h"
+#include "CRobloxDoc.h"
 #include <LogManager.h>
 #include "CRobloxApp.h"
 #include "security/SecurityContext.h"
@@ -89,8 +88,7 @@ public:
                                   CDocTemplate* pTemplate);
     virtual void OnFileNew();
 };
-#include "CScriptDoc.h"
-#include "CRobloxDoc.h"
+#include "CScriptEditor.h"
 #include "v8datamodel/DebugSettings.h"
 #include "CMainFrame.h"
 #include "CRenderSettings.h"
@@ -164,7 +162,6 @@ public:
 #include "CRobloxControlColorSelector.h"
 #include <sstream>
 #include "util/standardout.h"
-#include "CScriptEditor.h"
 #include "CChildFrame.h"
 #include "CRobloxView.h"
 #include "CRobloxReportSubViews.h"
