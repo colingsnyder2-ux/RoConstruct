@@ -50,13 +50,11 @@ client/app/include/tool/Dragger.h
 client/app/include/tool/FlatTool.h
 client/app/include/tool/GroupDragTool.h
 client/app/include/tool/MegaDragger.h
-client/app/include/tool/ModelTool.h
 client/app/include/tool/ModelTools.h
 client/app/include/tool/NullTool.h
 client/app/include/tool/PartDragTool.h
 client/app/include/tool/ResizeTool.h
 client/app/include/tool/RunDragger.h
-client/app/include/tool/ShootTool.h
 client/app/include/tool/ShootTools.h
 client/app/include/tool/SurfaceTool.h
 client/app/include/tool/SurfaceTools.h
@@ -76,7 +74,6 @@ client/app/include/util/Extents.h
 client/app/include/util/Face.h
 client/app/include/util/FileSystem.h
 client/app/include/util/Guid.h
-client/app/include/util/GuidItem.h
 client/app/include/util/GuidItemRegistry.h
 client/app/include/util/GuidRegistry.h
 client/app/include/util/Handle.h
@@ -88,7 +85,6 @@ client/app/include/util/ILocation.h
 client/app/include/util/IMetric.h
 client/app/include/util/IRenderable.h
 client/app/include/util/ISelectable3d.h
-client/app/include/util/ImageContent.h
 client/app/include/util/IndexArray.h
 client/app/include/util/IndexBox.h
 client/app/include/util/LDrawEntities.h
@@ -288,7 +284,6 @@ client/rendering/rbxogre/include/OgreRbx/VRbxFont.h
 client/rendering/rbxogre/include/OgreRbx/VisualEngine.h
 client/rendering/renderlib/include/RenderLib/AggregateChunk.h
 client/rendering/renderlib/include/RenderLib/Clusterer.h
-client/rendering/renderlib/include/RenderLib/DepthBlur.h
 client/rendering/renderlib/include/RenderLib/Material.h
 client/rendering/renderlib/include/RenderLib/RenderScene.h
 client/rendering/renderlib/include/RenderLib/RenderSceneNew.h
