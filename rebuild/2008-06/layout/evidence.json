@@ -7638,23 +7638,6 @@
    "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/network/Players.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/PlayersRecovery_0049cb30.cpp",
-   "rebuild/2008-06/native-classes/NetworkPlayers.cpp",
-   "rebuild/2008-06/native-classes/PlayersSuperSafe.cpp",
-   "rebuild/2008-06/native-classes/PlayersLifetime.cpp",
-   "rebuild/2008-06/native-classes/BoundFuncDescCallTemplates2008.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0049d450.cpp",
-   "rebuild/2008-06/native-classes/PlayersAbuseReport.cpp",
-   "rebuild/2008-06/native-classes/Fn_00499520.cpp",
-   "rebuild/2008-06/native-classes/Fn_00498f00.cpp",
-   "rebuild/2008-06/native-classes/PlayersServiceCreate.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/network/raknet30/source/SocketLayer.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/SocketLayer.cpp",
@@ -7694,52 +7677,6 @@
    "rebuild/2008-06/native-classes/ReplicatorAddReplicationContainer.cpp",
    "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
    "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/network/Streaming.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// =============================================================================",
-     "// Streaming.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/network/Streaming.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 118,
-    "text": [
-     "// INFERRED: sub_00449440 (placeholder name for 00449440 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   },
-   {
-    "line": 129,
-    "text": [
-     "// INFERRED: sub_004a5d40 (placeholder name for 004a5d40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim_Streaming.cpp",
-   "rebuild/2008-06/native-classes/IdSerializerTrySerializeId.cpp",
-   "work/native-client/layout/roclib-units/00449440.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp": {
@@ -8757,34 +8694,6 @@
      "// INFERRED: POINT_BIT's value is a guess. 0x0001 is taken by GL_ONE, so 0x0002 is used here."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidState.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world /I{headers}/../native-classes",
-     "// 0066ea90: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// INFERRED: 0066ea90 is a 5-byte jump to RBX::HUMAN::HumanoidState::~HumanoidState: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/Thunk_0066ea90.cpp",
-   "rebuild/2008-06/native-classes/Exact_HumanoidStateLandedRatio.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00643eb0.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim_HumanoidState.cpp",
-   "rebuild/2008-06/native-classes/HumanoidStateFloorVelocity.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_HumanoidState.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Camera.cpp": {
