@@ -6,7 +6,6 @@
 #include "CObjectBrowser.h"
 #include "AuthoringSettings.h"
 #include "CClassImages.h"
-
 #include "CRobloxReportView.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Stats.h"
@@ -18,6 +17,11 @@
 #include <atlutil.h>
 #include "util/Http.h"
 #include <G3D/format.h>
+#include "v8xml/XmlSerializer.h"
+#include <fstream>
+#include "util/LDrawEntities.h"
+#include "util/Name.h"
+
 IMPLEMENT_DYNCREATE(CDeclarationView, CHtmlView)
 
 BEGIN_MESSAGE_MAP(CDeclarationView, CHtmlView)
@@ -984,11 +988,6 @@ bool isAdSyndicator(const char* address)
 		return false;
 	}
 }
-
-#include "v8xml/XmlSerializer.h"
-#include <fstream>
-#include "util/LDrawEntities.h"
-#include "util/Name.h"
 
 const RBX::Name& tag_LDraw2RobloxMap = RBX::Name::declare("LDraw2RobloxMap", -1);
 const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);

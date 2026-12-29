@@ -10870,54 +10870,6 @@
    "rebuild/2008-06/native-classes/CleanStage2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/HeadMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewHeadMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.",
-     "// 2008-06 native RBX::ViewNew::HeadBuilder / HeadMesh (inactive): the unit 004fdaf0..0050068f.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// 004fdcc0 (2007 RenderLibNew/HeadMesh.cpp shape: ratio *= 1.0 - bevel / radius)"
-    ]
-   },
-   {
-    "line": 106,
-    "text": [
-     "// 00500080 / 005000c0 / 00500100 / 00500140 (with the grid instances 004ff4b0 / 004ff790 / 004ffa60 / 004ffd40):",
-     "// the 2007 RenderLibNew/HeadMesh.cpp shape, CylinderTransform(bevel, elements) halving in its ctor and the",
-     "// two counts passed through the inline (Builder, x, y, purpose) buildFace overload (dword reloads of elements)."
-    ]
-   },
-   {
-    "line": 114,
-    "text": [
-     "// 005000c0"
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// 00500100"
-    ]
-   },
-   {
-    "line": 126,
-    "text": [
-     "// 00500140"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/BrickMesh.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
