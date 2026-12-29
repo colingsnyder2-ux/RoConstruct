@@ -78,7 +78,6 @@ client_app_tool_ToolsArrow.cpp.obj
 client_app_tool_GroupDragTool.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
-client_app_v8datamodel_RootInstance.cpp.obj
 libraries_boost_libs_regex_src_cpp_regex_traits.cpp.obj
 libraries_boost_libs_date_time_src_gregorian_greg_month.cpp.obj
 libraries_boost_libs_filesystem_src_operations.cpp.obj
@@ -138,7 +137,6 @@ client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8world_Ball.cpp.obj
 client_app_v8world_Clump.cpp.obj
 client_app_v8world_Joint.cpp.obj
-client_app_v8world_JointStage.cpp.obj
 client_app_v8world_MutilJoint.cpp.obj
 client_app_v8world_Primitive.cpp.obj
 client_app_v8world_RotateJoint.cpp.obj
@@ -147,7 +145,6 @@ client_app_v8world_TreeStage.cpp.obj
 client_app_v8world_World.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
-client_network_Client.cpp.obj
 client_network_Player.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
@@ -170,7 +167,6 @@ client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_Part.cpp.obj
-client_rbxview_WedgeMesh.cpp.obj
 client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_appdraw_HitTest.cpp.obj
