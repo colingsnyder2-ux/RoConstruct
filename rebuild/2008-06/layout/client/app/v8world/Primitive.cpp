@@ -9,8 +9,6 @@
 
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
-#include "v8kernel/Connector.h"
-#include "util/Profiling.h"
 #include "v8kernel/Kernel.h"
 #include "v8datamodel/BrickColor.h"
 #include <boost/thread/recursive_mutex.hpp>
@@ -23,7 +21,6 @@
 #include "Network/Players.h"
 #include "ActiveDocView.h"
 #include "v8tree/ServiceFind.h"
-#include "v8datamodel/PartInstance.h"
 #include "humanoid/HumanoidStates.h"
 namespace RBX
 {

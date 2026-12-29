@@ -21,12 +21,9 @@
 #include "v8datamodel/FlagStandService.h"
 #include "v8tree/ServiceFind.h"
 #include "util/Streaming.h"
-#include "v8datamodel/BrickColor.h"
 #include <BitStream.h>
 #include <StringCompressor.h>
 #include <G3D/vectorMath.h>
-#include "util/Math.h"
-#include "util/Quaternion.h"
 #include "Network/IdSerializer.h"
 #include "util/GuidItemRegistry.h"
 namespace boost
