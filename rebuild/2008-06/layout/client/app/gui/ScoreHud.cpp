@@ -16,6 +16,20 @@
 #include "util/Sound.h"
 #include "gui/GuiBuilder.h"
 #include "v8datamodel/GameSettings.h"
+#include "Network/Players.h"
+#include "util/Region2.h"
+#include "util/Streaming.h"
+#include "Network/Server.h"
+#include "Network/PacketIds.h"
+#include "v8tree/PropertyChanged.h"
+#include "v8datamodel/Lighting.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/BodyMovers.h"
+#include "script/ScriptContext.h"
+#include "v8datamodel/ClickDetector.h"
+#include "util/GuidItemRegistry.h"
+#include "Network/CrashReporter.h"
+#include "Network/NetworkSettings.h"
 
 namespace RBX
 {
@@ -1268,25 +1282,7 @@ namespace RBX
 		line->profane = false;
 		fifo.push_back(line);
 	}
-}
 
-#include "Network/Players.h"
-#include "util/Region2.h"
-#include "util/Streaming.h"
-#include "Network/Server.h"
-#include "Network/PacketIds.h"
-#include "v8tree/PropertyChanged.h"
-#include "v8datamodel/Lighting.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/BodyMovers.h"
-#include "script/ScriptContext.h"
-#include "v8datamodel/ClickDetector.h"
-#include "util/GuidItemRegistry.h"
-
-#include "Network/CrashReporter.h"
-#include "Network/NetworkSettings.h"
-namespace RBX
-{
 	namespace Network
 	{
 		// Sends a chat message from the local player to everyone.

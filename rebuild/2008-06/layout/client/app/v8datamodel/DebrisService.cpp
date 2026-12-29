@@ -43,6 +43,8 @@
 #include "v8kernel/Kernel.h"
 #include "v8datamodel/JointsService.h"
 #include "v8tree/InstanceAncestry.h"
+#include "v8datamodel/PartInstance.h"
+#include "humanoid/HumanoidStates.h"
 
 namespace RBX
 {
@@ -3239,12 +3241,7 @@ namespace RBX
 	{
 		this->model = shared_from(model);
 	}
-}
 
-#include "v8datamodel/PartInstance.h"
-#include "humanoid/HumanoidStates.h"
-namespace RBX
-{
 	namespace HUMAN
 	{
 		G3D::Vector3 maxMoveForce();

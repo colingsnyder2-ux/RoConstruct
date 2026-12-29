@@ -19,6 +19,9 @@
 #include "tool/SurfaceTools.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8tree/InstanceAncestry.h"
+#include "tool/DragUtilities.h"
+#include "v8datamodel/PartInstance.h"
+#include "tool/Dragger.h"
 namespace RBX
 {
 	const char sMouse[] = "Mouse";
@@ -1470,14 +1473,7 @@ namespace RBX
 	{
 		return NULL;
 	}
-}
 
-#include "tool/DragUtilities.h"
-#include "v8datamodel/PartInstance.h"
-#include "tool/Dragger.h"
-
-namespace RBX
-{
 	// Offsets a part by a delta, snapping it to the 0.1 grid if it is aligned.
 	void DragUtilities::moveAndClean(PartInstance* part, const G3D::Vector3& pos)
 	{

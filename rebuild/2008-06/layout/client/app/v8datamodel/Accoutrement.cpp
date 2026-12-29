@@ -9,6 +9,8 @@
 #include "Network/Players.h"
 #include "ActiveDocView.h"
 #include "v8tree/ServiceFind.h"
+#include "v8datamodel/PartInstance.h"
+#include "humanoid/HumanoidStates.h"
 
 namespace RBX
 {
@@ -472,13 +474,7 @@ namespace RBX
 	}
 
 	bool Accoutrement::writeUnlocked;
-}
 
-#include "v8datamodel/PartInstance.h"
-#include "humanoid/HumanoidStates.h"
-
-namespace RBX
-{
 	namespace HUMAN
 	{
 		const char sFreefall[] = "Freefall";

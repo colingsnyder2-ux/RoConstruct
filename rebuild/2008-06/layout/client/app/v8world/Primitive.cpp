@@ -9,6 +9,12 @@
 
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
+#include "v8kernel/Connector.h"
+#include "util/Profiling.h"
+#include "v8kernel/Kernel.h"
+#include "v8datamodel/BrickColor.h"
+#include <boost/thread/recursive_mutex.hpp>
+#include "util/Units.h"
 namespace RBX
 {
 	Joint* Primitive::getNextJoint(Joint* prev) const
@@ -1022,17 +1028,7 @@ namespace RBX
 
 	const int Block::BLOCK_FACE_VERTEX_TO_EDGE[6][4] = {
 	    {4, 11, 5, 8}, {8, 3, 9, 0}, {0, 7, 1, 4}, {9, 6, 10, 7}, {1, 10, 2, 11}, {5, 2, 6, 3}};
-}
 
-#include "v8kernel/Connector.h"
-#include "util/Profiling.h"
-#include "v8kernel/Kernel.h"
-#include "v8datamodel/BrickColor.h"
-#include <boost/thread/recursive_mutex.hpp>
-#include "util/Units.h"
-
-namespace RBX
-{
 	class KernelData
 	{
 	public:

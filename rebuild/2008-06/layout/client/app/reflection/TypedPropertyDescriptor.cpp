@@ -6,6 +6,8 @@
 #include "util/MeshId.h"
 #include "script/LuaEnumBridge.h"
 #include "DHTMLWindow.h"
+#include "reflection/object.h"
+#include "reflection/signal.inl"
 
 namespace RBX
 {
@@ -354,16 +356,7 @@ namespace RBX
 					getset->setValue(instance, value);
 			}
 		}
-	}
-}
 
-#include "reflection/object.h"
-#include "reflection/signal.inl"
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		SignalDescriptor::SignalDescriptor(ClassDescriptor& classDescriptor, const char* name)
 		    : MemberDescriptor(classDescriptor, name, "Signals"),
 		      signalCreatedHook(NULL),

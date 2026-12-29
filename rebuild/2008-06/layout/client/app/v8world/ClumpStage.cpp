@@ -11,6 +11,11 @@
 #include "v8world/AssemblyStage.h"
 #include "v8world/SimJobStage.h"
 #include "v8kernel/Kernel.h"
+#include "reflection/Metadata.h"
+#include "Network/NetworkSettings.h"
+#include "v8datamodel/DebugSettings.h"
+#include "v8datamodel/Feature.h"
+#include "v8datamodel/SpecialShape.h"
 namespace RBX
 {
 	Joint* getJoint(Primitive* p, Joint::JointType jointType);
@@ -444,16 +449,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-#include "reflection/Metadata.h"
-#include "Network/NetworkSettings.h"
-#include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/Feature.h"
-#include "v8datamodel/SpecialShape.h"
-
-namespace RBX
-{
 	namespace Reflection
 	{
 		ClassDescriptor::ClassDescriptor()

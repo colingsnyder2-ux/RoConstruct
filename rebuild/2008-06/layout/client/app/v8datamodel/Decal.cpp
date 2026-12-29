@@ -39,6 +39,14 @@
 #include "tool/DecalTool.h"
 #include "v8datamodel/LocalBackpack.h"
 #include "v8datamodel/DataModel.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/GeometryService.h"
+#include "humanoid/HumanoidStates.h"
+#include "v8world/ContactManager.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/BodyMovers.h"
+#include "Network/Replicator.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); } } // Type::singleton<TextureId> = singleton<ContentId>
  namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } }
@@ -3572,20 +3580,9 @@ namespace RBX
 		if (localCharacter)
 			clearLocalCharacter();
 	}
-}
 
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/GeometryService.h"
-#include "humanoid/HumanoidStates.h"
-#include "v8world/ContactManager.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/BodyMovers.h"
-#include "Network/Replicator.h"
-#include "v8tree/InstanceAncestry.h"
 // The state factories construct every leaf state (constructors are out of line in their own units).
 
-namespace RBX
-{
 	namespace HUMAN
 	{
 		HumanoidState::HumanoidState(Humanoid* humanoid)

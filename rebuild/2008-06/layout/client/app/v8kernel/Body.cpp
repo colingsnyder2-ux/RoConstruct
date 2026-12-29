@@ -6,6 +6,12 @@
 
 #include <G3D/Vector3int16.h>
 #include "v8kernel/Connector.h"
+#include "v8world/Joint.h"
+#include "v8world/World.h"
+#include "v8world/SimJob.h"
+#include "util/StlExtra.h"
+#include "v8world/Assembly.h"
+#include "v8kernel/Kernel.h"
 namespace RBX
 {
 	Body* Body::worldBody;
@@ -776,17 +782,7 @@ namespace RBX
 		}
 		return true;
 	}
-}
 
-#include "v8world/Joint.h"
-#include "v8world/World.h"
-
-#include "v8world/SimJob.h"
-#include "util/StlExtra.h"
-#include "v8world/Assembly.h"
-#include "v8kernel/Kernel.h"
-namespace RBX
-{
 	Joint::Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0,
 	    const G3D::CoordinateFrame& _jointCoord1)
 	    : Edge(prim0, prim1),
