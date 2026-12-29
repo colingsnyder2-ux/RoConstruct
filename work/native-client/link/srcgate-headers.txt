@@ -47,7 +47,6 @@ client/app/include/script/ScriptContext.h
 client/app/include/script/ScriptEvent.h
 client/app/include/script/ThreadRef.h
 client/app/include/security/SecurityContext.h
-client/app/include/stats/Stats.h
 client/app/include/tool/AxisMoveGrid.h
 client/app/include/tool/AxisMoveTool.h
 client/app/include/tool/BasicMouseTools.h
@@ -219,7 +218,6 @@ client/app/include/v8datamodel/custommesh.h
 client/app/include/v8kernel/Body.h
 client/app/include/v8kernel/Connector.h
 client/app/include/v8kernel/Constants.h
-client/app/include/v8kernel/IPipelined2008.h
 client/app/include/v8kernel/IStage.h
 client/app/include/v8kernel/Kernel.h
 client/app/include/v8kernel/KernelData.h
@@ -252,7 +250,6 @@ client/app/include/v8world/ContactManager.h
 client/app/include/v8world/Controller.h
 client/app/include/v8world/Edge.h
 client/app/include/v8world/Geometry.h
-client/app/include/v8world/Geometry2008.h
 client/app/include/v8world/IMoving.h
 client/app/include/v8world/IPipelined.h
 client/app/include/v8world/IWorldStage.h
@@ -440,14 +437,12 @@ client/win/include/PropertyGridItems.h
 client/win/include/RBXImage.h
 client/win/include/RbxDocTemplates.h
 client/win/include/RenamedMembers.h
-client/win/include/Replicator.h
 client/win/include/RobloxCrashReporter.h
 client/win/include/RobloxLib.h
 client/win/include/RobloxModule.h
 client/win/include/RobloxResource.h
 client/win/include/SelectionGroup.h
 client/win/include/StandardVerbs.h
-client/win/include/Streaming.h
 client/win/include/VerbBinder.h
 client/win/include/ViewVerbs.h
 client/win/include/WorkspaceSiteChecks.h
