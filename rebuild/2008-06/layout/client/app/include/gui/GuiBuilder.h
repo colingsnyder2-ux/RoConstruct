@@ -5,8 +5,6 @@
 #include "gui/Gui.h"
 #include "v8tree/Verb.h"
 #include "v8datamodel/SafeChat.h"
-#include <boost/scoped_ptr.hpp>
-#include <vector>
 #include <string>
 
 namespace RBX

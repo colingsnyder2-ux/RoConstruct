@@ -1,5 +1,5 @@
 // ScoreHud.cpp
-// Leaderboard HUD: free-for-all and team scoreboards built from players' leaderstats.
+// ScoreHud, HealthHud, ChatOutput, ArrowPanel, EquationDisplay, and GuiBuilder widgets.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ScoreHud.h"
 #include "v8datamodel/LocalBackpack.h"

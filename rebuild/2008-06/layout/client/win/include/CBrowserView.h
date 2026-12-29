@@ -9,7 +9,6 @@
 #include <XTToolkitPro.h>
 #include "RobloxResource.h"
 #include <atlbase.h>
-#include <algorithm>
 #include <list>
 #include <string>
 
