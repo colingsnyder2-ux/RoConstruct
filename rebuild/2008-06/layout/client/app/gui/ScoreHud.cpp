@@ -28,6 +28,30 @@
 #include "util/GuidItemRegistry.h"
 #include "Network/CrashReporter.h"
 #include "Network/NetworkSettings.h"
+#include "RbxGraphics/AdornRbxGfx.h"
+#include "OgreRbx/VisualEngine.h"
+#include "OgreRbx/VRbxFont.h"
+#include <OgreViewport.h>
+#include "OgreRbx/RbxSceneNode.h"
+#include "OgreRbx/RbxEntity.h"
+#include "OgreRbx/RbxSubEntity.h"
+#include <OgreSceneManager.h>
+#include <OgreParticleEmitter.h>
+#include <OgreTextureManager.h>
+#include <OgreMaterialManager.h>
+#include <OgreManualObject.h>
+#include <OgreMeshManager.h>
+#include <OgreStringConverter.h>
+#include "OgreRbx/RbxAdornState.h"
+#include "CRobloxView.h"
+#include "OgreRbx/TwoDManager.h"
+#include <OgreParticleSystemManager.h>
+#include <OgreLogManager.h>
+#include "util/IndexBox.h"
+#include "AppDraw/HitTest.h"
+#include "G3D/CollisionDetection.h"
+#include "G3D/Capsule.h"
+#include "AppDraw/Textures.h"
 
 namespace RBX
 {
@@ -2003,35 +2027,7 @@ namespace RBX
 			raisePropertyChanged(prop_PhysicsReceive);
 		}
 	}
-}
 
-#include "RbxGraphics/AdornRbxGfx.h"
-#include "OgreRbx/VisualEngine.h"
-#include "OgreRbx/VRbxFont.h"
-#include <OgreViewport.h>
-#include "OgreRbx/RbxSceneNode.h"
-#include "OgreRbx/RbxEntity.h"
-#include "OgreRbx/RbxSubEntity.h"
-#include <OgreSceneManager.h>
-#include <OgreParticleEmitter.h>
-#include <OgreTextureManager.h>
-#include <OgreMaterialManager.h>
-#include <OgreManualObject.h>
-#include <OgreMeshManager.h>
-#include <OgreStringConverter.h>
-#include "OgreRbx/RbxAdornState.h"
-#include "CRobloxView.h"
-#include "OgreRbx/TwoDManager.h"
-#include <OgreParticleSystemManager.h>
-#include <OgreLogManager.h>
-#include "util/IndexBox.h"
-#include "AppDraw/HitTest.h"
-#include "G3D/CollisionDetection.h"
-#include "G3D/Capsule.h"
-#include "AppDraw/Textures.h"
-
-namespace RBX
-{
 	namespace LDraw2Lua
 	{
 		std::string resolveMapPath(const char* name); // ContentProvider.cpp
