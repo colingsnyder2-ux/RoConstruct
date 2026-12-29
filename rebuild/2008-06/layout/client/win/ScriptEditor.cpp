@@ -548,3 +548,11 @@ namespace RBX
 		return dataModel->getMutex();
 	}
 }
+
+// Stores the script, sets the title and refreshes the view.
+void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value)
+{
+	script = value;
+	SetTitle(value->getName().c_str());
+	UpdateAllViews(NULL, 1, NULL);
+}
