@@ -13,7 +13,6 @@ client/app/include/gui/ScoreHud.h
 client/app/include/gui/Widget.h
 client/app/include/gui/WidgetButtons.h
 client/app/include/gui/WidgetChat.h
-client/app/include/gui/WidgetMenuItem.h
 client/app/include/humanoid/Humanoid.h
 client/app/include/humanoid/HumanoidForceLimits.h
 client/app/include/humanoid/HumanoidState.h
@@ -21,7 +20,6 @@ client/app/include/humanoid/HumanoidStates1.h
 client/app/include/humanoid/HumanoidStates2.h
 client/app/include/humanoid/HumanoidStates3.h
 client/app/include/reflection/Metadata.h
-client/app/include/reflection/PropertyRegistry.h
 client/app/include/reflection/descriptor.h
 client/app/include/reflection/enumconverter.h
 client/app/include/reflection/function.h
@@ -73,7 +71,6 @@ client/app/include/util/Color.h
 client/app/include/util/ComputeProp.h
 client/app/include/util/ContentId.h
 client/app/include/util/ContentProvider.h
-client/app/include/util/ContentRequest.h
 client/app/include/util/Controller.h
 client/app/include/util/Debug.h
 client/app/include/util/DxUserInput.h
@@ -100,7 +97,6 @@ client/app/include/util/ISelectable3d.h
 client/app/include/util/ImageContent.h
 client/app/include/util/IndexArray.h
 client/app/include/util/IndexBox.h
-client/app/include/util/InsertMode.h
 client/app/include/util/LDrawEntities.h
 client/app/include/util/LDrawMapRoot.h
 client/app/include/util/LDrawParser.h
@@ -110,7 +106,6 @@ client/app/include/util/MarshalWindow.h
 client/app/include/util/MarshaledListener.h
 client/app/include/util/Math.h
 client/app/include/util/MeshId.h
-client/app/include/util/MovementKeys.h
 client/app/include/util/Name.h
 client/app/include/util/NormalId.h
 client/app/include/util/Object.h
@@ -118,7 +113,6 @@ client/app/include/util/Object.inl
 client/app/include/util/PV.h
 client/app/include/util/Profiling.h
 client/app/include/util/Quaternion.h
-client/app/include/util/RealTime.h
 client/app/include/util/Rect.h
 client/app/include/util/Region2.h
 client/app/include/util/RunStateOwner.h
@@ -244,8 +238,6 @@ client/app/include/v8world/IMoving.h
 client/app/include/v8world/IPipelined.h
 client/app/include/v8world/IWorldStage.h
 client/app/include/v8world/Joint.h
-client/app/include/v8world/JointBuilder.h
-client/app/include/v8world/JointSort.h
 client/app/include/v8world/JointStage.h
 client/app/include/v8world/MechanismTracker.h
 client/app/include/v8world/Primitive.h
@@ -302,14 +294,11 @@ client/rbxview/include/rbxview/ViewNewPartMeshTables.h
 client/rendering/appdraw/include/AppDraw/AdornG3D.h
 client/rendering/appdraw/include/AppDraw/Draw.h
 client/rendering/appdraw/include/AppDraw/DrawAdorn.h
-client/rendering/appdraw/include/AppDraw/DrawPrimitives.h
 client/rendering/appdraw/include/AppDraw/Fonts.h
-client/rendering/appdraw/include/AppDraw/HandleType.h
 client/rendering/appdraw/include/AppDraw/HitTest.h
 client/rendering/appdraw/include/AppDraw/Part.h
 client/rendering/appdraw/include/AppDraw/SelectState.h
 client/rendering/appdraw/include/AppDraw/Textures.h
-client/rendering/rbxogre/include/OgreRbx/GeometryBuilder.h
 client/rendering/rbxogre/include/OgreRbx/GeometryCreate.h
 client/rendering/rbxogre/include/OgreRbx/OgreAxisAlignedBox.h
 client/rendering/rbxogre/include/OgreRbx/OgreException.h
@@ -341,11 +330,9 @@ client/win/include/ActiveDocView.h
 client/win/include/ActiveDocument.h
 client/win/include/ApplicationBaseUrl.h
 client/win/include/AuthoringSettings.h
-client/win/include/BrowserViewExternalApp.h
 client/win/include/CAboutRobloxDialog.h
 client/win/include/CApp.h
 client/win/include/CBrowserDoc.h
-client/win/include/CBrowserDocManager.h
 client/win/include/CBrowserFrameWnd.h
 client/win/include/CBrowserView.h
 client/win/include/CBrowserViewExternal.h
@@ -357,7 +344,6 @@ client/win/include/CContent.h
 client/win/include/CDataModelPropGrid.h
 client/win/include/CDeclarationView.h
 client/win/include/CFileVersionInfo.h
-client/win/include/CIDEDocManager.h
 client/win/include/CInsertObjectDialog.h
 client/win/include/CInstanceExplorer.h
 client/win/include/CMainFrame.h
@@ -366,13 +352,10 @@ client/win/include/CMemberTreeView.h
 client/win/include/CMultiPlayerPane.h
 client/win/include/CObjectBrowser.h
 client/win/include/COutputView.h
-client/win/include/CPatchedControlComboBox.h
 client/win/include/CPropGrid.h
-client/win/include/CPropertyGridItemBrickColor.h
 client/win/include/CReflectionTreeView.h
 client/win/include/CRenderSettings.h
 client/win/include/CRobloxApp.h
-client/win/include/CRobloxCommandLineInfo.h
 client/win/include/CRobloxControlColorSelector.h
 client/win/include/CRobloxDHtmlDialog.h
 client/win/include/CRobloxDoc.h
@@ -393,13 +376,11 @@ client/win/include/CSettingsPropGrid.h
 client/win/include/CUploadPlaceDialog.h
 client/win/include/CWebToolbox.h
 client/win/include/CWorkspace.h
-client/win/include/CWrapperView.h
 client/win/include/CameraHistory.h
 client/win/include/ContentPaths.h
 client/win/include/DHTMLWindow.h
 client/win/include/DHTMLWindowService.h
 client/win/include/EventHandler.h
-client/win/include/Exposer.h
 client/win/include/GlobalSettingsValues.h
 client/win/include/InsertDecal.h
 client/win/include/InsertModelFromRobloxVerb.h
@@ -412,15 +393,12 @@ client/win/include/LuaAtomicClassTags.h
 client/win/include/LuaFunctionCom.h
 client/win/include/LuaHtmlBinder.h
 client/win/include/Marshaller.h
-client/win/include/MyXTPCommandBars.h
 client/win/include/NativeCameraCommands.h
-client/win/include/NativeExitCommand.h
 client/win/include/PropertyGridItems.h
 client/win/include/RBXImage.h
 client/win/include/RbxDocTemplates.h
 client/win/include/RobloxCrashReporter.h
 client/win/include/RobloxLib.h
-client/win/include/RobloxModule.h
 client/win/include/RobloxResource.h
 client/win/include/SelectionGroup.h
 client/win/include/StandardVerbs.h
