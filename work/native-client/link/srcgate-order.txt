@@ -9,7 +9,6 @@ libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_win_RobloxView.cpp.obj
-client_app_reflection_Reflection_object.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_v8datamodel_Accoutrement.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
@@ -55,7 +54,6 @@ client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
 client_app_gui_GUI.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
-client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
 client_app_script_ScriptContext_loadfile.cpp.obj
 client_app_script_ThreadRef.cpp.obj
@@ -100,7 +98,6 @@ client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8kernel_Body.cpp.obj
-client_app_v8kernel_Kernel.cpp.obj
 client_app_v8kernel_Link.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
@@ -178,7 +175,6 @@ client_rendering_g3d_glg3dcpp_TextureFormat.cpp.obj
 client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
-client_rendering_rbxogre_RbxAdornState.cpp.obj
 client_rendering_appdraw_RbxEntity.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_appdraw_Draw.cpp.obj
