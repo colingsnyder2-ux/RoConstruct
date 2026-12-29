@@ -58,7 +58,7 @@ namespace RBX
 
 	namespace Network
 	{
-		// ReplicatorMarker.h keeps it unit-local, so the signal is redeclared here (same descriptor, "Received").
+		// Signal fired when a pending marker returns from the peer.
 		static Reflection::SignalDesc<Marker, void(void)> event_Returned("Received");
 
 		// Reads a marker id and fires the oldest pending marker's returned event.

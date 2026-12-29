@@ -25,8 +25,8 @@ namespace RBX
 	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint;     // 0097a4b0
 	extern Reflection::PropDescriptor<Humanoid, bool> propSit;                     // 0097a3ec
 	extern Reflection::PropDescriptor<Humanoid, bool> propStrafe;                  // 0097a5c0
-	extern Reflection::PropDescriptor<Humanoid, float> propHealth;                 // defined in Humanoid2008
-	extern Reflection::PropDescriptor<Humanoid, float> propMaxHealth;              // defined in Humanoid2008
+	extern Reflection::PropDescriptor<Humanoid, float> propHealth;
+	extern Reflection::PropDescriptor<Humanoid, float> propMaxHealth;
 
 	static Reflection::BoundFuncDesc<Humanoid, void(float), 1> func_TakeDamage(&Humanoid::takeDamage, "TakeDamage",
 	    "amount",

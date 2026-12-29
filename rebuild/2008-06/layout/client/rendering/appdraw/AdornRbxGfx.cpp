@@ -22,10 +22,11 @@
 #include <OgreLogManager.h>
 #include "util/IndexBox.h"
 
-#include <AppDraw/HitTest.h>
+#include "AppDraw/HitTest.h"
 #include "G3D/CollisionDetection.h"
 #include "G3D/Capsule.h"
 #include "AppDraw/Textures.h"
+
 namespace RBX
 {
 	namespace LDraw2Lua
@@ -33,7 +34,7 @@ namespace RBX
 		std::string resolveMapPath(const char* name); // ContentProvider.cpp
 	}
 
-	// INFERRED: the global is defined here (dynamic init constructs the empty SharedPtr: vptr + null pRep, the state the
+	// INFERRED: global 2D font SharedPtr defined in this unit (empty dynamic init).
 	Ogre::SharedPtr<Ogre::RbxFont> font2d;
 
 	int AdornRbxGfx::getWidth() const

@@ -29,6 +29,7 @@ namespace RBX
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Lighting.h"
+
 namespace RBX
 {
 	extern const char sRunService[] = "RunService";

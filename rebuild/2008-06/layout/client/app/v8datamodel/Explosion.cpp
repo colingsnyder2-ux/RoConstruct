@@ -28,8 +28,6 @@ namespace RBX
 		    ServiceProvider::find<RunService>(newProvider), dynamic_cast<Listener<RunService, Stepped>*>(this));
 	}
 
-	// INFERRED: placeholder class name for a derived class with nothing of its own to destroy.
-
 	static Reflection::PropDescriptor<Explosion, float> propBlastRadius("BlastRadius", "Data",
 	    &Explosion::getBlastRadius, &Explosion::setBlastRadius, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<float, 1> Explosion::propBlastPressure(

@@ -16,7 +16,13 @@
 #include "v8datamodel/PartInstance.h"
 #include "util/Units.h"
 
-namespace RBX { inline const G3D::Vector3& axisMoveGrid() { static G3D::Vector3 v(1.0f, 0.4f, 1.0f); return v; }
+namespace RBX
+{
+	inline const G3D::Vector3& axisMoveGrid()
+	{
+		static G3D::Vector3 v(1.0f, 0.4f, 1.0f);
+		return v;
+	}
 
 	char sAxisMoveTool[] = "AxisMove";
 

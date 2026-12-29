@@ -26,6 +26,7 @@
 #include <G3D/vectorMath.h>
 #include "Network/IdSerializer.h"
 #include "util/GuidItemRegistry.h"
+
 namespace boost
 {
 	template <>
