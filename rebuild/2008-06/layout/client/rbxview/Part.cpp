@@ -17,7 +17,6 @@
 #include "v8tree/ServiceFind.h"
 #include "OgreRbx/OgreException.h"
 #include <winsock2.h>
-#include "RenderLib/ViewNew.h"
 #include "RenderLib/RenderSceneNew.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Lighting.h"

@@ -4,8 +4,6 @@
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/RunStateOwner.h"
-// v8kernel/Connector.h is the 2008 Connector.h: a unit that defines NATIVE_PRIMITIVE_NATIVE_BODY (with the
-// part-embedded PartInstance.h) gets the native Body.h through it instead of the donor Body.h
 #include "v8kernel/Connector.h"
 #include <G3D/CoordinateFrame.h>
 

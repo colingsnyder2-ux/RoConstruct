@@ -12,7 +12,7 @@
 #include "OgreRbx/RbxSceneNode.h"
 #include <OgreRenderWindow.h>
 #include "v8datamodel/DataModel.h"
-#include "RenderLib/ViewNew.h"
+#include "RenderLib/ViewBase.h"
 #include "RbxGraphics/AdornRbxGfx.h"
 #include "LogManager.h"
 #include "Network/CrashReporter.h"

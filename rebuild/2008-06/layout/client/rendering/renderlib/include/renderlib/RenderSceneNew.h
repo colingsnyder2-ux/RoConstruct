@@ -93,11 +93,7 @@ namespace RBX
 			                            G3D::Color3 ambientTop, G3D::Color3 ambientBottom);   // 007aacc0
 			void setLighting(const G3D::ReferenceCountedPointer<G3D::Lighting>& L);    // 007aa8b0
 			virtual void setThrottle(float t, float m, bool s, float c);              // 007aa770
-			// 007ab0a0 (body: RenderSceneNew.cpp, near miss). Friend access it needs: RenderLib/Material.h
-			// RenderNew::Material::Level::ogreMaterial +0x2c, RenderLib/TextureProxy.h RenderNew::TextureProxy::ogreTexture
-			// levels / +0x80 / +0x84 / sharedMesh / varDirty. Still reached by fixed offsets in the unit (headers not owned
-			// here, proposals filed): RbxEntity +0x279 / +0x27c / +0x29c / +0x2a0, RbxSubMesh::bounds +0xcc and
-			// RenderSceneBase::chunkArray +0x8.
+			// 007ab0a0: renders scene chunks via Ogre materials and shared meshes.
 			virtual void render(G3D::RenderDevice* rd, const G3D::GCamera& camera);
 		private:
 			// 007a9d30 (thiscall, ret 8; render 007ab2de passes the VisualEngine and EffectSettings +0x2 by value).
