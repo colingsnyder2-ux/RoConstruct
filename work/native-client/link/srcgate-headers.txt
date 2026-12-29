@@ -9,9 +9,7 @@ client/app/include/gui/ScoreHud.h
 client/app/include/gui/Widget.h
 client/app/include/humanoid/Humanoid.h
 client/app/include/humanoid/HumanoidState.h
-client/app/include/humanoid/HumanoidStates1.h
-client/app/include/humanoid/HumanoidStates2.h
-client/app/include/humanoid/HumanoidStates3.h
+client/app/include/humanoid/HumanoidStates.h
 client/app/include/reflection/Metadata.h
 client/app/include/reflection/descriptor.h
 client/app/include/reflection/enumconverter.h
