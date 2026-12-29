@@ -7,6 +7,10 @@
 #include "G3D/Color4.h"
 #include "GLG3D/RenderDevice.h"
 #include "util/Rect.h"
+#include "AppDraw/Textures.h"
+#include "GLG3D/Draw.h"
+#include "RenderLib/TextureProxy.h"
+#include "util/IndexBox.h"
 
 namespace RBX
 {
@@ -20,14 +24,6 @@ namespace RBX
         static void line2d(const G3D::Vector2& p0, const G3D::Vector2& p1, G3D::RenderDevice* rd, const G3D::Color4& color);
         static void outlineRect2d(const Rect& rect, float thick, G3D::RenderDevice* rd, const G3D::Color4& color);
     };
-}
-#include "AppDraw/Textures.h"
-#include "GLG3D/Draw.h"
-#include "RenderLib/TextureProxy.h"
-#include "util/IndexBox.h"
-
-namespace RBX
-{
 	G3D::Rect2D AdornG3D::getViewport() const
 	{
 		return renderDevice->getViewport();

@@ -527,7 +527,7 @@ HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
 }
 
 // Rejects URLs from the untrusted zone, then validates the site address.
-__declspec(noinline) HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
+HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
 {
 	if (zone == URLZONE_UNTRUSTED)
 		return E_FAIL;
