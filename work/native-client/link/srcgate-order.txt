@@ -105,7 +105,6 @@ libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
-client_app_v8datamodel_DebugSettings.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
@@ -115,7 +114,6 @@ client_app_v8kernel_Kernel.cpp.obj
 client_app_v8kernel_Link.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
-client_win_RenderSettings.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8world_Ball.cpp.obj
 client_app_v8world_Joint.cpp.obj
@@ -207,7 +205,6 @@ client_win_InsertObjectDialog.cpp.obj
 client_win_RobloxApp.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_Workspace.cpp.obj
-client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
 libraries_g3d_source_g3dcpp_vector3.cpp.obj
 libraries_jpeg_jccoefct.cpp.obj
