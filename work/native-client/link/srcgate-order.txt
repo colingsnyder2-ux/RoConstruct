@@ -30,7 +30,6 @@ client_rendering_g3d_glg3dcpp_Texture.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureManager.cpp.obj
 client_rendering_appdraw_RbxSceneManager.cpp.obj
 client_rendering_renderlib_RenderScene.cpp.obj
-client_rendering_renderlib_Chunk.cpp.obj
 client_rbxview_BrickMesh.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_win_PropGrid.cpp.obj
@@ -62,7 +61,6 @@ client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
 client_app_reflection_Signal.cpp.obj
-client_app_reflection_Type.cpp.obj
 client_app_script_ScriptContext_loadfile.cpp.obj
 client_app_script_ThreadRef.cpp.obj
 client_app_tool_AxisMoveTool.cpp.obj
