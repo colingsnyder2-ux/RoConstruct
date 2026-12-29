@@ -274,7 +274,6 @@ client/rendering/renderlib/include/RenderLib/RenderStats.h
 client/rendering/renderlib/include/RenderLib/SceneManager.h
 client/rendering/renderlib/include/RenderLib/TextureProxy.h
 client/rendering/renderlib/include/RenderLib/ViewBase.h
-client/rendering/renderlib/include/RenderLib/ViewNew.h
 client/rendering/renderlib/include/renderlib/EffectSettings.h
 client/win/include/ActiveDocView.h
 client/win/include/AuthoringSettings.h
