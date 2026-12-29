@@ -3,8 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/scopedassign.h"
 #include "Network/Replicator.h"
-#include "RakPeerInterface.h"
-#include "RakNetStatistics.h"
 #include <boost/algorithm/string.hpp>
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
@@ -16,10 +14,6 @@
 #include "v8datamodel/Teams.h"
 #include "util/Streaming.h"
 #include "v8datamodel/ModelInstance.h"
-#include "reflection/reflection.h"
-#include "util/Object.h"
-#include <boost/noncopyable.hpp>
-#include <boost/shared_ptr.hpp>
 #include "security/SecurityContext.h"
 #include "Network/Peer.h"
 #include "Network/PhysicsSenders.h"
@@ -28,8 +22,6 @@
 #include "util/GuidItemRegistry.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
-#include <vector>
-#include <boost/thread/once.hpp>
 
 struct NativeReplicatorLayout;
 

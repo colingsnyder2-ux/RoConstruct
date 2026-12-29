@@ -18,20 +18,15 @@
 
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
-#include <OgreHardwareBufferManager.h>
 #include <OgreLogManager.h>
 #include "OgreRbx/TwoDManager.h"
 #include "OgreRbx/VRbxFont.h"
 #include "OgreRbx/VisualEngine.h"
-#include <OgreTextureManager.h>
-#include "G3D/BinaryInput.h"
 #include "G3D/fileutils.h"
 #include "OgreRbx/RbxSubEntity.h"
 #include "OgreRbx/RbxSceneNode.h"
 #include "OgreRbx/RbxSubMesh.h"
 #include <OgreEntity.h>
-#include <OgreCamera.h>
-#include <OgreLight.h>
 #include <OgreEdgeListBuilder.h>
 namespace G3D
 {

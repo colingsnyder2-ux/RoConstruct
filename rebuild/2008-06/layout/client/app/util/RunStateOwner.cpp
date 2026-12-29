@@ -11,17 +11,10 @@ namespace RBX
 #include "reflection/signal.inl"
 #include <boost/thread/xtime.hpp>
 
-#include "util/IRenderable.h"
 #include "v8world/SpatialHash.h"
-#include "util/standardout.h"
 #include "util/Log.h"
-#include <G3D/format.h>
-#include "script/LuaEnumBridge.h"
-#include "util/Utilities.h"
-#include <boost/lexical_cast.hpp>
 #include <atlpath.h>
 #include "util/FileSystem.h"
-#include "v8tree/Instance.h"
 #include "v8datamodel/Stats.h"
 #include "reflection/Metadata.h"
 #include "CRenderSettings.h"
@@ -36,10 +29,6 @@ namespace RBX
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Lighting.h"
-#include "util/Name.h"
-#include "util/Math.h"
-#include "util/Debug.h"
-#include "util/Quaternion.h"
 namespace RBX
 {
 	extern const char sRunService[] = "RunService";
@@ -1874,9 +1863,6 @@ namespace RBX
 }
 
 #include "gui/ProfanityFilter.h"
-#include "util/ContentProvider.h"
-#include <fstream>
-#include <vector>
 #include <boost/algorithm/string.hpp>
 
 namespace RBX

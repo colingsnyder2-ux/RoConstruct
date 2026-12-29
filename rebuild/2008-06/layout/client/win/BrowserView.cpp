@@ -64,7 +64,6 @@ public:
 // Original 0040fbf0: new ATL::CComObjectNoLock<CBrowserViewExternal> (0x20 bytes) with the ATL construct
 // protocol; cdecl, second argument unused by the body (CBrowserView::OnGetExternal passes 0).
 HRESULT __cdecl createBrowserViewExternal(ATL::CComObjectNoLock<CBrowserViewExternal>** result, int unused);
-#include <guiddef.h>
 
 // 2008-06 native declarations used only by the CBrowserViewExternal unit (inactive; app range 00410000..00414000).
 // CBrowserViewExternal::GetApp 00410fe0 passes these two GUIDs to CoCreateInstance (CLSCTX_ALL):
@@ -86,14 +85,12 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 #include "LogManager.h"
 
 #include "CChatPrompt.h"
-#include <XTToolkitPro.h>
 #include "Network/Players.h"
 #include "v8datamodel/DataModel.h"
 #include "ChatEnter.h"
 #include "v8tree/ServiceFind.h"
 #include "CSelectionCaption.h"
 #include "COutputView.h"
-#include "RobloxResource.h"
 #include <atlenc.h>
 #include "CWebToolbox.h"
 #include "DHTMLWindow.h"
@@ -102,19 +99,12 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 #include "LuaHtmlBinder.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
 #include "v8datamodel/Workspace.h"
 #include "reflection/Metadata.h"
-#include <afxpriv.h>
-#include <shlwapi.h>
 #include "v8xml/SerializerV2.h"
-#include <fstream>
 #include "CInsertObjectDialog.h"
-#include "v8datamodel/Selection.h"
 #include "InsertObject.h"
-#include "v8datamodel/Camera.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/SpecialShape.h"
 #include "util/Sound.h"
-#include "util/ContentProvider.h"
-#include <afxdlgs.h>
 void __cdecl InitializeIcons(CXTPImageManager* imageManager);
 
 IMPLEMENT_DYNCREATE(CBrowserView, CSecureHtmlView)

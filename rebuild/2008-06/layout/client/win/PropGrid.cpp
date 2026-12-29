@@ -2,19 +2,14 @@
 // Property grid item types for vectors, enums, colors, bools, references and content files.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CPropGrid.h"
-#include "reflection/property.h"
-#include <XTToolkitPro.h>
-#include "v8datamodel/BrickColor.h"
 #include "util/TextureId.h"
 #include "util/Sound.h"
-#include <G3D/Vector3.h>
 #include "RobloxResource.h"
 #include "script/Script.h"
 #include "CRobloxApp.h"
 #include "v8datamodel/DataModel.h"
 #include "CRobloxControlColorSelector.h"
 #include <G3D/GImage.h>
-#include "util/ContentProvider.h"
 #include "v8datamodel/Selection.h"
 #include "LuaHtmlBinder.h"
 #include "v8tree/PropertyChanged.h"

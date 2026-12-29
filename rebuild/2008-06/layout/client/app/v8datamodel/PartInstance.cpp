@@ -8,13 +8,9 @@
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
 #include "v8world/Contact.h"
-#include "v8kernel/Connector.h"
-#include "util/PV.h"
 #include "v8tree/PropertyChanged.h"
 #include "Network/PhysicsSenders.h"
-#include "v8world/Joint.h"
 #include "AppDraw/HitTest.h"
-#include <GetTime.h>
 #include <G3D/CollisionDetection.h>
 
 namespace RBX

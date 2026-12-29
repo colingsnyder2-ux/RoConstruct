@@ -2,7 +2,6 @@
 // SoundService, SoundChannel, StockSound, and FMOD audio playback.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <fmod.hpp>
-#include "util/ContentProvider.h"
 #include "v8datamodel/GameSettings.h"
 #include "SoundChannel/SoundChannel.h"
 #include "v8datamodel/Workspace.h"
@@ -14,8 +13,6 @@
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
 #include "ViewNew/BrickMesh.h"
-#include "util/Face.h"
-#include "util/Math.h"
 #include "util/Rect.h"
 #include "tool/DragUtilities.h"
 #include "tool/Dragger.h"

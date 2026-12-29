@@ -2,23 +2,18 @@
 // The scripting Mouse object: target, ray, hit position and mouse events.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Mouse.h"
-#include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/Feature.h"
 
 #include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/PartInstance.h"
 #include "Network/Players.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/BrickColor.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/UserController.h"
 #include "humanoid/Humanoid.h"
 #include "v8tree/ServiceFind.h"
 #include "v8datamodel/Filters.h"
 #include "v8world/ContactManager.h"
 #include "v8datamodel/IEquipable.h"
-#include "v8datamodel/JointInstance.h"
 #include "util/Sound.h"
 #include "AppDraw/Draw.h"
 #include "tool/SurfaceTools.h"
