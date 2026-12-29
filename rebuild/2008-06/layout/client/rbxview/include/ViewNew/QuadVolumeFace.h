@@ -1,5 +1,5 @@
 // QuadVolumeFace.h
-// Shared declarations of QuadVolumeFace.
+// Declares quad-volume face indexing and bevel surface helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "ViewNew/QuadVolume.h"

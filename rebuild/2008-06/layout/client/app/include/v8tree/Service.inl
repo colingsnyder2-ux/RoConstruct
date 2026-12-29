@@ -1,5 +1,5 @@
 // Service.inl
-// Shared declarations of Service.
+// Inline ServiceProvider::create<T> and service-lookup templates.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8tree/Service.h"

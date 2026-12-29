@@ -1,5 +1,5 @@
 // reflection.inl
-// Shared declarations of reflection.
+// Inline implementations for Reflection descriptors and member lookup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "reflection/reflection.h"

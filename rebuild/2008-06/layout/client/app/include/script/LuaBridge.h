@@ -1,5 +1,5 @@
 // LuaBridge.h
-// Shared declarations of LuaBridge.
+// Declares Lua object/instance bridge helpers and shared empty string.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "lua.h"

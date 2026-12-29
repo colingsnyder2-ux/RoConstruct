@@ -29,7 +29,6 @@ namespace RBX
 		GeometryService();                              // 0062dee0
 		// ~GeometryService 0062e000 is implicit (deleting 0062e070).
 
-		// 0062db60 (needs the Workspace world at +0x2e4: NATIVE_GEOMETRYSERVICE_PENDING in the unit)
 		void getPartsTouchingExtents(const Extents& extents, const Primitive* ignore, G3D::Array<PartInstance*>& result);
 		// 0062dc10 (needs the Workspace world at +0x2e4 and RBX::FilterStairs: NATIVE_GEOMETRYSERVICE_PENDING)
 		G3D::Vector3 getHitLocationFilterStairs(Instance* filterModel, G3D::Ray ray);

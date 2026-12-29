@@ -1383,20 +1383,6 @@ BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first, std::vector
 	return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
 }
 
-// INFERRED: noinline, checkSite calls these out of line in the shipped code.
-HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
-{
-	return RBX::Http::trustCheck(CString(url)) ? S_OK : E_FAIL;
-}
-
-// Rejects URLs from the untrusted zone, then validates the site address.
-__declspec(noinline) HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
-{
-	if (zone == URLZONE_UNTRUSTED)
-		return E_FAIL;
-	return validateWorkspaceSiteUrl(url);
-}
-
 // Stores the script, sets the title and refreshes the view.
 void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value)
 {

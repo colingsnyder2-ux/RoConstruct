@@ -1,5 +1,5 @@
 // GuidItemRegistry.h
-// Shared declarations of GuidItemRegistry.
+// Inline GUID registration and lookup templates for GuidItem<T>.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8tree/Instance.h"

@@ -1,5 +1,5 @@
 // GlobalSettings.inl
-// Shared declarations of GlobalSettings.
+// Inline singleton and property-access templates for GlobalSettingsItem.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8datamodel/GlobalSettings.h"

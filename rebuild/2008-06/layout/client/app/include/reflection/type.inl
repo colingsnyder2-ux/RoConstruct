@@ -1,5 +1,5 @@
 // type.inl
-// Shared declarations of type.
+// Inline implementations for Reflection::Type and Value conversions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <reflection/type.h>

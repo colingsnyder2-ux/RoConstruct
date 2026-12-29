@@ -10,11 +10,21 @@
 #include "script/LuaArguments.h"
 #include "util/RunStateOwner.h"
 #include "v8tree/ServiceFind.h"
-
 #include "gui/HealthHud.h"
 #include "v8datamodel/Visit.h"
 #include "humanoid/Humanoid.h"
 #include "gui/Widget.h"
+#include "gui/ArrowPanel.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "gui/EquationDisplay.h"
+#include "Network/Client.h"
+#include "gui/WidgetChat.h"
+#include "util/Sound.h"
+#include "gui/GuiBuilder.h"
+#include "gui/ChatOutput.h"
+#include "v8datamodel/SafeChat.h"
+#include "v8datamodel/GameSettings.h"
 
 struct NativeWidgetLayout;
 
@@ -32,20 +42,7 @@ namespace RBX
 		virtual void render2d(Adorn*);                               // slot 24, 0064edb0 (not attempted)
 		friend struct ::NativeWidgetLayout;
 	};
-}
-#include "gui/ArrowPanel.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "gui/EquationDisplay.h"
-#include "Network/Client.h"
-#include "gui/WidgetChat.h"
-#include "util/Sound.h"
-#include "gui/GuiBuilder.h"
-#include "gui/ChatOutput.h"
-#include "v8datamodel/SafeChat.h"
-#include "v8datamodel/GameSettings.h"
-namespace RBX
-{
+
 	ScoreHud::~ScoreHud() {}
 
 	void ScoreHud::onEvent(const Instance*, ChildAdded) {}

@@ -1,5 +1,5 @@
 // signal.inl
-// Shared declarations of signal.
+// Inline implementations for reflected signal dispatch and connections.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "reflection/signal.h"

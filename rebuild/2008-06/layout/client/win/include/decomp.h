@@ -1,5 +1,5 @@
 // decomp.h
-// Shared declarations of decomp.
+// RakNet compatibility typedefs and static-assert helper macros.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #ifndef DECOMP_H
 #define DECOMP_H

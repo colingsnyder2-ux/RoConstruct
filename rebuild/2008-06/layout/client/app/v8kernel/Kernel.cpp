@@ -27,7 +27,6 @@ namespace RBX
 		// INFERRED: Array<Body*> (005fabc0 / 005fa770); 005faff0 / 005fb050 maintain Body +0x4 inline.
 		// The leaf-body helpers 005faed0 / 005faf20 / 005faf90 / 005faff0 / 005fb050 are byte-identical only with the
 		// IndexArray inline shape (fastAppend copies its by-value argument inside the branch; fastRemove's register use),
-		// which needs a Body +0x4 accessor in native-headers/v8kernel/Body2008.h (not assigned to this batch; proposal:
 		// `int& getLeafBodyIndex()` plus `friend class Kernel; friend class KernelData;`, then define
 		// BODY_HEADER_GRANTS_KERNEL_ACCESS). Same 0xc-byte layout either way.
 #ifdef BODY_HEADER_GRANTS_KERNEL_ACCESS

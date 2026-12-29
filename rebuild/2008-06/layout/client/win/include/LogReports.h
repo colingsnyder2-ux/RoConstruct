@@ -1,5 +1,5 @@
 // LogReports.h
-// Shared declarations of LogReports.
+// Declares COM/workspace error reporting and site-validation helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <wtypes.h>

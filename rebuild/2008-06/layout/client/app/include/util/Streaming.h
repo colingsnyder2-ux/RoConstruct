@@ -1,5 +1,5 @@
 // Streaming.h
-// Shared declarations of Streaming.
+// Binary stream read/write helpers for replication and serialization.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <string>
