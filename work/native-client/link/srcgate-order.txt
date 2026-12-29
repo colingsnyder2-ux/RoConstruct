@@ -14,7 +14,6 @@ client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_win_RobloxView.cpp.obj
 client_app_reflection_Reflection_object.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
-client_app_util_FileSystem.cpp.obj
 client_app_v8datamodel_Accoutrement.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
@@ -47,7 +46,7 @@ client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_win_DxUserInput.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
 client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
-client_app_util_Face.cpp.obj
+client_app_util_Sound.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
@@ -70,7 +69,6 @@ client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
 client_app_gui_GUI.cpp.obj
 client_app_gui_ProfanityFilter.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
-client_app_gui_Widget.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
@@ -115,9 +113,7 @@ client_app_humanoid_MovingNoPhysicsBase.cpp.obj
 client_app_util_Log.cpp.obj
 client_app_util_Math.cpp.obj
 client_app_util_NormalId.cpp.obj
-client_app_util_Sound.cpp.obj
 client_app_util_Sound_2.cpp.obj
-client_app_v8datamodel_Sparkles.cpp.obj
 libraries_zlib_zutil.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
@@ -132,9 +128,7 @@ client_app_v8datamodel_DebugSettings.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Feature.cpp.obj
 client_app_v8datamodel_Filters.cpp.obj
-client_app_v8datamodel_Flag.cpp.obj
 client_app_v8datamodel_Flagstand.cpp.obj
-client_app_v8datamodel_IEquipable.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
@@ -164,7 +158,6 @@ client_app_v8world_World.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
 client_network_Client.cpp.obj
-client_network_NetworkSettings.cpp.obj
 client_network_Player.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
@@ -224,7 +217,6 @@ client_rendering_g3d_g3dcpp_Vector2int16.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3int16.cpp.obj
 client_rendering_g3d_g3dcpp_Vector4.cpp.obj
 client_rbxview_HeadMesh.cpp.obj
-client_rbxview_ViewRbxGfx.cpp.obj
 client_rendering_g3d_glg3dcpp_DDSTexture.cpp.obj
 client_rendering_g3d_glg3dcpp_DXCaps.cpp.obj
 client_rendering_g3d_glg3dcpp_IFSModel.cpp.obj
@@ -241,9 +233,7 @@ client_rendering_rbxogre_RbxAdornState.cpp.obj
 client_rendering_appdraw_RbxEntity.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_renderlib_Clusterer.cpp.obj
-client_rendering_renderlib_Material.cpp.obj
 client_rendering_appdraw_Draw.cpp.obj
-client_rendering_appdraw_RbxSubEntity.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
 client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
@@ -252,13 +242,10 @@ client_win_BrowserView.cpp.obj
 client_win_InsertObjectDialog.cpp.obj
 client_win_RobloxApp.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
-client_win_DHTMLWindow.cpp.obj
 client_win_Workspace.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
 client_win_LogManager.cpp.obj
-client_win_MarshalWindow.cpp.obj
-client_win_SecureHtmlView.cpp.obj
 client_win_VersionInfo.cpp.obj
 libraries_g3d_source_g3dcpp_vector3.cpp.obj
 libraries_jpeg_jccoefct.cpp.obj
