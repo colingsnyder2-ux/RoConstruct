@@ -4,6 +4,8 @@
 #pragma once
 #include "v8datamodel/ModelInstance.h"
 #include "v8world/Controller.h"
+#include <G3D/Rect2D.h>
+
 namespace RBX
 {
 	enum InsertMode
@@ -20,7 +22,6 @@ namespace RBX
 		SUPPRESS_PROMPTS
 	};
 }
-#include <G3D/Rect2D.h>
 
 namespace RBX
 {

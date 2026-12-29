@@ -3,6 +3,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "Network/Player.h"
+#include "v8tree/Service.h"
+#include "util/boost.hpp"
+#include <list>
+#include <queue>
+
 namespace RBX
 {
 	class SuperSafeChanged
@@ -13,10 +18,6 @@ namespace RBX
 		SuperSafeChanged(bool on) : superSafeOn(on) {}
 	};
 }
-#include "v8tree/Service.h"
-#include "util/boost.hpp"
-#include <list>
-#include <queue>
 
 class RakPeerInterface;
 struct Packet;

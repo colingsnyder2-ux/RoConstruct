@@ -9,6 +9,10 @@
 #include <vector>
 #include "ViewNew/QuadVolume.h"
 #include "v8datamodel/BrickColor.h"
+#include "ViewNew/MeshFactory.h"
+#include "util/ContentProvider.h"
+#include "util/MeshId.h"
+#include "ViewNew/BevelMesh.h"
 
 namespace RBX
 {
@@ -100,8 +104,6 @@ namespace RBX
 	}
 }
 
-#include "ViewNew/MeshFactory.h"
-
 namespace RBX
 {
 	namespace ViewNew
@@ -130,9 +132,6 @@ namespace RBX
 		};
 	}
 }
-
-#include "util/ContentProvider.h"
-#include "util/MeshId.h"
 
 namespace RBX
 {
@@ -211,8 +210,6 @@ namespace RBX
 		};
 	}
 }
-
-#include "ViewNew/BevelMesh.h"
 
 namespace RBX
 {

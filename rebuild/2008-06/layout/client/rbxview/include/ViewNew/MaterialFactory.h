@@ -2,10 +2,11 @@
 // Creates the materials of the 3D view.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-namespace G3D { class TextureManager; }
 #include "RbxGraphics/TextureProxyBase.h"
 #include "RenderLib/Material.h"
 #include "v8datamodel/BrickColor.h"
+
+namespace G3D { class TextureManager; }
 // 2008-06 native RBX::ViewNew::MaterialFactory: destructor declaration only (inactive). Named *2008.h so it never
 // shadows the donor RbxView/MaterialFactory.h (a later source base).
 //   Evidence: new 0x10 before the ctor 004f0920(G3D::TextureManager*) in the ViewRbxGfx ctor (004d9ac1) and the ViewG3D

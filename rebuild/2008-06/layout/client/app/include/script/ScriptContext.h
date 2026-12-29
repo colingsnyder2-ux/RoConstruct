@@ -2,12 +2,24 @@
 // Declares Lua, ScriptContext, Result and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#define SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 #include "script/Script.h"
 #include "script/ScriptContext.h"
 #include "script/ThreadRef.h"
 #include "util/RunStateOwner.h"
 #include "lua.h"
+#include "v8tree/Instance.h"
+#include "v8tree/Service.h"
+#include "v8datamodel/Stats.h"
+#include "util/Events.h"
+#include "security/SecurityContext.h"
+#include "boost/shared_ptr.hpp"
+#include "boost/date_time.hpp"
+#include <set>
+#include <boost/thread/mutex.hpp>
+#include <boost/thread/condition.hpp>
+#include <boost/thread/thread.hpp>
+
+#define SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 
 namespace RBX
 {
@@ -67,17 +79,6 @@ public:
 public:
     static void* alloc(void* ud, void* ptr, size_t osize, size_t nsize);
 };
-#include "v8tree/Instance.h"
-#include "v8tree/Service.h"
-#include "v8datamodel/Stats.h"
-#include "util/Events.h"
-#include "security/SecurityContext.h"
-#include "boost/shared_ptr.hpp"
-#include "boost/date_time.hpp"
-#include <set>
-#include <boost/thread/mutex.hpp>
-#include <boost/thread/condition.hpp>
-#include <boost/thread/thread.hpp>
 
 // TODO: where do these numbers actually come from? i don't think
 // they were actually defined like this

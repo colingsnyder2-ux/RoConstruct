@@ -5,6 +5,8 @@
 #include "v8tree/Service.h"
 #include "v8world/Controller.h"
 #include <boost/shared_ptr.hpp>
+#include <algorithm>
+#include <boost/get_pointer.hpp>
 
 namespace RBX {
 class Instance;
@@ -21,8 +23,6 @@ private:
         : addedItem(added), removedItem(removed) {}
 };
 }
-#include <algorithm>
-#include <boost/get_pointer.hpp>
 
 namespace RBX {
 class __declspec(novtable) ISelectionBase {

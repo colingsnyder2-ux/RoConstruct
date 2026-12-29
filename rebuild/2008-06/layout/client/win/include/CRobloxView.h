@@ -5,6 +5,18 @@
 #include "CRobloxDoc.h"
 #include "CWebToolbox.h"
 #include <afxwin.h>
+#include "v8tree/VerbContainer.h"
+#include "v8tree/Verb.h"
+#include <boost/scoped_ptr.hpp>
+#include "util/Events.h"
+#include "util/IMetric.h"
+#include "util/RunStateOwner.h"
+#include <afxcmn.h>
+#include <atlcomcli.h>
+#include <memory>
+#include "Network/Players.h"
+#include "v8tree/Service.h"
+#include <boost/shared_ptr.hpp>
 
 class CChatPrompt;
 namespace RBX { class DataModel; }
@@ -20,18 +32,6 @@ public:
     afx_msg void OnDestroy();
     DECLARE_MESSAGE_MAP()
 };
-#include "v8tree/VerbContainer.h"
-#include "v8tree/Verb.h"
-#include <boost/scoped_ptr.hpp>
-#include "util/Events.h"
-#include "util/IMetric.h"
-#include "util/RunStateOwner.h"
-#include <afxcmn.h>
-#include <atlcomcli.h>
-#include <memory>
-#include "Network/Players.h"
-#include "v8tree/Service.h"
-#include <boost/shared_ptr.hpp>
 
 namespace RBX {
 class Instance;

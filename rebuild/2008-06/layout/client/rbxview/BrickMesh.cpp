@@ -1,5 +1,5 @@
 // BrickMesh.cpp
-// Builds beveled brick meshes with surface textures and shadow boxes, and caches them.
+// ViewNew brick, cylinder, sphere, wedge, and bevelled mesh builders and cache.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/BrickMesh.h"
 #include "GlobalSettingsValues.h"

@@ -7,11 +7,16 @@
 #include <afxcmn.h>
 #include <afxext.h>
 #include <afxmt.h>
+#include <XTToolkitPro.h>
+#include "util/Events.h"
+#include "util/boost.hpp"
+#include <boost/scoped_ptr.hpp>
+#include "CSelectionCaption.h"
+#include "CPropGrid.h"
+
 #ifndef _XTP_EXCLUDE_CALENDAR
 #define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
 #endif
-#include <XTToolkitPro.h>
-#include "util/Events.h"
 
 namespace RBX { class FillToolColor; class BrickColor; }
 
@@ -34,10 +39,6 @@ struct CMainFramePanePointers {
     CDataModelPropGrid* propertyGrid;
     CSelectionCaption* selectionCaption;
 };
-#include "util/boost.hpp"
-#include <boost/scoped_ptr.hpp>
-#include "CSelectionCaption.h"
-#include "CPropGrid.h"
 // Background thread that keeps the web login alive.
 class LoginRenewer : public RBX::worker_thread {
 public:

@@ -4,6 +4,13 @@
 #pragma once
 #include <afxwin.h>
 #include <map>
+#include <memory>
+#include <string>
+#include <vector>
+#include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
+#include "v8tree/Verb.h"
+#include <afxstr.h>
 
 namespace RBX { class Name; }
 
@@ -25,11 +32,6 @@ public:
     VerbBinder() : Base() {}
     virtual BOOL OnCmdMsg(UINT, int, void*, AFX_CMDHANDLERINFO*);
 };
-#include <memory>
-#include <string>
-#include <vector>
-#include <boost/scoped_ptr.hpp>
-#include <boost/shared_ptr.hpp>
 
 class XmlElement;
 class CWorkspace;
@@ -103,7 +105,6 @@ public:
     DECLARE_MESSAGE_MAP()
 };
 
-#include "v8tree/Verb.h"
 class ExitCommand : public RBX::Verb {
     CRobloxDoc* doc;
 public:
@@ -113,7 +114,6 @@ public:
     virtual void doIt(RBX::IDataState*);
 };
 
-#include <afxstr.h>
 CString applicationBaseUrl();
 
 class CRobloxDoc;

@@ -5,6 +5,8 @@
 #include "RenderLib/TextureProxy.h"
 #include "RbxGraphics/Adorn.h"
 #include "util/ContentProvider.h"
+#include "G3D/ReferenceCount.h"
+#include "GLG3D/GFont.h"
 
 namespace RBX
 {
@@ -14,9 +16,6 @@ namespace RBX
 		static TextureProxyBaseRef getTextureProxy(Adorn* adorn, const ContentId& id);
 	};
 }
-
-#include "G3D/ReferenceCount.h"
-#include "GLG3D/GFont.h"
 
 namespace RBX
 {

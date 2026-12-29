@@ -8,6 +8,11 @@
 #include "RbxGraphics/Adorn.h"
 #include "v8tree/Instance.h"
 #include "v8world/Controller.h"
+#include "util/IControllable.h"
+#include "util/ILocation.h"
+#include "util/ComputeProp.h"
+#include "util/Extents.h"
+
 namespace RBX
 {
 	class PartInstance;
@@ -18,10 +23,6 @@ namespace RBX
 		virtual const PartInstance* getPrimaryPartConst() const = 0;
 	};
 }
-#include "util/IControllable.h"
-#include "util/ILocation.h"
-#include "util/ComputeProp.h"
-#include "util/Extents.h"
 
 namespace RBX
 {

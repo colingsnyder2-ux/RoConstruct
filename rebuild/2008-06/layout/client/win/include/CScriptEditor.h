@@ -6,10 +6,6 @@
 #include <afxext.h>
 #include <afxdlgs.h>
 #include <afxtempl.h>
-namespace Scintilla {   // the wrapper library includes these inside its namespace (ScintillaCtrl.h)
-#include <Platform.h>
-#include <Scintilla.h>
-}
 #include <SciLexer.h>
 #include <boost/shared_ptr.hpp>
 #include <boost/thread/recursive_mutex.hpp>
@@ -17,6 +13,12 @@ namespace Scintilla {   // the wrapper library includes these inside its namespa
 #include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "util/RunStateOwner.h"
+#include "CBrowserDoc.h"
+
+namespace Scintilla {   // the wrapper library includes these inside its namespace (ScintillaCtrl.h)
+#include <Platform.h>
+#include <Scintilla.h>
+}
 
 namespace RBX { class Script; }
 
@@ -116,8 +118,6 @@ protected:
 	void OnFilePageSetup(void);
 };
 }
-
-#include "CBrowserDoc.h"
 
 namespace RBX { class Script; }
 

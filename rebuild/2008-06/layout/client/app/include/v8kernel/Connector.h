@@ -4,16 +4,18 @@
 #pragma once
 #include <G3D/Vector3.h>
 #include "v8kernel/KernelIndex.h"
-// +0x94) takes the native Body / Point / GeoPair declarations instead of the donor v8kernel/Body.h / Point.h / Pair.h,
-// which cannot sit next to Body2008.h (C2011). Same Connector layout either way: the connectors hold only Point / Body
-// pointers, and GeoPair2008.h keeps the donor 0x24-byte GeoPair (body0 +0xc / body1 +0x10).
 #include "v8kernel/Body.h"
 #include "v8kernel/Pair.h"
 #include "v8kernel/Point.h"
+#include "v8kernel/Constants.h"
+#include "util/Math.h"
+
+// +0x94) takes the native Body / Point / GeoPair declarations instead of the donor v8kernel/Body.h / Point.h / Pair.h,
+// which cannot sit next to Body2008.h (C2011). Same Connector layout either way: the connectors hold only Point / Body
+// pointers, and GeoPair2008.h keeps the donor 0x24-byte GeoPair (body0 +0xc / body1 +0x10).
 // The 2008 KernelInput (RotateConnector +0x24): its setGoal returns the goal before the increment is added
 // (RotateConnector::computeForce 006064a0, 006064e6..006064f0), unlike the donor v8kernel/KernelInput.h; same
 // 0x10-byte layout. The donor path keeps the donor header (WorldJointRotate.cpp uses its setGoalCalc / setDelta).
-#include "v8kernel/Constants.h"
 // 2008-06 native RBX::KernelInput (inactive). Declared under a non-colliding name: the original path
 // v8kernel/KernelInput.h is the donor header (reached through the donor v8kernel/Connector.h by every kernel / joint
 // unit); a unit must not include both this header and the donor v8kernel/KernelInput.h (or v8kernel/Connector.h).
@@ -81,7 +83,6 @@ namespace RBX
 		}
 	};
 }
-#include "util/Math.h"
 
 namespace RBX
 {

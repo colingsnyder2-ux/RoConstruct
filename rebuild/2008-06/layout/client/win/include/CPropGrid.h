@@ -2,15 +2,18 @@
 // Declares CPropGrid, Item.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#ifndef _XTP_EXCLUDE_CALENDAR
-#define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
-#endif
 #include <XTToolkitPro.h>
 #include "util/Events.h"
 #include <boost/thread/recursive_mutex.hpp>
 #include <map>
 #include <set>
 #include "SelectionGroup.h"
+#include <boost/shared_ptr.hpp>
+#include "ActiveDocView.h"
+
+#ifndef _XTP_EXCLUDE_CALENDAR
+#define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
+#endif
 
 namespace RBX { class DataModel; class Instance; class PropertyChanged; class Name;
 namespace Reflection { class PropertyDescriptor; } }
@@ -60,7 +63,6 @@ public:
     RBX::SelectionGroup groups;
 };
 
-#include <boost/shared_ptr.hpp>
 namespace RBX { class Selection; class SelectionChanged; }
 
 class CSelectionPropGrid : public CPropGrid,
@@ -75,8 +77,6 @@ public:
     void setSelection(RBX::Selection*);
     boost::shared_ptr<RBX::Selection> selection;
 };
-
-#include "ActiveDocView.h"
 
 class CDataModelPropGrid : public CSelectionPropGrid, public ActiveDocView {
     DECLARE_DYNAMIC(CDataModelPropGrid)

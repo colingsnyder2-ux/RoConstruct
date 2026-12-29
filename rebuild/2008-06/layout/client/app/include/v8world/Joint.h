@@ -9,6 +9,7 @@
 #include "util/NormalId.h"
 #include "util/SurfaceType.h"
 #include "util/Face.h"
+#include <stddef.h>
 
 namespace RBX
 {
@@ -490,8 +491,6 @@ namespace RBX
 		}
 	};
 }
-
-#include <stddef.h>
 
 namespace RBX
 {

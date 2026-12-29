@@ -6,6 +6,8 @@
 #include <GLG3D/RenderDevice.h>
 #include <GLG3D/Shader.h>
 #include <GLG3D/Texture.h>
+#include <GLG3D/ToneMap.h>
+#include <GLG3D/LightingParameters.h>
 
 namespace RBX
 {
@@ -28,8 +30,6 @@ namespace RBX
 		};
 	}
 }
-#include <GLG3D/ToneMap.h>
-#include <GLG3D/LightingParameters.h>
 
 namespace RBX
 {

@@ -14,6 +14,7 @@
 #include <boost/shared_ptr.hpp>
 #include <memory>
 #include <vector>
+#include <G3D/Vector3.h>
 
 namespace G3D
 {
@@ -235,8 +236,6 @@ namespace RBX
 		}
 	}
 }
-
-#include <G3D/Vector3.h>
 
 namespace RBX
 {

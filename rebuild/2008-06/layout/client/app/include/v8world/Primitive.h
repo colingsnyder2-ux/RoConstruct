@@ -9,6 +9,14 @@
 #include "v8world/Geometry.h"
 #include "v8world/IMoving.h"
 #include "v8world/Controller.h"
+#include "util/Guid.h"
+#include "util/Vector3int32.h"
+#include "util/Extents.h"
+#include "util/SurfaceType.h"
+#include "util/ComputeProp.h"
+#include "util/Face.h"
+#include "util/PV.h"
+#include "util/Velocity.h"
 
 namespace RBX
 {
@@ -46,14 +54,6 @@ namespace RBX
 		}
 	};
 }
-#include "util/Guid.h"
-#include "util/Vector3int32.h"
-#include "util/Extents.h"
-#include "util/SurfaceType.h"
-#include "util/ComputeProp.h"
-#include "util/Face.h"
-#include "util/PV.h"
-#include "util/Velocity.h"
 
 namespace RBX
 {

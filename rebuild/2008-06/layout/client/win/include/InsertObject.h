@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "StandardVerbs.h"
+#include <afxwin.h>
 
 class InsertObject : public RBX::RunStateVerb {
     RBX::Instance* target() const;
@@ -17,8 +18,6 @@ public:
     InsertService(RBX::DataModel*);
     virtual void doIt(RBX::IDataState*);
 };
-
-#include <afxwin.h>
 
 namespace RBX { class Decal; }
 

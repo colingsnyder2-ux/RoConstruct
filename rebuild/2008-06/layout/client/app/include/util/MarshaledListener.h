@@ -6,6 +6,7 @@
 #include <atlbase.h>
 #include <atlwin.h>
 #include <atlsync.h>
+#include "util/Object.h"
 
 namespace RBX {
 class EventDataBase;
@@ -38,7 +39,6 @@ public:
     virtual ~EventDataBase() throw() {}
 };
 }
-#include "util/Object.h"
 
 namespace RBX {
 CMarshalWindow* __cdecl acquireMarshalWindow();

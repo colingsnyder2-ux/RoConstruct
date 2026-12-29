@@ -6,6 +6,9 @@
 #include "v8tree/VerbContainer.h"
 #include "v8tree/Verb.h"
 #include <string>
+#include <boost/shared_ptr.hpp>
+#include <boost/thread/recursive_mutex.hpp>
+#include <vector>
 
 namespace RBX {
 // INFERRED: reconstructed from the authentic util/Evaluator.h declaration in
@@ -15,9 +18,6 @@ public:
     virtual std::string evaluate(const std::string& valueName) const = 0;
 };
 }
-#include <boost/shared_ptr.hpp>
-#include <boost/thread/recursive_mutex.hpp>
-#include <vector>
 
 namespace RBX {
 class DataModel;

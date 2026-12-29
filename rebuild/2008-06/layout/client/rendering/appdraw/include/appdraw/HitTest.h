@@ -5,6 +5,7 @@
 #include "AppDraw/Part.h"
 #include "G3D/Ray.h"
 #include "G3D/Vector3.h"
+#include "util/NormalId.h"
 
 namespace RBX
 {
@@ -22,7 +23,6 @@ namespace RBX
 	};
 }
 
-#include "util/NormalId.h"
 namespace G3D { class CoordinateFrame; class Ray; class Vector3; }
 namespace RBX
 {

@@ -7,6 +7,9 @@
 #include <G3D/GCamera.h>
 #include "v8datamodel/Camera.h"
 #include "util/Extents.h"
+#include "util/IRenderable.h"
+#include "util/ICameraSubject.h"
+#include "util/ISelectable3d.h"
 
 namespace RBX
 {
@@ -39,9 +42,6 @@ namespace RBX
 		void getCameraIgnorePrimitives(std::vector<const Primitive*>& primitives);
 	};
 }
-#include "util/IRenderable.h"
-#include "util/ICameraSubject.h"
-#include "util/ISelectable3d.h"
 
 namespace RBX
 {

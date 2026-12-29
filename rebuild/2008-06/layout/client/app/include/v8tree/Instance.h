@@ -8,6 +8,12 @@
 #include <string>
 #include <vector>
 #include "util/Guid.h"
+#include "util/Object.h"
+#include "util/Events.h"
+#include "util/Association.h"
+#include "util/Utilities.h"
+#include "util/Debug.h"
+#include "reflection/reflection.h"
 
 namespace RBX {
 namespace Network { class Replicator; }
@@ -34,12 +40,6 @@ protected:
 		void setGuid(const RBX::Guid::Data& data); // 004b3dd0
 };
 }
-#include "util/Object.h"
-#include "util/Events.h"
-#include "util/Association.h"
-#include "util/Utilities.h"
-#include "util/Debug.h"
-#include "reflection/reflection.h"
 
 class XmlElement;
 

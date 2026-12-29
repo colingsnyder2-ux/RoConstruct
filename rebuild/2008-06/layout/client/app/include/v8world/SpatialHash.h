@@ -2,6 +2,10 @@
 // Grid that finds primitives near each other.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
+#include <vector>
+#include <G3D/Array.h>
+#include "util/Vector3int32.h"
+
 #define SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
 #define SPATIALHASH_HEADER_DECLARES_DESTROY_NODE
 #define SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
@@ -23,9 +27,6 @@ namespace RBX
 	class ContactManager;
 	class Extents;
 }
-#include <vector>
-#include <G3D/Array.h>
-#include "util/Vector3int32.h"
 
 namespace RBX
 {
