@@ -16,6 +16,7 @@
 #include <OgreMaterialManager.h>
 #include "RenderLib/EffectSettings.h"
 #include <GLG3D/Draw.h>
+
 // INFERRED: helper names and signatures.
 
 // Halves a one-pixel-wide or tall image for mipmapping.

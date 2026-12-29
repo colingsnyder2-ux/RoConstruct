@@ -8,6 +8,7 @@
 #include "util/StlExtra.h"
 #include "v8world/Assembly.h"
 #include "v8kernel/Kernel.h"
+
 namespace RBX
 {
 	Joint::Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0,

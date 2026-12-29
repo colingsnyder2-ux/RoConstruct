@@ -21,6 +21,7 @@
 #include <d3d9.h>
 #include <OgreHardwareBufferManager.h>
 #include "OgreRbx/RbxSubMesh.h"
+
 // INFERRED: analog 00679ae0 names receiver OgreUtil; target consumes position/normal triples and four-float colors.
 namespace RBX {
 class OgreUtil {

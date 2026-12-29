@@ -3,14 +3,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/RunStateOwner.h"
 #include "v8datamodel/DataModel.h"
-namespace RBX
-{
-	double getRealTime();
-}
 #include "GlobalSettingsValues.h"
 #include "reflection/signal.inl"
 #include <boost/thread/xtime.hpp>
-
 #include "v8world/SpatialHash.h"
 #include "util/Log.h"
 #include <atlpath.h>
@@ -29,8 +24,13 @@ namespace RBX
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Lighting.h"
+#include "gui/ProfanityFilter.h"
+#include <boost/algorithm/string.hpp>
+
 namespace RBX
 {
+	double getRealTime();
+
 	extern const char sRunService[] = "RunService";
 
 	boost::function0<void> background_function(
@@ -1860,13 +1860,7 @@ namespace RBX
 	{
 		return std::max(std::max(fabs(x), fabs(y)), std::max(fabs(z), fabs(w)));
 	}
-}
 
-#include "gui/ProfanityFilter.h"
-#include <boost/algorithm/string.hpp>
-
-namespace RBX
-{
 	bool WordList::ContainsProfanity(std::string word)
 	{
 		boost::algorithm::to_lower(word);

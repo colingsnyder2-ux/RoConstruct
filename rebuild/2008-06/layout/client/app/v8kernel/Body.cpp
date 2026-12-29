@@ -6,6 +6,7 @@
 
 #include <G3D/Vector3int16.h>
 #include "v8kernel/Connector.h"
+
 namespace RBX
 {
 	Body* Body::worldBody;

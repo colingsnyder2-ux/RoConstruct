@@ -21,6 +21,7 @@
 #include <G3D/BinaryInput.h>
 #include <G3D/fileutils.h>
 #include <GLG3D/LightingParameters.h>
+
 namespace Ogre
 {
 	// INFERRED spelling and derived argument.

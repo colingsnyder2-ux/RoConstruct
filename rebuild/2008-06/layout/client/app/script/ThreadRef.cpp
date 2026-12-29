@@ -7,6 +7,7 @@
 #include "v8tree/ServiceFind.h"
 #include "util/Log.h"
 #include <boost/pool/singleton_pool.hpp>
+
 namespace RBX
 {
 	namespace Lua

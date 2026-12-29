@@ -1701,10 +1701,14 @@ namespace RBX
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Undo(
 	    &ChangeHistoryService::unplay, "Undo", Reflection::FunctionDescriptor::AnyCaller);
 
- namespace Reflection { template<> inline const Type& Type::singleton<SurfaceType>() { return EnumDesc<SurfaceType>::singleton(); }
+	namespace Reflection
+	{
+		template<> inline const Type& Type::singleton<SurfaceType>()
+		{
+			return EnumDesc<SurfaceType>::singleton();
+		}
 
-		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
-		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
+		// Same specialization as util/ControllerInputTypeType.h (kept inline to avoid Controller.h conflict).
 		template <>
 		inline const Type& Type::singleton<Controller::InputType>()
 		{

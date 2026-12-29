@@ -22,10 +22,11 @@
 #include <OgreLogManager.h>
 #include "util/IndexBox.h"
 
-#include <AppDraw/HitTest.h>
+#include "AppDraw/HitTest.h"
 #include "G3D/CollisionDetection.h"
 #include "G3D/Capsule.h"
 #include "AppDraw/Textures.h"
+
 namespace RBX
 {
 	namespace LDraw2Lua
@@ -33,7 +34,7 @@ namespace RBX
 		std::string resolveMapPath(const char* name); // ContentProvider.cpp
 	}
 
-	// INFERRED: the global is defined here (dynamic init constructs the empty SharedPtr: vptr + null pRep, the state the
+	// INFERRED: global font2d defined here (dynamic init constructs an empty SharedPtr).
 	Ogre::SharedPtr<Ogre::RbxFont> font2d;
 
 	int AdornRbxGfx::getWidth() const
@@ -184,7 +185,7 @@ namespace RBX
 	}
 
 	// Selects a cached solid-colour material, creating it if it does not exist.
-	// INFERRED: name and the int parameter's meaning (
+	// INFERRED: name and variant parameter meaning.
 	void AdornRbxGfx::setColorMaterial(const G3D::Color4& color, int variant)
 	{
 		char name[64];

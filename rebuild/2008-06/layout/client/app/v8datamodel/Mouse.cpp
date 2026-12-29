@@ -19,6 +19,7 @@
 #include "tool/SurfaceTools.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8tree/InstanceAncestry.h"
+
 namespace RBX
 {
 	const char sMouse[] = "Mouse";

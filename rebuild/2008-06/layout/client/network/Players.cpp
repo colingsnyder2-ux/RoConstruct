@@ -21,6 +21,7 @@
 
 #include "Network/CrashReporter.h"
 #include "Network/NetworkSettings.h"
+
 namespace RBX
 {
 	namespace Network

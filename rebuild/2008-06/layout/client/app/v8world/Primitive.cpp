@@ -9,6 +9,7 @@
 
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
+
 namespace RBX
 {
 	Joint* Primitive::getNextJoint(Joint* prev) const

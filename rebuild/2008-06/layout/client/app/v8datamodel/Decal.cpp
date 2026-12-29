@@ -40,8 +40,14 @@
 #include "v8datamodel/LocalBackpack.h"
 #include "v8datamodel/DataModel.h"
 
-namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); } } // Type::singleton<TextureId> = singleton<ContentId>
- namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } }
+namespace RBX
+{
+	namespace Soundscape { class SoundId; }
+	namespace Reflection
+	{
+		template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); }
+		template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); }
+	}
 
 	extern char sToolMouseCommand[]; // 2008 RTTI names mangle the template arg as 3PADA (char[], .data), see ??_R0 Described<...>
 

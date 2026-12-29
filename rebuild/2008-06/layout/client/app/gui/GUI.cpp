@@ -4,6 +4,7 @@
 
 #include "gui/GuiDraw.h"
 #include "AppDraw/Textures.h"
+
 namespace RBX
 {
 	GuiItem::GuiItem() : guiSize(0, 0)

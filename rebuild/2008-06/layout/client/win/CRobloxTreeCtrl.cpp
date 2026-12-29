@@ -14,6 +14,7 @@
 #include "v8tree/InstanceAncestry.h"
 
 #include "CInstanceExplorer.h"
+
 using RBX::ScopedAssign;
 
 // Returns the class's sort order in the explorer.

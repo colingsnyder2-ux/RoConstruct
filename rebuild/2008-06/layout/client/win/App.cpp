@@ -48,6 +48,7 @@ public:
 #include "CChildFrame.h"
 #include "CRenderSettings.h"
 #include "CChatPrompt.h"
+
 // Returns a machine ID hashed from the network adapter names.
 STDMETHODIMP CApp::get_ID(BSTR* pVal)
 {

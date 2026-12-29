@@ -18,6 +18,7 @@
 #include <OgreRenderTarget.h>
 #include "OgreRbx/RbxSubEntity.h"
 #include "OgreRbx/RbxSubMesh.h"
+#include "RenderLib/SceneManager.h"
 
 namespace RBX
 {
@@ -1655,12 +1656,7 @@ namespace RBX
 			setLighting(lighting);
 		}
 	}
-}
 
-#include "RenderLib/SceneManager.h"
-
-namespace RBX
-{
 	namespace RenderBase
 	{
 		// Removes the chunk's sub-entity from its entity.

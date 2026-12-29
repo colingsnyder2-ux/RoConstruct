@@ -8,6 +8,7 @@
 #include "reflection/Metadata.h"
 #include "v8datamodel/DataModel.h"
 #include "v8tree/ServiceFind.h"
+
 // parse calls registerImageContent/MD5Hasher::convertToLegacyHash, serializeNode calls getContent
 
 static bool whitespaces[256] = {
