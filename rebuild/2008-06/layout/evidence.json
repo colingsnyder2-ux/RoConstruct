@@ -8093,7 +8093,7 @@
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/TextureProxy.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_fix_TextureProxy.cpp",
@@ -8196,7 +8196,7 @@
  },
  "rebuild/2008-06/layout/client/win/RobloxView.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
   "notes": [
    {
@@ -10565,7 +10565,7 @@
    "rebuild/2008-06/native-classes/OgreRbxEntityRemoveSubEntity2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager.cpp": {
@@ -10578,7 +10578,7 @@
    "work/native-client/layout/roclib-units/0068b6a0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/OgreLightInline"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/OgreLightInline"
   },
   "notes": [
    {
@@ -11659,7 +11659,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_0067c800.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "notes": [
    {
@@ -12660,7 +12660,7 @@
  },
  "rebuild/2008-06/layout/client/win/RobloxApp.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/scintilla-mfc-1.20"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/scintilla-mfc-1.20"
   },
   "notes": [
    {
@@ -12819,7 +12819,7 @@
  },
  "rebuild/2008-06/layout/client/win/RobloxWnd.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
