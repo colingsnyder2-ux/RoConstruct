@@ -69,8 +69,6 @@ namespace RBX
 		void upTo_InCharacter();
 		void upTo_InWorkspace();
 		void upTo_HasHandle();
-		// INFERRED: 005fd3d0 is a Tool member whose 5-byte body tail-calls 00642fc0; the original
-		// name is not in the identity registry, kept as sub_005fd3d0 per the assignment.
 		void downFrom_Activated();
 		void downFrom_Equipped();
 		void downFrom_HasTorso();

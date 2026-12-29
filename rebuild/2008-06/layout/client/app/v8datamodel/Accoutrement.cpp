@@ -448,17 +448,9 @@ namespace RBX
 		characterChildRemoved = Instance::event_childRemoved.connect(
 		    getParent(), boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1), 10);
 	}
-
-	// INFERRED: defining ~Accoutrement here emits the secondary-base adjustor thunk.
-
-	// INFERRED: adjustor{196} thunk for a secondary base; emitted by defining the virtual ~Accoutrement out of line
-	// (assumes the header declares it).
-
-	// INFERRED: adjustor{16} thunk for a secondary base, emitted by the out-of-line ~Accoutrement.
-
-	// INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
 }
 
+// INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior).
 boost::shared_ptr<RBX::DataModel> getActiveDocDataModel()
 {
 	return activeDocDataModel;

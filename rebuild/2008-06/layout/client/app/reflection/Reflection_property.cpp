@@ -254,8 +254,6 @@ namespace RBX
 			return false;
 		}
 
-// INFERRED: generates the dynamic atexit destructor.
-
 		void PropertyDescriptor::read(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{

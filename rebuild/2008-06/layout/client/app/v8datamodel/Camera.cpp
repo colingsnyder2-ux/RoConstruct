@@ -1179,8 +1179,6 @@ void __cdecl initialize(void)
 	PlayerNativeMaterial::cache = new PlayerNativeMaterial::Cache;
 }
 
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
 namespace RBX
 {
 	G3D::Color3 BrickColor::color3() const

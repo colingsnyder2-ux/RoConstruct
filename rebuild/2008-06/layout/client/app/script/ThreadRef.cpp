@@ -407,18 +407,10 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 		requestCode(); // prefetch the script source when entering a provider
 }
 
-// INFERRED: ContentProvider::requestContentString (00562730, exact) is not declared
-
 CString applicationBaseUrlText;
 
 namespace RBX
 {
-// INFERRED: sub_0049a260 (placeholder name for 0049a260)
-
-// INFERRED: sub_005c0e50 (placeholder name for 005c0e50)
-
-// INFERRED: no class header was provided. Vtable slots are written through unknown-global vtable symbols at the offsets shown in the disassembly.
-
 	bool Script::askSetParent(const Instance*) const
 	{
 		return true;

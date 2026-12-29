@@ -331,9 +331,8 @@ namespace RBX
 	}
 }
 
-// INFERRED: RBX::Body::getDepth (placeholder name for 005e7370)
-
 // Returns how many levels down the body is in its parent chain.
+// INFERRED: RBX::Body::getDepth (005e7370).
 int RBX::Body::getDepth() const
 {
 	if (const Body* p = getParent())

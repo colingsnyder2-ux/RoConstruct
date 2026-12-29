@@ -301,9 +301,8 @@ namespace RBX
 		}
 	}
 
-// INFERRED: name of 005ad6d0, which collects a script's return values
-
 	// Reads the given number of Lua values from the stack into a new vector.
+	// INFERRED: name of 005ad6d0.
 	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count)
 	{
 		values.reset(new std::vector<Reflection::Value>(count));
@@ -392,9 +391,6 @@ namespace RBX
 			}
 		}
 	}
-
-// thiscall helper at 0x452b40, declared per the fixed convention.
-// INFERRED: the return type is a pointer-sized value.
 
 	GuiResponse Widget::processMouse(const GuiEvent& event)
 	{

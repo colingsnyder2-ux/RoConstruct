@@ -264,10 +264,6 @@ inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
 	return getValue(a) == getValue(b);
 }
 
-// a lot of stack space gets wasted for some reason
-
-// INFERRED: the body at 0x49eef0 only runs the Network::Peer base constructor and stores vtable
-
 namespace R = RBX::Reflection;
 
 namespace RBX

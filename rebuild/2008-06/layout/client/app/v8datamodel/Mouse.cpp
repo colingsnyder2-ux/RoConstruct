@@ -882,8 +882,6 @@ namespace RBX
 		}
 	}
 
-// INFERRED: std::allocator<void> (boost default).
-
 	// Returns the surface and part under the mouse.
 	Surface* MouseCommand::getSurface(const UIEvent& uiEvent, PartInstance*& part, int& surfaceId)
 	{

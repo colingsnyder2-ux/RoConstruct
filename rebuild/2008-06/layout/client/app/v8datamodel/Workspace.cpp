@@ -145,9 +145,8 @@ namespace RBX
 			raw->for_eachChild(&wrapper<1>);
 	}
 
-	// INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
-
 	// Breaks all joints on every part in a tree.
+	// INFERRED: destroyJointsInTree (005a1950).
 	void destroyJointsInTree(Instance* instance)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
@@ -1120,8 +1119,7 @@ namespace RBX
 	    &ChangeHistoryService::getCanRedo, "GetCanRedo", Reflection::FunctionDescriptor::AnyCaller);
 }
 
-// INFERRED: RBX::ChangeHistoryService::setWaypoint (INFERRED name for 0058c540 from its body)
-
+// INFERRED: RBX::ChangeHistoryService::setWaypoint (0058c540).
 void RBX::ChangeHistoryService::setWaypoint(std::string name)
 {
 	commit(name.c_str());
