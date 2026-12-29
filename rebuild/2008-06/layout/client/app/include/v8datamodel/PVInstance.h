@@ -8,7 +8,16 @@
 #include "RbxGraphics/Adorn.h"
 #include "v8tree/Instance.h"
 #include "v8world/Controller.h"
-#include "v8datamodel/IPrimaryPart.h"
+namespace RBX
+{
+	class PartInstance;
+	class __declspec(novtable) IPrimaryPart
+	{
+	public:
+		virtual PartInstance* getPrimaryPart() = 0;
+		virtual const PartInstance* getPrimaryPartConst() const = 0;
+	};
+}
 #include "util/IControllable.h"
 #include "util/ILocation.h"
 #include "util/ComputeProp.h"

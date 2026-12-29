@@ -4,8 +4,17 @@
 #pragma once
 #include "v8tree/Service.h"
 #include "v8tree/VerbContainer.h"
-#include "v8tree/IDataState.h"
-#include "util/Evaluator.h"
+#include "v8tree/Verb.h"
+#include <string>
+
+namespace RBX {
+// INFERRED: reconstructed from the authentic util/Evaluator.h declaration in
+// work/libcache/rbxgs/50727/v8datamodel__DataModel.cpp.i.
+class __declspec(novtable) Evaluator {
+public:
+    virtual std::string evaluate(const std::string& valueName) const = 0;
+};
+}
 #include <boost/shared_ptr.hpp>
 #include <boost/thread/recursive_mutex.hpp>
 #include <string>

@@ -1308,7 +1308,7 @@ namespace
 	    UpdateCall;
 }
 
-void AppUnit428_instantiateFunction0Ctors(const void* onChange, const void* update)
+void instantiatePropGridCallbacks(const void* onChange, const void* update)
 {
 	boost::function0<bool, std::allocator<boost::function_base> > a(*static_cast<const OnChangeCall*>(onChange));
 	boost::function0<void, std::allocator<boost::function_base> > b(*static_cast<const UpdateCall*>(update));

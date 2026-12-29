@@ -4,7 +4,7 @@
 #define ROC_CHILDADDED_IMPLICIT_COPY // raise() 005584c0 inlines the implicit copy of ChildAdded
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/Workspace.h"
-#include "v8tree/InstanceDescendantRemoving.h"
+#include "v8tree/InstanceEvents.h"
 #include "v8xml/SerializerV2.h"
 #include "util/GuidRegistry.h"
 #include "SelectionGroup.h"
@@ -17,7 +17,6 @@
 #include "DHTMLWindowService.h"
 #include "DHTMLWindow.h"
 #include "GlobalSettingsValues.h"
-#include "v8tree/ChildRemovedEvent.h"
 #include "v8tree/InstanceAncestry.h"
 
 namespace RBX

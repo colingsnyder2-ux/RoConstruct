@@ -19,3 +19,29 @@ struct DescendantAdded {
         : instance(shared_from(value)), parent(shared_from(owner)) {}
 };
 }
+
+#ifndef RBX_CHILD_REMOVED_DEFINED
+#define RBX_CHILD_REMOVED_DEFINED
+namespace RBX
+{
+	struct ChildRemoved
+	{
+		boost::shared_ptr<Instance> child;
+
+		ChildRemoved(Instance* value) : child(shared_from(value)) {}
+#ifndef ROC_CHILDADDED_IMPLICIT_COPY
+		ChildRemoved(const ChildRemoved&); // 004116f0
+#endif
+	};
+}
+#endif
+
+
+namespace RBX {
+struct DescendantRemoving {
+    const boost::shared_ptr<Instance> instance;
+    const boost::shared_ptr<Instance> parent;
+    DescendantRemoving(const boost::shared_ptr<Instance>& value, const boost::shared_ptr<Instance>& owner)
+        : instance(value), parent(owner) {}
+};
+}

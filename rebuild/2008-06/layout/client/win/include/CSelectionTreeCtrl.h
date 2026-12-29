@@ -4,7 +4,7 @@
 #pragma once
 #include "CRobloxTreeCtrl.h"
 #include "ActiveDocView.h"
-#include "v8datamodel/SelectionChanged.h"
+#include "v8datamodel/Selection.h"
 #include <memory>
 
 // Inactive layout recovery. CRuntimeClass 0080fb3c (DYNAMIC, no CreateObject, size 0x130, base getter 00422630 ->

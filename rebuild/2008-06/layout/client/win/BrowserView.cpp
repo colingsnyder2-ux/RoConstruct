@@ -113,7 +113,6 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/SpecialShape.h"
 #include "util/Sound.h"
-#include "InsertDecal.h"
 #include "util/ImageContent.h"
 #include <afxdlgs.h>
 void __cdecl InitializeIcons(CXTPImageManager* imageManager);

@@ -5,8 +5,8 @@
 #include "v8datamodel/Hopper.h"
 #include "Network/Player.h"
 #include "v8tree/InstanceEvents.h"
-#include "v8tree/ChildRemovedEvent.h"
-#include "v8tree/InstanceDescendantRemoving.h"
+#include "v8tree/InstanceEvents.h"
+#include "v8tree/InstanceEvents.h"
 
 struct NativeLocalBackpackLayout;
 

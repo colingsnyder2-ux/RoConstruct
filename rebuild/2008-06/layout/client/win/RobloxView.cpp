@@ -68,8 +68,7 @@ public:
 #include "ApplicationBaseUrl.h"
 #include "v8tree/ServiceFind.h"
 
-#include "util/MarshalWindow.h"
-#include "util/EventDataBase.h"
+#include "util/MarshaledListener.h"
 #include <map>
 #include <afxwin.h>
 

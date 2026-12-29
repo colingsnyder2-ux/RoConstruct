@@ -14,7 +14,7 @@
 #include <afxcmn.h>
 #include <atlcomcli.h>
 #include <memory>
-#include "Network/SuperSafeChanged.h"
+#include "Network/Players.h"
 #include "v8tree/Service.h"
 #include <boost/shared_ptr.hpp>
 

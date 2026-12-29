@@ -144,7 +144,6 @@ protected:
 #include "ApplicationBaseUrl.h"
 #include "NativeCameraCommands.h"
 #include "ClipboardVerbs.h"
-#include "InsertDecal.h"
 #include "InsertObject.h"
 #include "CBrowserFrameWnd.h"
 #include "CBrowserDoc.h"
