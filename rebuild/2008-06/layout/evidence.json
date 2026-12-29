@@ -8004,23 +8004,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
   }
  },
- "rebuild/2008-06/layout/client/network/Client.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/NetworkServiceHooks.cpp",
-   "rebuild/2008-06/native-classes/AppLeaves2008Exposer.cpp",
-   "rebuild/2008-06/native-classes/AppUnit4A0ClientDescriptors.cpp",
-   "rebuild/2008-06/native-classes/ClientRecovery_004a0a70.cpp",
-   "rebuild/2008-06/native-classes/ClientWriteNull2008.cpp",
-   "rebuild/2008-06/native-classes/InitStatics_NetworkClient.cpp",
-   "rebuild/2008-06/native-classes/GeneratedInit_Reflection3.cpp",
-   "rebuild/2008-06/native-classes/Fn_004125d0.cpp",
-   "rebuild/2008-06/native-classes/NetworkApiInit2008.cpp",
-   "work/native-client/layout/roclib-units/0049f030.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/network/Player.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
@@ -10775,12 +10758,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/RootInstance.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit588_2008RootInstance.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /DNOMINMAX"
-  }
- },
  "rebuild/2008-06/layout/libraries/jpeg/jdatasrc.cpp": {
   "source": "rebuild/2008-06/native-classes/Jpegjdatasrc.cpp",
   "build": {
@@ -11730,33 +11707,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/WedgeMesh.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::WedgeBuilder / WedgeMesh (inactive): the unit 004f6e30..004f7d8f.",
-     "// The per-face grid instances (004f4e60..004f6a80, 004f6fa0, 004f7390) come from ViewNew/QuadVolumeFace.h. The functor",
-     "// operator() bodies are class-inline: the original inlines them into the strips (DeformSide3 004f4e60 / 004f54d0,",
-     "// DeformTop3 004f51a0, DeformFront 004f5810), whose x87 code they are read from (functor at [esp+0x80]: inset, flip).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// STOPGAP: Wedge strip targets 004f66d0/004f6a80 match this scalar-local order; other functors keep the shared template."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/ViewNewWedgeMesh.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004ee3b0.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/BrickMesh.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -11859,114 +11809,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/JointStage.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/JointStage2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /U_RELEASEASSERT /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::JointStage (inactive); evidence in native-headers/v8world/JointStage2008.h.",
-     "// Verified by tests/record_native_kernel_stages.py. Rows of the JointStage unit built here: edgeHasPrimitivesDownstream",
-     "// 00667f70, removeFromMap 00668280, insertToListAndMap 00668340, onEdgeAdded 006683b0, onEdgeRemoving 006683f0, the",
-     "// destructor 00668520 and the scalar deleting destructor 00668590 (vtable 0084cf64 is emitted here).",
-     "// Constructor 00668470 (batch 27) against a unit-local copy of the 0x30-byte ClumpStage2008.h declaration; onPrimitiveAdded 006685b0 / onPrimitiveRemoving 00668850 walk the",
-     "// primitive's edge lists through the native Primitive (not available)."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// Unit-local copy of the ClumpStage declaration of native-headers/v8world/ClumpStage2008.h (that header includes the",
-     "// native AppUnit658/Edge.h and AppUnit668/TreeStage.h, which collide with the donor v8world/Joint.h / Edge.h this",
-     "// unit uses). Same members and order; only the constructor is called here."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 00668470 ??0JointStage@RBX@@QAE@PAVIStage@1@PAVWorld@1@@Z (registry, identity closure): new(0x30) ClumpStage(this,",
-     "// world) 0064cfd0 as the downstream before the IStage fields (upstream +0x4, downstream +0x8, world +0xc), then the",
-     "// set _Tree ctor 0064b2a0 (+0x10) and the multimap _Tree ctor 00446110 (+0x30). Donor JointStage.cpp shape."
-    ]
-   },
-   {
-    "line": 40,
-    "text": [
-     "// 007286a0 (folded `mov eax, 1`): JOINT_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h",
-     "// through the native-flags line)."
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// 00668520"
-    ]
-   },
-   {
-    "line": 52,
-    "text": [
-     "// 00667f70"
-    ]
-   },
-   {
-    "line": 62,
-    "text": [
-     "// 00668340"
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// 00668280",
-     "// break; ...; } while (0) with a JointMap::iterator declared before the for); this keeps esi pushed in the prologue.",
-     "// Earlier rejected (lf14): `if (p) { Iterator it; for (...) }` (esi push sunk after the lower_bound call), the",
-     "// iterator in the for-init, break instead of return, postfix it++. Batch 41 rejected: calling the base tree's",
-     "// lower_bound directly (inlined, 199 B). The call 006682a1 reaches the JointStage2008.h noinline JointMap wrapper,",
-     "// whose 54-byte body is identical to the COMDAT-folded _Tree::lower_bound 00667fd0."
-    ]
-   },
-   {
-    "line": 97,
-    "text": [
-     "// 006683b0"
-    ]
-   },
-   {
-    "line": 107,
-    "text": [
-     "// 006683f0"
-    ]
-   },
-   {
-    "line": 124,
-    "text": [
-     "// 00668af0 RunningAverageState::withinTolerance. Codegen analog placement: the original unit is the small",
-     "// util/RunningAverage obj linked right after JointStage (rows 006689b0 Quaternion::maxComponent-shaped helper,",
-     "// 00668a20 update, 00668af0 withinTolerance), which no assigned native file represents. Callees: Math::vector3Abs",
-     "// 005de630, Math::maxAxisLength 005df220, Quaternion(const Matrix3&) 005dd570, maxComponent 006689b0 (all out",
-     "// /fp:fast (file flags) is required: without it the build is 218 bytes (spilled Quaternion temps, fcompp/test ah,5);",
-     "// the integer JointStage rows above stay exact under /fp:fast.",
-     "// 00668a20 (registry placeholder func_00668a20; `ret 8`, callers SleepStage::computeShouldSleep 0064a6c0 at 0064a70e):",
-     "// below. Constants 0.25f 0083a3e4 / 0.75f 0082f840, Quaternion(const Matrix3&) 005dd570, Quaternion::operator=",
-     "// 005dd550 (out of line). PARKED near miss (197 bytes both; first divergence 00668a7d): after the Quaternion(Matrix3)",
-     "// call the target loads the scale first (`fld [esp+0x38]; fld st(0); fmul [eax]`), this build loads q.x first",
-     "// (`fld [eax]; fld [esp+0x38]; fmul st(1), st(0)`). Rejected: a named Quaternion with operator*= (222 B), operator*=",
-     "// on the temporary (212 B), and a scratch util/Quaternion.h whose operator*(float) multiplies `fNum * x` (unchanged)."
-    ]
-   },
-   {
-    "line": 156,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
   ]
@@ -13929,11 +13771,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ScriptMouseCommand.cpp": {
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8world/PrimIterator.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -14000,11 +13837,6 @@
   }
  },
  "rebuild/2008-06/layout/client/win/ClipboardVerbs.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/win/InsertObject.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
