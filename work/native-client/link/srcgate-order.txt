@@ -19,9 +19,7 @@ client_app_humanoid_Humanoid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
 client_network_Players.cpp.obj
-client_app_v8datamodel_PVInstance.cpp.obj
 client_app_v8datamodel_Surfaces.cpp.obj
-client_rbxview_ViewG3D.cpp.obj
 libraries_crt_StdAllocate_int.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryInput.cpp.obj
 client_rendering_g3d_g3dcpp_NetworkDevice.cpp.obj
@@ -48,7 +46,6 @@ client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
 client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_util_Sound.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
-client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_win_MainFrm.cpp.obj
@@ -59,7 +56,6 @@ client_app_script_ScriptContext.cpp.obj
 client_app_util_ContentProvider.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPImageManager_fr.cpp.obj
-client_app_v8datamodel_BrickColor.cpp.obj
 libraries_jpeg_jerror.cpp.obj
 client_rendering_g3d_glg3dcpp_GLCaps.cpp.obj
 libraries_mfc_atl_atlmfc_src_atl_CWin32HeapMethods.cpp.obj
@@ -108,7 +104,6 @@ libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_App.cpp.obj
-client_app_util_Guid.cpp.obj
 client_app_humanoid_MovingNoPhysicsBase.cpp.obj
 client_app_util_Log.cpp.obj
 client_app_util_Math.cpp.obj
@@ -121,17 +116,14 @@ libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
 client_win_RobloxWnd.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
-client_app_v8datamodel_ChangeHistoryService.cpp.obj
 client_app_v8datamodel_Commands.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Feature.cpp.obj
-client_app_v8datamodel_Filters.cpp.obj
 client_app_v8datamodel_Flagstand.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
-client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_Team.cpp.obj
 client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
@@ -143,7 +135,6 @@ client_app_v8kernel_Pair.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_win_RenderSettings.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
-client_app_v8datamodel_ModelInstance.cpp.obj
 client_app_v8world_Ball.cpp.obj
 client_app_v8world_Clump.cpp.obj
 client_app_v8world_Joint.cpp.obj
@@ -152,7 +143,6 @@ client_app_v8world_MutilJoint.cpp.obj
 client_app_v8world_Primitive.cpp.obj
 client_app_v8world_RotateJoint.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
-client_app_v8world_SpatialHash.cpp.obj
 client_app_v8world_TreeStage.cpp.obj
 client_app_v8world_World.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
@@ -245,8 +235,6 @@ libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_Workspace.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
-client_win_LogManager.cpp.obj
-client_win_VersionInfo.cpp.obj
 libraries_g3d_source_g3dcpp_vector3.cpp.obj
 libraries_jpeg_jccoefct.cpp.obj
 libraries_jpeg_jccolor.cpp.obj
