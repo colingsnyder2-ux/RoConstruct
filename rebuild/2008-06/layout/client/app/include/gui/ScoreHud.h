@@ -1,8 +1,15 @@
 // ScoreHud.h
-// Declares BoardData, LeaderboardData, ScoreHud and related types.
+// Declares HUD, chat, and widget classes (ScoreHud, HealthHud, ChatOutput, ArrowPanel, EquationDisplay).
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "gui/Gui.h"
+#include "gui/Widget.h"
+#include "gui/GuiDraw.h"
+#include "gui/ProfanityFilter.h"
+#include "Network/Players.h"
+#include "util/RunStateOwner.h"
+#include "v8world/Controller.h"
+#include <deque>
 #include <map>
 
 namespace RBX
@@ -90,7 +97,7 @@ namespace RBX
 
 	protected:
 		virtual void onServiceProvider(const ServiceProvider*, const ServiceProvider*);  // slot 12, 00652600
-		virtual void onEvent(const Instance*, ChildRemoved);         // 00651210 (pending)
+		virtual void onEvent(const Instance*, ChildRemoved);         // 00651210
 		virtual void onEvent(const Instance*, ChildAdded);           // 00651210
 		virtual void render2d(Adorn*);                               // slot 24, 00656430
 		void renderTeamDeathmatchLeaderboard(Adorn*, BoardType);     // 00655a20
@@ -100,5 +107,171 @@ namespace RBX
 	public:
 		ScoreHud(const ServiceProvider*);                            // 00652510
 		virtual ~ScoreHud();                                         // 00650f80
+	};
+
+	class EquationDisplay : public TextDisplay
+	{
+	private:
+		std::string equation;                                        // +0x188
+
+	protected:
+		virtual std::string getLabel() const;                        // slot 25, 00656940
+	public:
+		EquationDisplay(const std::string&, const std::string&);     // 00656a50
+	};
+
+	class Visit;
+
+	class HealthHud : public GuiItem
+	{
+	private:
+		boost::shared_ptr<Visit> visit;                              // +0x144
+
+	private:
+		virtual void render2d(Adorn*);                               // slot 24, 00656690
+	public:
+		HealthHud();                                                 // 00656490
+	};
+
+	class KeyButton : public Widget
+	{
+	private:
+		SDLKey keyCode;                                              // +0x148
+	protected:
+		bool keyIsDown;                                              // +0x14c (read by ImageKeyButton::render2d 0064f021)
+
+	protected:
+		virtual void onDown(const UIEvent&);                         // slot 27, 0064efd0
+		virtual void onUp(const UIEvent&);                           // slot 28, 0064eff0
+		virtual GuiResponse process(const GuiEvent&);                // 0064ef90
+	public:
+		KeyButton(const std::string&, SDLKey);                       // 0064f110
+	};
+
+	class ImageWidget : public Widget
+	{
+	private:
+		GuiDrawImage guiImageDraw;                                   // +0x148
+
+	public:
+		ImageWidget(Adorn*, const std::string&);                     // 0064f1c0
+		virtual void render2d(Adorn*);                               // slot 24, 0064f070
+		virtual G3D::Vector2 getSize() const;                        // slot 23, 0064f280
+	};
+
+	class ImageButton : public VerbWidget
+	{
+	protected:
+		GuiDrawImage guiImageDraw;                                   // +0x14c
+
+	public:
+		ImageButton(Adorn*, Verb*, const std::string&);              // 0064f340
+		virtual void render2d(Adorn*);                               // slot 24, 0064f0c0
+		virtual G3D::Vector2 getSize() const;                        // slot 23, 0064f410
+	};
+
+	class ImageKeyButton : public KeyButton
+	{
+	private:
+		GuiDrawImage imageDraw;                                      // +0x150
+
+	public:
+		ImageKeyButton(Adorn*, const std::string&, SDLKey);          // 0064f500
+		virtual void render2d(Adorn*);                               // slot 24, 0064f010
+		virtual G3D::Vector2 getSize() const;                        // slot 23, 0064f5c0
+	};
+
+	class DataModel;
+
+	class ArrowPanel : public TopMenuBar
+	{
+	protected:
+		DataModel* dataModel;                                        // +0x15c
+		Controller::ControllerType controller;                       // +0x160
+
+	public:
+		ArrowPanel(Adorn*, DataModel*, Controller::ControllerType);  // 00657780
+		virtual bool isVisible() const;                              // slot 21, 00656db0
+		virtual G3D::Vector2 getSize() const;                        // slot 23, 00656bf0
+		void init(RBX::Adorn *,const std::string&,const std::string&,const std::string&,const std::string&,const std::string&,SDLKey,SDLKey,SDLKey,SDLKey);
+	};
+
+	class ArrowButton : public ImageKeyButton
+	{
+	private:
+		DataModel* dataModel;                                        // +0x188
+		Controller::ControllerType controller;                       // +0x18c
+
+	public:
+		ArrowButton(Adorn*, const std::string&, SDLKey, Controller::ControllerType, DataModel*);  // 006570a0
+		virtual bool isEnabled();                                    // slot 30, 00657be0
+		};
+
+	class ChatWidget : public UnifiedWidget
+	{
+	private:
+		std::string code;                                            // +0x148
+
+	private:
+		virtual void onMenuStateChanged();                           // slot 25, 0064e8a0
+		virtual GuiResponse process(const GuiEvent&);                // 0064ead0
+	public:
+		ChatWidget(const std::string&, std::string);                 // 0064e8c0
+	};
+
+	class UnifiedImageWidget : public UnifiedWidget
+	{
+	protected:
+		GuiDrawImage guiImageDraw;                                   // +0x148
+
+	public:
+		UnifiedImageWidget(Adorn*, const std::string&);              // 00601c50
+		virtual void render2dMe(Adorn*);                             // slot 28, 0064e840
+		virtual G3D::Vector2 getSize() const;                        // slot 23, 0064f280
+	};
+
+	class ChatButton : public UnifiedImageWidget
+	{
+	private:
+		virtual bool isVisible() const;                              // slot 21, 0064ea90
+	public:
+		ChatButton(Adorn*, const std::string&);                      // 00601d00
+	};
+
+	class ChatLine
+	{
+	public:
+		G3D::Color3 userColor;                                       // +0x00
+		std::string user;                                            // +0x0c
+		std::string message;                                         // +0x28
+		float dieTime;                                               // +0x44
+		bool profane;                                                // +0x48
+
+	public:
+		ChatLine(Network::Player*, const std::string&, float);       // 00650560
+	};
+
+	class ChatOutput : public GuiItem,
+					   public Listener<Network::Players, Network::ChatMessage>,
+					   public Listener<RunService, Heartbeat>
+	{
+	private:
+		RunService* runService;                                      // +0x14c
+		Network::Players* players;                                   // +0x150
+		ProfanityFilter filter;                                      // +0x154
+		std::deque<ChatLine*> fifo;                                  // +0x174
+		float time;                                                  // +0x194
+
+	private:
+		void removeOldest();                                         // 0064fd70
+		bool frontIsOld();                                           // inlined into onEvent 0064fe10 (the loop condition; donor: void)
+		bool ParseCommand(Network::ChatMessage);                     // 00650660 (ChatOutputCommands.cpp)
+		virtual void onServiceProvider(const ServiceProvider*, const ServiceProvider*);  // slot 12, 00650c00
+		virtual void onEvent(const Network::Players*, Network::ChatMessage);            // 00650cc0
+		virtual void onEvent(const RunService*, Heartbeat);          // 0064fe10
+		virtual void render2d(Adorn*);                               // slot 24, 0064fe90 (ChatOutputCommands.cpp)
+	public:
+		ChatOutput();                                                // 0064fb60
+		virtual ~ChatOutput();                                       // 00650440
 	};
 }

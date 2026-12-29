@@ -8,21 +8,14 @@
 #include "util/Color.h"
 #include "script/LuaArguments.h"
 #include "v8tree/ServiceFind.h"
-#include "gui/HealthHud.h"
 #include "v8datamodel/Visit.h"
 #include "humanoid/Humanoid.h"
-#include "gui/ArrowPanel.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
-#include "gui/EquationDisplay.h"
 #include "Network/Client.h"
-#include "gui/WidgetChat.h"
 #include "util/Sound.h"
 #include "gui/GuiBuilder.h"
-#include "gui/ChatOutput.h"
 #include "v8datamodel/GameSettings.h"
-
-struct NativeWidgetLayout;
 
 namespace RBX
 {
@@ -35,8 +28,7 @@ namespace RBX
 		virtual bool canLoseFocus();                                 // slot 17, 00565950
 	public:
 		MenuItem(Verb*, const std::string&);                         // 0064ebf0
-		virtual void render2d(Adorn*);                               // slot 24, 0064edb0 (not attempted)
-		friend struct ::NativeWidgetLayout;
+		virtual void render2d(Adorn*);                               // slot 24, 0064edb0
 	};
 
 	ScoreHud::~ScoreHud() {}
