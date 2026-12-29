@@ -1,5 +1,5 @@
 // RunStateOwner.cpp
-// RunService: the simulation thread, run/pause state, heartbeat and view synchronization.
+// RunService/RunStateOwner stepping, timers, profiling, and chat profanity filter.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/RunStateOwner.h"
 #include "v8datamodel/DataModel.h"

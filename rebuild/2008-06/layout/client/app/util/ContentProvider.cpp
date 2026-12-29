@@ -1,5 +1,5 @@
 // ContentProvider.cpp
-// Fetches, caches and hashes game content from assets, files and HTTP.
+// ContentProvider asset/HTTP loading, MD5 hashing, Log output, and NormalId conversions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Object.inl"
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.

@@ -1,5 +1,5 @@
 // DxUserInput.cpp
-// DirectInput keyboard and mouse handling, including cursor wrapping and capture.
+// DirectInput mouse/keyboard handling and RenderSettings configuration.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
 #include "RobloxResource.h"

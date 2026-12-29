@@ -1,5 +1,5 @@
 // AggregatingSceneManager.cpp
-// Merges sleeping render chunks with the same material into larger meshes.
+// Aggregating scene manager, spatial clusterer, and render bucket management.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/SceneManager.h"
 #include "RenderLib/Material.h"

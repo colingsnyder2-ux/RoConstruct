@@ -1,5 +1,5 @@
 // ObjectBrowser.cpp
-// The Object Browser: class tree, member list and declaration view built from reflection.
+// Object Browser (class/member/declaration views), LDraw map root, and Scintilla script editor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/Metadata.h"
 #include "RobloxResource.h"
@@ -21,6 +21,10 @@
 #include <fstream>
 #include "util/LDrawEntities.h"
 #include "util/Name.h"
+#include "CScriptEditor.h"
+#include "script/Script.h"
+#include "util/ContentProvider.h"
+#include <boost/iostreams/copy.hpp>
 
 IMPLEMENT_DYNCREATE(CDeclarationView, CHtmlView)
 
@@ -1289,15 +1293,7 @@ namespace RBX
 			items.push_back(copy);
 		}
 	}
-}
 
-#include "CScriptEditor.h"
-#include "script/Script.h"
-#include "util/ContentProvider.h"
-#include <boost/iostreams/copy.hpp>
-
-namespace RBX
-{
 	// INFERRED: inline copies of the PropertyChanged argument.
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
 

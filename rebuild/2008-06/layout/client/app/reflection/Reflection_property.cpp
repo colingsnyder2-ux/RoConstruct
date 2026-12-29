@@ -1,5 +1,5 @@
 // Reflection_property.cpp
-// Reflection: registry of enum descriptors and the Type singletons for property value types.
+// Reflection enum/property descriptors, Type singletons, and signature descriptors.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CPropGrid.h"
 #include "Network/Players.h"
@@ -13,6 +13,8 @@
 #include "v8datamodel/TimerService.h"
 #include "v8datamodel/Tool.h"
 #include "util/Sound.h"
+#include "reflection/property.h"
+#include "script/ThreadRef.h"
 
 namespace RBX
 {
@@ -261,16 +263,7 @@ namespace RBX
 		{
 			readValue(instance, element, binder);
 		}
-	}
-}
 
-#include "reflection/property.h"
-#include "script/ThreadRef.h"
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		const Type& Type::singleton<const PropertyDescriptor*>()
 		{

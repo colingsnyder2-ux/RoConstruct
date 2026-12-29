@@ -1,5 +1,5 @@
 // Part.cpp
-// Render chunks for parts, decals and textures that rebuild as their instances change.
+// ViewNew part/head/torso mesh builders, surface bevels, and render-chunk integration.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define CHUNK_HEADER_INLINES_SORT_VALUE
 

@@ -1,5 +1,5 @@
 // Workspace.cpp
-// Workspace: world stepping, camera, mouse commands, input, 3D adornments, COM errors and stats.
+// Workspace stepping, camera/mouse/adornments, part surfaces, and DebugSettings.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
 #include "StandardVerbs.h"
@@ -28,7 +28,6 @@
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 #include "v8kernel/Kernel.h"
-
 #include "v8datamodel/DataModel.h"
 #include "tool/AxisMoveTool.h"
 #include "v8datamodel/ChangeHistoryService.h"
@@ -46,6 +45,24 @@
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/SpecialShape.h"
+#include "util/SurfaceType.h"
+#include "reflection/enumconverter.h"
+#include "v8datamodel/DebugSettings.h"
+#include "RenderLib/RenderSpecData.h"
+#include "util/Sound.h"
+#include "CRenderSettings.h"
+#include "GlobalSettingsValues.h"
+#include <setupapi.h>
+#include <G3D/RegistryUtil.h>
+#include "util/FileSystem.h"
+#include <fstream>
+#include "v8datamodel/Visit.h"
+#include <boost/thread.hpp>
+#include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/Explosion.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+
 namespace RBX
 {
 	static Reflection::BoundFuncDesc<Workspace,
@@ -1697,27 +1714,8 @@ namespace RBX
 	    &ChangeHistoryService::play, "Redo", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Undo(
 	    &ChangeHistoryService::unplay, "Undo", Reflection::FunctionDescriptor::AnyCaller);
-}
 
-#include "util/SurfaceType.h"
-#include "reflection/enumconverter.h"
-#include "v8datamodel/DebugSettings.h"
-#include "RenderLib/RenderSpecData.h"
-#include "util/Sound.h"
-#include "CRenderSettings.h"
-#include "GlobalSettingsValues.h"
-#include <setupapi.h>
-#include <G3D/RegistryUtil.h>
-#include "util/FileSystem.h"
-#include <fstream>
-#include "v8datamodel/Visit.h"
-#include <boost/thread.hpp>
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/Explosion.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-
-namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<SurfaceType>() { return EnumDesc<SurfaceType>::singleton(); }
+ namespace Reflection { template<> inline const Type& Type::singleton<SurfaceType>() { return EnumDesc<SurfaceType>::singleton(); }
 
 		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
 		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.

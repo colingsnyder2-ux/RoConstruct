@@ -1,5 +1,5 @@
 // BrowserView.cpp
-// Embedded web browser view with address toolbar and a script-visible external object.
+// Embedded browser view, clipboard verbs, and LDraw map operations.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define _ATL_APARTMENT_THREADED
 #include <atlbase.h>

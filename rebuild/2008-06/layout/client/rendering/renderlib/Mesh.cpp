@@ -1,5 +1,5 @@
 // Mesh.cpp
-// Render mesh: shared vertex pool, detail levels, aggregation, drawing and shadow volumes.
+// RenderLib mesh construction, geometry helpers, and mesh-algorithm utilities.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/AggregateChunk.h"
 #include <OgreLogManager.h>

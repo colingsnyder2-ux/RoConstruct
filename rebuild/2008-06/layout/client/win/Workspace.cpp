@@ -1,5 +1,5 @@
 // Workspace.cpp
-// COM workspace wrapping a data model: create, load, insert, serialise, upload and exit.
+// COM CWorkspace/CContent/CLuaFunction automation objects and workspace site-zone checks.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxDHtmlDialog.h"
 #include "CRobloxDoc.h"

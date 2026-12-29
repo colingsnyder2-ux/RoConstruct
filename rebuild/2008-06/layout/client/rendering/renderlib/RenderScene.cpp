@@ -1,5 +1,5 @@
 // RenderScene.cpp
-// Scene renderer: proxies, lighting, throttling, shadow volumes and machine hardware queries.
+// RenderScene passes, shadow volume computation, and render chunk sorting.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/OgreAxisAlignedBox.h"
 #include "util/Sound.h"
