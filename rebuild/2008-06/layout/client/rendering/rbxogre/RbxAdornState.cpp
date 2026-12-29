@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/RbxAdornState.h"
 #include <OgreManualObject.h>
-#include <OgreSceneManager.h>
 #include "ViewNew/RenderBaseMesh.h"
 
 #include <ddraw.h>
@@ -21,7 +20,6 @@
 #include <OgreRenderSystem.h>
 #include <d3d9.h>
 #include <OgreHardwareBufferManager.h>
-#include <OgreVertexIndexData.h>
 #include "OgreRbx/RbxSubMesh.h"
 // INFERRED: analog 00679ae0 names receiver OgreUtil; target consumes position/normal triples and four-float colors.
 namespace RBX {

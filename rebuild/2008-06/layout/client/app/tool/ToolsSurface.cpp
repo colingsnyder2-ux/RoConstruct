@@ -1,7 +1,6 @@
 // ToolsSurface.cpp
 // Studio mouse tools: move, resize, surface, decal, lock, anchor, hammer and weapon tools.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "tool/MegaDragger.h"
 #include "tool/AxisMoveTool.h"

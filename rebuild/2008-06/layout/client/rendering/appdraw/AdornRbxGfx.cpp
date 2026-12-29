@@ -21,7 +21,6 @@
 #include <OgreParticleSystemManager.h>
 #include <OgreLogManager.h>
 #include "util/IndexBox.h"
-#include "RenderLib/TextureProxy.h"
 
 #include <AppDraw/HitTest.h>
 #include "G3D/CollisionDetection.h"

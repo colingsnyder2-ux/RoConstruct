@@ -1,7 +1,6 @@
 // Boost.cpp
 // Worker threads, background functions and thread naming on top of Boost.Thread.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <boost/thread/tss.hpp>
 #include <boost/iostreams/copy.hpp>
 #include "script/ScriptContext.h"
 #include "v8datamodel/Selection.h"
@@ -11,7 +10,6 @@
 #include "v8datamodel/Value.h"
 #include "reflection/Metadata.h"
 #include "v8datamodel/ModelInstance.h"
-#include "timeconv.inl"
 
 namespace RBX
 {
