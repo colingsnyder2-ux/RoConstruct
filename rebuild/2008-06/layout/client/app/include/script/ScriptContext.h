@@ -67,12 +67,10 @@ public:
 public: 
     static void* alloc(void* ud, void* ptr, size_t osize, size_t nsize);
 };
-#include "script/ThreadRef.h"
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
 #include "v8datamodel/Stats.h"
 #include "util/Events.h"
-#include "util/RunStateOwner.h"
 #include "security/SecurityContext.h"
 #include "boost/shared_ptr.hpp"
 #include "boost/date_time.hpp"
@@ -80,7 +78,6 @@ public:
 #include <boost/thread/mutex.hpp>
 #include <boost/thread/condition.hpp>
 #include <boost/thread/thread.hpp>
-#include "lua.h"
 
 // TODO: where do these numbers actually come from? i don't think
 // they were actually defined like this

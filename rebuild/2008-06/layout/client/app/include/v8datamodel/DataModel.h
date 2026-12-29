@@ -17,7 +17,6 @@ public:
 }
 #include <boost/shared_ptr.hpp>
 #include <boost/thread/recursive_mutex.hpp>
-#include <string>
 #include <vector>
 
 namespace RBX {

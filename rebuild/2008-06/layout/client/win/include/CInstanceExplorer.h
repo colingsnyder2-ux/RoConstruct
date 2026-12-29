@@ -10,7 +10,6 @@
 #include "util/MarshaledListener.h"
 #include "v8tree/Instance.h"
 #include "v8tree/InstanceEvents.h"
-#include "v8tree/InstanceEvents.h"
 
 // Inactive layout recovery. CRuntimeClass 0080f638 (DYNCREATE, size 0x3cc, CreateObject 004219f0: operator
 // new(0x3cc), base getter 00420770 -> CXTPReportView). RTTI of vtable 0080f8c4: CXTPReportView +0,

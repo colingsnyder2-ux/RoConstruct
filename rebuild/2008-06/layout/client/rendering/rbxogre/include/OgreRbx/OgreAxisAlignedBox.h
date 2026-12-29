@@ -35,7 +35,6 @@ Torus Knot Software Ltd.
 #define __AxisAlignedBox_H_
 
 // Precompiler options
-#include <OgrePrerequisites.h>
 
 #include <OgreVector3.h>
 #include <OgreMatrix4.h>

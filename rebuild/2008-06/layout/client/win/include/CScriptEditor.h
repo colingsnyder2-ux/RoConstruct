@@ -117,8 +117,6 @@ protected:
 };
 }
 
-#include <afxwin.h>
-#include <boost/shared_ptr.hpp>
 #include "CBrowserDoc.h"
 
 namespace RBX { class Script; }

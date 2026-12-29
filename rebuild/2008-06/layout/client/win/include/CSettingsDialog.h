@@ -15,7 +15,6 @@ public:
     virtual void onEvent(const RBX::Instance* source, RBX::DescendantAdded event);    // 00466d40
     virtual void onEvent(const RBX::Instance* source, RBX::DescendantRemoving event); // 00466d40
 };
-#include "CPropGrid.h"
 
 // Inactive layout recovery. CRuntimeClass 0081bd90 (DYNCREATE, size 0x3d4, base getter 0041f9b0 ->
 // CDialog::GetThisClass). Constructor 00466e10 (CDialog(122, parent); CXTSplitterWnd 00708c50 at

@@ -42,7 +42,6 @@ namespace RBX
 #include "util/IRenderable.h"
 #include "util/ICameraSubject.h"
 #include "util/ISelectable3d.h"
-#include "util/Extents.h"
 
 namespace RBX
 {

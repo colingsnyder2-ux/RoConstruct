@@ -17,7 +17,6 @@ void readContent(RequestCallback, RequestResult, boost::shared_ptr<const std::st
 #include "util/boost.hpp"
 #include "v8tree/Service.h"
 #include "v8tree/Instance.h"     // INFERRED: 2008 ContentProvider inherits DescribedNonCreatable<ContentProvider, Instance, sContentProvider>
-#include <string>
 #include <list>
 #include <map>
 #include <vector>
