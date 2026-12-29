@@ -248,9 +248,6 @@ client/rbxgraphics/include/RbxGraphics/AdornRbxGfx.h
 client/rbxgraphics/include/RbxGraphics/TextureProxyBase.h
 client/rbxview/include/ViewNew/BevelMesh.h
 client/rbxview/include/ViewNew/BrickMesh.h
-client/rbxview/include/ViewNew/CylinderMesh.h
-client/rbxview/include/ViewNew/FileMesh.h
-client/rbxview/include/ViewNew/HeadMesh.h
 client/rbxview/include/ViewNew/MaterialFactory.h
 client/rbxview/include/ViewNew/MeshFactory.h
 client/rbxview/include/ViewNew/PBBMesh.h
@@ -258,9 +255,6 @@ client/rbxview/include/ViewNew/PartChunk.h
 client/rbxview/include/ViewNew/QuadVolume.h
 client/rbxview/include/ViewNew/QuadVolumeFace.h
 client/rbxview/include/ViewNew/RenderBaseMesh.h
-client/rbxview/include/ViewNew/SphereMesh.h
-client/rbxview/include/ViewNew/TorsoMesh.h
-client/rbxview/include/ViewNew/WedgeMesh.h
 client/rbxview/include/rbxview/ViewG3D.h
 client/rendering/appdraw/include/AppDraw/AdornG3D.h
 client/rendering/appdraw/include/AppDraw/Draw.h
