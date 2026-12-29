@@ -942,7 +942,6 @@ public:
 	size_t numSounds;
 	size_t numUnusedSounds;
 
-public:
 	SoundServiceStatsItem(const RBX::Soundscape::SoundService*);
 	virtual void update();
 };

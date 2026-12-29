@@ -70,7 +70,6 @@ namespace RBX { namespace Reflection { template<> inline const Type& Type::singl
 	private:
 		boost::shared_ptr<Tool> tool;
 
-	private:
 		void updateTargetPoint(const UIEvent& uiEvent);
 	public:
 		ToolMouseCommand(Workspace* workspace, Tool* tool);

@@ -1125,7 +1125,6 @@ private:
 public:
 	WiniInetRequest_source(HINTERNET request) : request(request) {}
 
-public:
 	// Stream read from a WinInet request, returning end of stream when no data is left.
 	int read(char* s, int n)
 	{
@@ -1151,10 +1150,8 @@ struct String_sink : public boost::iostreams::device<boost::iostreams::output>
 public:
 	std::string& s;
 
-public:
 	String_sink(std::string& s) : s(s) {}
 
-public:
 	int write(const char* c, int n)
 	{
 		s.append(c, n);
@@ -1170,7 +1167,6 @@ private:
 public:
 	WinHttpRequest_source(void* request) : request(request) {}
 
-public:
 	// Stream read from a WinHTTP request, returning end of stream when no data is left.
 	int read(char* s, int n)
 	{

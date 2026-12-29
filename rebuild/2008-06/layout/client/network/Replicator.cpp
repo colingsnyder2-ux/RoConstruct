@@ -34,7 +34,6 @@ namespace RBX
 		private:
 			bool returned;                                                            // +0xc
 
-		private:
 			Marker()                                                                  // 004b9140
 				: returned(false)
 			{

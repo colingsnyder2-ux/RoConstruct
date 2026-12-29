@@ -1583,7 +1583,6 @@ namespace RBX
 			virtual size_t size() const;
 			virtual void get(int index, Reflection::Value& value) const;
 
-		public:
 			static bool get(lua_State* L, int luaIndex, Reflection::Value& value, bool nested);
 			static int push(const Reflection::Value& value, lua_State* const L);
 
