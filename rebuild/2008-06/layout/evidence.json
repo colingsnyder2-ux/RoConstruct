@@ -7749,70 +7749,6 @@
    "rebuild/2008-06/native-classes/ToolVerbChecked.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// Humanoid.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 384,
-    "text": [
-     "// INFERRED: source/target RTTI types are unknown; polymorphic stand-ins are used"
-    ]
-   },
-   {
-    "line": 489,
-    "text": [
-     "// INFERRED: global property descriptor object at 0x0097a2d8"
-    ]
-   },
-   {
-    "line": 613,
-    "text": [
-     "// INFERRED: 0x0069fd0e is a linker import thunk (jmp [IAT]) into rgmain.dll, not compiled code.",
-     "// INFERRED: no class header was provided, so this declares a minimal Ogre::Renderable."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n255_client_app_humanoid_Humanoid.cpp",
-   "rebuild/2008-06/native-classes/HumanoidLocalHead.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00643280.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00644420.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim_Humanoid2008.cpp",
-   "rebuild/2008-06/native-classes/ClassStaticsHumanoid2008.cpp",
-   "rebuild/2008-06/native-classes/Fn_005d7b60.cpp",
-   "rebuild/2008-06/native-classes/HumanoidMaxHealthProp.cpp",
-   "rebuild/2008-06/native-classes/HumanoidPropCtors.cpp",
-   "rebuild/2008-06/native-classes/HumanoidGetPrimitives.cpp",
-   "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
-   "rebuild/2008-06/native-classes/HumanoidStates1Leaves.cpp",
-   "rebuild/2008-06/gated-sources/layout_fix_HumanoidCamera.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -9858,7 +9794,20 @@
    "rebuild/2008-06/native-classes/RelativePanelLayoutCtor.cpp",
    "rebuild/2008-06/native-classes/GuiHudBuilder2008.cpp",
    "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
+   "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp",
+   "rebuild/2008-06/gated-sources/layout_n255_client_app_humanoid_Humanoid.cpp",
+   "rebuild/2008-06/native-classes/HumanoidLocalHead.cpp",
+   "rebuild/2008-06/native-classes/Inferred_00643280.cpp",
+   "rebuild/2008-06/native-classes/Inferred_00644420.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim_Humanoid2008.cpp",
+   "rebuild/2008-06/native-classes/ClassStaticsHumanoid2008.cpp",
+   "rebuild/2008-06/native-classes/Fn_005d7b60.cpp",
+   "rebuild/2008-06/native-classes/HumanoidMaxHealthProp.cpp",
+   "rebuild/2008-06/native-classes/HumanoidPropCtors.cpp",
+   "rebuild/2008-06/native-classes/HumanoidGetPrimitives.cpp",
+   "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
+   "rebuild/2008-06/native-classes/HumanoidStates1Leaves.cpp",
+   "rebuild/2008-06/gated-sources/layout_fix_HumanoidCamera.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/NetworkDevice.cpp": {
