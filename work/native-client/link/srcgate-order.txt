@@ -14,7 +14,6 @@ client_app_v8datamodel_Accoutrement.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
-client_network_Players.cpp.obj
 libraries_crt_StdAllocate_int.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryInput.cpp.obj
 client_rendering_g3d_g3dcpp_NetworkDevice.cpp.obj
@@ -53,7 +52,6 @@ client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
 client_app_gui_GUI.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
-client_app_humanoid_HumanoidState.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
 client_app_script_ScriptContext_loadfile.cpp.obj
 client_app_script_ThreadRef.cpp.obj
@@ -109,7 +107,6 @@ client_app_v8world_World.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
 client_network_Player.cpp.obj
-client_network_Streaming.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
 client_network_raknet30_source_DataBlockEncryptor.cpp.obj
 client_network_raknet30_source_GetTime.cpp.obj
