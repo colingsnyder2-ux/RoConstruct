@@ -25,9 +25,7 @@ client/app/include/reflection/type.h
 client/app/include/reflection/type.inl
 client/app/include/script/LuaArguments.h
 client/app/include/script/LuaAtomicClasses.h
-client/app/include/script/LuaBridge.h
 client/app/include/script/LuaEnumBridge.h
-client/app/include/script/LuaInstanceBridge.h
 client/app/include/script/LuaSignalBridge.h
 client/app/include/script/Script.h
 client/app/include/script/ScriptContext.h
@@ -268,7 +266,6 @@ client/rendering/rbxogre/include/OgreRbx/TwoDManager.h
 client/rendering/rbxogre/include/OgreRbx/VRbxFont.h
 client/rendering/rbxogre/include/OgreRbx/VisualEngine.h
 client/rendering/renderlib/include/RenderLib/AggregateChunk.h
-client/rendering/renderlib/include/RenderLib/Clusterer.h
 client/rendering/renderlib/include/RenderLib/Material.h
 client/rendering/renderlib/include/RenderLib/RenderScene.h
 client/rendering/renderlib/include/RenderLib/RenderSceneNew.h
@@ -306,7 +303,6 @@ client/win/include/CScriptEditor.h
 client/win/include/CSecureHtmlView.h
 client/win/include/CSelectionCaption.h
 client/win/include/CSelectionTreeCtrl.h
-client/win/include/CSettingsDialog.h
 client/win/include/CWebToolbox.h
 client/win/include/CWorkspace.h
 client/win/include/CameraCommands.h
