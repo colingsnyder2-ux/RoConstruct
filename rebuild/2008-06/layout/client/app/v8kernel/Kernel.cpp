@@ -24,16 +24,7 @@ namespace RBX
 		// IndexArray (single G3D::Array, same layout): bodyKineticEnergy 005faa50 reads the element by value
 		// (IndexArray::operator[] returns tInstance*); Body::getKernelIndex is inline (removeBody 005fb110).
 		IndexArray<Body, &Body::getKernelIndex> bodies;                     // +0x0
-		// INFERRED: Array<Body*> (005fabc0 / 005fa770); 005faff0 / 005fb050 maintain Body +0x4 inline.
-		// The leaf-body helpers 005faed0 / 005faf20 / 005faf90 / 005faff0 / 005fb050 are byte-identical only with the
-		// IndexArray inline shape (fastAppend copies its by-value argument inside the branch; fastRemove's register use),
-		// `int& getLeafBodyIndex()` plus `friend class Kernel; friend class KernelData;`, then define
-		// BODY_HEADER_GRANTS_KERNEL_ACCESS). Same 0xc-byte layout either way.
-#ifdef BODY_HEADER_GRANTS_KERNEL_ACCESS
-		IndexArray<Body, &Body::getLeafBodyIndex> leafBodies;               // +0xc  (analog name)
-#else
-		G3D::Array<Body*> leafBodies;                                       // +0xc  (analog name)
-#endif
+		IndexArray<Body, &Body::getLeafBodyIndex> leafBodies;               // +0xc
 		// IndexArray: removePoint 005fb1a0 / newPoint 005fb260 index it through the out-of-line Point::
 		// getKernelIndex 005fa610 and grow / shrink it with Array<Point*>::append 005fac30 / resize 005fa870.
 		IndexArray<Point, &Point::getKernelIndex> points;                   // +0x18

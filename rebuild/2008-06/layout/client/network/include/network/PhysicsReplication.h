@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <boost/noncopyable.hpp>
-#include <G3D/System.h>
 #include <G3D/Vector3.h>
 #include "v8world/Joint.h" // RBX::MechanismTracker (2008 shape; was the global v8world/Mechanism.h stub)
 

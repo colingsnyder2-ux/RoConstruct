@@ -38,7 +38,6 @@
 #include <G3D/CoordinateFrame.h>
 #include <GLG3D/VAR.h>
 #include <GLG3D/VARArea.h>
-#include <algorithm>
 
 namespace RBX
 {

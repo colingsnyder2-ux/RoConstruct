@@ -2,7 +2,6 @@
 // Declares MaterialBase, Level, Material.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include <string>
 #include <G3D/Array.h>
 #include <G3D/Color3.h>
 #include <GLG3D/RenderDevice.h>

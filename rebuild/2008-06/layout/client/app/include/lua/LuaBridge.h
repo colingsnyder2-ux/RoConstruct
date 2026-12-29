@@ -11,7 +11,6 @@
 #include "lauxlib.h"
 #include "boost/shared_ptr.hpp"
 #include "util/Utilities.h"
-#include "G3D/format.h"
 #include <stdexcept>
 #include "boost/type_traits/is_pointer.hpp"
 

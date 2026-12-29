@@ -5,7 +5,6 @@
 #include "Marshaller.h"   // first: MFC/ATL before anything that includes windows.h
 #include <v8tree/Instance.h>
 #include "v8tree/Service.h"
-#include <map>
 #include <boost/thread/recursive_mutex.hpp>
 
 // Class name "HtmlService": a non-const char array in .data at 0092c1f8 (RTTI mangles the template argument

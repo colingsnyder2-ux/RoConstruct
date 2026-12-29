@@ -2,7 +2,6 @@
 // Declares JointInstance, AutoJoint, Motor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include <boost/shared_ptr.hpp>
 #include <boost/weak_ptr.hpp>
 #include "v8world/Joint.h"
 #include "v8tree/Instance.h"

@@ -84,7 +84,6 @@
 // (NetworkPhysics.cpp: RoundRobinPhysicsSender::sendPackets 004cd420 reads Workspace::getWorld).
 #include "v8datamodel/Stats.h"
 #include "reflection/signal.h"
-#include <G3D/System.h>
 #include <boost/scoped_ptr.hpp>
 #include <boost/noncopyable.hpp>
 #include <boost/signals/connection.hpp>
