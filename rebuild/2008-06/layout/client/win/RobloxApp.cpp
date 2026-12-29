@@ -48,6 +48,17 @@
 #include "CRobloxView.h"
 #include "CRobloxReportView.h"
 #include "CObjectBrowser.h"
+#include "RobloxResource.h"
+#include "v8tree/PropertyChanged.h"
+#include "v8datamodel/DataModel.h"
+#include "reflection/Metadata.h"
+#include "CSelectionTreeCtrl.h"
+#include "CRobloxDoc.h"
+#include "v8datamodel/Workspace.h"
+#include "util/scopedassign.h"
+#include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
+#include "CInstanceExplorer.h"
 
 // CRbxDocTemplate (RTTI of vtable 00816684: CRbxDocTemplate : CMultiDocTemplate : CDocTemplate : CCmdTarget :
 // CObject). No CRuntimeClass (no DECLARE_DYNAMIC: slot 0 is CMultiDocTemplate's GetRuntimeClass).
@@ -1370,18 +1381,6 @@ BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first, std::vector
 	return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
 }
 
-#include "RobloxResource.h"
-#include "v8tree/PropertyChanged.h"
-#include "v8datamodel/DataModel.h"
-#include "reflection/Metadata.h"
-#include "CSelectionTreeCtrl.h"
-#include "CRobloxDoc.h"
-#include "v8datamodel/Workspace.h"
-#include "util/scopedassign.h"
-#include "v8tree/ServiceFind.h"
-#include "v8tree/InstanceAncestry.h"
-
-#include "CInstanceExplorer.h"
 using RBX::ScopedAssign;
 
 // Returns the class's sort order in the explorer.

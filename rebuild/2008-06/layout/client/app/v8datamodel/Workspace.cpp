@@ -48,6 +48,15 @@
 #include "v8datamodel/Explosion.h"
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
+#include "lua/lua.hpp"
+#include "lualib.h"
+#include "script/LuaSignalBridge.h"
+#include "script/LuaEnumBridge.h"
+#include "reflection/Metadata.h"
+#include "lobject.h"
+#include "script/LuaArguments.h"
+#include "util/AssociationTimeStamp.h"
+#include "Network/API.h"
 
 namespace RBX
 {
@@ -3141,20 +3150,7 @@ namespace RBX
 			pingThread.reset();
 		}
 	}
-}
 
-#include "lua/lua.hpp"
-#include "lualib.h"
-#include "script/LuaSignalBridge.h"
-#include "script/LuaEnumBridge.h"
-#include "reflection/Metadata.h"
-#include "lobject.h"
-#include "script/LuaArguments.h"
-#include "util/AssociationTimeStamp.h"
-#include "Network/API.h"
-
-namespace RBX
-{
 	char sScriptContext[] = "ScriptContext";
 
 	XmlElement* ScriptContext::write()
