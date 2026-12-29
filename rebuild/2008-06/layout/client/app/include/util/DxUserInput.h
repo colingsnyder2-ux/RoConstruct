@@ -2,7 +2,6 @@
 // Declares DxDeviceObjectData, DxPropDword, IDxInputDevice, IDxInput.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenamedMembers.h"
 // 2008-06 RBX::DxUserInput (inactive native header). DirectInput 8 backed UserInputBase used by the Studio/player view.
 // Layout evidence (all offsets from the 2008-06 binary):
 //   ctor/dtor body 00468e90 stores vftable 0081c404 at +0 and the two Listener vftables 0081c3f8 (+0x28) and

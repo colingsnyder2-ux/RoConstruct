@@ -2,7 +2,6 @@
 // Declares CMainFrame.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenamedMembers.h"
 #include "CMainFrameBases.h"
 #include "util/boost.hpp"
 #include <boost/scoped_ptr.hpp>

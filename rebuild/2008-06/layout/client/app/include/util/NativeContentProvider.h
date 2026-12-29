@@ -2,7 +2,6 @@
 // Loads and caches files, images and meshes by content id.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenamedMembers.h"
 #include "util/ContentRequest.h"
 
 #define ContentProvider DonorContentProvider

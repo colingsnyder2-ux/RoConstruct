@@ -2,7 +2,6 @@
 // Declares RbxSubEntity, RbxSubEntityShadowRenderable.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenamedMembers.h"
 // Ogre::RbxSubEntity as compiled into the June 2008 client (inactive native recovery; Roblox's exe-local Ogre 1.4.5
 // SubEntity subclass, the image block 00684fa0..00685a40 after the RbxFont unit). Non-colliding path: there is no donor
 // or other native header of this name; other native headers only forward-declare Ogre::RbxSubEntity

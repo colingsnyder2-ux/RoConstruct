@@ -177,7 +177,7 @@ namespace RBX
 		// INFERRED name: 0065a870 (`ret 4`) releases the contact of every partner of p that no longer shares a grid cell with p.
 		void releaseUnsharedContacts(Primitive* p);   // 0065a870
 		void getPrimitivesTouchingExtents(const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found);   // 0065ac60 (INFERRED name)
-		friend void sub_00659b60(int&, Primitive*, const Extents&, Vector3int32&, Vector3int32&); // INFERRED: scratch friend so the free function 00659b60 can call computeMinMax
+		friend void computeCellBounds(int&, Primitive*, const Extents&, Vector3int32&, Vector3int32&); // INFERRED: scratch friend so the free function 00659b60 can call computeMinMax
 		static __declspec(noalias) void __cdecl computeMinMax(int level, const Extents& extents, Vector3int32& min, Vector3int32& max);   // 00659510 (INFERRED name)
 		void changeMinMax(int level, Primitive* p, const SpatialBox& change, const SpatialBox& oldBox, const SpatialBox& newBox);   // 0065a5d0 (INFERRED name)
 		// INFERRED names/signatures (not in the image): 0065a080 destroyNode (`ret 4`) with the helpers it calls.

@@ -2,7 +2,6 @@
 // The 3D view window and its render settings.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenamedMembers.h"
 #include "VerbBinder.h"
 #include "CWebToolbox.h"
 #include "CMultiPlayerPane.h"

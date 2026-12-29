@@ -650,7 +650,7 @@ namespace RBX
 }
 
 // INFERRED: a detail factor, lowered on cards with little video memory.
-extern "C" float g_009326f8 = 1.0f;
+extern "C" float g_textureDetailFactor = 1.0f;
 
 // Creates the G3D or Ogre renderer and lowers a detail factor on low video memory.
 void CRobloxWnd::createRenderer(int width, int height)
@@ -661,7 +661,7 @@ void CRobloxWnd::createRenderer(int width, int height)
 		initRbxGfxRenderer(width, height);
 	RBX::renderMode = (graphicsMode == CRenderSettings::OpenGLStable);
 	if (static_cast<int>(Ogre::getVideoMemory()) < 0x1ab3f00)
-		g_009326f8 = 0.5f;
+		g_textureDetailFactor = 0.5f;
 }
 
 void CRobloxWnd::OnWindowPosChanging(WINDOWPOS* lpwndpos)

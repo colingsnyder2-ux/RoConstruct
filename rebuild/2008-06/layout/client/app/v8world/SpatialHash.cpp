@@ -373,7 +373,7 @@ namespace RBX
 		Vector3int32 newMin;
 		Vector3int32 newMax;
 		int level;
-		sub_00659b60(level, p, p->getFastFuzzyExtents(), newMin, newMax);
+		computeCellBounds(level, p, p->getFastFuzzyExtents(), newMin, newMax);
 
 		p->oldSpatialMin = newMin;
 		p->oldSpatialMax = newMax;
@@ -426,7 +426,7 @@ namespace RBX
 	    32; // 009625b4 INFERRED name
 
 	// Picks the hash level so a primitive covers few enough cells.
-	void sub_00659b60(int& level, Primitive* prim, const Extents& extents, Vector3int32& lo, Vector3int32& hi)
+	void computeCellBounds(int& level, Primitive* prim, const Extents& extents, Vector3int32& lo, Vector3int32& hi)
 	{
 		for (level = 0; SpatialHash::computeMinMax(level, extents, lo, hi),
 		    (hi.x - lo.x + 1) * (hi.y - lo.y + 1) * (hi.z - lo.z + 1) > 100;)

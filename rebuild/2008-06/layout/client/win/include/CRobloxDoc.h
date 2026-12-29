@@ -2,7 +2,6 @@
 // Declares CRobloxDoc.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenamedMembers.h"
 #include "VerbBinder.h"
 #include <memory>
 #include <string>

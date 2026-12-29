@@ -119,7 +119,7 @@ namespace RBX
 	}
 }
 
-extern "C" float g_009326f8;
+extern "C" float g_textureDetailFactor;
 
 namespace RBX
 {
@@ -144,7 +144,7 @@ namespace RBX
 						float transparency = partInstance->getAlphaModifier();
 						material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE, decal->getSpecular(),
 						    decal->getShiny(), 0.0f, 1.0f - transparency);
-						texture->setFloatProperty(g_009326f8);
+						texture->setFloatProperty(g_textureDetailFactor);
 						materialInvalid = false;
 					}
 					else if (status == 2)

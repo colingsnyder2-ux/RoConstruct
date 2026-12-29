@@ -31,7 +31,7 @@
 
 extern std::string migrateAtlas(std::string, const RBX::Name&, bool, float);
 // INFERRED name: float 009326f8 scaling clothing textures, halved by createRenderer on low video memory.
-extern "C" float g_009326f8;
+extern "C" float g_textureDetailFactor;
 // INFERRED name: empty-material RCP, .bss 00972878.
 G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase> emptyPartMaterial;
 
@@ -112,7 +112,7 @@ namespace RBX
 											material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
 											    0.9f, 50.0f, partInstance->getReflectance(),
 											    partInstance->alpha() + 0.001f);
-											texture->setFloatProperty(g_009326f8);
+											texture->setFloatProperty(g_textureDetailFactor);
 											if (shirt.isNull() || partInstance.get() != humanoid->getTorso())
 												materialInvalid = false;
 										}
@@ -136,7 +136,7 @@ namespace RBX
 													    G3D::Color3::WHITE, 0.9f, 50.0f,
 													    partInstance->getReflectance(),
 													    partInstance->alpha() + 0.002f);
-													texture->setFloatProperty(g_009326f8);
+													texture->setFloatProperty(g_textureDetailFactor);
 													do
 													{
 													} while (false);
@@ -152,7 +152,7 @@ namespace RBX
 													    G3D::Color3::WHITE, 0.9f, 50.0f,
 													    partInstance->getReflectance(),
 													    partInstance->alpha() + 0.001f);
-													texture->setFloatProperty(g_009326f8);
+													texture->setFloatProperty(g_textureDetailFactor);
 												}
 												materialInvalid = false;
 											} while (false);
@@ -643,7 +643,7 @@ namespace RBX
 						float transparency = partInstance->getAlphaModifier();
 						material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE, decal->getSpecular(),
 						    decal->getShiny(), 0.0f, 1.0f - transparency);
-						texture->setFloatProperty(g_009326f8);
+						texture->setFloatProperty(g_textureDetailFactor);
 						materialInvalid = false;
 					}
 				}

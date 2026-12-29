@@ -2,7 +2,6 @@
 // Declares DataModel, Lock.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenamedMembers.h"
 #include "v8tree/Service.h"
 #include "v8tree/VerbContainer.h"
 #include "v8tree/IDataState.h"

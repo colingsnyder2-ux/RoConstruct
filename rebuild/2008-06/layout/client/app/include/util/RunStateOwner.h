@@ -2,7 +2,6 @@
 // The service that runs, pauses and resets the simulation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenamedMembers.h"
 #include "reflection/reflection.h"
 #include "reflection/signal.h"
 #include "util/Events.h"
