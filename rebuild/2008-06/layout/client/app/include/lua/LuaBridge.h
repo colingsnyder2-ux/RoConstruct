@@ -21,9 +21,9 @@ namespace RBX
         template <typename T, bool isComparable>
         class Bridge
         {
-        protected: 
+        protected:
             static const char* className;
-  
+
         public:
             static T* pushNewObject(lua_State* L)
             {
@@ -189,7 +189,7 @@ namespace RBX
             {
 
                 // when security is implemented
-                
+
                 if (lua_type(L, static_cast<int>(index)) == LUA_TNIL)
                 {
                     return boost::shared_ptr<T>();

@@ -20,8 +20,7 @@ namespace RBX
 	class Joint;
 	class Primitive;
 
-	// v8world/JointBuilder.h without its includes: that header brings in the 2007 Primitive.h and Joint.h, which cannot be
-	// combined with Primitive.h and Joint.h.
+	// Forward declaration for JointBuilder::canJoin.
 	class JointBuilder
 	{
 	public:

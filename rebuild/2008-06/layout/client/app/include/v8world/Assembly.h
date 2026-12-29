@@ -2,6 +2,11 @@
 // Clumps and assemblies: primitives joined rigidly, and clumps joined by motors.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
+#include <vector>
+#include <boost/noncopyable.hpp>
+#include <G3D/Array.h>
+#include "util/ComputeProp.h"
+#include "v8world/IPipelined.h"
 namespace RBX
 {
 	class Assembly;
@@ -58,16 +63,7 @@ namespace RBX
 			return fields(assembly)->rootClump->rootPrimitive;
 		}
 	}
-}
 
-#include <vector>
-#include <boost/noncopyable.hpp>
-#include <G3D/Array.h>
-#include "util/ComputeProp.h"
-#include "v8world/IPipelined.h"
-
-namespace RBX
-{
 	class Body;
 	class Edge;
 	class Joint;

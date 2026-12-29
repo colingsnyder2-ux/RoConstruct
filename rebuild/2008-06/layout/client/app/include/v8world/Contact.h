@@ -2,6 +2,8 @@
 // Contacts between two primitives, by shape pair.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
+#include "v8kernel/Connector.h"
+#include <G3D/Array.h>
 #include "v8world/Edge.h"
 
 namespace G3D { class Vector3; class Vector3int16; }
@@ -171,9 +173,6 @@ namespace RBX
 		}
 	};
 }
-
-#include "v8kernel/Connector.h"
-#include <G3D/Array.h>
 
 namespace G3D
 {
