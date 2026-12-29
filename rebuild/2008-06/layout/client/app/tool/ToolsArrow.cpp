@@ -15,7 +15,6 @@
 #include "AppDraw/Textures.h"
 #include "v8datamodel/ToolsPart.h"
 #include "v8datamodel/Decal.h"
-#include "appdraw/HitTest.h"
 #include "v8tree/ServiceFind.h"
 
 namespace RBX

@@ -5,19 +5,16 @@
 #include "v8datamodel/Workspace.h"
 #include "tool/AxisMoveTool.h"
 #include "AppDraw/DrawAdorn.h"
-#include "tool/MegaDragger.h"
 #include "v8datamodel/Selection.h"
 #include "humanoid/Humanoid.h"
 #include "v8tree/ServiceFind.h"
 #include "tool/GroupDragTool.h"
 #include "tool/Dragger.h"
 #include "StandardVerbs.h"
-#include "util/ExponentialRunningAverage.h"
 #include "tool/PartDragTool.h"
 #include "tool/RunDragger.h"
 #include "v8datamodel/PartInstance.h"
 #include "util/Units.h"
-#include "v8datamodel/Camera.h"
 
 namespace RBX { inline const G3D::Vector3& axisMoveGrid() { static G3D::Vector3 v(1.0f, 0.4f, 1.0f); return v; }
 

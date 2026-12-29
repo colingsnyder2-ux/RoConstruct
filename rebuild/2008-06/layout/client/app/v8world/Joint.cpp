@@ -2,14 +2,11 @@
 // Base joint: the two connected primitives and their joint frames.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joint.h"
-#include "v8world/Primitive.h"
 #include "v8world/World.h"
-#include "util/Math.h"
 
 #include "v8world/SimJob.h"
 #include "util/StlExtra.h"
 #include "v8world/AssemblyLayout.h"
-#include "v8world/IPipelined.h"
 #include "v8kernel/Kernel.h"
 namespace RBX
 {

@@ -149,7 +149,6 @@ namespace RBX
 	}
 }
 
-
 namespace RBX
 {
 	namespace ViewNew
@@ -179,7 +178,6 @@ namespace RBX
 		};
 	}
 }
-
 
 namespace RBX
 {
@@ -248,7 +246,6 @@ namespace RBX
 		};
 	}
 }
-
 
 namespace RBX
 {

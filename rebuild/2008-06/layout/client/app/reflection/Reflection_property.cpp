@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CPropGrid.h"
 #include "Network/Players.h"
-#include "v8datamodel/Hopper.h"
 #include "humanoid/Humanoid.h"
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Feature.h"
@@ -13,7 +12,6 @@
 #include "v8datamodel/TimerService.h"
 #include "v8datamodel/Tool.h"
 #include "util/Sound.h"
-#include "reflection/property.h"
 #include "script/ThreadRef.h"
 
 namespace RBX

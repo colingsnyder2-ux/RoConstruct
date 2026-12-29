@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma float_control(precise, off, push)
 #include "../../libraries/raknet30-2008/Source/BitStream.h"
-#include "RakPeer.h"
 #include "Network/PhysicsSenders.h"
 #include "Network/NetworkSettings.h"
 #include "util/Streaming.h"
@@ -12,7 +11,6 @@
 #include "Network/Replicator.h"
 #include "Network/Player.h"
 #include "v8world/AssemblyLayout.h"
-#include "v8world/Joint.h"
 #include "v8datamodel/Backpack.h"
 #include "v8tree/InstanceAncestry.h"
 // the 2008 ReadNormQuat (signs picked by ?:) comes from the 2008 RakNet header

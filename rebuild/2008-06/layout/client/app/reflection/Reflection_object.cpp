@@ -7,7 +7,6 @@
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/SpecialShape.h"
 
-#include "reflection/reflection.h"
 namespace RBX
 {
 	namespace Reflection

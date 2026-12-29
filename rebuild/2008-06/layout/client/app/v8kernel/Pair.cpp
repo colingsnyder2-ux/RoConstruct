@@ -2,7 +2,6 @@
 // Contact geometry between body features: normal, contact point and overlap distance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Pair.h"
-#include "v8kernel/Body.h"
 #include "v8kernel/Point.h"
 
 namespace RBX

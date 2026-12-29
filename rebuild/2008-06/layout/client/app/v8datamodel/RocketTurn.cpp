@@ -1,7 +1,6 @@
 // RocketTurn.cpp
 // Rocket turning torque toward a target direction.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <math.h>
 #include "v8datamodel/Rocket.h"
 #include "v8datamodel/PartInstance.h"
 

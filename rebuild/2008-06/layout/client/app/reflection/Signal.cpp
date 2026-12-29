@@ -2,7 +2,6 @@
 // Per-object signal instances, looked up or created by signal descriptor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/object.h"
-#include "G3D/Vector3.h"
 #include "reflection/signal.inl"
 
 namespace RBX

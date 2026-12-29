@@ -10,10 +10,7 @@
 
 #include "v8world/AssemblyStage.h"
 #include "v8world/SimJobStage.h"
-#include "v8world/Edge.h"
-#include "v8world/AssemblyLayout.h"
 #include "v8kernel/Kernel.h"
-#include "v8world/IMoving.h"
 namespace RBX
 {
 	Joint* getJoint(Primitive* p, Joint::JointType jointType);

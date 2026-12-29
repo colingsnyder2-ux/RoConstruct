@@ -1,7 +1,6 @@
 // TypedPropertyDescriptor.cpp
 // XML and string conversion for typed reflected properties.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/PartInstance.h"
 #include "util/Sound.h"
 #include "util/TextureId.h"
 #include "util/MeshId.h"

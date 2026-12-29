@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/LDrawParser.h"
 #include "util/LDrawEntities.h"
-#include <fstream>
 #include "util/ContentProvider.h"
 
 namespace RBX
