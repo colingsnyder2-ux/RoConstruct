@@ -6,6 +6,7 @@ client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
+client_app_v8world_SleepStage.cpp.obj
 client_win_RobloxView.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
@@ -26,7 +27,6 @@ client_rbxview_BrickMesh.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_win_PropGrid.cpp.obj
 client_rendering_g3d_glg3dcpp_GFont.cpp.obj
-client_app_util_RunStateOwner.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_win_DxUserInput.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
@@ -46,7 +46,6 @@ libraries_mfc_atl_atlmfc_src_atl_CWin32HeapMethods.cpp.obj
 libraries_g3d_source_g3dcpp_textinput.cpp.obj
 client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
-client_app_gui_GUI.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
 client_app_script_ScriptContext_loadfile.cpp.obj
@@ -95,7 +94,6 @@ libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8world_Ball.cpp.obj
 client_app_v8world_Primitive.cpp.obj
-client_app_v8world_SleepStage.cpp.obj
 client_app_v8world_World.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
