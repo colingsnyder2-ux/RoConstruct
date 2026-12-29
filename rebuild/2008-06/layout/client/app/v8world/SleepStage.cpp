@@ -4,8 +4,6 @@
 #include "v8world/SleepStage.h"
 #include "v8world/SimJobStage.h"
 #include "v8world/Joint.h"
-#include "v8world/Primitive.h"
-#include "util/Profiling.h"
 #include "v8world/World.h"
 
 #include "v8world/SpatialHash.h"

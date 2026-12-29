@@ -2,8 +2,6 @@
 // Workspace camera: modes, zoom, pan, tilt, subject following and view framing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/ICharacterSubject.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8world/ContactManager.h"
 #include "v8datamodel/Filters.h" // FilterCharacterOcclusion 00660210 (testOcclusion)
 #include "v8tree/ServiceFind.h"
@@ -18,13 +16,9 @@
 #include "v8datamodel/Value.h"
 #include "util/Sound.h"
 #include "LuaHtmlBinder.h" // first: MFC/ATL before windows.h; CLuaFunction
-#include "LuaArgs.h"
-#include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
 #include "util/MeshId.h"
-#include "LogReports.h"
 #include "reflection/signal.inl"
-#include "LogManager.h"
 #include <atlsafe.h>
 #include "v8datamodel/ScriptMouseCommand.h"
 #include "v8datamodel/Mouse.h"

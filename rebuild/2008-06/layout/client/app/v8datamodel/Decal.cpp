@@ -1,20 +1,14 @@
 // Decal.cpp
 // Decal and Texture instances and the renderer chunk that draws them on a part face.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/ContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase.h"
-#include "util/TextureId.h"
-#include "v8datamodel/Decal.h"
 #include "script/ScriptContext.h"
 #include "util/Sound.h"
 #include "AppDraw/DrawAdorn.h"
 #include "RenderLib/TextureProxy.h"
 #include "v8tree/ServiceFind.h"
 #include "v8datamodel/SpecialShape.h"
-#include "G3D/GImage.h"
-#include <io.h>
-#include <sys/stat.h>
 #include "v8datamodel/Lighting.h"
 #include "v8datamodel/Sky.h"
 #include "v8datamodel/Sparkles.h"
@@ -24,13 +18,11 @@
 #include "v8datamodel/DebrisService.h"
 #include "humanoid/Humanoid.h"
 #include "Network/Players.h"
-#include "v8world/Joint.h"
 #include "v8datamodel/SpawnLocation.h"
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/Seat.h"
-#include "v8datamodel/JointInstance.h"
 #include "v8world/Assembly.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Feature.h"

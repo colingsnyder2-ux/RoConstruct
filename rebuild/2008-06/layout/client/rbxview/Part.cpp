@@ -3,9 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define CHUNK_HEADER_INLINES_SORT_VALUE
 
-#include "util/ContentProvider.h"
 #include "ViewNew/PartChunk.h"
-#include "RenderLib/ViewBase.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/SpecialShape.h"
 #include "humanoid/Humanoid.h"
@@ -16,7 +14,6 @@
 #include "ViewNew/BrickMesh.h"
 #include "v8tree/ServiceFind.h"
 #include "OgreRbx/OgreException.h"
-#include <winsock2.h>
 #include "RenderLib/RenderSceneNew.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Lighting.h"
@@ -1907,16 +1904,9 @@ namespace RBX
 
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}
-	}
-}
 
-#include "util/GuidRegistry.h"
 // INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.
 
-namespace RBX
-{
-	namespace ViewNew
-	{
 		class CylinderTransform
 		{
 			const float bevel;

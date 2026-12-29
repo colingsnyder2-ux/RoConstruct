@@ -9,16 +9,13 @@
 #include "CRobloxReportView.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Stats.h"
-#include "util/RunStateOwner.h"
 #include "CRobloxDoc.h"
 #include "v8tree/ServiceFind.h"
 #include "CSecureHtmlView.h"
 #include <mshtmdid.h>
 #include <atlutil.h>
 #include "util/Http.h"
-#include <G3D/format.h>
 #include "v8xml/XmlSerializer.h"
-#include <fstream>
 #include "util/LDrawEntities.h"
 #include "CScriptEditor.h"
 #include "script/Script.h"
