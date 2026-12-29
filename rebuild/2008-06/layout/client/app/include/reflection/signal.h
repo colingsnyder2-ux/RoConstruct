@@ -189,7 +189,7 @@ namespace RBX
 			{
 				return (TSignalInstance*)findSignalInstance(source);
 			}
-			TSignalInstance& sig(SignalSource& source) const // TODO: check match
+			TSignalInstance& sig(SignalSource& source) const
 			{
 				return *(TSignalInstance*)(getSignalInstance(source).get());
 			}

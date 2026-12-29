@@ -43,7 +43,7 @@ namespace RBX
 			data = this->data;
 		}
 
-		void copyDataFrom(const Guid& guid) // TODO: is this correct?
+		void copyDataFrom(const Guid& guid)
 		{
 			this->assign(guid.data);
 		}

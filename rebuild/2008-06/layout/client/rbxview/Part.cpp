@@ -13,14 +13,8 @@
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"
 #include "RenderLib/TextureProxy.h"
-#include "ViewNew/SphereMesh.h"
 #include "ViewNew/PBBMesh.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/TorsoMesh.h"
-#include "ViewNew/WedgeMesh.h"
 #include "ViewNew/BrickMesh.h"
-#include "ViewNew/FileMesh.h"
 #include "v8tree/ServiceFind.h"
 #include <boost/thread/once.hpp>
 #include <boost/thread/recursive_mutex.hpp>

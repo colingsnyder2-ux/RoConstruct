@@ -1579,14 +1579,6 @@ void InsertService::doIt(IDataState*)
 	}
 }
 
-namespace RBX
-{
-	inline const Name& Verb::getName() const
-	{
-		return name;
-	}
-}
-
 // Returns the single selected object, else Workspace if nothing is selected, else null.
 Instance* InsertObject::target() const
 {
@@ -1705,11 +1697,6 @@ bool InsertDecal::isEnabled() const
 
 namespace RBX
 {
-inline VerbContainer* Verb::getContainer() const
-	{
-		return container;
-	}
-
 template<>
 	boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 

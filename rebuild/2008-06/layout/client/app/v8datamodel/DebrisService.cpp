@@ -1442,12 +1442,7 @@ void __cdecl collectSelection(XmlElement* root, boost::shared_ptr<RBX::Instance>
 
 namespace RBX
 {
-	inline const Name& Verb::getName() const
-	{
-		return name;
-	}
-
-	// Throws when a network client that is not the server tries an edit command.
+// Throws when a network client that is not the server tries an edit command.
 	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
 	    std::vector<boost::shared_ptr<Instance> >::const_iterator last)
 	{

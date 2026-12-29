@@ -1,5 +1,5 @@
 // Verb.h
-// Declares __declspec.
+// Declares IDataState and Verb.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 namespace RBX {
@@ -28,8 +28,8 @@ public:
     virtual ~Verb();
     virtual bool isEnabled() const;
     virtual bool isChecked() const;
-    const Name& getName() const;
+    const Name& getName() const { return name; }
     virtual void doIt(IDataState*) = 0;
-    VerbContainer* getContainer() const;
+    VerbContainer* getContainer() const { return container; }
 };
 }

@@ -35,7 +35,7 @@ namespace RBX
 			}
 
 		protected:
-			Type(const char* name, const type_info& type, const char* tag) // TODO: check if matches (will only match in a /GS project)
+			Type(const char* name, const type_info& type, const char* tag)
 				: Descriptor(name),
 				  type(type),
 				  tag(Name::declare(tag, -1))
@@ -141,7 +141,6 @@ namespace RBX
 				return *this;
 			}
 
-			// TODO: replace all mentions with operator=?
 			template<typename T>
 			void set(const T& value)
 			{

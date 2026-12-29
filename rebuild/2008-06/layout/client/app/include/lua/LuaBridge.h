@@ -190,7 +190,7 @@ namespace RBX
             }
             static boost::shared_ptr<T> getPtr(lua_State* L, size_t index)
             {
-                // TODO: check match for T=boost::shared_ptr<Reflection::DescribedBase>
+
                 // when security is implemented
                 
                 if (lua_type(L, static_cast<int>(index)) == LUA_TNIL)

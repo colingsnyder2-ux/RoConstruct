@@ -3,11 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/BrickMesh.h"
 #include "GlobalSettingsValues.h"
-#include "ViewNew/SphereMesh.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/WedgeMesh.h"
-#include "ViewNew/TorsoMesh.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/MeshFactory.h"
 #include "ViewNew/QuadVolume.h"

@@ -87,11 +87,6 @@ public:
     CString GetVersionInfo(const CString&);
     CString GetFileVersion();
 };
-inline const RBX::Name& RBX::Verb::getName() const
-{
-	return name;
-}
-
 void reportViewException(const std::exception&);
 
 inline void CRobloxView::bindName(UINT id, const RBX::Name& source)

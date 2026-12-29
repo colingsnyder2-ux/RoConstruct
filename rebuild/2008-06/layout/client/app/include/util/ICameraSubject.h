@@ -32,7 +32,7 @@ namespace RBX
 		{
 			return false;
 		}
-		// TODO: check match
+
 		virtual void stepGoalAndFocus(G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus, bool cameraExternallyAdjusted)
 		{
 			cameraFocus = getLocation();

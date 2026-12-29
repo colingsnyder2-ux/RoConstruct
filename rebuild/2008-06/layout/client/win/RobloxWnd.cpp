@@ -3953,11 +3953,6 @@ BOOL CRobloxDoc::OnNewDocument()
 	return TRUE;
 }
 
-inline const RBX::Name& RBX::Verb::getName() const
-{
-	return name;
-}
-
 // External verb ownership stays with its container.
 void CRobloxDoc::bindExisting(UINT id, RBX::Verb* verb)
 {

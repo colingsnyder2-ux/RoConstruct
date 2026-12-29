@@ -577,12 +577,7 @@ namespace RBX
 			    G3D::Color4::clear(), Adorn::XALIGN_RIGHT);
 	}
 
-	inline const Name& Verb::getName() const
-	{
-		return name;
-	}
-
-	// Tracks whether the bound key is held from key down and up events, then handles the event as a widget.
+// Tracks whether the bound key is held from key down and up events, then handles the event as a widget.
 	GuiResponse KeyButton::process(const GuiEvent& event)
 	{
 		if (event.eventType == UIEvent::KEY_DOWN && event.key == keyCode)

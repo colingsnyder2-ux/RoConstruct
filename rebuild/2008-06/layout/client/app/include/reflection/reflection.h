@@ -52,7 +52,7 @@ namespace RBX
 			static const type_info& baseClassType();
 			static ClassDescriptor& classDescriptor()
 			{
-				// TODO: match (ClassName is wrong)
+
 				static ClassDescriptor foo(DerivedClass::classDescriptor(), ClassName);
 				return foo;
 			}
