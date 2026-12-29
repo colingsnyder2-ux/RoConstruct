@@ -39,7 +39,6 @@ client/app/include/script/LuaInstanceBridge.h
 client/app/include/script/LuaSignalBridge.h
 client/app/include/script/Script.h
 client/app/include/script/ScriptContext.h
-client/app/include/script/ScriptEvent.h
 client/app/include/script/ThreadRef.h
 client/app/include/security/SecurityContext.h
 client/app/include/tool/AxisMoveTool.h
@@ -154,7 +153,6 @@ client/app/include/v8datamodel/GlobalSettings.h
 client/app/include/v8datamodel/GlobalSettings.inl
 client/app/include/v8datamodel/HistoryRecord.h
 client/app/include/v8datamodel/Hopper.h
-client/app/include/v8datamodel/ICameraOwner.h
 client/app/include/v8datamodel/ICharacterSubject.h
 client/app/include/v8datamodel/IEquipable.h
 client/app/include/v8datamodel/JointInstance.h
@@ -182,11 +180,9 @@ client/app/include/v8datamodel/SpecialShape.h
 client/app/include/v8datamodel/Stats.h
 client/app/include/v8datamodel/Surface.h
 client/app/include/v8datamodel/Surfaces.h
-client/app/include/v8datamodel/Team.h
 client/app/include/v8datamodel/Teams.h
 client/app/include/v8datamodel/TimerService.h
 client/app/include/v8datamodel/Tool.h
-client/app/include/v8datamodel/ToolMouseCommand.h
 client/app/include/v8datamodel/ToolsPart.h
 client/app/include/v8datamodel/UserController.h
 client/app/include/v8datamodel/Value.h
@@ -197,9 +193,7 @@ client/app/include/v8kernel/Connector.h
 client/app/include/v8kernel/Constants.h
 client/app/include/v8kernel/IStage.h
 client/app/include/v8kernel/Kernel.h
-client/app/include/v8kernel/KernelData.h
 client/app/include/v8kernel/KernelIndex.h
-client/app/include/v8kernel/KernelInput.h
 client/app/include/v8kernel/Link.h
 client/app/include/v8kernel/Pair.h
 client/app/include/v8kernel/Point.h
@@ -233,7 +227,6 @@ client/app/include/v8world/SimJob.h
 client/app/include/v8world/SimJobStage.h
 client/app/include/v8world/SleepStage.h
 client/app/include/v8world/SpatialHash.h
-client/app/include/v8world/SurfaceData.h
 client/app/include/v8world/Tolerance.h
 client/app/include/v8world/TreeStage.h
 client/app/include/v8world/World.h
@@ -361,5 +354,4 @@ client/win/include/RobloxLib.h
 client/win/include/RobloxResource.h
 client/win/include/SelectionGroup.h
 client/win/include/StandardVerbs.h
-client/win/include/WorkspaceSiteChecks.h
 client/win/include/decomp.h
