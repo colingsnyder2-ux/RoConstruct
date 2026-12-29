@@ -50,10 +50,7 @@ namespace RBX
 	{
 		class RenderScene;   // RenderLib/RenderSceneNew2008.h
 	}
-}
 
-namespace RBX
-{
 	namespace Render
 	{
 		class TextureProxy : public TextureProxyBase

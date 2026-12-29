@@ -29,10 +29,7 @@ namespace RBX
 			//DepthBlur& operator=(const DepthBlur&);
 		};
 	}
-}
 
-namespace RBX
-{
 	namespace Render
 	{
 		class EffectSettings

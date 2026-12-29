@@ -490,10 +490,7 @@ namespace RBX
 			return Joint::isJoint(e) && static_cast<Joint*>(e)->getJointType() == MOTOR_JOINT;
 		}
 	};
-}
 
-namespace RBX
-{
 	class SimJob;
 
 	class MechanismTracker

@@ -22,10 +22,7 @@ struct MovementKeys {
     float forwardBackwardASDW() const { if (w) return 1.0f; if (s) return -1.0f; return 0.0f; }   // 005ca400
     bool anyASDW() const;   // INFERRED: 005a0160, placeholder name (identity tier), body byte-proved (Inferred_005a0160.cpp)
 };
-}
 
-namespace RBX
-{
 	class Adorn;
 	// INFERRED: __declspec(novtable) - the ctor 005ceaa0 never stores a vftable pointer (only the string member at +4,
 	// ContentId +0x20 and currentCursor +0x24 are written); MSVC omits that store only for novtable classes.

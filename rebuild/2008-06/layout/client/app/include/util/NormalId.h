@@ -40,9 +40,6 @@ namespace RBX
 
 	G3D::Vector3 objectToUvw(const G3D::Vector3& objectPt, NormalId faceId);
 	G3D::Vector3 mapToUvw_Legacy(const G3D::Vector3& ptInObject, NormalId faceId);
-}
 
-namespace RBX
-{
 	G3D::Vector3 normalIdToVector3Internal(NormalId normalId);
 }

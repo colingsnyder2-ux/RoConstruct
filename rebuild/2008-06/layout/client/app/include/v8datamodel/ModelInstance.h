@@ -41,10 +41,7 @@ namespace RBX
 		}
 		void getCameraIgnorePrimitives(std::vector<const Primitive*>& primitives);
 	};
-}
 
-namespace RBX
-{
 	class IModelModifier;
 	class Primitive;
 	class PartInstance;

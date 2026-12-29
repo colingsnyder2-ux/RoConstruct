@@ -1,5 +1,5 @@
 // Instance.cpp
-// The Instance tree node: children, names, events, XML saving and loading, and cloning.
+// Instance hierarchy, parent/child events, GUID registration, and XML serialization.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define ROC_CHILDADDED_IMPLICIT_COPY // raise() 005584c0 inlines the implicit copy of ChildAdded
 #include "v8tree/PropertyChanged.h"

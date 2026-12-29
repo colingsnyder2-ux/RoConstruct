@@ -13,10 +13,7 @@ namespace RBX
 	{
 		class Player;
 	}
-}
 
-namespace RBX
-{
 	class SpawnLocation;
 
 	extern const char sSpawnerService[];

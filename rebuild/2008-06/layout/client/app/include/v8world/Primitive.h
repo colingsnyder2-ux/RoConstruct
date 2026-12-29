@@ -53,10 +53,7 @@ namespace RBX
 			return s;
 		}
 	};
-}
 
-namespace RBX
-{
 	class Body;
 	class Assembly;
 	class Clump;

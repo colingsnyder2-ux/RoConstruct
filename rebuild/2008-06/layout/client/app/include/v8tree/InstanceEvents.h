@@ -1,5 +1,5 @@
 // InstanceEvents.h
-// Declares ChildAdded, DescendantAdded.
+// Declares ChildAdded, ChildRemoved, DescendantAdded, and DescendantRemoving events.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8tree/Instance.h"
@@ -18,10 +18,7 @@ struct DescendantAdded {
     DescendantAdded(Instance* value, Instance* owner)
         : instance(shared_from(value)), parent(shared_from(owner)) {}
 };
-}
 
-namespace RBX
-{
 	struct ChildRemoved
 	{
 		boost::shared_ptr<Instance> child;
@@ -31,9 +28,7 @@ namespace RBX
 		ChildRemoved(const ChildRemoved&); // 004116f0
 #endif
 	};
-}
 
-namespace RBX {
 struct DescendantRemoving {
     const boost::shared_ptr<Instance> instance;
     const boost::shared_ptr<Instance> parent;

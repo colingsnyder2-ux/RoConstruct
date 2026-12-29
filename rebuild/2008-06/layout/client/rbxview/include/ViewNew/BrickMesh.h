@@ -1,5 +1,5 @@
 // BrickMesh.h
-// The mesh of one brick.
+// Declares BrickMesh, Cache, CylinderMesh, SphereMesh, WedgeMesh, HeadMesh, TorsoMesh, and FileMesh.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "ViewNew/RenderBaseMesh.h"
@@ -84,10 +84,7 @@ namespace RBX
 
 		void buildShadowBox(const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices); // 004e3570
 	}
-}
 
-namespace RBX
-{
 	namespace ViewNew
 	{
 		extern const float atlasRects[72];
@@ -102,10 +99,7 @@ namespace RBX
 		extern const int rightLegFlags[6];
 		extern const int leftLegFlags[6];
 	}
-}
 
-namespace RBX
-{
 	namespace ViewNew
 	{
 		class CylinderBuilder : public LevelBuilder
@@ -131,10 +125,7 @@ namespace RBX
 			CylinderAlongXMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile); // 004fd960
 		};
 	}
-}
 
-namespace RBX
-{
 	namespace ViewNew
 	{
 		class FileMesh : public RenderBase::Mesh
@@ -146,10 +137,7 @@ namespace RBX
 			static G3D::ReferenceCountedPointer<RenderBase::Mesh> create(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile);  // 00500b90
 		};
 	}
-}
 
-namespace RBX
-{
 	namespace ViewNew
 	{
 		class HeadBuilder : public LevelBuilder
@@ -176,10 +164,7 @@ namespace RBX
 			HeadMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile); // 005004d0
 		};
 	}
-}
 
-namespace RBX
-{
 	namespace ViewNew
 	{
 		class SphereBuilder : public LevelBuilder
@@ -209,10 +194,7 @@ namespace RBX
 			SphereMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile);    // 004fd270
 		};
 	}
-}
 
-namespace RBX
-{
 	namespace ViewNew
 	{
 		class TorsoBuilder : public BevelMesh::Builder
@@ -242,10 +224,7 @@ namespace RBX
 			TorsoMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile); // 004fa880
 		};
 	}
-}
 
-namespace RBX
-{
 	namespace ViewNew
 	{
 		class WedgeBuilder : public BevelMesh::Builder

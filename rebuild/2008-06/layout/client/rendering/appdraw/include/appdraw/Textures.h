@@ -15,10 +15,7 @@ namespace RBX
 	public:
 		static TextureProxyBaseRef getTextureProxy(Adorn* adorn, const ContentId& id);
 	};
-}
 
-namespace RBX
-{
     class Fonts
     {
     private:

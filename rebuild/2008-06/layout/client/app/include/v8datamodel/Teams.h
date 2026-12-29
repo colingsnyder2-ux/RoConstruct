@@ -39,10 +39,7 @@ namespace RBX
 		bool getAutoAssignable() const;         // 00565e50
 		void setAutoAssignable(bool value);     // 00566720
 	};
-}
 
-namespace RBX
-{
 	namespace Network
 	{
 		class Player;

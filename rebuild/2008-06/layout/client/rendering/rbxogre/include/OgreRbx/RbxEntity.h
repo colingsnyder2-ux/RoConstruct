@@ -13,10 +13,7 @@
 namespace RBX
 {
 	class AdornRbxGfx;
-}
 
-namespace RBX
-{
 	namespace RenderNew
 	{
 		class RenderScene;   // RenderLib/RenderSceneNew2008.h

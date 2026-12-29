@@ -82,10 +82,7 @@ namespace RBX
 			}
 		}
 	};
-}
 
-namespace RBX
-{
 	class Connector : public KernelIndex
 	{
 	public:

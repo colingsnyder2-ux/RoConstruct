@@ -21,10 +21,7 @@ namespace RBX
 		ALLOW_PROMPTS,
 		SUPPRESS_PROMPTS
 	};
-}
 
-namespace RBX
-{
 	class World;
 	class PartInstance;
 	class HopperBin;

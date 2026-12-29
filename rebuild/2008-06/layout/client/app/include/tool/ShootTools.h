@@ -27,9 +27,7 @@ public:
     __declspec(noinline) ShootTool(Workspace*, bool, int);
 };
 typedef char ShootToolSize[sizeof(ShootTool) == 0x30 ? 1 : -1];
-}
 
-namespace RBX {
 extern char sRocketTool[];
 extern char sSlingshotTool[];
 

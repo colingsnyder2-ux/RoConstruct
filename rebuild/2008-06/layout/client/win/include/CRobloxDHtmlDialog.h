@@ -1,5 +1,5 @@
 // CRobloxDHtmlDialog.h
-// Declares CRobloxDHtmlDialog.
+// Declares CRobloxDHtmlDialog, CAboutRobloxDialog, CSaveToRobloxDialog, and CUploadPlaceDialog.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <afxwin.h>

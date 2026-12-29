@@ -22,10 +22,7 @@ namespace RBX
 		virtual PartInstance* getPrimaryPart() = 0;
 		virtual const PartInstance* getPrimaryPartConst() const = 0;
 	};
-}
 
-namespace RBX
-{
 	class Primitive;
 
 	extern const char sPVInstance[];

@@ -17,9 +17,7 @@ public:
     ModelTool(Workspace*);
 };
 typedef char ModelToolSize[sizeof(ModelTool) == 0x24 ? 1 : -1];
-}
 
-namespace RBX {
 extern char sAnchorTool[];
 extern char sLockTool[];
 class AnchorTool : public Named<ModelTool, sAnchorTool> {

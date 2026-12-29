@@ -16,10 +16,7 @@ namespace RBX
 	{
 		class RenderScene;   // RenderLib/RenderSceneNew2008.h
 	}
-}
 
-namespace RBX
-{
 	namespace RenderBase
 	{
 		class __declspec(novtable) MaterialBase : public G3D::ReferenceCountedObject

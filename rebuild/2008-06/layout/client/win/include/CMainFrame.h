@@ -1,5 +1,5 @@
 // CMainFrame.h
-// Declares CMainFrame.
+// Declares CMainFrame, CBrowserFrameWnd, and LoginRenewer.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <afxwin.h>

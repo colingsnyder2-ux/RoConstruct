@@ -1,5 +1,5 @@
 // CPropGrid.h
-// Declares CPropGrid, Item.
+// Declares CPropGrid, CSelectionPropGrid, CDataModelPropGrid, and CSettingsPropGrid.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <XTToolkitPro.h>

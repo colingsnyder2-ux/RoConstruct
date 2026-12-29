@@ -1,5 +1,5 @@
 // MarshaledListener.h
-// Declares MarshaledListener, EventData, FilteredListener.
+// Declares EventDataBase, MarshalWindow, and MarshaledListener cross-thread event marshaling.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "util/Events.h"
@@ -30,17 +30,14 @@ public:
     LRESULT OnDestroy(UINT, WPARAM, LPARAM, BOOL&);
     LRESULT OnMarshalEvent(UINT, WPARAM, LPARAM, BOOL&);
 };
-}
-namespace RBX {
+
 // Original vtable 0080f860 and scalar destructor 00421110: no owning members.
 class EventDataBase {
 public:
     virtual void execute() = 0;
     virtual ~EventDataBase() throw() {}
 };
-}
 
-namespace RBX {
 CMarshalWindow* __cdecl acquireMarshalWindow();
 void __cdecl releaseMarshalWindow(CMarshalWindow*);
 

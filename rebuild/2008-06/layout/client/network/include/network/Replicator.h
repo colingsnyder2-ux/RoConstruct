@@ -169,10 +169,7 @@ namespace RBX
 			}
 		};
 	}
-}
 
-namespace RBX
-{
 	namespace Network
 	{
 		extern const char sReplicator[];

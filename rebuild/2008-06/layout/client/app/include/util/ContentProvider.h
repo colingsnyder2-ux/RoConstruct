@@ -143,19 +143,14 @@ namespace RBX
 		// INFERRED: 0055bf20 (called only by TextXmlParser::parse 0058f6c0); donor/2007 MD5Hasher::convertToLegacyHash.
 		static std::string convertToLegacyHash(std::string hash);
 	};
-}
 
-namespace RBX
-{
 	namespace LDraw2Lua
 	{
 		std::string originalAssetFolder();
 		std::string resolveMapPath(const char* path);
 	}
 	void clearFileCache();
-}
 
-namespace RBX {
 class ContentId;
 const Name& getMimeType(const char*);
 ContentId registerImageContent(std::istream&, const Name&);

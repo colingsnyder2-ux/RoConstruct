@@ -22,9 +22,7 @@ private:
     SelectionChanged(boost::shared_ptr<Instance> added, boost::shared_ptr<Instance> removed)
         : addedItem(added), removedItem(removed) {}
 };
-}
 
-namespace RBX {
 class __declspec(novtable) ISelectionBase {
     friend class Selection; // raiseAdded 00566ba0 / raiseRemoved 00566d50 call slot 0 (donor Selection.h)
     virtual void onSelectionChanged(const SelectionChanged&) = 0;

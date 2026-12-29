@@ -1,5 +1,5 @@
 // CRobloxReportView.h
-// Declares ChildRemoved, CRobloxReportView, MutexRef.
+// Declares CRobloxReportView, CRobloxReportDocView, and CRobloxReportPaneView.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <XTToolkitPro.h>

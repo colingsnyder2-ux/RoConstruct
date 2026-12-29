@@ -141,10 +141,7 @@ namespace RBX
 		static float distanceMinOcclude();
 		static float getNewZoomDistance(float currentDistance, float in);
 	};
-}
 
-namespace RBX
-{
 	class Instance;
 	void recordCameraHistory(const char* name, const Instance* context);
 }

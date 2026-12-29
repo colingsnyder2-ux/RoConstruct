@@ -17,10 +17,7 @@ namespace RBX
 		boost::recursive_mutex mutex;       // +0x20: 004ece90 calls the boost::recursive_mutex constructor; lock and unlock are boost's
 		GuidRegistry();
 	};
-}
 
-namespace RBX
-{
 	extern GuidRegistry* guidRegistry;
 	extern boost::once_flag guidRegistryInitialized;
 	void initializeGuidRegistry();

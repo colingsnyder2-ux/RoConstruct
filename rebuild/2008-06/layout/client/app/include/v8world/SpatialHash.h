@@ -26,10 +26,7 @@ namespace RBX
 	class World;
 	class ContactManager;
 	class Extents;
-}
 
-namespace RBX
-{
 	struct SpatialTreeNode;
 
 	// INFERRED: the int box (min, max) as one value: oldSpatialMin +0x68 / oldSpatialMax +0x74 of Primitive are contiguous.

@@ -56,9 +56,6 @@ namespace RBX {
 			return result;
 		}
 	};
-}
 
-namespace RBX
-{
 	void recoveredFrameMultiply(const G3D::CoordinateFrame&, const G3D::CoordinateFrame&, G3D::CoordinateFrame&);
 }

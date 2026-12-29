@@ -15,10 +15,7 @@ namespace RBX
         HANDLE_ROTATE,
         HANDLE_VELOCITY
     };
-}
 
-namespace RBX
-{
 	class DrawAdorn
 	{
 	private:
