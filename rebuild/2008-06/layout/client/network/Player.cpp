@@ -1276,7 +1276,7 @@ namespace RBX
 
 #include "Network/PhysicsSenders.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8world/AssemblyLayout.h"
+#include "v8world/Assembly.h"
 #include "v8world/Joint.h"
 #include "v8datamodel/PhysicsService.h"
 #include <GetTime.h>

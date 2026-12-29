@@ -16,7 +16,7 @@
 #include <G3D/CollisionDetection.h>
 #include "v8world/TreeStage.h"
 #include "v8world/AssemblyStage.h"
-#include "v8world/AssemblyLayout.h"
+#include "v8world/Assembly.h"
 namespace RBX
 {
 	class Joint;

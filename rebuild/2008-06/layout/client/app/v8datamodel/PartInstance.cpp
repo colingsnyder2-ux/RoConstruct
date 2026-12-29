@@ -4,7 +4,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "tool/Dragger.h"
-#include "v8world/AssemblyLayout.h" // 2008 sleepInfo +0x18 / root primitive views (render3dAdorn)
+#include "v8world/Assembly.h" // 2008 sleepInfo +0x18 / root primitive views (render3dAdorn)
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
 #include "v8world/Contact.h"

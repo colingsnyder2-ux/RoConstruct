@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/OgreAxisAlignedBox.h"
 #include "util/Sound.h"
-#include "RenderLib/RenderSceneRender.h"
 #include "RenderLib/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
 #include <GLG3D/DXCaps.h>

@@ -2,7 +2,7 @@
 // Declares EffectSettings, RenderScene.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "RenderLib/RenderSceneRender.h"
+#include "RenderLib/RenderScene.h"
 #include <G3D/Color4.h>
 #include <G3D/Vector3.h>
 #include <OgreMaterial.h>

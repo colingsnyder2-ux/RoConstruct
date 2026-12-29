@@ -31,7 +31,7 @@
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>
 #include "rbxview/ViewG3D.h"
-#include "RenderLib/RenderSceneRender.h"
+#include "RenderLib/RenderScene.h"
 #include "ViewNew/QuadVolumeFace.h"
 // The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard
 // that util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).

@@ -12,7 +12,7 @@
 #include "v8world/Contact.h"
 #include "util/IndexArray.h"
 #include "util/RunningAverage.h"
-#include "v8world/AssemblyLayout.h"
+#include "v8world/Assembly.h"
 
 namespace RBX
 {

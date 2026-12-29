@@ -38,7 +38,7 @@
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/JointInstance.h"
-#include "v8world/AssemblyLayout.h"
+#include "v8world/Assembly.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Feature.h"

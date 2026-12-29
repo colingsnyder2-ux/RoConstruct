@@ -6,7 +6,7 @@
 
 #include "v8world/SimJob.h"
 #include "util/StlExtra.h"
-#include "v8world/AssemblyLayout.h"
+#include "v8world/Assembly.h"
 #include "v8kernel/Kernel.h"
 namespace RBX
 {
