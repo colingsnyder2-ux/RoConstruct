@@ -1,5 +1,5 @@
 // BrickMesh.cpp
-// ViewNew brick, cylinder, sphere, wedge, and bevelled mesh builders and cache.
+// ViewNew brick/bevel mesh builders and Ogre RbxEntity/RbxSubEntity.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/BrickMesh.h"
 #include "GlobalSettingsValues.h"

@@ -66,12 +66,6 @@ public:
     CDeclarationView* declarationView;                      // +0xb0
 };
 
-namespace RBX {
-namespace Reflection {
-namespace Metadata {
-}
-}
-}
 
 class CDeclarationView : public CHtmlView {
     DECLARE_DYNCREATE(CDeclarationView)
@@ -96,10 +90,6 @@ public:
     CComQIPtr<IHTMLElement> preliminaryElement;               // +0x110, element "PreliminaryElement"
 };
 
-namespace RBX {
-namespace Reflection {
-}
-}
 
 class CClassTreeView : public CReflectionTreeView {
     DECLARE_DYNCREATE(CClassTreeView)

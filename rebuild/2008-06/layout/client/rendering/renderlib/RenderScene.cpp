@@ -1,5 +1,5 @@
 // RenderScene.cpp
-// RenderScene passes, shadow volume computation, and render chunk sorting.
+// RenderScene passes, shadow volume computation, render chunk sorting, and AdornG3D.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/OgreAxisAlignedBox.h"
 #include "util/Sound.h"
@@ -1742,10 +1742,7 @@ namespace RBX
 
 		bool AggregateChunk::randomColors = false;
 	}
-}
 
-namespace RBX
-{
     class DrawPrimitives
     {
     public:

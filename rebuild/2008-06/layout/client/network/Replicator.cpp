@@ -1,3 +1,6 @@
+// Replicator.cpp
+// Network Replicator, InterpolatingPhysicsReceiver, markers, and RakNet packet dispatch.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma float_control(precise, off, push)
 #include "../../libraries/raknet30-2008/Source/BitStream.h"
 #include "Network/PhysicsSenders.h"
@@ -10,9 +13,6 @@
 #include "v8world/Assembly.h"
 #include "v8datamodel/Backpack.h"
 #include "v8tree/InstanceAncestry.h"
-// Replicator.cpp
-// Network Replicator: instance/property/event/physics replication, markers, and RakNet packet dispatch.
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/scopedassign.h"
 #include <boost/algorithm/string.hpp>
 #include "Network/Players.h"
@@ -1846,15 +1846,9 @@ namespace RBX
 			if (property.getInstance())
 				property.setValue<T>(value);
 		}
-	}
-}
 
 // the 2008 ReadNormQuat (signs picked by ?:) comes from the 2008 RakNet header
 
-namespace RBX
-{
-	namespace Network
-	{
 		InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
 			: replicator(replicator)
 		{
