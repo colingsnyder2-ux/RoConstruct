@@ -80,3 +80,13 @@ public:
 
     DECLARE_MESSAGE_MAP()
 };
+
+#include "v8tree/Verb.h"
+class ExitCommand : public RBX::Verb {
+    CRobloxDoc* doc;
+public:
+    ExitCommand(CRobloxDoc* doc, RBX::VerbContainer* container)
+        : Verb(container, "Exit"), doc(doc) {}
+    virtual bool isEnabled() const { return true; }
+    virtual void doIt(RBX::IDataState*);
+};

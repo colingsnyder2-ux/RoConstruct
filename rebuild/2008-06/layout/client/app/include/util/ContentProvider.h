@@ -4,7 +4,16 @@
 #pragma once
 #define MD5HASHER_HEADER_DECLARES_CONVERTTOLEGACYHASH
 #include "util/ContentId.h"
-#include "util/ContentRequest.h" // INFERRED: 2008 ContentProvider stores std::list<ContentRequest> (NativeContentProvider.h, sizeof 0x19c)
+#include <iosfwd>
+#include <string>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+enum RequestResult { Waiting, Succeeded, Failed };
+typedef boost::function<void(RequestResult, std::istream&)> RequestCallback;
+void readContent(RequestCallback, RequestResult, boost::shared_ptr<const std::string>);
+} // INFERRED: 2008 ContentProvider stores std::list<ContentRequest> (NativeContentProvider.h, sizeof 0x19c)
 #include "util/boost.hpp"
 #include "v8tree/Service.h"
 #include "v8tree/Instance.h"     // INFERRED: 2008 ContentProvider inherits DescribedNonCreatable<ContentProvider, Instance, sContentProvider>

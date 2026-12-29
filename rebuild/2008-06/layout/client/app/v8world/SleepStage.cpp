@@ -17,9 +17,15 @@
 #include "v8world/TreeStage.h"
 #include "v8world/AssemblyStage.h"
 #include "v8world/AssemblyLayout.h"
-#include "v8world/JointSort.h"
 namespace RBX
 {
+	class Joint;
+	class JointSort
+	{
+	public:
+		static bool lighterJoint(const Joint* a, const Joint* b);
+	};
+
 	// Wakes or sleeps assemblies, then steps the next stage.
 	void SleepStage::stepWorld(int worldStepId, int newUiStepId, bool newThrottling, bool moveBodiesTest)
 	{

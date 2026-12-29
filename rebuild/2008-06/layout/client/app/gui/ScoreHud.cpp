@@ -15,7 +15,24 @@
 #include "v8datamodel/Visit.h"
 #include "humanoid/Humanoid.h"
 #include "gui/Widget.h"
-#include "gui/WidgetMenuItem.h"
+
+struct NativeWidgetLayout;
+
+namespace RBX
+{
+	class MenuItem : public VerbWidget
+	{
+	private:
+		std::string accelerator;                                     // +0x14c
+
+	protected:
+		virtual bool canLoseFocus();                                 // slot 17, 00565950
+	public:
+		MenuItem(Verb*, const std::string&);                         // 0064ebf0
+		virtual void render2d(Adorn*);                               // slot 24, 0064edb0 (not attempted)
+		friend struct ::NativeWidgetLayout;
+	};
+}
 #include "gui/ArrowPanel.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"

@@ -2,7 +2,16 @@
 // Declares DrawAdorn.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "AppDraw/HandleType.h"
+namespace RBX
+{
+    enum HandleType
+    {
+        HANDLE_RESIZE,
+        HANDLE_MOVE,
+        HANDLE_ROTATE,
+        HANDLE_VELOCITY
+    };
+}
 #include "AppDraw/Part.h"
 #include "RbxGraphics/Adorn.h"
 #include "G3D/GCamera.h"

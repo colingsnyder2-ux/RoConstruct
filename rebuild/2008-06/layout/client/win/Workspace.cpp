@@ -5,7 +5,6 @@
 #include "CRobloxDoc.h"
 #include "CMainFrame.h"
 #include "StandardVerbs.h"
-#include "NativeExitCommand.h"
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"

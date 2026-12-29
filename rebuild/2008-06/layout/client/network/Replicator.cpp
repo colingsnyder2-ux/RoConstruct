@@ -25,10 +25,20 @@
 #include "util/GuidItemRegistry.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
-#include "reflection/PropertyRegistry.h"
-
+#include <vector>
+#include <boost/thread/once.hpp>
 namespace RBX
 {
+	namespace Reflection
+	{
+		class ClassDescriptor;
+		class PropertyDescriptor;
+		extern boost::once_flag propertyRegistryOnce;
+		std::vector<ClassDescriptor*>& allClassDescriptors();
+		std::vector<PropertyDescriptor*>& allPropertyDescriptors();
+		void initPropertyRegistry();
+	}
+
 	namespace Network
 	{
 		// ReplicatorMarker.h keeps it unit-local, so the signal is redeclared here (same descriptor, "Received").

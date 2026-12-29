@@ -4,7 +4,22 @@
 #pragma once
 #include "v8datamodel/ModelInstance.h"
 #include "v8world/Controller.h"
-#include "util/InsertMode.h"
+namespace RBX
+{
+	enum InsertMode
+	{
+		INSERT_RAW,
+		INSERT_TO_TREE,
+		INSERT_TO_3D_VIEW
+	};
+
+	// NOTE: may not be intended for this file
+	enum PromptMode
+	{
+		ALLOW_PROMPTS,
+		SUPPRESS_PROMPTS
+	};
+}
 #include <G3D/Rect2D.h>
 
 namespace RBX

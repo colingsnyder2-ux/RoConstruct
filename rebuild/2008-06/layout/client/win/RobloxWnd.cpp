@@ -59,13 +59,57 @@ protected:
 #include "util/FileSystem.h"
 #include <GLG3D/Texture.h>
 #include <GLG3D/VARArea.h>
-#include "CPatchedControlComboBox.h"
+#ifndef _XTP_EXCLUDE_CALENDAR
+#define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
+#endif
+#include <XTToolkitPro.h>
+
+// Inactive layout recovery. CRuntimeClass 0092ecc8 (writable: IMPLEMENT_SERIAL) gives size 0x1e0,
+// schema 0x80000020, CreateObject 0042fd50 and base getter 0042eb20 (jmp 006a6ab0, the
+// CXTPControlComboBox class getter). CreateObject calls operator new(0x1e0), then
+// CXTPControlComboBox::CXTPControlComboBox(NULL) (006a7960) and stores vptrs 00810914 (+0) and
+// 008108b4 (+0x20, CXTPAccessible per RTTI); the deleting destructor 0042fdb0 calls only
+// CXTPControlComboBox::~CXTPControlComboBox (006a6ac0). sizeof(CXTPControlComboBox) is 0x1e0,
+// so the class adds no data members and only overrides Compare (vtable slot 34).
+class CPatchedControlComboBox : public CXTPControlComboBox {
+    DECLARE_XTP_CONTROL(CPatchedControlComboBox)
+protected:
+    virtual BOOL Compare(CXTPControl* pOther);
+public:
+	CPatchedControlComboBox(void);
+};
 #include "CRobloxControlColorSelector.h"
-#include "CWrapperView.h"
+#include "CSelectionTreeCtrl.h"
+
+// Explorer pane view (docking pane 0xc2). CRuntimeClass 008107e0 = {"CWrapperView", 0x188, 0xffff,
+// CreateObject 00430010, base getter -> CView}. Constructor 0042eb40: CView() (mfc90 #588),
+// vptr 00810a9c, CSelectionTreeCtrl (00425c90, 0x130 bytes) at +0x58 = sizeof(CView).
+// Implemented in the original CMainFrame translation unit (RUNTIME_CLASS is inlined there).
+class CWrapperView : public CView {
+    DECLARE_DYNCREATE(CWrapperView)
+protected:
+    CWrapperView();                 // 0042eb40
+    virtual void OnDraw(CDC*);
+public:
+    virtual BOOL OnCmdMsg(UINT, int, void*, AFX_CMDHANDLERINFO*);    // 0042ebc0 (slot 5)
+    virtual BOOL PreCreateWindow(CREATESTRUCT&);                     // 0042eb90 (slot 27)
+protected:
+    virtual BOOL OnWndMsg(UINT, WPARAM, LPARAM, LRESULT*);           // 0042ec10 (slot 71)
+public:
+    CSelectionTreeCtrl tree;        // +0x58
+};
 #include "COutputView.h"
 #include "CWebToolbox.h"
 #include "LoginRenewer.h"
-#include "MyXTPCommandBars.h"
+#ifndef _XTP_EXCLUDE_CALENDAR
+#define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
+#endif
+// Original runtime class 008107c4; remaining virtual overrides unverified.
+class MyXTPCommandBars : public CXTPCommandBars {
+    DECLARE_DYNCREATE(MyXTPCommandBars)
+protected:
+    virtual CXTPToolBar* AddCustomBar(LPCTSTR, UINT, BOOL);
+};
 #include "v8datamodel/Accoutrement.h"
 #include "DHTMLWindow.h"
 #include "CRobloxApp.h"
@@ -84,7 +128,6 @@ protected:
 #include <G3D/debugAssert.h>
 #include <boost/thread/tss.hpp>
 #include "LogReports.h"
-#include <XTToolkitPro.h>
 #include <boost/iostreams/copy.hpp>
 #include "CRobloxDoc.h"
 #include "script/ScriptContext.h"
@@ -99,7 +142,6 @@ protected:
 #include "ActiveDocView.h"
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"
-#include "NativeExitCommand.h"
 #include "NativeCameraCommands.h"
 #include "ClipboardVerbs.h"
 #include "InsertDecal.h"

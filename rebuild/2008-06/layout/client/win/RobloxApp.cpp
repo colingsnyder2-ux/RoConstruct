@@ -14,7 +14,25 @@
 #include "security/SecurityContext.h"
 #include "Network/API.h"
 #include "CAboutRobloxDialog.h"
-#include "CIDEDocManager.h"
+#include "RbxDocTemplates.h"
+
+class CIDEDocManager : public CDocManager {
+    friend class CRobloxApp;
+public:
+    union {
+        CDocTemplate* templates[4];
+        struct {
+            CRbxDocTemplate* browserTemplate;
+            CRbxPlayDocTemplate* playTemplate;
+            CRbxDocTemplate* scriptTemplate;
+            CRbxDocTemplate* objectBrowserTemplate;
+        };
+    };
+    CIDEDocManager(bool);
+    virtual BOOL DoPromptFileName(CString& fileName, UINT nIDSTitle, DWORD lFlags, BOOL bOpenFileDialog,
+                                  CDocTemplate* pTemplate);
+    virtual void OnFileNew();
+};
 #include "CScriptDoc.h"
 #include "CRobloxDoc.h"
 #include "v8datamodel/DebugSettings.h"
@@ -23,10 +41,40 @@
 #include "VersionInfo.h" // PJ Naughter CVersionInfo
 #include "AuthoringSettings.h"
 #include "RobloxCrashReporter.h"
-#include "RobloxModule.h"
+#include <atlbase.h>
+
+// CRobloxModule (RTTI of vtable 00816a28: CRobloxModule : CAtlMfcModule : CAtlModuleT<CAtlMfcModule> : CAtlModule :
+// _ATL_MODULE70 at +4). sizeof 0x2c == sizeof(CAtlMfcModule): the one instance is the global at 0096dbb4 and the
+// next global (theApp) starts at 0096dbe0. Its dynamic initializer 007ef7d0 is the inline CAtlModule constructor
+// (_pAtlModule = this, m_csStaticDataInitAndTypeInfo.Init() at +0x10, cbSize = 0x24 or m_bInitFailed) followed by
+// the vptr store 00816a28 and atexit(007fae10), so CRobloxModule declares no constructor or members of its own.
+// Vtable slots: 0 ??_G 0044be40 (inline ~CAtlModule -> Term), 1-3 CAtlMfcModule Lock/Unlock/GetLockCount
+// (0044b950/0044b960/0044b970), 4 CAtlModule::GetGITPtr 0044b900, 5 CAtlModuleT::AddCommonRGSReplacements
+// 0044b980 (L"APPID" with the default GetAppId() L""): no override, so no DECLARE_REGISTRY_APPID_RESOURCEID.
+class CRobloxModule : public ATL::CAtlMfcModule
+{
+};
+
+// 0096dbb4. The variable name is the ATL wizard convention, provisional.
+extern CRobloxModule _AtlModule;
 #include "v8datamodel/GameSettings.h"
-#include "CRobloxCommandLineInfo.h"
-#include "CBrowserDocManager.h"
+#include <string>
+#include <vector>
+
+// Fields initialized by 0044c1b0; vector destroyed by 0044c360.
+class CRobloxCommandLineInfo : public CCommandLineInfo {
+public:
+    bool expectBaseUrl, expectScript, flag2a, flag2b, flag2c, flag2d, embeddedIde, noStartPage;    // INFERRED name
+    std::vector<std::string> files;
+    CRobloxCommandLineInfo();
+    virtual void ParseParam(const char*, BOOL, BOOL);
+};
+
+class CBrowserDocManager : public CDocManager {
+    CDocTemplate* browserTemplate;
+public:
+    CBrowserDocManager();
+};
 #include "util/Http.h"
 #include "EventHandler.h"
 #include "DHTMLWindow.h"

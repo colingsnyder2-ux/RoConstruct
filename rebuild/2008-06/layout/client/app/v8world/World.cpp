@@ -1,7 +1,19 @@
 // World.cpp
 // Physics world: owns primitives, joints and contacts and steps the simulation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/JointBuilder.h"
+namespace RBX
+{
+	class Joint;
+	class Primitive;
+
+	// v8world/JointBuilder.h without its includes: that header brings in the 2007 Primitive.h and Joint.h, which cannot be
+	// combined with Primitive2008.h and Joints2008.h.
+	class JointBuilder
+	{
+	public:
+		static Joint* canJoin(Primitive* p0, Primitive* p1);
+	};
+}
 #include "v8world/Joint.h"
 #include "v8world/Primitive.h"
 #include "v8world/World.h"

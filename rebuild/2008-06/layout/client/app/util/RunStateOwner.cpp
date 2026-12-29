@@ -3,7 +3,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/RunStateOwner.h"
 #include "v8datamodel/DataModel.h"
-#include "util/RealTime.h"
+namespace RBX
+{
+	double getRealTime();
+}
 #include "GlobalSettingsValues.h"
 #include "reflection/signal.inl"
 #include <boost/thread/xtime.hpp>
