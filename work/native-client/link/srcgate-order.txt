@@ -120,7 +120,6 @@ client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_Part.cpp.obj
-client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_g3d_g3dcpp_Aabox.cpp.obj
 client_rendering_g3d_g3dcpp_Capsule.cpp.obj
 client_rendering_g3d_g3dcpp_CollisionDetection.cpp.obj
