@@ -6,19 +6,6 @@
 #include <G3D/Array.h>
 #include "util/Vector3int32.h"
 
-#define SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
-#define SPATIALHASH_HEADER_DECLARES_DESTROY_NODE
-#define SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
-// 2008-06 native RBX::SpatialHash (inactive). Non-colliding path: the donor v8world/SpatialHash.h describes a different
-// (2009-era) layout and is included by the donor World.h / ContactManager.h. A unit must not include both.
-// Layout read from the 2008-06 binary (ctor 0065b4e0, dtor 0065b1b0, level resize helper 0065b430):
-//   +0x00 int (zeroed by the ctor, never read by the two bodies)
-//   +0x04 world, +0x08 contactManager (ctor arguments)
-//   +0x0c four std::vector<Bucket> (eh-vector ctor 004293d0 / dtor 0067fb10 shape, 0x18 each) = one per grid level.
-//         ctor: for level i < levelCount (global 009625a8): resize(0x10000 >> i) then memset to zero.
-//   +0x6c / +0x70 / +0x74 / +0x78 / +0x7c: free node lists (next at +4, +4, +0x28) and the live node count / max
-//   +0x80 G3D::Array (data/num/numAllocated, released with G3D::System::alignedFree 00507d20 and cleared).
-//   Bucket (8 bytes): heads of two singly linked chains (first through node +4, second through node +0x28).
 namespace G3D { class Ray; }
 namespace RBX
 {

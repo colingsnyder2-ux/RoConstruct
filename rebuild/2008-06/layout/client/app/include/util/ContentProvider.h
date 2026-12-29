@@ -17,7 +17,6 @@
 #include <boost/scoped_ptr.hpp>
 #include "util/Name.h"
 
-#define MD5HASHER_HEADER_DECLARES_CONVERTTOLEGACYHASH
 
 namespace RBX {
 enum RequestResult { Waiting, Succeeded, Failed };

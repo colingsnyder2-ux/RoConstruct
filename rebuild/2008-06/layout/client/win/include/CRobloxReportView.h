@@ -22,13 +22,6 @@ namespace Stats { class Item; }
 // 004116f0; onMarshaledEvent 00456250 compares the first word with the record's item pointer.
 }
 
-// Inactive layout recovery from CRuntimeClass 00818348 (size 0x3d4, abstract: CreateObject 0, base
-// getter 00420770 -> CXTPReportView), RTTI of vtable 0081888c (CRobloxReportView : CXTPReportView +0,
-// MarshaledListener<Instance,ChildAdded> +0x378, MarshaledListener<Instance,ChildRemoved> +0x39c),
-// the constructor 00457a40 (CXTPReportView 006c5070, listener constructors 00457050/004570d0, +0x3c0 = 0,
-// +0x3c4..+0x3d0 = 0) and the destructor 00458b70 (setDataModel(empty), shared_ptr releases of +0x3cc
-// then +0x3c4, listener destructors 004578f0/004577e0, ~CXTPReportView 006c5150). The subclasses
-// CRobloxReportDocView (0x3d4) and CRobloxReportPaneView (0x3d8) allocate through 00458d80/00458df0.
 class CRobloxReportView : public CXTPReportView,
                           public RBX::MarshaledListener<RBX::Instance, RBX::ChildAdded>,
                           public RBX::MarshaledListener<RBX::Instance, RBX::ChildRemoved> {
@@ -114,14 +107,6 @@ private:
     RBX::Stats::Item* item;                                    // +0x84
 };
 
-// Inactive layout recovery of the two concrete CRobloxReportView leaves.
-//
-// CRobloxReportDocView: CRuntimeClass 00818364 (size 0x3d4, schema 0xffff, CreateObject 00458d80, base getter
-// 00455d50 = RUNTIME_CLASS(CRobloxReportView)), RTTI of vtable 00818c94 (CRobloxReportDocView : CRobloxReportView +0,
-// no further bases). CreateObject 00458d80 allocates 0x3d4 (= sizeof(CRobloxReportView)), calls the base constructor
-// 00457a40 and stores only the three vptrs 00818c94/00818c7c/00818c68: no added members, implicit constructor.
-// Its vtable keeps the base's message map getter 00457010 (no own message map) and the base's deleting
-// destructor 00458d60 (identical-COMDAT fold); the only new body is OnActivateView 00456310 (slot 92).
 class CRobloxReportDocView : public CRobloxReportView {
     DECLARE_DYNCREATE(CRobloxReportDocView)
 public:

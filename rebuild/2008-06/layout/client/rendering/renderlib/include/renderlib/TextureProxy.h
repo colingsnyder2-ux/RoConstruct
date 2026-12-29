@@ -3,38 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <G3D/Color3uint8.h>
-// RBX::Render::TextureProxy / MegaTextureProxy and RBX::RenderNew::TextureProxy / MegaTextureProxy / BadConversion as
-// compiled into the June 2008 client (inactive native recovery).
-//
-// Non-colliding name: units include the donor RenderLib/TextureProxy.h at its original path, so the 2008 interface is
-// declared here and only included by the native TextureProxy / RenderMaterial units. The RenderNew classes need the
-// Ogre 1.4.5 client headers (tools/libs/ogre-1.4.5/ogrenew/OgreMain/include, OGRE_NONCLIENT_BUILD undefined: the
-// TexturePtr constructor / destructor are rgmain.dll imports).
-//
-// Evidence (original Roblox.exe):
-//   * RTTI: Render::TextureProxy 0082d140 and RenderNew::TextureProxy 0082d18c -> TextureProxyBase -> G3D::
-//     ReferenceCountedObject; Render::MegaTextureProxy 00875cec / RenderNew::MegaTextureProxy 00874bd8 -> TextureProxy.
-//   * Allocation sizes (the factories 00551920 / 00551a30 and shade 007b8500 / 007aded0, alphaOnlyVersion 007b8eb0):
-//     Render::TextureProxy 0x54, Render::MegaTextureProxy 0x58, RenderNew::TextureProxy 0x60,
-//     RenderNew::MegaTextureProxy 0x64.
-//   * Render::TextureProxy(TextureManager&, const std::string&, bool) 00551b30 (/Od): TextureProxyBase() 00551bf0,
-//     Ref() +0x30, +0x34 = false, +0x38 = &manager, +0x3c = tiled, Ref() +0x40 / +0x44, Color3() +0x48, then
-//     filename = name (basic_string::operator= import). The root constructor 007b8450: +0x30 = 0, +0x34 = false,
-//     +0x38 = 0, +0x40 = root (setPointer), +0x44 = 0, filename = "" (operator=(const char*) import).
-//   * Render::TextureProxy has no user destructor: 00551db0 (reached through ??_G 00551d80 and MegaTextureProxy ??_G
-//     007b9350) releases +0x44 / +0x40 / +0x30 and calls ~TextureProxyBase 00551cf0 without a vptr store.
-//   * RenderNew::TextureProxy(const std::string&) 0066ffb0 (out of line; called by AdornRbxGfx::createTextureProxy
-//     00670380 after new(0x60)): TextureProxyBase() 00551bf0, vptr 0082d18c, +0x30 / +0x40 / +0x44 = 0, +0x34 = false,
-//     TexturePtr() at +0x54, then filename = name (basic_string::operator= import); +0x38 / +0x3c / +0x48 untouched.
-//   * RenderNew::TextureProxy adds Ogre::TexturePtr at +0x54 (ctor 00551e30 calls the rgmain import at +0x54; getSize
-//     007adb70 reads its pRep at +0x58) and declares a destructor 007ae3b0 (vptr store, ~TexturePtr, +0x44 / +0x40 /
-//     +0x30 released, inlined ~TextureProxyBase).
-//   * Vtable slot order (beyond the TextureProxyBase slots): 5 getSize, 6 resolve, 7 shade; Render::TextureProxy adds
-//     slot 8 getIfResolved 007b85e0 (returns the +0x30 reference).
-//   * MegaTextureProxy(TextureManager&, const std::string&) 007b8fb0 / 007ae4b0: TextureProxy(manager, name, false),
-//     float +0x54 / +0x60 = 0, vptr. Its shade slot is 007b8fe0 (returns a null reference, shared by both namespaces).
-//   * RenderNew::BadConversion (RTTI 00874b34 -> std::runtime_error -> std::exception): the copy constructor 007adcf0
-//     (runtime_error copy 00409e90, vptr); thrown by stringify(double) 007adbe0 with "stringify(double)".
 #include <string>
 #include <stdexcept>
 #include <G3D/Color3.h>

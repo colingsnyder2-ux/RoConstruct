@@ -6,8 +6,6 @@
 #include <string>
 #include "v8tree/Instance.h"
 
-// Inactive layout recovery (RTTI .?AVItem/.?AVClass@Metadata@Reflection@RBX@@, .?AVReflection@Metadata@RBX@@).
-// Semantic names of the Item flags and string are not proven by the binary; they keep offset names.
 namespace RBX {
 namespace Reflection {
 class ClassDescriptor;

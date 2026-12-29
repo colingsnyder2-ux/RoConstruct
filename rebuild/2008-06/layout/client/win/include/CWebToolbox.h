@@ -5,11 +5,6 @@
 #include "CSecureHtmlView.h"
 #include <atlbase.h>
 
-// Inactive layout recovery from CRuntimeClass 0081c4a8 (size 0x100, CreateObject 0046a850, base
-// CSecureHtmlView), vtable 0081c4f4, the inlined constructor in CreateObject (CSecureHtmlView
-// constructor 00465a60, vtable, +0xfc = 0) and the deleting destructor 0046a7e0 (vtable, release
-// of +0xfc, ~CSecureHtmlView 00465a80). CRobloxView::showToolbox (004596a0) creates it through the runtime class, stores the
-// workspace at +0xfc and the view's render window at +0xf8.
 class CWebToolbox : public CSecureHtmlView {
     DECLARE_DYNCREATE(CWebToolbox)
     DECLARE_MESSAGE_MAP()

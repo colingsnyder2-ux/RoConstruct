@@ -7,9 +7,6 @@
 
 namespace RBX {
 namespace HUMAN {
-// Inactive native layouts of the 2008-06 Balancing/RunningBase humanoid states and
-// the Named<RunningBase> leaves Running, Landed and Climbing. Do not instantiate or
-// use in the running player. Member names are analog names, not original declarations.
 
 // Balancing (RTTI .?AVBalancing@HUMAN@RBX@@: HumanoidState at +0, HitTestFilter at +4).
 // - primary vtable 0084d0dc, HitTestFilter vtable 0084d0d4 (filterResult 006432e0 inherited).

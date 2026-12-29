@@ -14,14 +14,6 @@
 
 class CBrowserViewExternal;
 
-// Inactive layout recovery from CRuntimeClass 0080cf58 (size 0x2d0, CreateObject 00410d60, no base
-// pointer: RUNTIME_CLASS base is the template site class), RTTI of vtable 0080d814 (CBrowserView :
-// CXTPCommandBarsSiteBase<CSecureHtmlView> : CSecureHtmlView : CHtmlView, all at offset 0), the
-// constructor 004108b0 (CSecureHtmlView 00465a60, +0xf8 = 0, list ctor at +0xfc, +0x118 = 0,
-// CXTPToolBar ctor at +0x11c, +0x2c4 = 0, bytes +0x2c8/+0x2c9 = 0, CString ctor at +0x2cc) and the
-// destructor 00410950 (CString dtor +0x2cc, Release of +0x2c4, ~CXTPToolBar +0x11c, ~list +0xfc,
-// ~CXTPCommandBarsSiteBase<CSecureHtmlView> 0040e230). Deleting destructor 00410e80 is shared
-// (identical-COMDAT folded) by CIDEBrowserView and CPlayBrowserView, which add no members.
 class CBrowserView : public CXTPCommandBarsSiteBase<CSecureHtmlView> {
     DECLARE_DYNCREATE(CBrowserView)
     DECLARE_MESSAGE_MAP()

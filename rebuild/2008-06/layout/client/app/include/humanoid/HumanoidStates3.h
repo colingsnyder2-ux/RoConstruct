@@ -7,12 +7,6 @@
 
 namespace RBX {
 namespace HUMAN {
-// Inactive native layouts of the 2008-06 humanoid states Seated, Dead, FallingDown and the
-// MovingNoPhysicsBase family (RunningNoPhysics, StrafingNoPhysics). Do not instantiate or use
-// in the running player. Member names are analog names, not original declarations.
-//
-// Named<> template arguments: RTTI spells them $1?sSeated@23@3QBDB etc. (const char arrays);
-// the Name::doDeclare<> instantiations below read them.
 extern const char sSeated[];                             // 0084cd40 "Seated"
 extern const char sDead[];                               // 0084cccc "Dead"
 extern const char sFallingDown[];                        // 0084ccc0 "FallingDown"

@@ -6,27 +6,6 @@
 #include <G3D/Vector2int16.h>
 #include <string>
 
-// Inactive layout recovery. RTTI .?AVCRenderSettings@@ (global namespace) via
-// GlobalSettingsItem<CRenderSettings, sRenderSettings> (class name "RenderSettings", 00815bd4).
-// Creatable<Instance>::create<CRenderSettings> 00408ed0 allocates 0x17c; constructor 00448c60 and
-// destructor 00448e60 (std::string member at +0x158 destroyed before the base) give the members below.
-// Property descriptors from dynamic initializers 007ef430..007ef7a0 (name, category, getter, setter):
-//   +0x130 "graphicsMode"      General     565e30 (folded) / 449180
-//   +0x134 "Bevels"            General     445220 (folded) / 4491e0
-//   +0x138 "Antialiasing"      General     6a6ee0 (folded) / 449210
-//   +0x13c "Shadow"            General     445230 / 449240
-//   +0x140 "frameRateManager"  General     609a30 (folded) / 4491b0
-//   +0x144 "minShadingQuality" Qaulity     4451e0 / 448f40   (category spelled so in the binary)
-//   +0x148 "maxShadingQuality" Qaulity     4451f0 / 448fd0
-//   +0x14c "minMeshDetail"     Qaulity     445200 / 449060
-//   +0x150 "maxMeshDetail"     Qaulity     445210 / 4490c0
-//   +0x154 "delaySwapBuffer"   Performance BoundProp
-//   +0x158 "profileName"       Qaulity     BoundProp (flags STREAMING)
-//   +0x174 "FullscreenSize"    Screen      445250 / 448f00
-//   +0x178 "WindowSize"        Screen      445260 (folded) / 448f20
-//   global 00930668 "AASamples"      Qaulity     445240 / 448ed0
-//   global 00942df8 "_AggregateSize" Performance 445270 / 449120 (clamped to [1, 1000])
-// Enum values from the EnumDesc constructors 00447060..00447800.
 extern const char sRenderSettings[];
 
 class CRenderSettings : public RBX::GlobalSettingsItem<CRenderSettings, sRenderSettings> {

@@ -25,24 +25,6 @@ namespace Reflection { class ClassDescriptor; }
 
 class CRobloxTreeCtrlNode;
 
-// Inactive layout recovery. CRuntimeClass 0080fb20 (DYNAMIC, no CreateObject, size 0xd0, base getter 00422620 ->
-// CXTTreeCtrl 006dbaf0). RTTI of vtables 0080fcd4 (offset 0) and 0080fc4c (offset 0x54): CRobloxTreeCtrl :
-// CXTTreeCtrl : CXTTreeCtrlBase : CTreeCtrl, CXTTreeBase at mdisp 0x54 (DECLATE_TREE_BASE). sizeof(CXTTreeCtrl) is
-// 0x94 (compile), so the own members start at +0x94.
-// Constructor 00425b00: CXTTreeCtrl 006dbda0, vptrs 0080fcd4/0080fc4c, +0x94 = 0, map constructor at +0x98 (folded
-// _Tree(const less&, const allocator&) 00446110: 0x20 bytes, _Myhead +0x18, _Mysize +0x1c), byte +0xb8 = 0,
-// CClassImages 00413230 at +0xbc (8 bytes), recursive_mutex at +0xc4 (00563070: m_mutex, m_critical_section = 1,
-// m_count = 0; 0xc bytes, ends at 0xd0 = the CRuntimeClass size).
-// Destructor 00424510 (reverse order): ~recursive_mutex 00594cb0 (+0xc4), ~CClassImages 00412f30 (+0xbc),
-// ~_Tree 00553d80 (+0x98; 8-byte pair with trivial destructors), ~CXTTreeCtrl 006dbac0. No member destructor for
-// +0x94 (raw pointer) or +0xb8.
-// +0x94 is the root node: 00422b40 deletes it through slot 1 (scalar deleting destructor 00426660 of
-// CRobloxTreeCtrlNode) and CSelectionTreeCtrl 00426680 stores operator new(0x8c) + node constructor in it.
-// +0x98 maps the instance to its node: the node constructor 00425de0 stores this through operator[] with the raw
-// instance pointer as key; the node destructor 00424900 erases it; both under the +0xc4 mutex.
-// +0xb8 is saved, set and restored around 00422b40's rebuild (scoped by an EH state).
-// Own virtual slots 84..89 (0x150..0x164): five pure (_purecall 006a16be; CSelectionTreeCtrl overrides 00426bd0,
-// 00425da0, 00424600, 004246d0, 00424750) and 00422b40. Names below are provisional.
 class CRobloxTreeCtrl : public CXTTreeCtrl {
     DECLARE_DYNAMIC(CRobloxTreeCtrl)
     DECLARE_MESSAGE_MAP()

@@ -11,13 +11,6 @@
 #include "v8tree/Instance.h"
 #include "v8tree/InstanceEvents.h"
 
-// Inactive layout recovery. CRuntimeClass 0080f638 (DYNCREATE, size 0x3cc, CreateObject 004219f0: operator
-// new(0x3cc), base getter 00420770 -> CXTPReportView). RTTI of vtable 0080f8c4: CXTPReportView +0,
-// MarshaledListener<Instance,DescendantAdded> +0x378 (vtable 0080f8ac), MarshaledListener<Instance,
-// DescendantRemoving> +0x39c (vtable 0080f898). Constructor 00421940 (CXTPReportView 006c5070, listener
-// constructors 00421080/00421130, +0x3c0 = +0x3c4 = 0, byte +0x3c8 = 0); destructor 00421bc0 (setRoot(NULL),
-// shared_ptr release of +0x3c0/+0x3c4, listener destructors 00421740/00421620, ~CXTPReportView 006c5150).
-// The scalar deleting destructor 00421c90 and its thunks 004219d0/004219e0 are shared with CSettingsExplorer.
 class CInstanceExplorer : public CXTPReportView,
                           public RBX::MarshaledListener<RBX::Instance, RBX::DescendantAdded>,
                           public RBX::MarshaledListener<RBX::Instance, RBX::DescendantRemoving> {

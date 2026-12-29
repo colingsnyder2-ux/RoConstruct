@@ -10,24 +10,6 @@
 #include "v8kernel/Constants.h"
 #include "util/Math.h"
 
-// +0x94) takes the native Body / Point / GeoPair declarations instead of the donor v8kernel/Body.h / Point.h / Pair.h,
-// which cannot sit next to Body2008.h (C2011). Same Connector layout either way: the connectors hold only Point / Body
-// pointers, and GeoPair2008.h keeps the donor 0x24-byte GeoPair (body0 +0xc / body1 +0x10).
-// The 2008 KernelInput (RotateConnector +0x24): its setGoal returns the goal before the increment is added
-// (RotateConnector::computeForce 006064a0, 006064e6..006064f0), unlike the donor v8kernel/KernelInput.h; same
-// 0x10-byte layout. The donor path keeps the donor header (WorldJointRotate.cpp uses its setGoalCalc / setDelta).
-// 2008-06 native RBX::KernelInput (inactive). Declared under a non-colliding name: the original path
-// v8kernel/KernelInput.h is the donor header (reached through the donor v8kernel/Connector.h by every kernel / joint
-// unit); a unit must not include both this header and the donor v8kernel/KernelInput.h (or v8kernel/Connector.h).
-// Every field and inline body below is read from the 2008-06 binary (KernelInput is embedded in RotateConnector at
-// +0x24, so the offsets below are given relative to the KernelInput and to the connector):
-//   ctor     RotateConnector() 00606170 zeroes lastGoal +0x0 (+0x24), currentGoal +0x4 (+0x28), increment +0x8
-//            (+0x2c) with fldz/fst and latchToZero +0xc (+0x30) with a byte store.
-//   setGoal  RotateConnector::computeForce 006064a0: if latchToZero (006064ce), clear it and set
-//            currentGoal = (currentGoal + goal) * 0.5f (006064d4..006064e3, constant 00819bac); then the current goal
-//            is read (006064e6) before the increment is added (006064ea..006064f0 `fld +0x2c; fadd +0x28`), and the
-//            value read is the one the connector uses (006064f9 fsubrp). The donor setGoal adds the increment
-//            first and get() then returns the new value.
 namespace RBX
 {
 	class KernelInput
@@ -135,9 +117,6 @@ namespace RBX
 			return geoPair;
 		}
 
-		// Donor inline forwarder (tools/rbxgs v8kernel/Connector.h): no address of its own, inlined into
-		// BlockBlockContact::matchContactConnector 00607cc0 (00607cf5 `add ecx, 8; call 00606a50`: GeoPair::match
-		// 00606a50 on the GeoPair at +0x8, five arguments, `ret 0x14`).
 		bool match(Body* _b0, Body* _b1, GeoPairType _pairType, int param0, int param1)
 		{
 			return geoPair.match(_b0, _b1, _pairType, param0, param1);

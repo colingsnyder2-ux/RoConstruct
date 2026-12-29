@@ -8,13 +8,6 @@
 
 namespace RBX {
 namespace HUMAN {
-// Inactive native layouts of the 2008-06 humanoid states Freefall, Flying, Jumping and
-// GettingUp. Do not instantiate or use in the running player. Balancing (the shared
-// intermediate base, kP +0xa0 / kD +0xa4, ctor 0066e660) comes from HumanoidStates1.h.
-// Member names are analog names, not original declarations.
-//
-// Named<> template arguments: RTTI spells them $1?sFreefall@23@3QBDB etc. (const char arrays);
-// the Name::doDeclare<> instantiations 00667560/00667430/00667ba0/00667d80 read them.
 extern const char sFreefall[];                           // 0084ce88 "Freefall"
 extern const char sFlying[];                             // 0084ce40 "Flying"
 extern const char sJumping[];                            // 0084ced8 "Jumping"

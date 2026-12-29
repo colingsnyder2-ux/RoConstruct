@@ -15,9 +15,6 @@ class ClassDescriptor;
 }
 }
 
-// Inactive layout recovery from CRuntimeClass 0080f2e0 (size 0xfc), constructor 0041fe00 and
-// destructor 0041ff40. The constructor selects dialog template 107 with a parent and 214
-// without one.
 class CInsertObjectDialog : public CDialog {
     DECLARE_DYNAMIC(CInsertObjectDialog)
     DECLARE_MESSAGE_MAP()

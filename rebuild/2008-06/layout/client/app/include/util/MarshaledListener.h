@@ -51,9 +51,6 @@ void __cdecl releaseMarshalWindow(CMarshalWindow*);
 // [esi+0x10]=source, [esi+0x14]=flag(1). These offsets are inferred from
 // the assembly and match the C++ class layout.
 
-// Inactive recovery. Original RTTI proves four template parameters and the
-// Listener base; selected Selection dispatch/filter bodies match. Global lifetime
-// and game integration remain open.
 template<class Source, class Event, class Target = Source, class TargetEvent = Event>
 class MarshaledListener : public Listener<Source, Event> {
 public:

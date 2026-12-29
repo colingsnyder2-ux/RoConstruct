@@ -9,13 +9,6 @@
 #include <boost/thread/mutex.hpp>
 #include "util/standardout.h"
 
-// Inactive layout recovery. COutputView: CRuntimeClass 00812f60 (size 0x120, no CreateObject, base
-// getter 00436060 -> CSecureHtmlView::GetThisClass), RTTI of vtable 0081300c (COutputView :
-// CSecureHtmlView : CHtmlView), constructor 00436a30 (CSecureHtmlView 00465a60, deque proxy at +0xf8,
-// +0x108..+0x114 = 0, +0x118 = +0x11c = 0) and destructor 00436ab0 (Release +0x11c then +0x118, deque
-// _Tidy 00436760 of AddRef/Release elements, ~CSecureHtmlView 00465a80). Own vtable slots: 92
-// OnInitialUpdate 00436090 and 130 OnDocumentComplete 004364b0; no message map (slot 12 imports
-// CHtmlView::GetMessageMap).
 class COutputView : public CSecureHtmlView {
     DECLARE_DYNAMIC(COutputView)
 public:

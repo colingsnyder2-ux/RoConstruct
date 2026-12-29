@@ -4,16 +4,6 @@
 #pragma once
 #include <afxwin.h>
 
-// Inactive layout recovery of the two MDI child frames.
-//
-// CChildFrame: RTTI CChildFrame : CMDIChildWnd : CFrameWnd : CWnd : CCmdTarget : CObject (vtable 0080e4a4,
-// 105 slots; the AFX_MSGMAP messageMap 0080e648 follows it). CRuntimeClass 0080e468 ("CChildFrame" 0080e430,
-// size 0xf0, schema 0xffff, CreateObject 00412c90, base getter 00412ae0 = jmp CMDIChildWnd::GetThisClass).
-// CreateObject calls operator new(0xf0), CMDIChildWnd::CMDIChildWnd (mfc90) and stores only the vptr; the
-// deleting destructor 00412c60 stores the vptr and calls CFrameWnd::~CFrameWnd. sizeof(CMDIChildWnd) is
-// 0xf0, so the class adds no data members. Own vtable slots: 0 GetRuntimeClass 00412af0, 1 deleting dtor
-// 00412c60, 12 GetMessageMap 00412c50, 27 PreCreateWindow 00412b00, 87 ActivateFrame 00412b40. Message map
-// entries 0080e650: WM_CREATE (AfxSig_is) -> OnCreate 00412b90.
 class CChildFrame : public CMDIChildWnd {
     DECLARE_DYNCREATE(CChildFrame)
 public:

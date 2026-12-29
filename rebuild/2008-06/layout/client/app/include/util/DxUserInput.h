@@ -2,12 +2,6 @@
 // Declares DxDeviceObjectData, DxPropDword, IDxInputDevice, IDxInput.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-// 2008-06 RBX::DxUserInput (inactive native header). DirectInput 8 backed UserInputBase used by the Studio/player view.
-// Layout evidence (all offsets from the 2008-06 binary):
-//   ctor/dtor body 00468e90 stores vftable 0081c404 at +0 and the two Listener vftables 0081c3f8 (+0x28) and
-//   0081c3ec (+0x2c); RTTI complete-object locators 00885d9c/00885ed8/00885ec4 give the base offsets 0, 0x28, 0x2c.
-//   +0x28/+0x2c are Listener<RunService, X> bases: the dtor removes them from the RunService notifier lists at
-//   +0x130 (this+0x2c) and +0x170 (this+0x28) (005e5a80 = Notifier::removeListener).
 #include <afxwin.h>
 #include <atlbase.h>
 #include "util/UserInputBase.h"

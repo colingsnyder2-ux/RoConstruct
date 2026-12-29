@@ -10,12 +10,6 @@
 
 namespace RBX { class BrickColor; }
 
-// Inactive layout recovery. CRuntimeClass 00931c34 (writable: IMPLEMENT_SERIAL) gives size 0x184,
-// schema 0x80000020, CreateObject 0044edf0 and base getter 00745620 (-> CXTPControl class).
-// Constructor 0044ec60 calls CXTPControl::CXTPControl (006adad0) directly and stores vptrs
-// 00816e74 (+0) and 00816e14 (+0x20); the deleting destructor 0044edd0 calls only
-// CXTPControl::~CXTPControl (006ad180), so no member has a destructor.
-// The class is a Roblox copy of CXTPControlColorSelector with a BrickColor palette.
 class CRobloxControlColorSelector : public CXTPControl {
     DECLARE_XTP_CONTROL(CRobloxControlColorSelector)
     // INFERRED: CPropertyGridItemBrickColor::OnInplaceButtonDown 004382b0 reads m_bColorPicked (+0x17c) directly

@@ -7,7 +7,6 @@
 
 class ChatEnter;
 namespace RBX { class DataModel; namespace Network { class Players; } }
-// Inactive native layout candidate from 00411be0 and 00412800.
 class CChatPrompt : public CEditView {
     DECLARE_DYNCREATE(CChatPrompt)
 public:

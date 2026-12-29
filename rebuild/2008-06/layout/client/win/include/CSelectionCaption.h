@@ -10,8 +10,6 @@
 #include "util/MarshaledListener.h"
 #include "v8datamodel/Selection.h"
 
-// Inactive layout recovery. Remaining message handlers/virtual ABI and
-// Marshal framework and full virtual bindings remain under verification.
 class CSelectionCaption : public CXTCaption,
                           public ActiveDocView,
                           public RBX::FilteredListener<RBX::Selection, RBX::SelectionChanged> {

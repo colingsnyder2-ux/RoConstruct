@@ -22,27 +22,6 @@ class Controller;
 class Velocity;
 class Adorn;
 namespace HUMAN {
-// Inactive native layout of the 2008-06 HumanoidState base. Do not instantiate
-// or use in the running player.
-//
-// Evidence (2008-06 Roblox.exe):
-// - RTTI .?AVHumanoidState@HUMAN@RBX@@: INamed at +0, HitTestFilter at +4.
-// - primary vtable 0084ad00 (9 slots), HitTestFilter vtable 0084acf8 (1 slot).
-// - constructor 00643e00: stores +0x08 (Humanoid* argument), +0x0c (0.0f),
-//   +0x10/+0x11 (false), +0x14/+0x18/+0x1c (G3D::Array data/num/numAllocated),
-//   +0x24/+0x28 (shared_ptr px/pn), five zero floats +0x2c..+0x3c, and
-//   CoordinateFrame constructor calls at +0x40 and +0x70.
-// - destructor 006435c0: shared_ptr release at +0x24/+0x28, then
-//   System::alignedFree(+0x14) and +0x14/+0x18/+0x1c = 0 (G3D::Array of a
-//   trivially destructible element).
-// - 00644a30 passes &array14 to the geometry query 0062db60 and reads each
-//   element's +0x104 (Instance::parent), so the elements are PartInstance*.
-// - 006451c0 clears +0x20, resets the +0x24 shared_ptr, stores Vector3::inf()
-//   at +0x2c and copies 0x30-byte CoordinateFrames +0x70 -> +0x40.
-// - 00643b60 moves +0x38 to +0x3c and stores a vector length in +0x38.
-// - Subclass storage starts at +0xa0 (MovingNoPhysicsBase SimJob base at
-//   +0xa0; Seated/Dead/FallingDown factory allocations are exactly 0xa0).
-// Member names after flag11 are analog names, not original declarations.
 class HumanoidState : public INamed, public HitTestFilter {
 public:
     Humanoid* humanoid;

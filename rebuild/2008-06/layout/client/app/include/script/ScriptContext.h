@@ -19,7 +19,6 @@
 #include <boost/thread/condition.hpp>
 #include <boost/thread/thread.hpp>
 
-#define SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 
 namespace RBX
 {

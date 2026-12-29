@@ -2,53 +2,6 @@
 // A body of the physics kernel, with its position, velocity and mass.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#define BODY_HEADER_GRANTS_KERNEL_ACCESS
-// 2008-06 native RBX::Body and RBX::Cofm (inactive). Declared under a non-colliding name: the original path
-// v8kernel/Body.h is reached through the donor v8kernel/KernelData.h <- Kernel.h <- IPipelined.h <- Edge.h by every
-// engine unit, and through v8kernel/Connector2008.h / Point.h / Pair.h, so a header at that path would shadow the donor
-// for nearly all recorders. A unit must not include both this header and the donor v8kernel/Body.h, Cofm.h or
-// SimBody.h (or any header that reaches them: Connector2008.h, Contact2008.h, Point.h, Edge.h, Kernel.h ...).
-//
-// Every Body field, size and offset below is read from the 2008-06 binary:
-//   size     0xdc: the world body initializer 00614b40 and Primitive() 005e8770 (005e8865) new 0xdc, then call
-//            Body() 006149c0.
-//   ctor     006149c0: +0x0 kernelIndex = -1, +0x4 = -1, +0x8 = 0, +0xc (byte) = false, root +0x10 = NULL, parent +0x14
-//            = NULL, index +0x18 = -1, children (G3D::Array data / num / numAllocated +0x1c / +0x20 / +0x24) = 0,
-//            cofm +0x28 = NULL, simBody +0x2c = NULL, canThrottle +0x30 = true, link +0x34 = NULL, meInParent +0x38
-//            (CoordinateFrame() 004782d0), moment +0x68 = Matrix3::zero() (00513e20, operator= 00513220), mass +0x8c = 0,
-//            stateIndex +0x90 = getNextStateIndex() (inline; its function-local static counter is 0095a898), pv +0x94 (CoordinateFrame() + Velocity()
-//            00614170 at +0xc4), then root = this and simBody = new SimBody(this) (0xb4, constructor 00658ae0).
-//   dtor     00614ac0: setParent(NULL) 006148b0 when parent is set, delete simBody (~SimBody, folded empty body 0047d410),
-//            ~children (G3D::Array: alignedFree 00507d20, then data / num / numAllocated = 0).
-//   +0x4     index into the KernelData body array at +0xc: insertBody 005faf90 / addLeafBodies 005faed0 /
-//            removeBody 005faf20 test it against 0, swap-remove through it and reset it to -1.
-//   +0x8     int counter of connectors on the body: Kernel insertConnector 005faff0 `inc [body + 8]`, removeConnector
-//            005fb050 `dec [body + 8]`; 005faed0 adds a child to the KernelData array only when it is > 0.
-//   +0xc     bool: only the constructor stores it (006149e9 `mov byte [esi + 0xc], 0`); no reader was found in the image.
-//   root     calcRoot 00613ef0 walks parent +0x14; resetRoot 00614530 stores +0x10 and recurses over children.
-//   cofm     getBranchMass 00613f00 (Cofm::getMass 0065ff10 or mass +0x8c), getBranchIWorldAtPoint 006145e0 (Cofm::
-//            getMoment 00660170 or moment +0x68), onChildAdded 006147f0 news the 0x3c Cofm(this) 0065fef0.
-//   pv       updatePV 00599360 (stateIndex +0x90, pv +0x94, meInParent +0x38 or Link::getChildInParent 00613d60);
-//            setCoordinateFrame 00614400 copies pv.velocity +0xc4..+0xd8; getIWorldAtPoint 00614560 passes the
-//            translation +0xb8.
-//   canThrottle +0x30 (ContactConnector::canThrottle 00606250, Body::step 00614200).
-//   children  Cofm::updateIfDirty 0065ff20 iterates data +0x1c / num +0x20 (getBranchMass / getBranchCofmPos /
-//            getBranchIWorldAtPoint of each child).
-// Cofm (0x3c: onChildAdded 006147f0 news 0x3c): Cofm(Body*) 0065fef0 stores body +0x0, dirty +0x4 = true and
-// cofmInBody +0x8 = (0, 0, 0); updateIfDirty 0065ff20 tests dirty and writes mass +0x14; getCofmInBody 00660160 returns
-// +0x8, getMass 0065ff10 returns +0x14 (`?getMass@Cofm@RBX@@QBE?BMXZ`, const float), getMoment 00660170 returns +0x18.
-// SimBody (0xb4: Body() 006149c0 and setParent 006148b0 new 0xb4, then call SimBody(Body*) 00658ae0):
-//   ctor     00658ae0: body +0x0 (argument), dt +0x4 = 0, dirty +0x8 = true, pv +0xc (CoordinateFrame() 004782d0 +
-//            Velocity() 00614170 at +0x3c), qOrientation +0x54 = (0, 0, 0, 1), angMomentum +0x64 and momentRecip +0x70
-//            zeroed, massRecip +0x7c not initialized, constantForceY +0x80 = 0, then force +0x84, torque +0x90 and the
-//            two impulse accumulators +0x9c / +0xa8 = Vector3::zero() (function-local static 0096f044, guard 0096f050).
-//   dt       +0x4: Kernel insertBody 005fb0e0 stores the kernel step time (00649310) into body->simBody +0x4, removeBody
-//            005fb110 zeroes it; step() 00658fb0 takes no argument (`ret`) and multiplies force / torque by it.
-//   impulse  +0x9c / +0xa8: step() 00658fb0 adds +0x9c to force * dt before scaling by massRecip +0x7c into
-//            pv.velocity.linear +0x3c, and +0xa8 to torque * dt into angMomentum +0x64; resetAccumulators 00613e80 and
-//            step() zero both with torque (analog names: linear / rotational impulse).
-//   update   00658d20 (when dirty +0x8): pv from Body::getPV / Cofm::getCofmInBody, qOrientation, massRecip +0x7c.
-//   getOwnerPV 00658ca0 (`ret 4`, PV returned by value; Body::step 00614248).
 #include <G3D/Vector3.h>
 #include <G3D/Matrix3.h>
 #include <G3D/CoordinateFrame.h>

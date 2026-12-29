@@ -7,18 +7,6 @@
 #include "v8datamodel/Selection.h"
 #include <memory>
 
-// Inactive layout recovery. CRuntimeClass 0080fb3c (DYNAMIC, no CreateObject, size 0x130, base getter 00422630 ->
-// CRobloxTreeCtrl). RTTI of vtables 0080fed4 (offset 0), 0080fe4c (CXTTreeBase, 0x54), 00810040 (ActiveDocView, 0xd0)
-// and 0080fe40 (Listener<Selection, SelectionChanged>, 0xd4): CSelectionTreeCtrl : CRobloxTreeCtrl, ActiveDocView,
-// Listener<Selection, SelectionChanged>. sizeof(CRobloxTreeCtrl) is 0xd0, so the own members start at +0xd8.
-// Constructor 00425c90: CRobloxTreeCtrl 00425b00, ActiveDocView 00405d50 (+0xd0), vptrs 0080fed4/0080fe4c/00810040/
-// 0080fe40, CMenu vptr 0080fbdc + m_hMenu = 0 (+0xd8), bytes +0xe0/+0xe1/+0xe2 = 0, set constructor at +0xe4 (folded
-// _Tree 00446110, 0x20 bytes), set constructor at +0x104 (folded 0064b2a0, 0x20 bytes), +0x124/+0x128/+0x12c = 0,
-// then menu.LoadMenu(103) (AfxFindResourceHandle + LoadMenuA + CMenu::Attach).
-// Destructor 004270c0: body setDataModel(empty) (00426bf0), then in reverse order delete +0x12c through slot 1 (auto_ptr),
-// release +0x128, ~_Tree 0064b230 (+0x104), ~_Tree 004247c0 (+0xe4), ~CMenu (vptr + DestroyMenu, +0xd8),
-// ~ActiveDocView 00405d80 (+0xd0), ~CRobloxTreeCtrl 00424510. 0x12c + 4 = 0x130 = the CRuntimeClass size.
-// Own names are provisional.
 class CSelectionTreeCtrl : public CRobloxTreeCtrl,
                            public ActiveDocView,
                            public RBX::Listener<RBX::Selection, RBX::SelectionChanged> {
