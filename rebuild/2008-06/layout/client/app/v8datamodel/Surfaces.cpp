@@ -2,7 +2,9 @@
 // Part surface properties and the enum property descriptors used to reflect them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
-#include "util/SurfaceTypeType.h"
+#include "util/SurfaceType.h"
+#include "reflection/enumconverter.h"
+namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<SurfaceType>() { return EnumDesc<SurfaceType>::singleton(); } } }
 
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/UserController.h"

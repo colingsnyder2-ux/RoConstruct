@@ -9,7 +9,7 @@
 #include "v8datamodel/DebugSettings.h"
 #include <fmod_errors.h>
 #include "DHTMLWindowService.h"
-#include "util/SoundIdType.h"
+namespace RBX { namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } } }
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 

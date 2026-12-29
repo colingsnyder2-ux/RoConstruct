@@ -4,6 +4,9 @@
 #pragma once
 #include "ViewNew/RenderBaseMesh.h"
 #include <boost/thread/once.hpp>
+#include <boost/thread/recursive_mutex.hpp>
+#include <map>
+#include <vector>
 #include "ViewNew/QuadVolume.h"
 #include "v8datamodel/BrickColor.h"
 
@@ -36,5 +39,45 @@ namespace RBX
 		private:
 			static void extendTexture(unsigned destination, unsigned base, unsigned other, float margin); // inlined in 004e3720
 		};
+	}
+}
+
+struct Lookup
+{
+	G3D::Vector3 size;                                // +0x00
+	RBX::ViewNew::RenderSurfaceTypes surfaceTypes;    // +0x0c
+	RBX::BrickColor color;                            // +0x10
+
+	bool operator<(const Lookup& other) const;
+};
+
+struct Variations
+{
+	int count;                                                       // +0x00
+	G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> meshes[4];   // +0x04
+
+	Variations()
+		: count(0)
+	{
+	}
+};
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		struct BrickMesh::Cache
+		{
+			std::map<Lookup, Variations> meshes;   // +0x00
+			boost::recursive_mutex mutex;          // +0x20
+			int count;                             // +0x2c
+
+			Cache()                                // 004e5300
+				: count(0)
+			{
+			}
+		};
+
+		void buildShadowBox(const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices); // 004e3570
 	}
 }

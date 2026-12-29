@@ -6,7 +6,8 @@
 #include <GLG3D/DXCaps.h>
 #include "Network/NetworkSettings.h"
 #include "util/SurfaceType.h"
-#include "RenderLib/RenderStatsItem.h"
+#include "v8datamodel/Stats.h"
+#include "RenderLib/RenderStats.h"
 
 #include "AuthoringSettings.h"
 extern const char sRenderSettings[] = "RenderSettings";

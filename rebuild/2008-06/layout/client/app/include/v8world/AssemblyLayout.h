@@ -276,7 +276,7 @@ namespace RBX
 		                                                // func_005e5fa0: {[this+0x1c], IN_ASSEMBLY} in the hidden return slot,
 		                                                // next to assemblyPrimEnd 005e5fc0; caller World::onAssemblyExtentsChanged
 		                                                // 005e91d0 with ++ 00647640)
-		RBX::PrimIterator assemblyPrimEnd(void)const;   // INFERRED: ?assemblyPrimEnd@Assembly@RBX@@QBE?AVPrimIterator@2@XZ (header gap, header_gap_fill.py)
+		RBX::PrimIterator assemblyPrimEnd(void)const;
 		Assembly* otherAssembly(Edge* e) const;          // 005e61b0 ?otherAssembly@Assembly@RBX@@QBEPAV12@PAVEdge@2@@Z (registry):
 		                                                // getAssemblyNoCheck 005e7560 on edge prim0 +0xc and prim1 +0x10
 };

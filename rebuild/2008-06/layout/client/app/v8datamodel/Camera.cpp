@@ -1621,7 +1621,8 @@ namespace RBX
 #include "LuaArgs.h"
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
-#include "util/MeshIdType.h"
+#include "util/MeshId.h"
+namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<MeshId>() { return Type::singleton<ContentId>(); } } }
 #include "LogReports.h"
 #include "reflection/signal.inl"
 #include "LogManager.h"

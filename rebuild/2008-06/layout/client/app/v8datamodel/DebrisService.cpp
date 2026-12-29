@@ -53,7 +53,18 @@
 #include "v8datamodel/ToolsPart.h"
 #include "v8datamodel/Rocket.h"
 #include "v8kernel/Kernel.h"
-#include "v8kernel/SimBodyForce.h"
+#include "v8kernel/Body.h"
+
+namespace RBX
+{
+	// Adds a force at a world point, with the matching torque about the center.
+	inline void SimBody::accumulateForce(const G3D::Vector3& _force, const G3D::Vector3& worldPos)
+	{
+		updateIfDirty();
+		force += _force;
+		torque += (worldPos - pv.position.translation).cross(_force);
+	}
+}
 #include "v8datamodel/JointInstance.h"
 #include "v8world/Joint.h"
 #include "v8datamodel/JointsService.h"

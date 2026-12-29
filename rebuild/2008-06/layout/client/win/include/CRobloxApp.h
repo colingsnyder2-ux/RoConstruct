@@ -5,6 +5,8 @@
 #include <afxwin.h>
 #include <string>
 #include <vector>
+#include <queue>
+#include <boost/thread/recursive_mutex.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 #include "util/boost.hpp"
@@ -61,5 +63,18 @@ public:
     std::string version;                           // +0xf0
     boost::scoped_ptr<ErrorUploader> errorUploader; // +0x10c
 public:
-	void apply(boost::shared_ptr<void>);   // INFERRED: ?apply@CRobloxApp@@QAEXV?$shared_ptr@X@boost@@@Z (header gap, header_gap_fill.py)
+	void apply(boost::shared_ptr<void>);
 };
+
+struct ErrorUploader::data {
+    std::queue<std::string> files;
+    boost::recursive_mutex sync;
+    std::string url;
+    data();
+    static RBX::worker_thread::work_result uploadNext(boost::shared_ptr<data> state);
+};
+
+inline bool ErrorUploader::IsUploading()
+{
+    return !state->files.empty();
+}

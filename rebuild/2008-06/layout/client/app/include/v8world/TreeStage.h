@@ -63,9 +63,9 @@ namespace RBX
 		void eraseDirtyAssembly(Assembly* a);               // INFERRED: 00669290
 		void eraseDirtyAssemblyAndDelete(Assembly* a);      // INFERRED: 006692e0
 	private:
-		void cleanAssembly(RBX::Assembly *);   // INFERRED: ?cleanAssembly@TreeStage@RBX@@AAEXPAVAssembly@2@@Z (header gap, header_gap_fill.py)
-		void cleanEdge(RBX::Edge *);   // INFERRED: ?cleanEdge@TreeStage@RBX@@AAEXPAVEdge@2@@Z (header gap, header_gap_fill.py)
-		RBX::Joint * findLightestDownstream(RBX::Primitive *,RBX::Primitive * &);   // INFERRED: ?findLightestDownstream@TreeStage@RBX@@AAEPAVJoint@2@PAVPrimitive@2@AAPAV42@@Z (header gap, header_gap_fill.py)
+		void cleanAssembly(RBX::Assembly *);
+		void cleanEdge(RBX::Edge *);
+		RBX::Joint * findLightestDownstream(RBX::Primitive *,RBX::Primitive * &);
 		void onEdgeRemovingNonJoint(Edge* e);   // INFERRED: 00669710 (cleanup for non-JOINT or jointType < ANCHOR_JOINT)
 	public:
 		Primitive* ascend(bool side, Primitive* edge, void* context0, void* context1);

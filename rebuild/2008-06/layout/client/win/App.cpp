@@ -7,7 +7,7 @@
 #include "util/Http.h"
 #include <atlutil.h>
 #include "v8datamodel/DebugSettings.h"
-#include "ErrorUploaderState.h"
+#include "CRobloxApp.h"
 #include "CRobloxDoc.h"
 #include "CRobloxView.h"
 

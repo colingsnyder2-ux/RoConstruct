@@ -81,5 +81,5 @@ private:
 
     friend struct RBXImageLayout;
 public:
-	void * destroy(unsigned int);   // INFERRED: ?destroy@RBXImage@@QAEPAXI@Z (header gap, header_gap_fill.py)
+	void * destroy(unsigned int);
 };

@@ -9,7 +9,7 @@
 #include "ViewNew/SphereMesh.h"
 #include "ViewNew/FileMesh.h"
 #include "ViewNew/PBBMesh.h"
-#include "ViewNew/BrickMeshCache.h"
+#include "ViewNew/BrickMesh.h"
 #include "RenderLib/ViewBase.h"
 #include "ViewNew/BevelMesh.h"
 // INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.

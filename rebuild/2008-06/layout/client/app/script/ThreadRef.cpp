@@ -1,7 +1,6 @@
 // ThreadRef.cpp
 // Reference-counted handles to Lua threads and functions, and resuming of yielded threads.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "script/LuaYieldingThreads.h"
 
 #include "util/ContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/ScriptContext.h"
@@ -284,54 +283,6 @@ namespace boost
 
 namespace RBX
 {
-	namespace Lua
-	{
-		YieldingThreads2008::YieldingThreads2008(ScriptContext* context) : context(context) {}
-
-		void YieldingThreads2008::queueWaiter(lua_State* L)
-		{
-			queueWaiter(L, 0.0);
-		}
-
-		void YieldingThreads2008::queueWaiter(lua_State* L, double delay)
-		{
-			RobloxExtraSpace::get(L)->yieldCaptured = true;
-			waitingThreads.push_back(WaitingThread(L, delay));
-		}
-
-		// Resumes the threads that were waiting at the start of this heartbeat.
-		void YieldingThreads2008::resume(Heartbeat heartbeat)
-		{
-			if (waitingThreads.empty())
-				return;
-
-			std::vector<WaitingThread> copy = waitingThreads;
-			waitingThreads.erase(waitingThreads.begin(), waitingThreads.end());
-
-			std::vector<WaitingThread>::iterator it = copy.begin();
-			for (; it != copy.end(); it++)
-			{
-				if (it->thread->empty())
-					continue;
-
-				it->elapsedTime += heartbeat.step;
-
-				if (it->elapsedTime < it->requestedDelay)
-				{
-					waitingThreads.push_back(*it);
-					continue;
-				}
-
-				lua_State* L = it->thread->thread();
-				const int oldTop = lua_gettop(L);
-				lua_pushnumber(L, it->elapsedTime);
-				lua_pushnumber(L, heartbeat.time);
-				context->resume(L, 2);
-				lua_settop(L, oldTop);
-			}
-		}
-	}
-
 	namespace Reflection
 	{
 		// Returns the value as a Lua function reference, treating an empty value as a null function.

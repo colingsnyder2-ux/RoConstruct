@@ -6,7 +6,7 @@
 #include "tool/AxisMoveTool.h"
 #include "AppDraw/DrawAdorn.h"
 #include "tool/MegaDragger.h"
-#include "tool/AxisMoveGrid.h"
+namespace RBX { inline const G3D::Vector3& axisMoveGrid() { static G3D::Vector3 v(1.0f, 0.4f, 1.0f); return v; } }
 #include "v8datamodel/Selection.h"
 #include "humanoid/Humanoid.h"
 #include "v8tree/ServiceFind.h"

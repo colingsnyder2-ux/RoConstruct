@@ -9,7 +9,7 @@
 #include "AppDraw/DrawAdorn.h"
 #include "v8world/Contact.h"
 #include "v8kernel/Connector.h"
-#include "PVFrameOps.h"
+#include "util/PV.h"
 #include "v8tree/PropertyChanged.h"
 #include "Network/PhysicsSenders.h"
 #include "v8world/Joint.h"

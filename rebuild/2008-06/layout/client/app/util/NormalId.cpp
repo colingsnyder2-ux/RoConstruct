@@ -1,7 +1,7 @@
 // NormalId.cpp
 // Conversions between face ids, normal vectors, rotation matrices and face-local coordinates.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/NormalIdVector.h"
+#include "util/NormalId.h"
 
 using G3D::Matrix3;
 using G3D::Vector3;

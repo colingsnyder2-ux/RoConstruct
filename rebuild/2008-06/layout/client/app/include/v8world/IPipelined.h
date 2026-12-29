@@ -87,6 +87,6 @@ namespace RBX
 		}
 	public:
 		void putInPipeline(IStage* stage);          // folds into 00645830 (upstream IPipelined.cpp body)
-		void putInStage(RBX::IStage *);   // INFERRED: ?putInStage@IPipelined@RBX@@QAEXPAVIStage@2@@Z (header gap, header_gap_fill.py)
+		void putInStage(RBX::IStage *);
 	};
 }

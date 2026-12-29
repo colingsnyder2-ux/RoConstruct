@@ -103,17 +103,17 @@ protected:
     DECLARE_MESSAGE_MAP()
     DECLARE_DYNCREATE(CScintillaView)
 protected:
-	void OnUpdateNeedPaste(CCmdUI *);   // INFERRED: ?OnUpdateNeedPaste@CScintillaView@@IAEXPAVCCmdUI@@@Z (header gap, header_gap_fill.py)
+	void OnUpdateNeedPaste(CCmdUI *);
 protected:
-	void OnUpdateNeedFind(CCmdUI *);   // INFERRED: ?OnUpdateNeedFind@CScintillaView@@IAEXPAVCCmdUI@@@Z (header gap, header_gap_fill.py)
+	void OnUpdateNeedFind(CCmdUI *);
 protected:
-	void OnEditCut(void);   // INFERRED: ?OnEditCut@CScintillaView@@IAEXXZ (header gap, header_gap_fill.py)
+	void OnEditCut(void);
 protected:
-	void OnEditRepeat(void);   // INFERRED: ?OnEditRepeat@CScintillaView@@IAEXXZ (header gap, header_gap_fill.py)
+	void OnEditRepeat(void);
 protected:
-	void OnDestroy(void);   // INFERRED: ?OnDestroy@CScintillaView@@IAEXXZ (header gap, header_gap_fill.py)
+	void OnDestroy(void);
 protected:
-	void OnFilePageSetup(void);   // INFERRED: ?OnFilePageSetup@CScintillaView@@IAEXXZ (header gap, header_gap_fill.py)
+	void OnFilePageSetup(void);
 };
 }
 

@@ -1,6 +1,7 @@
 // RobloxWnd.cpp
 // Game render window: renderer setup, drawing, input forwarding and quality throttling.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "CMainFrame.h"
 #include <atlsync.h>
 #include "RobloxResource.h"
 #include "CRenderSettings.h"
@@ -18,7 +19,24 @@
 #include "CWorkspace.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/UserController.h"
-#include "RenderLib/RenderStatsItem.h"
+#include "CRobloxView.h"
+#include "v8datamodel/Stats.h"
+#include "RenderLib/RenderStats.h"
+
+class CRobloxWnd::RenderStatsItem : public RBX::Stats::Item
+{
+	Item* aggregation;
+	Item* textureMemory;
+	Item* varMemory;
+	Item* videoMemory;
+	Item* majorChanges;
+	Item* minorChanges;
+	RenderStats* renderStats;
+public:
+	RenderStatsItem(RenderStats* renderStats);
+protected:
+	virtual void update();
+};
 #include <OgreAnimation.h>
 #include <OgreStringConverter.h>
 #include <G3D/Log.h>
@@ -36,7 +54,6 @@
 
 #include <algorithm>
 #include "util/Rect.h"
-#include "CMainFrame.h"
 #include "util/scopedassign.h"
 #include "v8datamodel/ToolsPart.h"
 #include "util/FileSystem.h"

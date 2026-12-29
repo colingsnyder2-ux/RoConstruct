@@ -4,7 +4,6 @@
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/GuidRegistry.h"
-#include "InstanceGuidRegistry.h"
 
 namespace RBX
 {

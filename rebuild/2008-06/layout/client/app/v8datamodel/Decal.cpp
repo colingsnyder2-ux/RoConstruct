@@ -5,8 +5,9 @@
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase.h"
 #include "RenderLib/Material.h"
-#include "v8datamodel/TextureIdType.h" // Type::singleton<TextureId> = singleton<ContentId>
-#include "util/SoundIdType.h"
+#include "util/TextureId.h"
+namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); } } // Type::singleton<TextureId> = singleton<ContentId>
+ namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } } }
 #include "v8datamodel/Decal.h"
 #include "script/ScriptContext.h"
 #include "util/Sound.h"

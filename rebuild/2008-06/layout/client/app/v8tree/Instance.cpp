@@ -16,7 +16,6 @@
 #include "reflection/signal.inl"
 #include "DHTMLWindowService.h"
 #include "DHTMLWindow.h"
-#include "InstanceGuidRegistry.h"
 #include "GlobalSettingsValues.h"
 #include "v8tree/ChildRemovedEvent.h"
 #include "v8tree/InstanceAncestry.h"

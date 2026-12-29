@@ -83,15 +83,15 @@ namespace RBX
 		void onPrimitiveAdded(Primitive* p);
 		void onPrimitiveRemoved(Primitive* p);
 		public:
-		void doStats(void);   // INFERRED: ?doStats@ContactManager@RBX@@QAEXXZ (header gap, header_gap_fill.py)
+		void doStats(void);
 	public:
 		ContactManager(World* value);
-		~ContactManager(void);   // INFERRED: ??1ContactManager@RBX@@QAE@XZ (header gap, header_gap_fill.py)
+		~ContactManager(void);
 		void stepWorld(const G3D::Array<Primitive*>& primitives);   // 0060cc60
 		SpatialHash& getSpatialHash() { return *spatialHash; }
 	private:
-		RBX::Primitive * getSlowHit(G3D::Array<RBX::Primitive *> const &,G3D::Ray const &,G3D::Array<RBX::Primitive const *> const *,RBX::HitTestFilter const *,G3D::Vector3 &,float,bool &,bool &)const;   // INFERRED: ?getSlowHit@ContactManager@RBX@@ABEPAVPrimitive@2@ABV?$Array@PAVPrimitive@RBX@@@G3D@@ABVRay@5@PBV?$Array@PBVPrimitive@RBX@@@5@PBVHitTestFilter@2@AAVVector3@5@MAA_N5@Z (header gap, header_gap_fill.py)
+		RBX::Primitive * getSlowHit(G3D::Array<RBX::Primitive *> const &,G3D::Ray const &,G3D::Array<RBX::Primitive const *> const *,RBX::HitTestFilter const *,G3D::Vector3 &,float,bool &,bool &)const;
 	public:
-		RBX::Primitive * getHitLegacy(G3D::Ray const &,RBX::Primitive const *,RBX::HitTestFilter const *,G3D::Vector3 &,float &,float const &)const;   // INFERRED: ?getHitLegacy@ContactManager@RBX@@QBEPAVPrimitive@2@ABVRay@G3D@@PBV32@PBVHitTestFilter@2@AAVVector3@5@AAMABM@Z (header gap, header_gap_fill.py)
+		RBX::Primitive * getHitLegacy(G3D::Ray const &,RBX::Primitive const *,RBX::HitTestFilter const *,G3D::Vector3 &,float &,float const &)const;
 };
 }

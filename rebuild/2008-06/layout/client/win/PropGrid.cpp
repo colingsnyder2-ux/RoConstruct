@@ -5,7 +5,19 @@
 #include "RobloxResource.h"
 #include "script/Script.h"
 #include "CRobloxApp.h"
-#include "DataModelLockInline.h"
+#include "v8datamodel/DataModel.h"
+namespace RBX {
+inline DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
+inline DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
+inline void DataModel::Lock::doLock(const DataModel* dataModel) {
+    if (dataModel) {
+        mutex = dataModel->mutex;
+        lock = new boost::recursive_mutex::scoped_lock(*mutex);
+    }
+}
+inline DataModel::Lock::~Lock() { delete lock; }
+}
+template class boost::shared_ptr<boost::recursive_mutex>;
 #include "CRobloxControlColorSelector.h"
 #include <G3D/GImage.h>
 #include "util/ImageContent.h"

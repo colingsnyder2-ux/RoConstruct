@@ -2,10 +2,20 @@
 // Contact geometry between body features: normal, contact point and overlap distance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Pair.h"
-#include "v8kernel/SimBodyForce.h"
+#include "v8kernel/Body.h"
+
+namespace RBX
+{
+	// Adds a force at a world point, with the matching torque about the center.
+	inline void SimBody::accumulateForce(const G3D::Vector3& _force, const G3D::Vector3& worldPos)
+	{
+		updateIfDirty();
+		force += _force;
+		torque += (worldPos - pv.position.translation).cross(_force);
+	}
+}
 
 #include "v8kernel/Point.h"
-#include "v8kernel/Body.h"
 namespace RBX
 {
 	// Starts with no bodies or offsets.

@@ -57,7 +57,6 @@
 #include "util/Sound.h"
 #include <exdispid.h>
 #include "CRobloxControlColorSelector.h"
-#include "ErrorUploaderState.h"
 #include <sstream>
 #include "util/standardout.h"
 #include "CScriptEditor.h"
