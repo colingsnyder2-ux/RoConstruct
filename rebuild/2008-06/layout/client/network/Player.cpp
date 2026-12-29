@@ -1234,3 +1234,570 @@ namespace RBX
 		}
 	}
 }
+
+#include "Network/PhysicsSenders.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8world/AssemblyLayout.h"
+#include "v8world/Joint.h"
+#include "v8datamodel/PhysicsService.h"
+#include <GetTime.h>
+#include "util/AssociationTimeStamp.h"
+#include "v8world/SimJobStage.h"
+#include "v8tree/InstanceAncestry.h"
+
+namespace
+{
+	float physicsResetValue = 2.0f;
+
+	// Resets a tracked part's last sent frame and priority.
+	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
+	{
+		item.lastFrame = item.part->getCoordinateFrame();
+		item.accumulated = physicsResetValue;
+		item.lastSendStep = 0;
+	}
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		// Packs the highest-priority moved parts into packets and sends them.
+		int PhysicsSender::sendPackets(int maxPackets)
+		{
+			PartItems::nth_index<1>::type& index = items.get<1>();
+			PartItems::nth_index<1>::type::iterator& cursor = nextItem;
+			unsigned int maxBytes = replicator->peer->GetMTUSize(replicator->remotePlayerId);
+			maxBytes += NetworkSettings::singleton().physicsMtuAdjust;
+			RakNet::BitStream packet(maxBytes);
+			int packets = 0;
+			bool open = false;
+
+			while (cursor != index.end())
+			{
+				if (!open)
+				{
+					if (packets >= maxPackets)
+						break;
+					packet.Reset();
+					++packets;
+					open = true;
+					packet << static_cast<unsigned char>(ID_TIMESTAMP);
+					packet << static_cast<int>(RakNet::GetTime());
+					packet << static_cast<unsigned char>(ID_PHYSICS);
+				}
+
+				PartItem snapshot(*cursor);
+				if (!writePhysicsSnapshot(packet, snapshot))
+				{
+					++cursor;
+					continue;
+				}
+
+				if (snapshot.part->getPrimitive()->getAssembly())
+				{
+					snapshot.accumulated = physicsResetValue;
+					snapshot.lastFrame = snapshot.part->getCoordinateFrame();
+					index.modify(cursor, boost::bind(&resetPhysicsItem, _1));
+					++cursor;
+				}
+				else
+				{
+					cursor = index.erase(cursor);
+				}
+
+				if (static_cast<unsigned int>(packet.GetNumberOfBytesUsed()) > maxBytes)
+				{
+					replicator->serializeId(packet, 0);
+					replicator->peer->Send(
+					    &packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0, replicator->remotePlayerId, false);
+					open = false;
+				}
+			}
+
+			if (open)
+			{
+				replicator->serializeId(packet, 0);
+				replicator->peer->Send(
+				    &packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0, replicator->remotePlayerId, false);
+			}
+			return packets;
+		}
+
+		// Starts tracking physics parts and updates each one's send priority.
+		void PhysicsSender::step()
+		{
+			if (!physicsService)
+			{
+				physicsService = shared_from(ServiceProvider::create<PhysicsService>(replicator));
+				std::for_each(physicsService->parts.begin(), physicsService->parts.end(),
+				    boost::bind(&PhysicsSender::addPhysicsInstance, this, boost::bind(&shared_from<PartInstance>, _1)));
+				partAddedConnection = PhysicsService::eventAdded.connect(
+				    physicsService.get(), boost::bind(&PhysicsSender::addPhysicsInstance, this, _1), 10);
+			}
+
+			++stepCount;
+			ModelInstance* character = 0;
+			G3D::CoordinateFrame playerFrame;
+			Player* player = replicator->findTargetPlayer();
+			if (player)
+			{
+				character = player->getCharacter();
+				if (character)
+				{
+					PartInstance* primary = character->getPrimaryPart();
+					if (primary)
+						playerFrame = primary->getCoordinateFrame();
+				}
+			}
+
+			int budget = NetworkSettings::singleton().physicsReplicationUpdateRate / 30;
+			if (!budget)
+				budget = 1;
+			PartItems::nth_index<2>::type& index = items.get<2>();
+			while (budget > 0)
+			{
+				PartItems::nth_index<2>::type::iterator next = index.begin();
+				if (next == index.end())
+					break;
+				PartItem snapshot(*next);
+				if (snapshot.lastSendStep > 0)
+					--budget;
+				if (snapshot.update(playerFrame, character, stepCount))
+					index.replace(next, snapshot);
+				else
+					break;
+			}
+			nextItem = items.get<1>().begin();
+		}
+
+		// Writes one part's position, rotation and motion data to the packet if it can be referenced.
+		bool PhysicsSender::writePhysicsSnapshot(RakNet::BitStream& bitStream, const PartItem& item)
+		{
+			PartInstance* part = item.part.get();
+			if (replicator->isSerializePending(part))
+				return false;
+
+			if (!replicator->trySerializeId(bitStream, part))
+				return false;
+
+			const G3D::CoordinateFrame& cf = part->getCoordinateFrame();
+			IPhysicsSender::writePosition(bitStream, cf.translation, item.error < 20.0f);
+
+			// INFERRED: the quaternion is normalized inline here rather than through normalize().
+			Quaternion q(cf.rotation);
+			q *= 1.0f / static_cast<float>(sqrt(q.z * q.z + q.y * q.y + q.x * q.x + q.w * q.w));
+
+			bitStream.WriteNormQuat(q.w, q.x, q.y, q.z);
+
+			Assembly* assembly = part->getPrimitive()->getAssembly();
+			int motors = assembly ? assembly->numMotors() : 0;
+			bitStream << static_cast<unsigned char>(motors);
+			for (int i = 0; i < motors; i++)
+			{
+				float angle = 0.0f;
+				if (MotorJoint* motor = assembly->getMotor(i))
+					angle = motor->getCurrentAngle();
+				unsigned char value = Math::rotationToByte(angle);
+				bitStream << value;
+			}
+			return true;
+		}
+
+		extern const float positionBiasXZ = 1024.0f;
+		extern const float positionBiasY = 512.0f;
+
+		// Reads a position, either 16-bit compressed or full floats.
+		void IPhysicsSender::readPosition(RakNet::BitStream& bitStream, G3D::Vector3& position)
+		{
+			bool compressed;
+			bitStream >> compressed;
+			if (compressed)
+			{
+				unsigned short x;
+				unsigned short y;
+				unsigned int z = 0;
+				if (!bitStream.ReadBits((unsigned char*)&x, 15))
+					throw std::runtime_error("IPhysicsSender::readPosition failed reading x");
+				if (!bitStream.ReadBits((unsigned char*)&y, 14))
+					throw std::runtime_error("IPhysicsSender::readPosition failed reading y");
+				if (!bitStream.ReadBits((unsigned char*)&z, 15))
+					throw std::runtime_error("IPhysicsSender::readPosition failed reading z");
+				position.x = x * 0.0625f - positionBiasXZ;
+				position.y = y * 0.0625f - positionBiasY;
+				position.z = static_cast<unsigned short>(z) * 0.0625f - positionBiasXZ;
+			}
+			else
+			{
+				if (!bitStream.ReadVector(position.x, position.y, position.z))
+					throw std::runtime_error("IPhysicsSender::readPosition failed reading vector");
+			}
+		}
+	}
+}
+
+namespace
+{
+	// INFERRED: names of the clamp bounds used by PartItem::update.
+	float physicsMinError = 3.0f;
+	float physicsMaxError = 1000.0f;
+	float physicsMaxAccumulated = 50.0f;
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		PhysicsSender::PartItem::PartItem(boost::shared_ptr<PartInstance> part)
+		    : part(part), lastFrame(), accumulated(physicsResetValue), lastSendStep(-1)
+		{
+		}
+
+		// Raises a part's send priority by how far it moved and how close it is.
+		bool PhysicsSender::PartItem::update(
+		    const G3D::CoordinateFrame& reference, ModelInstance* character, int newSequence)
+		{
+			if (lastSendStep >= newSequence)
+				return false;
+
+			Assembly* assembly = part->getPrimitive()->getAssembly();
+			if (assembly)
+				accumulated = G3D::clamp(assembly->getMaxRadius() * 2.0f, accumulated, physicsMaxAccumulated);
+			float radius = assembly ? assembly->getMaxRadius() : 0.0f;
+
+			error = Math::taxiCabMagnitude(part->getCoordinateFrame().translation - reference.translation) - radius;
+			error = G3D::clamp(error, physicsMinError, physicsMaxError);
+
+			if (lastSendStep == -1)
+			{
+				priority = accumulated * accumulated / error;
+				lastFrame = part->getCoordinateFrame();
+			}
+			else
+			{
+				if (part->isDescendentOf(character))
+				{
+					priority = DBL_MAX;
+				}
+				else
+				{
+					float delta = Math::taxiCabMagnitude(part->getCoordinateFrame().translation - lastFrame.translation);
+					float rotation = (part->getCoordinateFrame().rotation != lastFrame.rotation) ? 1.0f : 0.0f;
+					priority = (rotation + delta) / error * accumulated * accumulated;
+				}
+			}
+			lastSendStep = newSequence;
+			return true;
+		}
+
+		// Reads received part positions and velocities and applies them.
+		void DirectPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
+		{
+			while (true)
+			{
+				boost::shared_ptr<PartInstance> part;
+
+				Instance* instance;
+				Guid::Data id;
+				if (replicator->deserializeInstanceRef(bitStream, instance, id))
+				{
+					if (!instance)
+						return;
+					part = shared_from_polymorphic_downcast<PartInstance>(instance);
+				}
+				else if (NetworkSettings::singleton().printPhysicsErrors)
+				{
+					StandardOut::singleton()->print(
+					    MESSAGE_WARNING, "Physics-in of unidentified %s", id.readableString(4).c_str());
+				}
+
+				if (part)
+				{
+					if (!PartInstance::nonNullInWorkspace(part))
+					{
+						if (NetworkSettings::singleton().printPhysicsErrors)
+							StandardOut::singleton()->print(
+							    MESSAGE_INFO, "Physics-in of part not in workspace %s", id.readableString(4).c_str());
+						part.reset();
+					}
+					else if (!part->getPrimitive()->getAssembly())
+					{
+						if (NetworkSettings::singleton().printPhysicsErrors)
+							StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in of primitive with no assembly %s",
+							    id.readableString(4).c_str());
+						part.reset();
+					}
+					else if (part->getPrimitive()->getClump()->getAnchored())
+					{
+						if (NetworkSettings::singleton().printPhysicsErrors)
+							StandardOut::singleton()->print(
+							    MESSAGE_INFO, "Physics-in of anchored primitive %s", id.readableString(4).c_str());
+						part.reset();
+					}
+					else
+					{
+						TimeStamp& stamp = part->assoc.get<TimeStamp>();
+						if (stamp.time > timeStamp)
+						{
+							if (NetworkSettings::singleton().printPhysicsErrors)
+								StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in old packet");
+							part.reset();
+						}
+						else
+						{
+							stamp.time = timeStamp;
+						}
+					}
+				}
+
+				G3D::CoordinateFrame cf;
+				IPhysicsSender::readPosition(bitStream, cf.translation);
+
+				Quaternion q(0.0f, 0.0f, 0.0f, 1.0f);
+				if (!bitStream.ReadNormQuat(q.w, q.x, q.y, q.z))
+					throw std::runtime_error("Failed to read Quaternion");
+				q.toRotationMatrix(cf.rotation);
+
+				if (part && !part->getPrimitive()->getClump()->getAnchored())
+					part->setPhysics(cf);
+
+				unsigned char numMotors;
+				bitStream >> numMotors;
+				if (numMotors > 50 && NetworkSettings::singleton().printPhysicsErrors)
+					StandardOut::singleton()->print(
+					    MESSAGE_WARNING, "Physics-in of %s has %d motors", id.readableString(4).c_str(), numMotors);
+
+				int n = numMotors;
+				Assembly* assembly;
+				if (part && (assembly = part->getPrimitive()->getAssembly()) && assembly->numMotors() == n)
+				{
+					for (int i = 0; i < n; i++)
+					{
+						unsigned char value;
+						bitStream >> value;
+						assembly->getMotor(i)->setCurrentAngle(Math::rotationFromByte(value));
+					}
+				}
+				else
+				{
+					for (int i = 0; i < n; i++)
+					{
+						unsigned char value;
+						bitStream >> value;
+					}
+				}
+			}
+		}
+
+		RoundRobinPhysicsSender::RoundRobinPhysicsSender(Replicator* replicator)
+		    : replicator(replicator),
+		      lastSendTime(G3D::System::time())
+		{
+		}
+
+		// Writes a position, compressed when it is within range.
+		void IPhysicsSender::writePosition(
+		    RakNet::BitStream& bitStream, const G3D::Vector3& position, bool fullPrecision)
+		{
+			// INFERRED: written as negated comparisons, which differ from <= and >= for NaN.
+			if (!fullPrecision && !(position.x > 1024.0f) && !(position.x < -1024.0f) && !(position.y > 512.0f) &&
+			    !(position.y < -512.0f) && !(position.z > 1024.0f) && !(position.z < -1024.0f))
+			{
+				bitStream << true;
+				unsigned short x = static_cast<unsigned short>((position.x - -1024.0f) * 16.0f);
+				unsigned short y = static_cast<unsigned short>((position.y - -512.0f) * 16.0f);
+				unsigned short z = static_cast<unsigned short>((position.z - -1024.0f) * 16.0f);
+				if (x >= 0x8000)
+					x = 0xffff;
+				if (y >= 0x4000)
+					y = 0xffff;
+				if (z >= 0x8000)
+					z = 0xffff;
+				bitStream.WriteBits((const unsigned char*)&x, 15);
+				bitStream.WriteBits((const unsigned char*)&y, 14);
+				bitStream.WriteBits((const unsigned char*)&z, 15);
+			}
+			else
+			{
+				bitStream << false;
+				bitStream.WriteVector(position.x, position.y, position.z);
+			}
+		}
+
+		void RoundRobinPhysicsSender::step() {}
+
+		class RoundRobinPhysicsSender::JobSender
+		{
+		private:
+			const Assembly* firstA;
+			const SimJob* firstM;
+			RoundRobinPhysicsSender& sender;
+			RakPeerInterface* peer;
+			bool hasOpenPacket;
+			int maxStreamSize;
+			RakNet::BitStream bitStream;
+			PacketPriority packetPriority;
+		public:
+			int packetCount;
+
+		private:
+			void closePacket();
+		public:
+			JobSender(RoundRobinPhysicsSender& sender, RakPeerInterface* peer);
+			~JobSender();
+			bool report(SimJob* job);
+		};
+
+		RoundRobinPhysicsSender::JobSender::JobSender(RoundRobinPhysicsSender& sender, RakPeerInterface* peer)
+		    : firstA(NULL),
+		      firstM(NULL),
+		      sender(sender),
+		      peer(peer),
+		      hasOpenPacket(false),
+		      maxStreamSize(
+		          peer->GetMTUSize(sender.replicator->remotePlayerId) + NetworkSettings::singleton().physicsMtuAdjust),
+		      bitStream(maxStreamSize),
+		      packetPriority(MEDIUM_PRIORITY),
+		      packetCount(0)
+		{
+		}
+
+		RoundRobinPhysicsSender::JobSender::~JobSender()
+		{
+			if (hasOpenPacket)
+				closePacket();
+		}
+
+		// Terminates and sends the open packet.
+		void RoundRobinPhysicsSender::JobSender::closePacket()
+		{
+			if (bitStream.GetNumberOfBytesUsed() > 0)
+			{
+				sender.replicator->serializeId(bitStream, NULL);
+				peer->Send(&bitStream, packetPriority, RELIABLE_SEQUENCED, 0, sender.replicator->remotePlayerId, false);
+			}
+			hasOpenPacket = false;
+		}
+
+		// Starts a packet if needed and writes one mechanism into it.
+		bool RoundRobinPhysicsSender::JobSender::report(SimJob* job)
+		{
+			if (!hasOpenPacket)
+			{
+				bitStream.Reset();
+				bitStream << static_cast<unsigned char>(ID_TIMESTAMP);
+				bitStream << static_cast<int>(RakNet::GetTime());
+				bitStream << static_cast<unsigned char>(ID_PHYSICS);
+				++packetCount;
+				hasOpenPacket = true;
+			}
+			sender.sendPhysicsData(bitStream, job->getAssemblyConst());
+			return bitStream.GetNumberOfBytesUsed() < maxStreamSize;
+		}
+
+		// Sends the player's character first, then other moving mechanisms in turn.
+		int RoundRobinPhysicsSender::sendPackets(int maxPackets)
+		{
+			JobSender jobSender(*this, replicator->peer);
+			if (Workspace* workspace = ServiceProvider::find<Workspace>(replicator))
+			{
+				SimJobStage& stage = workspace->getWorld()->getSimJobStage();
+				SimJob* characterJob = findTargetPlayerCharacterMechanism();
+				if (characterJob)
+				{
+					G3D::RealTime now = G3D::System::time();
+					if (now > lastSendTime + 0.1f)
+					{
+						jobSender.report(characterJob);
+						lastSendTime = now;
+					}
+					else
+					{
+						characterJob = NULL;
+					}
+				}
+				stage.reportMechanisms(jobSender, tracker, characterJob);
+			}
+			return jobSender.packetCount;
+		}
+
+		void DirectPhysicsReceiver::step(unsigned int) {}
+
+		// Returns the simulation job of the remote player's character.
+		SimJob* RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism()
+		{
+			Player* player = replicator->findTargetPlayer();
+			if (player && player->getCharacter())
+			{
+				PartInstance* part = player->getCharacter()->getPrimaryPart();
+				if (part)
+					return SimJob::getSimJobFromPrimitive(part->getPrimitive());
+			}
+			return NULL;
+		}
+
+		// Writes one assembly's part ID, frame and velocity.
+		void RoundRobinPhysicsSender::sendPhysicsData(RakNet::BitStream& bitStream, const Assembly* assembly)
+		{
+			if (!assembly)
+				return;
+
+			PartInstance* part = PartInstance::fromPrimitive(assembly->getRootClump()->getRootPrimitive());
+			if (!part || replicator->isSerializePending(part))
+				return;
+
+			if (!replicator->trySerializeId(bitStream, part))
+				return;
+
+			const G3D::CoordinateFrame& cf = part->getCoordinateFrame();
+
+			Player* player = replicator->findTargetPlayer();
+			IPhysicsSender::writePosition(bitStream, cf.translation,
+			    player && player->getCharacter() && player->getCharacter()->isAncestorOf(part));
+
+			Quaternion q(cf.rotation);
+			q.normalize();
+			bitStream.WriteNormQuat(q.w, q.x, q.y, q.z);
+
+			Assembly* a = const_cast<Assembly*>(assembly);
+			int motors = a->numMotors();
+			bitStream << static_cast<unsigned char>(motors);
+			for (int i = 0; i < motors; i++)
+			{
+				float angle = 0.0f;
+				if (MotorJoint* motor = a->getMotor(i))
+					angle = motor->getCurrentAngle();
+				unsigned char value = Math::rotationToByte(angle);
+				bitStream << value;
+			}
+		}
+	}
+
+	std::size_t hash_value(const boost::shared_ptr<PartInstance>& part)
+	{
+		return boost::hash<PartInstance*>()(part.get());
+	}
+
+	namespace Network
+	{
+		PhysicsSender::PhysicsSender(Replicator* replicator) : replicator(replicator), stepCount(0) {}
+
+		PhysicsSender::~PhysicsSender() {}
+
+		// Adds a part to the tracked set if it is new.
+		void PhysicsSender::addPhysicsInstance(boost::shared_ptr<Instance> instance)
+		{
+			boost::shared_ptr<PartInstance> part = boost::shared_dynamic_cast<PartInstance>(instance);
+
+			PartItems::nth_index<0>::type& index = items.get<0>();
+			PartItems::nth_index<0>::type::iterator it = index.find(part);
+			if (it == index.end())
+				index.insert(PartItem(part));
+		}
+
+		inline InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
+		    : replicator(replicator)
+		{
+		}
+	}
+}

@@ -6525,30 +6525,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Commands.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8datamodel_Commands.cpp",
-   "rebuild/2008-06/native-classes/UngroupOperation.cpp",
-   "rebuild/2008-06/native-classes/SurfaceVisitors.cpp",
-   "rebuild/2008-06/native-classes/GroupSelectionVerb.cpp",
-   "rebuild/2008-06/native-classes/Fn_00580c00.cpp",
-   "rebuild/2008-06/native-classes/Fn_00582990.cpp",
-   "rebuild/2008-06/native-classes/Fn_00582a70.cpp",
-   "rebuild/2008-06/native-classes/MoveUpSelectionVerb.cpp",
-   "rebuild/2008-06/native-classes/MoveDownSelectionVerb.cpp",
-   "rebuild/2008-06/native-classes/Fn_00581750.cpp",
-   "rebuild/2008-06/native-classes/RotateAxisAction.cpp",
-   "rebuild/2008-06/native-classes/Fn_005812b0.cpp",
-   "rebuild/2008-06/native-classes/Fn_00580d10.cpp",
-   "rebuild/2008-06/native-classes/ControllerApply.cpp",
-   "rebuild/2008-06/native-classes/ControllerActions.cpp",
-   "rebuild/2008-06/native-classes/Fn_00581920.cpp",
-   "rebuild/2008-06/native-classes/Fn_00581960.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/writer-implicit-dtor"
@@ -8398,20 +8374,6 @@
    "rebuild/2008-06/native-classes/AutoRecover_00541140.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rendering/appdraw/HitTest.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_comdat_client_rendering_appdraw_HitTest.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BinaryOutput.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_BinaryOutput.cpp",
   "build": {
@@ -9446,23 +9408,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Flagstand.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp",
-   "rebuild/2008-06/native-classes/Exact_NativeFlagFamilyLayout.cpp",
-   "rebuild/2008-06/native-classes/FlagStandService.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0062bc80.cpp",
-   "rebuild/2008-06/native-classes/ServiceProviderDebrisFind.cpp",
-   "rebuild/2008-06/native-classes/FlagStandServiceCtor.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_005d2170.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_005d7c70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0062c1c0.cpp",
-   "rebuild/2008-06/native-classes/FlagStand.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp": {
@@ -12295,18 +12240,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Math.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/MathClosestRay.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_Math.cpp",
-   "rebuild/2008-06/native-classes/SlingshotBallistic.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Quaternion.cpp",
-   "out/one-build/native-extras-src/overlay/V8kernelMiscC.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/appdraw/Draw.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/DrawSelectionBox.cpp",
@@ -12456,44 +12389,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FIG3D/GImage.h"
   }
- },
- "rebuild/2008-06/layout/client/network/PhysicsSender.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::PhysicsSender step/sendPackets recovery (inactive).",
-     "// Layout and virtual identities: native-headers/Network/PhysicsSenders2008.h.",
-     "// Statement order follows the byte-exact mined analogs; all object access uses the native classes."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// Mutable .data float 0093cc40 in the client."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// 004c9cf0: the modifier bound by sendPackets at 004cd02d."
-    ]
-   }
-  ],
-  "sources": [
-   "out/one-build/native-extras-src/overlay/UtilMiscAN.cpp",
-   "rebuild/2008-06/native-classes/PhysicsSenderWriteSnapshot.cpp",
-   "rebuild/2008-06/native-classes/PhysicsSenderReadPosition.cpp",
-   "rebuild/2008-06/native-classes/PhysicsSenderPartItemUpdate.cpp",
-   "rebuild/2008-06/native-classes/DirectPhysicsReceiverPacket.cpp",
-   "rebuild/2008-06/native-classes/NetworkPhysics.cpp",
-   "rebuild/2008-06/native-classes/RoundRobinFindTarget.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim_RoundRobinSendPhysicsData.cpp",
-   "rebuild/2008-06/gated-sources/layout_comdat_client_app_unclassified_NetworkPhysicsSenders2008.cpp"
-  ]
  },
  "rebuild/2008-06/layout/client/app/tool/AxisMoveTool.cpp": {
   "source": "rebuild/2008-06/native-classes/AxisMoveRender3dFix2008.cpp",
@@ -12965,90 +12860,6 @@
    "rebuild/2008-06/native-classes/TwinInst_00616b00.cpp",
    "rebuild/2008-06/native-classes/TwinInst_00616da0.cpp",
    "rebuild/2008-06/native-classes/CloneProp_006162a0.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/MutilJoint.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorldJointMulti.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::MultiJoint (inactive); evidence in native-headers/v8world/Joints2008.h.",
-     "// Verified by tests/record_native_world_joints.py. Rows of the MultiJoint unit (006468a0..00646ac0): init, both",
-     "// constructors, the destructor, putInKernel, addToMultiJoint, getPoint, removeFromKernel, isBroken and the scalar",
-     "// deleting destructor. getJointK 00646af0 follows the scalar deleting destructor 00646ac0 and reads the native",
-     "// Primitive's computed joint-K property (ComputeProp<float> +0xec of native-headers/v8world/Primitive2008.h), so this",
-     "// unit includes Primitive2008.h next to Joints2008.h (the pattern of AppUnit5E4MotorJoint.cpp)."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// 006468a0"
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// 00646900"
-    ]
-   },
-   {
-    "line": 36,
-    "text": [
-     "// 00646920"
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// 00646960 (vtable store, tail jump to ~Joint)"
-    ]
-   },
-   {
-    "line": 49,
-    "text": [
-     "// 00646970 (tail jump to IPipelined::putInKernel 00645830)"
-    ]
-   },
-   {
-    "line": 55,
-    "text": [
-     "// 00646980: IPipelined::getKernel 00645850, Kernel::insertConnector 005fb160."
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// 006469d0"
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 006469e0: per connector Kernel::removeConnector 005fb1f0 and the virtual deleting destructor, then",
-     "// Kernel::deletePoint 005fb3c0 for both points; tail jump to IPipelined::removeFromKernel 00645860."
-    ]
-   },
-   {
-    "line": 93,
-    "text": [
-     "// 00646a80: Connector slot 3 (getBroken)"
-    ]
-   },
-   {
-    "line": 105,
-    "text": [
-     "// 00646af0 (?getJointK@MultiJoint@RBX@@IAEMXZ; callers 006466f5, 00646833, GlueJoint::putInKernel 0064734e):",
-     "// both inline ComputeProp<float>::getValue (+0xec, dirty +0xf0, object +0xf4, getFunc +0xf8), prim1 (+0x10)",
-     "// evaluated first, then the inline std::min. Needs /fp:fast (the sibling joint units' flags): without it the min",
-     "// compare is `fstp; fld; fld; fcompp` (108 B) where the original keeps the value (`fst; fcomp [esp]`, 102 B)."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/reflection/Reflection_object.cpp": {
@@ -13977,22 +13788,6 @@
    "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp",
    "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/win/RobloxDoc.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxDoc.cpp",
-   "rebuild/2008-06/native-classes/DocumentLDraw.cpp",
-   "rebuild/2008-06/native-classes/DocumentLoadFile.cpp",
-   "rebuild/2008-06/native-classes/DocumentLoadFromString.cpp",
-   "rebuild/2008-06/native-classes/DocumentExecute.cpp",
-   "rebuild/2008-06/native-classes/SaveToRobloxSubDialogs.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocView.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocViewRefresh.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocumentData.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/win/RobloxWnd.cpp": {
   "build": {
