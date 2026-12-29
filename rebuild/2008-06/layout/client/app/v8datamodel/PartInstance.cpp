@@ -663,8 +663,6 @@ namespace RBX
 	}
 }
 
-#pragma float_control(precise, off)
-
 void RBX::recoveredPVLocalFrame(const PV& source, const G3D::CoordinateFrame& local, PV& result)
 {
 	recoveredFrameMultiply(source.position, local, result.position);
@@ -810,12 +808,7 @@ namespace RBX
 	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Locked("Locked", "Behavior",
 	    &PartInstance::getPartLocked, &PartInstance::setPartLocked,
 	    Reflection::PropertyDescriptor::STANDARD); // 009760cc (init 007f47b0)
-}
 
-#pragma float_control(precise, on, push)
-
-namespace RBX
-{
 	namespace Reflection
 	{
 		// Declares the Ball, Block and Cylinder enum names.
@@ -827,8 +820,6 @@ namespace RBX
 			addPair(Part::CYLINDER_PART, "Cylinder");
 		}
 	} // namespace Reflection
-
-#pragma float_control(pop)
 
 	extern const char sSnap[];
 }
@@ -1197,8 +1188,6 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result, RBX::worker_thread::
     PingF;
 template boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
     PingF, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<PingF>::value)>::value), int>::type);
-
-#pragma float_control(precise, off)
 
 namespace RBX
 {

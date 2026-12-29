@@ -79,12 +79,7 @@ namespace RBX
 			}
 			model.writeLua(out);
 		}
-	}
 
-#pragma float_control(precise, on, push)
-
-	namespace LDraw2Lua
-	{
 		// Writes the Lua for one part line or sub model reference.
 		bool LDrawCommand::writeLua(std::ostream& out, std::string parent) const
 		{
@@ -163,5 +158,3 @@ namespace RBX
 		}
 	}
 }
-
-#pragma float_control(pop)

@@ -539,11 +539,7 @@ namespace RBX
 	}
 
 	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
-}
 
-#pragma auto_inline(off)
-namespace RBX
-{
 	// Notifies each new ancestor that a descendant was added.
 	void Instance::signalDescendentAdded(Instance* instance, Instance* beginParent, Instance* oldParent)
 	{
@@ -584,12 +580,7 @@ namespace RBX
 				signalDescendentRemoving(*iter, beginParent, newParent);
 		}
 	}
-}
 
-#pragma auto_inline(on)
-
-namespace RBX
-{
 	void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)
 	{
 		for (const XmlElement* i = container->firstChild(); i != NULL; i = i->nextSibling())

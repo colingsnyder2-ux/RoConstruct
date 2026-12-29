@@ -897,8 +897,6 @@ namespace RBX
 		return 0;
 	}
 
-#pragma float_control(precise, off)
-
 	MouseCommand::MouseCommand(Workspace* workspace) : workspace(workspace), capturedMouse(false) {}
 
 	MouseCommand::~MouseCommand() {}

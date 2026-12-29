@@ -535,8 +535,6 @@ namespace Wml
 	}
 }
 
-#pragma float_control(precise, on, push)
-
 namespace RBX
 {
 	namespace RenderBase
@@ -756,14 +754,7 @@ namespace RBX
 			bounds.setMaximum(max[0], max[1], max[2]);
 			dirty = false;
 		}
-	}
-}
-#pragma float_control(pop)
 
-namespace RBX
-{
-	namespace RenderBase
-	{
 		// Merges duplicate vertices and records face and edge adjacency for shadow extrusion.
 		void Mesh::computeShadowSurface(const LevelRef& level)
 		{

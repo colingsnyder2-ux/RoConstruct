@@ -2490,12 +2490,7 @@ namespace Ogre
 	{
 		mSubMesh = subMesh;
 	}
-}
 
-#pragma float_control(precise, on, push)
-
-namespace Ogre
-{
 	RbxSubMesh::RbxSubMesh() : rbxFlag(false), edgeData(0), bounds() {}
 
 	RbxSubMesh::~RbxSubMesh()
@@ -2517,5 +2512,3 @@ namespace Ogre
 		}
 	}
 }
-
-#pragma float_control(pop)

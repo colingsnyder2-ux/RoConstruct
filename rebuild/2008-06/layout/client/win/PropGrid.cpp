@@ -1244,8 +1244,6 @@ void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
 	groups.remove(instance.get());
 }
 
-#pragma float_control(precise, on, push)
-
 IMPLEMENT_DYNAMIC(CSelectionPropGrid, CPropGrid)
 
 CSelectionPropGrid::~CSelectionPropGrid()
@@ -1289,10 +1287,6 @@ void CSelectionPropGrid::setSelection(RBX::Selection* value)
 	requestUpdate();
 }
 
-#pragma float_control(pop)
-
-#pragma float_control(precise, on, push)
-
 namespace
 {
 	typedef CLuaHtmlView::Binder Binder;
@@ -1308,8 +1302,6 @@ void instantiatePropGridCallbacks(const void* onChange, const void* update)
 	boost::function0<bool, std::allocator<boost::function_base> > a(*static_cast<const OnChangeCall*>(onChange));
 	boost::function0<void, std::allocator<boost::function_base> > b(*static_cast<const UpdateCall*>(update));
 }
-
-#pragma float_control(pop)
 
 namespace RBX
 {

@@ -1476,8 +1476,6 @@ int ObjectBridge::callMemberFunction(lua_State* L)
 	return args.pushReturnValue();
 }
 
-#pragma float_control(precise, on, push)
-
 namespace RBX
 {
 	namespace Lua
@@ -1563,8 +1561,6 @@ int Bridge<AllEnumDescriptorsPtr, false>::on_index(const AllEnumDescriptorsPtr& 
 
 	throw std::runtime_error(G3D::format("%s is not a valid EnumItem", name));
 }
-
-#pragma float_control(pop)
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, DHTMLWindow, RBX::Lua::FunctionRef>,
     boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >, boost::_bi::value<RBX::Lua::FunctionRef> > >

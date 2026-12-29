@@ -1369,7 +1369,6 @@ namespace RBX
 			return sender.sent;
 		}
 
-#pragma float_control(precise, off, push)
 		// Sends queued items and physics at the configured rate.
 		void Replicator::Update(RakPeerInterface* peer)
 		{
@@ -1441,14 +1440,7 @@ namespace RBX
 				}
 			}
 		}
-	}
-}
-#pragma float_control(pop)
 
-namespace RBX
-{
-	namespace Network
-	{
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned int value);
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const std::string& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, std::string& value);

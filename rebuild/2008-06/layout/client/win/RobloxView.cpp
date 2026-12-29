@@ -699,13 +699,9 @@ namespace RBX
 		}
 	}
 
-#pragma float_control(precise, on, push)
-
 	std::map<DWORD, CMarshalWindow*> marshalWindows;
 	ATL::CCriticalSection marshalRegistryLock;
 }
-
-#pragma float_control(pop)
 
 // Frees the loaded version data.
 void CFileVersionInfo::Reset()
