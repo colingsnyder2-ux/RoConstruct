@@ -41,13 +41,11 @@ client/app/include/script/LuaEnumBridge.h
 client/app/include/script/LuaInstanceBridge.h
 client/app/include/script/LuaMemory.h
 client/app/include/script/LuaSignalBridge.h
-client/app/include/script/LuaYieldingThreads.h
 client/app/include/script/Script.h
 client/app/include/script/ScriptContext.h
 client/app/include/script/ScriptEvent.h
 client/app/include/script/ThreadRef.h
 client/app/include/security/SecurityContext.h
-client/app/include/tool/AxisMoveGrid.h
 client/app/include/tool/AxisMoveTool.h
 client/app/include/tool/BasicMouseTools.h
 client/app/include/tool/DecalTool.h
@@ -112,11 +110,9 @@ client/app/include/util/MarshalWindow.h
 client/app/include/util/MarshaledListener.h
 client/app/include/util/Math.h
 client/app/include/util/MeshId.h
-client/app/include/util/MeshIdType.h
 client/app/include/util/MovementKeys.h
 client/app/include/util/Name.h
 client/app/include/util/NormalId.h
-client/app/include/util/NormalIdVector.h
 client/app/include/util/Object.h
 client/app/include/util/Object.inl
 client/app/include/util/PV.h
@@ -128,11 +124,9 @@ client/app/include/util/Region2.h
 client/app/include/util/RunStateOwner.h
 client/app/include/util/RunningAverage.h
 client/app/include/util/Sound.h
-client/app/include/util/SoundIdType.h
 client/app/include/util/StlExtra.h
 client/app/include/util/Streaming.h
 client/app/include/util/SurfaceType.h
-client/app/include/util/SurfaceTypeType.h
 client/app/include/util/TextureId.h
 client/app/include/util/UIEvent.h
 client/app/include/util/Units.h
@@ -204,7 +198,6 @@ client/app/include/v8datamodel/Surface.h
 client/app/include/v8datamodel/Surfaces.h
 client/app/include/v8datamodel/Team.h
 client/app/include/v8datamodel/Teams.h
-client/app/include/v8datamodel/TextureIdType.h
 client/app/include/v8datamodel/TimerService.h
 client/app/include/v8datamodel/Tool.h
 client/app/include/v8datamodel/ToolMouseCommand.h
@@ -224,7 +217,6 @@ client/app/include/v8kernel/KernelInput.h
 client/app/include/v8kernel/Link.h
 client/app/include/v8kernel/Pair.h
 client/app/include/v8kernel/Point.h
-client/app/include/v8kernel/SimBodyForce.h
 client/app/include/v8tree/ChildRemovedEvent.h
 client/app/include/v8tree/IDataState.h
 client/app/include/v8tree/Instance.h
@@ -290,7 +282,6 @@ client/rbxgraphics/include/RbxGraphics/AdornRbxGfx.h
 client/rbxgraphics/include/RbxGraphics/TextureProxyBase.h
 client/rbxview/include/ViewNew/BevelMesh.h
 client/rbxview/include/ViewNew/BrickMesh.h
-client/rbxview/include/ViewNew/BrickMeshCache.h
 client/rbxview/include/ViewNew/CylinderMesh.h
 client/rbxview/include/ViewNew/FileMesh.h
 client/rbxview/include/ViewNew/HeadMesh.h
@@ -341,7 +332,6 @@ client/rendering/renderlib/include/RenderLib/RenderSceneNew.h
 client/rendering/renderlib/include/RenderLib/RenderSceneRender.h
 client/rendering/renderlib/include/RenderLib/RenderSpecData.h
 client/rendering/renderlib/include/RenderLib/RenderStats.h
-client/rendering/renderlib/include/RenderLib/RenderStatsItem.h
 client/rendering/renderlib/include/RenderLib/SceneManager.h
 client/rendering/renderlib/include/RenderLib/TextureProxy.h
 client/rendering/renderlib/include/RenderLib/ViewBase.h
@@ -408,15 +398,12 @@ client/win/include/CameraHistory.h
 client/win/include/ContentPaths.h
 client/win/include/DHTMLWindow.h
 client/win/include/DHTMLWindowService.h
-client/win/include/DataModelLockInline.h
-client/win/include/ErrorUploaderState.h
 client/win/include/EventHandler.h
 client/win/include/Exposer.h
 client/win/include/GlobalSettingsValues.h
 client/win/include/InsertDecal.h
 client/win/include/InsertModelFromRobloxVerb.h
 client/win/include/InsertObject.h
-client/win/include/InstanceGuidRegistry.h
 client/win/include/LogManager.h
 client/win/include/LogReports.h
 client/win/include/LoginRenewer.h
@@ -428,7 +415,6 @@ client/win/include/Marshaller.h
 client/win/include/MyXTPCommandBars.h
 client/win/include/NativeCameraCommands.h
 client/win/include/NativeExitCommand.h
-client/win/include/PVFrameOps.h
 client/win/include/PropertyGridItems.h
 client/win/include/RBXImage.h
 client/win/include/RbxDocTemplates.h
