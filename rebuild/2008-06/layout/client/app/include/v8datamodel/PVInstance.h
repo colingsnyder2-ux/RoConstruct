@@ -2,9 +2,9 @@
 // Declares PVInstance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include <g3d/vector3.h>
-#include <g3d/coordinateframe.h>
-#include <g3d/ray.h>
+#include <G3D/Vector3.h>
+#include <G3D/CoordinateFrame.h>
+#include <G3D/Ray.h>
 #include "RbxGraphics/Adorn.h"
 #include "v8tree/Instance.h"
 #include "v8world/Controller.h"

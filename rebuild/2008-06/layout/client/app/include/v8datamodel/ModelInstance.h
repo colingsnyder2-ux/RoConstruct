@@ -4,7 +4,7 @@
 #pragma once
 #include "v8datamodel/PVInstance.h"
 #include <vector>
-#include <g3d/gcamera.h>
+#include <G3D/GCamera.h>
 #include "v8datamodel/Camera.h"
 #include "util/Extents.h"
 

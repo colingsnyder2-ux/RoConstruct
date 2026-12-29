@@ -2,7 +2,7 @@
 // Declares floatERA, Vector3ERA.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include <g3d/Vector3.h>
+#include <G3D/Vector3.h>
 
 namespace RBX
 {

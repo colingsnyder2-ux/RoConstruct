@@ -13,7 +13,7 @@
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/GameSettings.h"
-#include "network/Replicator.h"
+#include "Network/Replicator.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 // The state factories construct every leaf state (constructors are out of line in their own units).

@@ -2,7 +2,7 @@
 // Declares ICameraSubject interface for camera-tracked objects.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include <g3d/coordinateframe.h>
+#include <G3D/CoordinateFrame.h>
 #include "util/ILocation.h"
 
 namespace RBX

@@ -2,9 +2,9 @@
 // Declares Part, PartType.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include <g3d/coordinateframe.h>
-#include <g3d/vector3.h>
-#include <g3d/color4.h>
+#include <G3D/CoordinateFrame.h>
+#include <G3D/Vector3.h>
+#include <G3D/Color4.h>
 #include "util/SurfaceType.h"
 #include "util/Vector6.h"
 
