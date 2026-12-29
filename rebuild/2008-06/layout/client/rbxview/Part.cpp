@@ -944,3 +944,336 @@ namespace RBX
 		}
 	}
 }
+
+#include "OgreRbx/OgreException.h"
+#include <winsock2.h>
+#include "RenderLib/ViewNew.h"
+#include "RenderLib/RenderSceneNew.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Lighting.h"
+#include "OgreRbx/VisualEngine.h"
+#include "OgreRbx/RbxSceneManager.h"
+#include "v8datamodel/Sky.h"
+#include <OgreMaterialManager.h>
+#include <OgreLogManager.h>
+#include "rbxview/ViewG3D.h"
+#include "ContentPaths.h"
+
+static const char* const imageExtensions[] = {"JPG", "BMP", "TGA", "PCX", "ICO", "PNG", "PPM", "PPM"};
+static const char materialTemplate[] =
+	"material %s\n{\n\ttechnique\n\t{\n\t\tpass\n\t\t{\n\t\t\tlighting off\n\t\t\tdepth_write "
+	"off\n\t\t\ttexture_unit\n\t\t\t{\n\t\t\t\tcubic_texture %s %s %s %s %s %s separateUV\n\t\t\t\ttex_address_mode "
+	"clamp\n\t\t\t}\n\t\t}\n\t}\n}\n";
+
+// Sets the skybox textures from Lighting's Sky or the default sky.
+void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
+{
+	std::string filenames[6];
+	DataModel* context = dataModel.get();
+	Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(context));
+	ContentId up, left, right, back, front, down;
+	if (!lighting->sky.get())
+	{
+		up = ContentId::fromAssets("Sky\\null_plainsky512_up.jpg");
+		left = ContentId::fromAssets("Sky\\null_plainsky512_lf.jpg");
+		right = ContentId::fromAssets("Sky\\null_plainsky512_rt.jpg");
+		back = ContentId::fromAssets("Sky\\null_plainsky512_bk.jpg");
+		front = ContentId::fromAssets("Sky\\null_plainsky512_ft.jpg");
+		down = ContentId::fromAssets("Sky\\null_plainsky512_dn.jpg");
+	}
+	else
+	{
+		up = lighting->sky->skyUp;
+		down = lighting->sky->skyDn;
+		left = lighting->sky->skyLf;
+		right = lighting->sky->skyRt;
+		front = lighting->sky->skyFt;
+		back = lighting->sky->skyBk;
+	}
+	try
+	{
+		filenames[0] =
+		    ServiceProvider::create<ContentProvider>(static_cast<ServiceProvider*>(dataModel.get()))->getFile(front);
+		filenames[1] =
+		    ServiceProvider::create<ContentProvider>(static_cast<ServiceProvider*>(dataModel.get()))->getFile(back);
+		filenames[2] =
+		    ServiceProvider::create<ContentProvider>(static_cast<ServiceProvider*>(dataModel.get()))->getFile(left);
+		filenames[3] =
+		    ServiceProvider::create<ContentProvider>(static_cast<ServiceProvider*>(dataModel.get()))->getFile(right);
+		filenames[4] =
+		    ServiceProvider::create<ContentProvider>(static_cast<ServiceProvider*>(dataModel.get()))->getFile(up);
+		filenames[5] =
+		    ServiceProvider::create<ContentProvider>(static_cast<ServiceProvider*>(dataModel.get()))->getFile(down);
+	}
+	catch (...)
+	{
+		filenames[0] = LDraw2Lua::resolveMapPath("Sky\\null_plainsky512_ft.jpg");
+		filenames[1] = LDraw2Lua::resolveMapPath("Sky\\null_plainsky512_bk.jpg");
+		filenames[2] = LDraw2Lua::resolveMapPath("Sky\\null_plainsky512_lf.jpg");
+		filenames[3] = LDraw2Lua::resolveMapPath("Sky\\null_plainsky512_rt.jpg");
+		filenames[4] = LDraw2Lua::resolveMapPath("Sky\\null_plainsky512_up.jpg");
+		filenames[5] = LDraw2Lua::resolveMapPath("Sky\\null_plainsky512_dn.jpg");
+	}
+	std::string originalNames[6];
+	std::string basename, directory;
+	Ogre::StringUtil::splitFilename(filenames[0], basename, directory);
+	if (basename.find(".") == std::string::npos)
+	{
+		G3D::GImage::Format format = G3D::GImage::resolveFormat(filenames[0]);
+		std::string extension;
+		if (format >= 0 && format < sizeof(imageExtensions) / sizeof(imageExtensions[0]))
+			extension = std::string(".") + imageExtensions[format];
+		else
+			extension = ".raw";
+		for (int i = 0; i < 6; ++i)
+		{
+			originalNames[i] = filenames[i] + extension;
+			MoveFileExA(filenames[i].c_str(), originalNames[i].c_str(), MOVEFILE_REPLACE_EXISTING);
+			filenames[i] = originalNames[i];
+		}
+	}
+	std::string shortNames[6];
+	char shortPath[1024];
+	for (int i = 0; i < 6; ++i)
+	{
+		GetShortPathNameA(filenames[i].c_str(), shortPath, sizeof(shortPath));
+		shortNames[i] = shortPath;
+	}
+	std::string materialName = "rbxskybox" + engine->getSceneManager()->getName();
+	char materialText[2048];
+	_snprintf(materialText, sizeof(materialText), materialTemplate, materialName.c_str(), shortNames[1].c_str(),
+	    shortNames[0].c_str(), shortNames[2].c_str(), shortNames[3].c_str(), shortNames[4].c_str(),
+	    shortNames[5].c_str());
+	Ogre::DataStreamPtr stream(new Ogre::MemoryDataStream(materialText, strlen(materialText) + 1, false));
+	if (Ogre::MaterialManager::getSingleton().resourceExists(materialName))
+		Ogre::MaterialManager::getSingleton().remove(materialName);
+	try
+	{
+		Ogre::MaterialManager::getSingleton().parseScript(stream, "General");
+		Ogre::MaterialPtr material(Ogre::MaterialManager::getSingleton().getByName(materialName));
+		// Writes a string at scene-manager extension +8bbc.
+		static_cast<Ogre::RbxSceneManager*>(engine->getSceneManager())->mRbxSkyName =
+		    LDraw2Lua::originalAssetFolder() + "Sky\\";
+		engine->getSceneManager()->setSkyBox(true, materialName, 2700.0f);
+	}
+	catch (std::exception& e)
+	{
+		Ogre::LogManager::getSingleton().logMessage(
+		    std::string("RBX error in skybox: ") + e.what(), Ogre::LML_NORMAL, false);
+	}
+	if (originalNames[0] != "")
+	{
+		for (int i = 0; i < 6; ++i)
+			MoveFileExA(originalNames[i].c_str(), filenames[i].c_str(), MOVEFILE_REPLACE_EXISTING);
+	}
+}
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		// Creates render chunks for new parts, textures and decals.
+		void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
+		{
+			PartInstance* part = dynamic_cast<PartInstance*>(descendent.get());
+			if (part)
+			{
+				new Part(shared_from(part), this);
+			}
+			else
+			{
+				if (PartInstance* parentPart = dynamic_cast<PartInstance*>(descendent->getParent()))
+				{
+					RBX::Texture* texture = dynamic_cast<RBX::Texture*>(descendent.get());
+					if (texture)
+					{
+						new Texture(texture, parentPart, this);
+						return;
+					}
+				}
+				RBX::Decal* decal = dynamic_cast<RBX::Decal*>(descendent.get());
+				if (decal)
+				{
+					new Decal(decal, dynamic_cast<PartInstance*>(decal->getParent()), this);
+					return;
+				}
+			}
+		}
+
+		// Sets up the scene, textures, materials and lighting listeners.
+		ViewRbxGfx::ViewRbxGfx(boost::shared_ptr<DataModel> dm) : ViewBase(dm), skyValid(false)
+		{
+			renderLibScene.reset(new RenderNew::RenderScene);
+			textureManager.reset(new G3D::TextureManager(0xa00000));
+			sceneManager.reset(new RenderBase::SimpleSceneManager(renderLibScene.get()));
+			materialFactory.reset(new MaterialFactory(textureManager.get()));
+			renderLibScene->setThrottle(0.f, 0.f, false, 0.f);
+			Lighting* lighting = ServiceProvider::create<Lighting>(dm.get());
+			lightingChangedConnection = Lighting::event_LightingChanged.connect(
+			    lighting, boost::bind(&ViewRbxGfx::invalidateLighting, this, _1), 10);
+			dm->getWorkspace()->visitDescendents(boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded, this, _1));
+			workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(
+			    dm->getWorkspace(), boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded, this, _1), 10);
+		}
+
+// INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only.
+
+		// Loads the shared part textures.
+		MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager)
+		{
+			surfacesTexture =
+				createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
+			fileMeshTexture =
+				createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
+			megaTexture = createStripTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+		}
+	}
+}
+
+// Applies skybox and lighting settings if they are stale.
+void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
+{
+	if (lightingValid)
+		return;
+	Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
+	if (!lighting->hasSky)
+		engine->getSceneManager()->setSkyBox(false, "", 5000.0f);
+	else if (!skyValid)
+	{
+		try
+		{
+			updateSkybox(engine);
+			skyValid = true;
+		}
+		catch (Ogre::Exception& error)
+		{
+			// Original catch reads the base description without virtual dispatch.
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Failed to load sky box. %s", error.Ogre::Exception::getDescription().c_str());
+		}
+		catch (...)
+		{
+			StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to load sky box");
+		}
+	}
+	renderLibScene->presetLighting(G3D::ReferenceCountedPointer<G3D::Sky>(), lighting->skyParameters,
+	    lighting->ambientTop, lighting->ambientBottom);
+	RenderNew::RenderScene* scene = dynamic_cast<RenderNew::RenderScene*>(renderLibScene.get());
+	scene->colorClearValue = G3D::Color4(lighting->clearColor);
+	scene->shadowColor = G3D::Color4(lighting->shadowColor);
+	scene->colorShiftTop = G3D::Color3(lighting->colorShiftTop);
+	scene->colorShiftBottom = G3D::Color3(lighting->colorShiftBottom);
+	scene->brightness = lighting->brightness;
+	scene->ambient = G3D::Color3(lighting->ambient);
+	scene->lightingTerm0 = G3D::Vector3(lighting->mainDiffuse.r, lighting->mainDiffuse.g, lighting->mainDiffuse.b);
+	scene->lightingTerm1 = G3D::Vector3(lighting->mainSpecular.r, lighting->mainSpecular.g, lighting->mainSpecular.b);
+	scene->lightingTerm2 = G3D::Vector3(lighting->fillDiffuse.r, lighting->fillDiffuse.g, lighting->fillDiffuse.b);
+	scene->lightingTerm3 = G3D::Vector3(lighting->fillSpecular.r, lighting->fillSpecular.g, lighting->fillSpecular.b);
+	scene->lightingTerm4 = G3D::Vector3(lighting->fillScale.r, lighting->fillScale.g, lighting->fillScale.b);
+	if (!static_cast<Ogre::RbxSceneManager*>(engine->getSceneManager())->mRbxSky.isNull())
+		static_cast<Ogre::RbxSceneManager*>(engine->getSceneManager())
+		    ->mRbxSky->setLighting(engine, lighting->skyParameters);
+	lightingValid = true;
+}
+
+// Template members emitted by this unit.
+
+namespace RBX { namespace ViewNew {
+		// Releases the scene and materials and flushes cached meshes.
+		ViewRbxGfx::~ViewRbxGfx()
+		{
+		    sceneManager->clear();
+		    renderLibScene.reset();
+		    materialFactory.reset();
+		    textureManager.reset();
+			// call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
+			ServiceProvider::find<Lighting>(dataModel.get());
+		    CylinderAlongXMesh::flushCache();
+		    SphereMesh::flushCache();
+		    PBBMesh::flushCache();
+		    BrickMesh::flushCache();
+		    WedgeMesh::flushCache();
+		    HeadMesh::flushCache();
+		    TorsoMesh::flushCache();
+		}
+} }
+
+typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, bool>,
+    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
+    InvalidateLightingBind;
+typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, boost::shared_ptr<RBX::Instance> >,
+    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
+    DescendantAddedBind;
+
+#pragma float_control(precise, on, push)
+
+namespace RBX
+{
+	ViewBase::ViewBase(boost::shared_ptr<DataModel> dataModel) : dataModel(dataModel), lightingValid(false) {}
+
+	ViewBase::~ViewBase() {}
+
+	// boost machinery instantiated for the functor whose typeid the binary names here
+
+	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, ViewNew::ViewRbxGfx, boost::shared_ptr<Instance> >,
+	    boost::_bi::list2<boost::_bi::value<ViewNew::ViewRbxGfx*>, boost::arg<1> > >
+	    F;
+
+#pragma float_control(pop)
+
+	namespace ViewNew
+	{
+		float ViewRbxGfx::getShadingQuality() const
+		{
+			return renderLibScene->getShadingQuality();
+		}
+
+		float ViewRbxGfx::getMeshDetail() const
+		{
+			return renderLibScene->getMeshDetail();
+		}
+
+		void ViewRbxGfx::updateSettings(float shadingQuality, float meshDetail, bool shadows, float cameraDistance)
+		{
+			renderLibScene->setThrottle(shadingQuality, meshDetail, shadows, cameraDistance);
+		}
+
+		// Applies the current lighting to the scene without the skybox.
+		void ViewRbxGfx::suppressSkybox()
+		{
+			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
+			renderLibScene->presetLighting(
+			    NULL, lighting->getSkyParameters(), lighting->getAmbientTop(), lighting->getAmbientBottom());
+			renderLibScene->colorClearValue = lighting->getClearColor();
+			dynamic_cast<RenderNew::RenderScene*>(renderLibScene.get())->shadowColor = lighting->getShadowColor();
+		}
+
+		Instance* ViewRbxGfx::getWorkspace()
+		{
+			return dataModel->getWorkspace();
+		}
+
+		RenderStats& ViewRbxGfx::getRenderStats()
+		{
+			return renderLibScene->renderStats;
+		}
+
+		void ViewRbxGfx::updateLighting() {}
+
+		// Marks lighting, and optionally the sky, for refresh.
+		void ViewRbxGfx::invalidateLighting(bool updateSkybox)
+		{
+			lightingValid = false;
+			if (updateSkybox)
+				skyValid = false;
+		}
+	}
+}
+
+// Refreshes lighting and renders the scene from the current camera.
+void RBX::ViewNew::ViewRbxGfx::render(G3D::RenderDevice* rd)
+{
+	// INFERRED: Ogre context passes through the common render-device ABI.
+	updateLighting(reinterpret_cast<Ogre::VisualEngine*>(rd));
+	renderLibScene->render(rd, dataModel->getWorkspace()->getGCamera());
+}

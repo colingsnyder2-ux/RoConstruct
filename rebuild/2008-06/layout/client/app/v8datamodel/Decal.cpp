@@ -1006,3 +1006,36 @@ namespace RBX
 		skyDn = ContentId::fromAssets("Sky\\null_plainsky512_dn.jpg");
 	}
 }
+
+#include "v8datamodel/Sparkles.h"
+
+namespace RBX
+{
+	char sSparkles[] = "Sparkles";
+
+	Reflection::BoundProp<bool, 1> Sparkles::prop_Enabled(
+	    "Enabled", "Data", &Sparkles::enabled, Reflection::PropertyDescriptor::STANDARD);
+
+	Sparkles::Sparkles() : enabled(true)
+	{
+		setName("Sparkles");
+	}
+
+	Sparkles::~Sparkles() {}
+
+	bool Sparkles::askSetParent(const Instance* instance) const
+	{
+		return dynamic_cast<const PartInstance*>(instance) != 0;
+	}
+
+	// Draws sparkles at the parent part's position when enabled.
+	void Sparkles::render3dAdorn(Adorn* adorn)
+	{
+		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
+		if (part && enabled)
+		{
+			adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(part->getCoordinateFrame().translation));
+			adorn->sparkle();
+		}
+	}
+}
