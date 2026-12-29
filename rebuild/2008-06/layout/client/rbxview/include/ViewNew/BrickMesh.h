@@ -83,10 +83,7 @@ namespace RBX
 		};
 
 		void buildShadowBox(const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices); // 004e3570
-	}
 
-	namespace ViewNew
-	{
 		extern const float atlasRects[72];
 		extern const int torsoIndices[6];
 		extern const int rightArmIndices[6];
@@ -98,10 +95,7 @@ namespace RBX
 		extern const int leftArmFlags[6];
 		extern const int rightLegFlags[6];
 		extern const int leftLegFlags[6];
-	}
 
-	namespace ViewNew
-	{
 		class CylinderBuilder : public LevelBuilder
 		{
 		public:
@@ -124,10 +118,7 @@ namespace RBX
 			CylinderAlongXMesh(const G3D::Vector3& size, NormalId decalFace);                                  // 004fd800
 			CylinderAlongXMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile); // 004fd960
 		};
-	}
 
-	namespace ViewNew
-	{
 		class FileMesh : public RenderBase::Mesh
 		{
 		public:
@@ -136,10 +127,7 @@ namespace RBX
 		public:
 			static G3D::ReferenceCountedPointer<RenderBase::Mesh> create(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile);  // 00500b90
 		};
-	}
 
-	namespace ViewNew
-	{
 		class HeadBuilder : public LevelBuilder
 		{
 		public:
@@ -163,10 +151,7 @@ namespace RBX
 			HeadMesh(const G3D::Vector3& size, NormalId decalFace);                                   // 00500350
 			HeadMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile); // 005004d0
 		};
-	}
 
-	namespace ViewNew
-	{
 		class SphereBuilder : public LevelBuilder
 		{
 		public:
@@ -193,10 +178,7 @@ namespace RBX
 			SphereMesh(const G3D::Vector3& size, NormalId decalFace);                                        // 004fd110
 			SphereMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile);    // 004fd270
 		};
-	}
 
-	namespace ViewNew
-	{
 		class TorsoBuilder : public BevelMesh::Builder
 		{
 		public:
@@ -223,10 +205,7 @@ namespace RBX
 			TorsoMesh(const G3D::Vector3& size, NormalId decalFace);                                   // 004fa700
 			TorsoMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile); // 004fa880
 		};
-	}
 
-	namespace ViewNew
-	{
 		class WedgeBuilder : public BevelMesh::Builder
 		{
 		public:

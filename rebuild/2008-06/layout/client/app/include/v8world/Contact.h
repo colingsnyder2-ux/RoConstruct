@@ -186,7 +186,6 @@ namespace G3D
 
 namespace RBX
 {
-	class Block;
 
 	class BlockBlockContact : public Contact
 	{

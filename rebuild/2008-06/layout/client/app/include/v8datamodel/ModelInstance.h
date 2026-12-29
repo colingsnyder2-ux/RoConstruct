@@ -43,8 +43,6 @@ namespace RBX
 	};
 
 	class IModelModifier;
-	class Primitive;
-	class PartInstance;
 
 	extern char sModel[];
 	class ModelInstance : public DescribedCreatable<ModelInstance, PVInstance, sModel>,

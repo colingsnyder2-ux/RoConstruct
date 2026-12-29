@@ -1,5 +1,5 @@
 // Replicator.cpp
-// Replicates instances, property changes and deletions between peers over RakNet.
+// Network Replicator: instance/property/event/physics replication, markers, and RakNet packet dispatch.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/scopedassign.h"
 #include "Network/Replicator.h"

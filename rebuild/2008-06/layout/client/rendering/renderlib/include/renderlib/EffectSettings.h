@@ -28,10 +28,7 @@ namespace RBX
 			void apply(G3D::RenderDevice* rd);
 			//DepthBlur& operator=(const DepthBlur&);
 		};
-	}
 
-	namespace Render
-	{
 		class EffectSettings
 		{
 		private:

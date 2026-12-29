@@ -83,9 +83,7 @@ public:
 
 namespace RBX {
 namespace Reflection {
-class Descriptor;
 namespace Metadata {
-class Item;
 }
 }
 }
@@ -127,9 +125,6 @@ public:
 
 namespace RBX {
 namespace Reflection {
-class Descriptor;
-class ClassDescriptor;
-class EnumDescriptor;
 }
 }
 

@@ -168,10 +168,7 @@ namespace RBX
 				descriptor = receiver.descriptors[index];
 			}
 		};
-	}
 
-	namespace Network
-	{
 		extern const char sReplicator[];
 
 		class Replicator : public DescribedNonCreatable<Replicator, IdSerializer, sReplicator>, public PluginInterface
