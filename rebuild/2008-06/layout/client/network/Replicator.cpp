@@ -1191,7 +1191,7 @@ namespace RBX
 							{
 								Guid::Data id;
 								deserializeId(inBitstream, id);
-								(*iter)->setGuid(id); // INFERRED: Instance::setGuid, placeholder name from GuidItem.h
+								(*iter)->setGuid(id); // INFERRED: Instance::setGuid
 								resolvePendingBindings(*iter, id);
 							}
 							readProperties(inBitstream, replicationContainers[0]);

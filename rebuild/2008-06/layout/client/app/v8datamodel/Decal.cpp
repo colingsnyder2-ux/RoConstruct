@@ -3206,30 +3206,7 @@ namespace RBX
 	{
 		setName("HopperBin");
 	}
-}
 
-// ___RTDynamicCast
-
-struct Container;
-
-struct Proxy
-{
-	Container* container;
-};
-
-struct Container
-{
-	Proxy* proxy;
-	unsigned char padding[8];
-	unsigned char* first;
-	unsigned char* last;
-};
-
-// INFERRED: class type unknown; target is a destructor-like body that resets vtables then tail-jumps to a shared
-// cleanup.
-
-namespace RBX
-{
 	const char sBackpack[] = "Backpack";
 
 	// Changes the tool type and, for built-in tools, sets the matching icon texture name.

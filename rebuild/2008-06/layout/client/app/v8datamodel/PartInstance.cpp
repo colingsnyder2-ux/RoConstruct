@@ -675,27 +675,7 @@ namespace RBX
 	{
 		event_Touched.fire(this, other);
 	}
-}
 
-// boost machinery instantiated for the functor whose typeid the binary names here
-// INFERRED: std::allocator<boost::function_base> (boost default).
-
-typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
-    RBX::worker_thread::work_result (*)(std::string),
-    boost::_bi::list1<boost::_bi::value<std::string> > >
-    F;
-
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by
-// /OPT:REF)
-
-typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
-    RBX::worker_thread::work_result (*)(std::string, int),
-    boost::_bi::list2<boost::_bi::value<std::string>,
-        boost::_bi::value<int> > >
-    PingF;
-
-namespace RBX
-{
 	const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> PartInstance::prop_shapeXml("shape", category_Part,
 	    &PartInstance::getPartType, &PartInstance::setPartTypeXml, Reflection::PropertyDescriptor::STREAMING);
 	const Reflection::PropDescriptor<PartInstance, G3D::Vector3> PartInstance::prop_Size("size", category_Part,
