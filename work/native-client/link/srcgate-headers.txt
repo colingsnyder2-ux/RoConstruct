@@ -320,6 +320,8 @@ client/win/include/CSettingsDialog.h
 client/win/include/CWebToolbox.h
 client/win/include/CWorkspace.h
 client/win/include/CameraCommands.h
+client/win/include/ChatEnter.h
+client/win/include/ClipboardVerbs.h
 client/win/include/DHTMLWindow.h
 client/win/include/DHTMLWindowService.h
 client/win/include/EventHandler.h
@@ -335,4 +337,5 @@ client/win/include/RobloxLib.h
 client/win/include/RobloxResource.h
 client/win/include/SelectionGroup.h
 client/win/include/StandardVerbs.h
+client/win/include/VersionInfo.h
 client/win/include/decomp.h
