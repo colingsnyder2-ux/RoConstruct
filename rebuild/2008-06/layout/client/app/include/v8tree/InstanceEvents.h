@@ -20,8 +20,6 @@ struct DescendantAdded {
 };
 }
 
-#ifndef RBX_CHILD_REMOVED_DEFINED
-#define RBX_CHILD_REMOVED_DEFINED
 namespace RBX
 {
 	struct ChildRemoved
@@ -34,7 +32,6 @@ namespace RBX
 #endif
 	};
 }
-#endif
 
 namespace RBX {
 struct DescendantRemoving {

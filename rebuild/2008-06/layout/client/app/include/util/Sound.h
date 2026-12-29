@@ -9,17 +9,76 @@
 
 class SoundServiceStatsItem;
 
+#if !defined(_FMOD_HPP) && !defined(_FMOD_H)
+#define _FMOD_H
+#define _FMOD_HPP
+
+#define F_API __stdcall
+#define F_CALLBACK __stdcall
+
+typedef unsigned int FMOD_MODE;
+#define FMOD_LOOP_OFF    0x00000001
+#define FMOD_LOOP_NORMAL 0x00000002
+
+typedef enum
+{
+	FMOD_OK,
+	FMOD_ERR_INVALID_HANDLE = 36
+} FMOD_RESULT;
+
+typedef enum
+{
+	FMOD_CHANNEL_FREE = -1,
+	FMOD_CHANNEL_REUSE = -2
+} FMOD_CHANNELINDEX;
+
+typedef enum
+{
+	FMOD_CHANNEL_CALLBACKTYPE_END
+} FMOD_CHANNEL_CALLBACKTYPE;
+
+typedef struct FMOD_CHANNEL FMOD_CHANNEL;
+typedef FMOD_RESULT (F_CALLBACK *FMOD_CHANNEL_CALLBACK)(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type,
+	int command, unsigned int commanddata1, unsigned int commanddata2);
+
+extern "C" FMOD_RESULT F_API FMOD_Channel_GetUserData(FMOD_CHANNEL* channel, void** userdata);
+
 namespace FMOD
 {
-	class Channel;
 	class Sound;
-	class System;
+	class Channel;
+
+	class System
+	{
+	private:
+		System();
+		System(const System&);
+	public:
+		FMOD_RESULT F_API playSound(FMOD_CHANNELINDEX channelid, Sound* sound, bool paused, Channel** channel);
+	};
+
+	class Channel
+	{
+	private:
+		Channel();
+		Channel(const Channel&);
+	public:
+		FMOD_RESULT F_API stop();
+		FMOD_RESULT F_API setPaused(bool paused);
+		FMOD_RESULT F_API getPaused(bool* paused);
+		FMOD_RESULT F_API setVolume(float volume);
+		FMOD_RESULT F_API isPlaying(bool* isplaying);
+		FMOD_RESULT F_API setCallback(FMOD_CHANNEL_CALLBACKTYPE type, FMOD_CHANNEL_CALLBACK callback, int command);
+		FMOD_RESULT F_API setUserData(void* userdata);
+		FMOD_RESULT F_API setMode(FMOD_MODE mode);
+		FMOD_RESULT F_API getMode(FMOD_MODE* mode);
+		FMOD_RESULT F_API setLoopCount(int loopcount);
+	};
 }
+#endif
 
 namespace RBX
 {
-#ifndef RBX_SOUNDTYPE_DEFINED  // also declared by SoundChannel/SoundChannel.h; keep one definition per TU
-#define RBX_SOUNDTYPE_DEFINED
 	enum SoundType
 	{
 		NO_SOUND,
@@ -38,13 +97,10 @@ namespace RBX
 		SWOOSH_SOUND,
 		VICTORY_SOUND
 	};
-#endif
 
 	namespace Soundscape
 	{
 
-#ifndef RBX_REVERBTYPE_DEFINED // util/Sound.h and SoundChannel/SoundChannel.h both declare it (C2011 when both are included)
-#define RBX_REVERBTYPE_DEFINED
 		enum ReverbType
 		{
 			NoReverb,
@@ -72,7 +128,6 @@ namespace RBX
 			SewerPipe,
 			UnderWater
 		};
-#endif
 
 		class SoundId : public ContentId
 		{
@@ -108,7 +163,7 @@ namespace RBX
 		public:
 			Sound(FMOD::System*, SoundId, bool);
 			~Sound();
-			FMOD::Sound* get();
+			FMOD::Sound* get(const Instance* context);
 			void detach();
 			void release();
 		};
@@ -147,7 +202,15 @@ namespace RBX
 			void pause();
 			void stop();
 			bool isPlaying() const;
-			bool isPaused() const;
+			bool isPaused() const
+			{
+				if (!fmod_channel)
+					return true;
+				bool paused;
+				if (fmod_channel->getPaused(&paused) == FMOD_ERR_INVALID_HANDLE)
+					return true;
+				return paused;
+			}
 		protected:
 			virtual bool askSetParent(const Instance*) const;
 			virtual void onAncestorChanged(const AncestorChanged&);
@@ -160,6 +223,7 @@ namespace RBX
 			void playSound(Instance*);
 			void playSound();
 			void releaseChannel();
+			void preloadSound();
 		public:
 			void onChannelEnd();
 		};
@@ -186,7 +250,7 @@ namespace RBX
 			std::map<SoundId, boost::shared_ptr<Sound>> loaded3DSounds;
 			bool mySoundDisabled;
 		public:
-			bool soundDisabled;
+			static bool soundDisabled;
 			static Reflection::BoundProp<float, 1> prop_dopplerscale;
 			static Reflection::BoundProp<float, 1> prop_distancefactor;
 			static Reflection::BoundProp<float, 1> prop_rolloffscale;
