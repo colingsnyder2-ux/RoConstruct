@@ -8,7 +8,6 @@
 #include <boost/function.hpp>
 #include <list>
 
-
 namespace RBX
 {
 	extern char sTimerService[];

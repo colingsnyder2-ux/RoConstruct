@@ -5,7 +5,6 @@
 #include "gui/Gui.h"
 #include "v8tree/Verb.h"
 
-
 namespace RBX
 {
 	class Widget : public GuiItem

@@ -5,7 +5,6 @@
 #include "gui/WidgetButtons.h"
 #include "v8world/Controller.h"
 
-
 namespace RBX
 {
 	class DataModel;

@@ -109,7 +109,6 @@ public:
 	{
 	}
 
-
 	~TextXmlWriterWithEmbeddedContent() {}
 
 protected:

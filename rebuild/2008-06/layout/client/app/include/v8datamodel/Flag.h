@@ -6,7 +6,6 @@
 #include "v8datamodel/BrickColor.h"
 #include <boost/signals/connection.hpp>
 
-
 namespace RBX
 {
 	class TimerService;

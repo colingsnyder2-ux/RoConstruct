@@ -6,7 +6,6 @@
 #include "v8kernel/Body.h"
 #include "util/NormalId.h"
 
-
 namespace RBX
 {
 	enum GeoPairType

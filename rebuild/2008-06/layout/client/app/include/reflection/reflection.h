@@ -46,7 +46,7 @@ namespace RBX
 			{
 				this->descriptor = &classDescriptor();
 			}
-		  
+
 		public:
 			static const type_info& classType();
 			static const type_info& baseClassType();
@@ -107,7 +107,7 @@ namespace RBX
 				BoundProp& desc;
 				PropType (Class::*member);
 				void (Class::*changed)(const PropertyDescriptor&);
-			  
+
 			public:
 				BoundPropGetSet(BoundProp& desc, PropType (Class::*member), void (Class::*changed)(const PropertyDescriptor&))
 					: desc(desc),
@@ -166,7 +166,7 @@ namespace RBX
 			{
 			private:
 				GetFunction get;
-			  
+
 			public:
 				GetImpl(GetFunction get)
 					: GetSet(),
@@ -196,7 +196,7 @@ namespace RBX
 			{
 			private:
 				SetFunction set;
-			  
+
 			public:
 				SetImpl(SetFunction set)
 					: GetSet(),
@@ -227,7 +227,7 @@ namespace RBX
 			private:
 				GetFunction get;
 				SetFunction set;
-			  
+
 			public:
 				GetSetImpl(GetFunction get, SetFunction set)
 					: GetSet(),
@@ -287,7 +287,7 @@ namespace RBX
 		{
 		private:
 			std::auto_ptr<typename TypedPropertyDescriptor<ReturnType*>::GetSet> getset;
-		  
+
 		public:
 			virtual bool isReadOnly() const;
 			ReturnType* getValue(const DescribedBase*) const;
@@ -320,7 +320,7 @@ namespace RBX
 		{
 		private:
 			std::auto_ptr<typename TypedPropertyDescriptor<Enum>::GetSet> getset;
-		  
+
 		public:
 			template<typename GetFunction, typename SetFunction>
 			EnumPropDescriptor(char const* name, char const* category, typename GetFunction get, typename SetFunction set, Functionality flags)
@@ -379,7 +379,7 @@ namespace RBX
 					setValue(instance, val);
 					return true;
 				}
-				
+
 				return false;
 			}
 			virtual bool hasStringValue() const { return true; }   // 00565950 (folded `mov al,1; ret`, vtable slot 6)
@@ -500,7 +500,7 @@ namespace RBX
 
 		private:
 			typename FunctionSig function;
-  
+
 		private:
 			void declareSignature()
 			{
@@ -517,7 +517,7 @@ namespace RBX
 			{
 				declareSignature();
 			}
-		
+
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
@@ -553,7 +553,7 @@ namespace RBX
 		private:
 			typename FunctionSig function;
 			Value default1;
-  
+
 		private:
 			void declareSignature(const char* arg1Name)
 			{
@@ -573,20 +573,19 @@ namespace RBX
 			{
 				declareSignature(arg1Name);
 			}
-			
+
 			BoundFuncDesc(
 				typename FunctionSig function,
 				const char* name,
 				const char* arg1Name,
 				typename Arg1 default1,
 				Security security);
-		
+
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
 				Value arg1 = default1;
 				arguments.get(1, arg1);
-
 
 				call<typename result_type>(boost::polymorphic_cast<Class*>(instance), arguments.returnValue, arg1);
 			}
@@ -621,7 +620,7 @@ namespace RBX
 			typename FunctionSig function;
 			Value default1;
 			Value default2;
-  
+
 		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name)
 			{
@@ -637,7 +636,7 @@ namespace RBX
 				const char* arg1Name,
 				const char* arg2Name,
 				Security security);
-			
+
 			BoundFuncDesc(
 				typename FunctionSig function,
 				const char* name,
@@ -661,7 +660,7 @@ namespace RBX
 				const char* arg2Name,
 				typename Arg2 default2,
 				Security security);
-		
+
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
@@ -670,10 +669,9 @@ namespace RBX
 				Value arg2 = default2;
 				arguments.get(2, arg2);
 
-
 				call<typename result_type>(boost::polymorphic_cast<Class*>(instance), arguments.returnValue, arg1, arg2);
 			}
-		
+
 		private:
 			template<typename ReturnType>
 			void call(Class* o, Value& returnValue, Value& arg1, Value& arg2) const
@@ -706,7 +704,7 @@ namespace RBX
 			Value default1;
 			Value default2;
 			Value default3;
-  
+
 		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name, const char* arg3Name);
 
@@ -718,7 +716,7 @@ namespace RBX
 				const char* arg2Name,
 				const char* arg3Name,
 				Security security);
-			
+
 			BoundFuncDesc(
 				typename FunctionSig function,
 				const char* name,
@@ -748,7 +746,7 @@ namespace RBX
 				const char* arg3Name,
 				typename Arg3 default3,
 				Security security);
-		
+
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const;
 
@@ -788,7 +786,7 @@ namespace RBX
 			Value default2;
 			Value default3;
 			Value default4;
-  
+
 		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name, const char* arg3Name, const char* arg4Name);
 
@@ -802,7 +800,7 @@ namespace RBX
 				const char* arg3Name,
 				const char* arg4Name,
 				Security security);
-			
+
 			BoundFuncDesc(
 				typename FunctionSig function,
 				const char* name,
@@ -848,7 +846,7 @@ namespace RBX
 				const char* arg4Name,
 				typename Arg4 default4,
 				Security security);
-		
+
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const;
 		};

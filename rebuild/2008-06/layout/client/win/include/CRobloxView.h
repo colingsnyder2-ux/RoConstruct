@@ -220,4 +220,3 @@ public:
     virtual void onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving);                    // 00459d60
     DECLARE_MESSAGE_MAP()
 };
-

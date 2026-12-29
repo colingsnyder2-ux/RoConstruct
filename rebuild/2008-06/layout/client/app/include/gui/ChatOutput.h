@@ -8,7 +8,6 @@
 #include "util/RunStateOwner.h"
 #include <deque>
 
-
 namespace RBX
 {
 	class ChatLine

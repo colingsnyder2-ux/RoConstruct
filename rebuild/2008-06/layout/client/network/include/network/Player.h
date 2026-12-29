@@ -29,7 +29,6 @@
 #include <G3D/G3DGameUnits.h>
 #include <string>
 
-
 namespace G3D
 {
 	class Vector4;

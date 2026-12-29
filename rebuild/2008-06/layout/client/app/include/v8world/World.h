@@ -71,7 +71,7 @@ namespace RBX
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingBroadphase;
 	public:
 		static bool disableEnvironmentalThrottle;
-  
+
 	public:
 		void createJoints(Primitive* p);
 	private:
@@ -132,7 +132,7 @@ namespace RBX
 			return touchOther;
 		}
 		void computeFallen(G3D::Array<Primitive*>& fallen) const;
-		const G3D::Array<Primitive*>& getPrimitives() const 
+		const G3D::Array<Primitive*>& getPrimitives() const
 		{
 			return this->primitives.underlyingArray();
 		}

@@ -6,7 +6,6 @@
 #include "gui/Widget.h"
 #include "gui/GuiDraw.h"
 
-
 namespace RBX
 {
 	class Hopper : public RelativePanel

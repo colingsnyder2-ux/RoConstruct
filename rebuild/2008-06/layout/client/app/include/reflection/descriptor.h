@@ -23,7 +23,7 @@ namespace RBX
 		{
 		public:
 			const Name& name;
-	  
+
 		public:
 			Descriptor(const Name&);
 
@@ -32,7 +32,7 @@ namespace RBX
 			{
 			}
 
-			virtual ~Descriptor() 
+			virtual ~Descriptor()
 			{
 			}
 		};

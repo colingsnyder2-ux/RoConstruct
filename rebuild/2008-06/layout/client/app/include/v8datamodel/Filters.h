@@ -7,7 +7,6 @@
 #include "v8datamodel/PartInstance.h"
 #include <boost/shared_ptr.hpp>
 
-
 namespace RBX
 {
 	class Instance;

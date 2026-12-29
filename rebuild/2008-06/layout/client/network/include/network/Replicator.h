@@ -99,7 +99,6 @@ class RakPeerInterface;
 struct RakNetStatistics;
 class XmlElement;
 
-
 namespace RBX
 {
 	class Name;

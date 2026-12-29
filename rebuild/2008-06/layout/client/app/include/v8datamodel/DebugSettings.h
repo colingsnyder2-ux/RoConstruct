@@ -7,7 +7,6 @@
 #include <string>
 #include "v8world/World.h"
 
-
 namespace RBX
 {
 	extern const char sDebugSettings[];

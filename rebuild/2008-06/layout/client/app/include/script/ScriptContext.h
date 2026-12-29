@@ -24,8 +24,8 @@ namespace RBX
                 boost::shared_ptr<ThreadRef> thread;
                 double requestedDelay; // 2008-06: double (0x18-byte WaitingThread, 00620b10)
                 double elapsedTime;
-  
-            public: 
+
+            public:
                 WaitingThread(lua_State* L, double requestedDelay)
                     : thread(new ThreadRef(L)),
                       requestedDelay(requestedDelay),
@@ -43,7 +43,7 @@ namespace RBX
             void queueWaiter(lua_State* L, double delay);
             void queueWaiter(lua_State* L);
             void resume(Heartbeat heartbeat);
-  
+
         private:
             void clearAllSinks();
         };
@@ -56,15 +56,15 @@ private:
     size_t heapCount;
     size_t maxHeapSize;
     size_t maxHeapCount;
-    
+
 public:
     LuaAllocator();
     void clearHeapMax();
     void getHeapStats(size_t&, size_t&) const;
     void getHeapStats(size_t& heapSize, size_t& heapCount, size_t& maxHeapSize, size_t& maxHeapCount) const;
     void* alloc(void* ptr, size_t osize, size_t nsize);
-    
-public: 
+
+public:
     static void* alloc(void* ud, void* ptr, size_t osize, size_t nsize);
 };
 #include "v8tree/Instance.h"
@@ -142,11 +142,11 @@ namespace RBX
         boost::scoped_ptr<boost::thread> exeThread;
         boost::mutex exeMutex;
         boost::condition exeCondition;
-    
+
     public:
         boost::scoped_ptr<LuaAllocator> allocator;
         static Reflection::BoundProp<bool, true> propScriptsDisabled;
-    
+
     public:
         ScriptContext();
         virtual ~ScriptContext();
@@ -168,12 +168,12 @@ namespace RBX
         bool hasState() const;
         lua_State* state();
         virtual XmlElement* write();
-    
+
     protected:
         virtual void onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider);
         virtual void onEvent(const RunService* source, Heartbeat event);
         virtual void onEvent(const RunService* source, RunTransition event);
-      
+
     private:
         void onChangedScriptEnabled(const Reflection::PropertyDescriptor&);
         // INFERRED name: 005adbf0 (112 B, ret 8), called by the static lua_Hook scriptHook 005ae230 on getContext(L)
@@ -187,19 +187,19 @@ namespace RBX
         // INFERRED name: 005ae8f0 (506 B), the reflected function "SetTimeout"("seconds") (BoundFuncDesc<ScriptContext,
         // void(double), 1> 00976b98 built by the static initializer 007f4f80).
         void setTimeout(double seconds);
-      
+
     public:
         void closeState();
         void addScript(Script* script);
         void removeScript(Script* script);
-      
+
     private:
         void disassociateState(Script* script);
         void openState();
         void startScript(boost::shared_ptr<Script> script);
         void startPendingScripts();
-    
-    public: 
+
+    public:
         static ScriptContext& getContext(lua_State* thread);
 
     private:
@@ -209,7 +209,7 @@ namespace RBX
         {
             lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_IDENTITY);
             lua_gettable(thread, LUA_GLOBALSINDEX);
-        
+
             if (!lua_isnumber(thread, -1))
             {
                 return Security::Anonymous;

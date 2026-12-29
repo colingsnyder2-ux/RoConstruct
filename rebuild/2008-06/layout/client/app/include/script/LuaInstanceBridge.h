@@ -32,7 +32,7 @@ namespace RBX
         {
         private:
             static const luaL_Reg classLibrary[2];
-  
+
         public:
             static int callMemberFunction(lua_State* L);
             static void registerInstanceClassLibrary(lua_State* L)

@@ -10,7 +10,6 @@
 #include "RbxGraphics/TextureProxyBase.h"
 #include <OgreMaterial.h>
 
-
 namespace RBX
 {
 	namespace RenderNew

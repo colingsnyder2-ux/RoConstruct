@@ -20,7 +20,6 @@ public:
     void WindowClosing(BOOL, BOOL*);
 };
 
-
 class CAboutRobloxDialog : public CRobloxDHtmlDialog {
     DECLARE_DYNCREATE(CAboutRobloxDialog)
     DECLARE_MESSAGE_MAP()
@@ -33,7 +32,6 @@ public:
     virtual void DoDataExchange(CDataExchange*);
     HRESULT OnClickedButtonOK(IHTMLElement*);
 };
-
 
 class CSaveToRobloxDialog : public CRobloxDHtmlDialog {
     DECLARE_MESSAGE_MAP()
@@ -54,7 +52,6 @@ class CSaveModelToRobloxDialog : public CSaveToRobloxDialog {
 public:
     CSaveModelToRobloxDialog(IDispatch*, CWnd*);
 };
-
 
 // Inactive layout recovery. RTTI (COL of vtables 0081757c/00817550): CUploadPlaceDialog ->
 // CSaveToRobloxDialog -> CRobloxDHtmlDialog -> CDHtmlDialog, CDHtmlEventSink subobject at +0x74.

@@ -11,7 +11,6 @@
 #include "RenderLib/RenderStats.h"     // donor: RenderStats::chunkCount (0097288c) and the aggregate counters
 #include <vector>
 
-
 namespace G3D
 {
 	class RenderDevice;
@@ -20,7 +19,7 @@ namespace G3D
 namespace Ogre
 {
 	class RbxSubEntity; // incomplete: only owned through a pointer
-	class RbxEntity; // Complete native class: OgreRbx/RbxEntity2008.h; include in callers. 
+	class RbxEntity; // Complete native class: OgreRbx/RbxEntity2008.h; include in callers.
 }
 
 namespace RBX

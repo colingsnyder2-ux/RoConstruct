@@ -36,7 +36,6 @@ namespace RBX
 }
 #endif
 
-
 namespace RBX {
 struct DescendantRemoving {
     const boost::shared_ptr<Instance> instance;

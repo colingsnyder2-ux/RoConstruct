@@ -184,7 +184,6 @@ namespace G3D
 	class Vector2;   // intersectRectQuad 00608160 takes it by reference only
 }
 
-
 namespace RBX
 {
 	class Block;

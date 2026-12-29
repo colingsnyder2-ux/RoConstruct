@@ -4,7 +4,6 @@
 #pragma once
 #include "v8datamodel/GlobalSettings.h"
 
-
 namespace RBX
 {
 	extern const char sNetworkSettings[];

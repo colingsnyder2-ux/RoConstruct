@@ -22,14 +22,14 @@ namespace RBX
 		{
 		public:
 			T t;
-  
+
 		public:
 			TItem();
 		};
 
 	private:
 		std::vector<Item*> items;
-  
+
 	public:
 		~Association()
 		{
@@ -42,7 +42,7 @@ namespace RBX
 				it++;
 			}
 		}
-  
+
 	private:
 		static size_t& count();
 

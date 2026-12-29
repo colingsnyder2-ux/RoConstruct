@@ -21,7 +21,6 @@ namespace RBX
 class RakPeerInterface;
 struct Packet;
 
-
 namespace RBX
 {
 	class ModelInstance;

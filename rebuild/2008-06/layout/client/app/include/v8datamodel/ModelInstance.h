@@ -16,7 +16,7 @@ namespace RBX
 	{
 	private:
 		std::vector<boost::weak_ptr<PartInstance>> cameraIgnoreParts;
-	  
+
 	public:
 		ICameraOwner()
 		{
@@ -153,4 +153,3 @@ namespace RBX
 		virtual void legacyTraverseState(const G3D::CoordinateFrame& parentState);
 	};
 }
-

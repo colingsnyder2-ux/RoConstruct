@@ -4,7 +4,6 @@
 #pragma once
 #include "v8world/IPipelined.h"
 
-
 namespace RBX
 {
 	class Primitive;

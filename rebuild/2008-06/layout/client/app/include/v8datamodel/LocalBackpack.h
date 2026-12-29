@@ -6,7 +6,6 @@
 #include "Network/Player.h"
 #include "v8tree/InstanceEvents.h"
 
-
 namespace RBX
 {
 	class Backpack;

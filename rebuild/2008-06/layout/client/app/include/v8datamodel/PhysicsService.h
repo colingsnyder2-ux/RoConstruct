@@ -7,7 +7,6 @@
 #include "reflection/reflection.h"
 #include <set>
 
-
 namespace RBX
 {
 	class World;

@@ -14,6 +14,53 @@
 #include "CRobloxDHtmlDialog.h"
 #include <exception>
 #include <boost/scoped_ptr.hpp>
+#include "CScriptEditor.h"
+#include "v8datamodel/DebugSettings.h"
+#include "CMainFrame.h"
+#include "CRenderSettings.h"
+#include "VersionInfo.h" // PJ Naughter CVersionInfo
+#include "AuthoringSettings.h"
+#include "LogManager.h"
+#include "Network/CrashReporter.h"
+#include <atlbase.h>
+#include "v8datamodel/GameSettings.h"
+#include <string>
+#include <vector>
+#include "util/Http.h"
+#include "EventHandler.h"
+#include "DHTMLWindow.h"
+#include "CBrowserView.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Backpack.h"
+#include "v8datamodel/BodyColors.h"
+#include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/Explosion.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/ForceField.h"
+#include "v8datamodel/GeometryService.h"
+#include "v8datamodel/Message.h"
+#include "humanoid/Humanoid.h"
+#include "v8datamodel/LocalBackpack.h"
+#include "v8datamodel/Seat.h"
+#include "v8datamodel/Sparkles.h"
+#include "v8datamodel/Visit.h"
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/TimerService.h"
+#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/Feature.h"
+#include "util/Sound.h"
+#include <exdispid.h>
+#include "CRobloxControlColorSelector.h"
+#include <sstream>
+#include "util/standardout.h"
+#include "CChildFrame.h"
+#include "CRobloxView.h"
+#include "CRobloxReportView.h"
+#include "CObjectBrowser.h"
 
 // CRbxDocTemplate (RTTI of vtable 00816684: CRbxDocTemplate : CMultiDocTemplate : CDocTemplate : CCmdTarget :
 // CObject). No CRuntimeClass (no DECLARE_DYNAMIC: slot 0 is CMultiDocTemplate's GetRuntimeClass).
@@ -87,15 +134,6 @@ public:
                                   CDocTemplate* pTemplate);
     virtual void OnFileNew();
 };
-#include "CScriptEditor.h"
-#include "v8datamodel/DebugSettings.h"
-#include "CMainFrame.h"
-#include "CRenderSettings.h"
-#include "VersionInfo.h" // PJ Naughter CVersionInfo
-#include "AuthoringSettings.h"
-#include "LogManager.h"
-#include "Network/CrashReporter.h"
-#include <atlbase.h>
 
 // CRobloxModule (RTTI of vtable 00816a28: CRobloxModule : CAtlMfcModule : CAtlModuleT<CAtlMfcModule> : CAtlModule :
 // _ATL_MODULE70 at +4). sizeof 0x2c == sizeof(CAtlMfcModule): the one instance is the global at 0096dbb4 and the
@@ -111,9 +149,6 @@ class CRobloxModule : public ATL::CAtlMfcModule
 
 // 0096dbb4. The variable name is the ATL wizard convention, provisional.
 extern CRobloxModule _AtlModule;
-#include "v8datamodel/GameSettings.h"
-#include <string>
-#include <vector>
 
 // Fields initialized by 0044c1b0; vector destroyed by 0044c360.
 class CRobloxCommandLineInfo : public CCommandLineInfo {
@@ -129,41 +164,6 @@ class CBrowserDocManager : public CDocManager {
 public:
     CBrowserDocManager();
 };
-#include "util/Http.h"
-#include "EventHandler.h"
-#include "DHTMLWindow.h"
-#include "CBrowserView.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Backpack.h"
-#include "v8datamodel/BodyColors.h"
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/UserController.h"
-#include "v8datamodel/Explosion.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/ForceField.h"
-#include "v8datamodel/GeometryService.h"
-#include "v8datamodel/Message.h"
-#include "humanoid/Humanoid.h"
-#include "v8datamodel/LocalBackpack.h"
-#include "v8datamodel/Seat.h"
-#include "v8datamodel/Sparkles.h"
-#include "v8datamodel/Visit.h"
-#include "v8datamodel/DebrisService.h"
-#include "v8datamodel/TimerService.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Feature.h"
-#include "util/Sound.h"
-#include <exdispid.h>
-#include "CRobloxControlColorSelector.h"
-#include <sstream>
-#include "util/standardout.h"
-#include "CChildFrame.h"
-#include "CRobloxView.h"
-#include "CRobloxReportView.h"
-#include "CObjectBrowser.h"
 
 // Reports which scripting safety options the control supports.
 template <class T, DWORD Supported>

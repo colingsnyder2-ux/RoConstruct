@@ -11,7 +11,6 @@
 #include <OgreResource.h>
 #include <G3D/Color4.h>
 
-
 namespace Ogre
 {
 	class SceneManager;

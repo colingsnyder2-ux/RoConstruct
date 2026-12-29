@@ -8,7 +8,6 @@
 #include <OgreSphere.h>
 #include <OgreSubMesh.h>
 
-
 namespace Ogre
 {
 	class RbxSceneNode : public SceneNode

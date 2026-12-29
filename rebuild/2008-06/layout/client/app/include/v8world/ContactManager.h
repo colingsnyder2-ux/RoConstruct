@@ -32,7 +32,6 @@
 #include <G3D/Array.h>
 #include "util/HitTestFilter.h"
 
-
 namespace RBX
 {
 	class Contact;

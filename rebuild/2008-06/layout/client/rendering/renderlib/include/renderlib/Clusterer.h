@@ -21,10 +21,9 @@ public:
 	class Cluster
 	{
 	public:
-		G3D::Vector3 centroid;   
-		Samples samples;         
-		unsigned int visitIndex; 
-
+		G3D::Vector3 centroid;
+		Samples samples;
+		unsigned int visitIndex;
 
 		void computeCentroid();
 
@@ -38,9 +37,9 @@ public:
 	typedef std::vector<Cluster> Clusters;
 
 private:
-	unsigned int sampleSize;         
-	const unsigned int clusterCount; 
-	Clusters clusters;               
+	unsigned int sampleSize;
+	const unsigned int clusterCount;
+	Clusters clusters;
 
 	unsigned int moveSamples();
 	unsigned int moveSample(Sample* sample, Cluster* cluster);
@@ -61,10 +60,8 @@ public:
 		}
 	}
 
-
 	Clusters* go(unsigned int maxSteps);
 };
-
 
 } // namespace RenderBase
 } // namespace RBX

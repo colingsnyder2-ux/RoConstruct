@@ -14,7 +14,6 @@
 #include "util/RunningAverage.h"
 #include "v8world/AssemblyLayout.h"
 
-
 namespace RBX
 {
 	class Assembly;

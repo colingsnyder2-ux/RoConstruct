@@ -7,7 +7,6 @@
 #include "util/TextureId.h"
 #include <G3D/CoordinateFrame.h>
 
-
 namespace RBX
 {
 	class MouseCommand;

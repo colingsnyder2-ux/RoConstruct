@@ -3,6 +3,23 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CPropGrid.h"
 #include "reflection/property.h"
+#include <XTToolkitPro.h>
+#include "v8datamodel/BrickColor.h"
+#include "util/TextureId.h"
+#include "util/Sound.h"
+#include <G3D/Vector3.h>
+#include "RobloxResource.h"
+#include "script/Script.h"
+#include "CRobloxApp.h"
+#include "v8datamodel/DataModel.h"
+#include "CRobloxControlColorSelector.h"
+#include <G3D/GImage.h>
+#include "util/ContentProvider.h"
+#include "v8datamodel/Selection.h"
+#include "LuaHtmlBinder.h"
+#include "v8tree/PropertyChanged.h"
+#include "v8datamodel/Camera.h"
+#include "v8tree/ServiceFind.h"
 
 // Native RTTI proves this three-parameter family and both bases. Constructor
 // recovery only: editor overrides and their full virtual bindings remain open.
@@ -67,7 +84,6 @@ void CPropGrid::addItem(Editor* item)
 #ifndef _XTP_EXCLUDE_CALENDAR
 #define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
 #endif
-#include <XTToolkitPro.h>
 
 // Inactive layout recovery of the BrickColor property-grid row.
 // RTTI (vtable 00813644 COL): CPropertyGridItemBrickColor : CXTPPropertyGridItemColor : CXTPPropertyGridItem
@@ -95,10 +111,6 @@ private:
     static CString brickColorName(COLORREF clr);    // 00437a20: closest BrickColor name
     static COLORREF brickColorRef(CString strName); // 00437b90: parsed BrickColor as COLORREF
 };
-#include "v8datamodel/BrickColor.h"
-#include "util/TextureId.h"
-#include "util/Sound.h"
-#include <G3D/Vector3.h>
 
 // RTTI 0081480c: XBrickColorItem : XItem<RBX::BrickColor, CPropertyGridItemBrickColor, ...>, Item at +0x118.
 // Factory 00440e30 allocates 0x13c (== the XItem base, no own fields); constructor 0043d560 only
@@ -230,10 +242,6 @@ public:
     SoundItem(const RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>* property, CPropGrid* grid);
     virtual void browse();                              // slot 62: 00441bc0
 };
-#include "RobloxResource.h"
-#include "script/Script.h"
-#include "CRobloxApp.h"
-#include "v8datamodel/DataModel.h"
 namespace RBX {
 inline DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
 inline DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
@@ -246,14 +254,6 @@ inline void DataModel::Lock::doLock(const DataModel* dataModel) {
 inline DataModel::Lock::~Lock() { delete lock; }
 }
 template class boost::shared_ptr<boost::recursive_mutex>;
-#include "CRobloxControlColorSelector.h"
-#include <G3D/GImage.h>
-#include "util/ContentProvider.h"
-#include "v8datamodel/Selection.h"
-#include "LuaHtmlBinder.h"
-#include "v8tree/PropertyChanged.h"
-#include "v8datamodel/Camera.h"
-#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

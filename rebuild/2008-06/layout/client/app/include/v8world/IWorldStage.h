@@ -22,7 +22,7 @@ namespace RBX
 
 	private:
 		World* world;
-  
+
 	public:
 		//IWorldStage(const IWorldStage&);
 		IWorldStage(IStage* upstream, IStage* downstream, World* world)

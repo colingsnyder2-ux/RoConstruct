@@ -5,7 +5,6 @@
 #include <set>
 #include "v8world/IWorldStage.h"
 
-
 namespace RBX
 {
 	class Assembly;

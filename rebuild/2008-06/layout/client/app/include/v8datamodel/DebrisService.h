@@ -7,7 +7,6 @@
 #include <boost/weak_ptr.hpp>
 #include <queue>
 
-
 namespace RBX
 {
 	class TimerService;

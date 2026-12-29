@@ -45,7 +45,7 @@ namespace RBX
 		boost::scoped_ptr<G3D::CoordinateFrame> legacyOffset;
 	public:
 		static const Reflection::EnumPropDescriptor<PVInstance, Controller::ControllerType> prop_ControllerType;
-	  
+
 	private:
 		bool computeIsControllable() const;
 		bool computeIsTopFlag() const;

@@ -15,7 +15,6 @@
 #include <memory>
 #include <vector>
 
-
 namespace G3D
 {
 	class GCamera;

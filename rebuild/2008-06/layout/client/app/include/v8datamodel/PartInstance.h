@@ -21,7 +21,7 @@ namespace RBX
 	{
 	public:
 		const bool canClump;
-  
+
 	public:
 		CanAggregateChanged(const CanAggregateChanged&);
 		CanAggregateChanged(bool canAggregate)
@@ -74,7 +74,7 @@ namespace RBX
 		static bool showPartCoord;
 		static bool showUnalignedParts;
 		static bool showSpanningTree;
-		
+
 		static const Reflection::PropDescriptor<PartInstance, float> prop_RenderImportance;
 		static const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> prop_shapeXml;
 		static const Reflection::PropDescriptor<PartInstance, G3D::Color3> prop_Color;
@@ -90,7 +90,7 @@ namespace RBX
 		// Original descriptor 009761d4, initializer 007f4b90; dispatcher 0059e3a0.
 		static Reflection::SignalDesc<PartInstance, void()> event_OutfitChanged;
 		void outfitChanged();
-	  
+
 	private:
 		G3D::Vector3 xmlToUiSize(const G3D::Vector3&) const;
 		__declspec(noalias) G3D::Vector3 uiToXmlSize(const G3D::Vector3& uiSize) const;
@@ -250,7 +250,7 @@ namespace RBX
 		void onSurfaceChanged(RBX::NormalId surfId);
 		void writeSize(XmlState*);
 		void raiseSurfacePropertyChanged(const RBX::Reflection::PropertyDescriptor&);
-	  
+
 	public:
 		static float plateHeight();
 		static float brickHeight();

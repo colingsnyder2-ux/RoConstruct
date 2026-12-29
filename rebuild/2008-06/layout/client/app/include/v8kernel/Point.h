@@ -6,7 +6,6 @@
 #include "v8kernel/KernelIndex.h"
 #include "v8kernel/Body.h"
 
-
 namespace RBX
 {
 	class Point : public KernelIndex

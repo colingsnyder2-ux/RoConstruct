@@ -78,7 +78,7 @@ namespace RBX
 	public:
 		static bool showWorldCoord;
 		static bool showHashGrid;
-	  
+
 	private:
 		virtual bool askAddChild(const Instance* instance) const;
 		virtual void onChildChanged(Instance* instance, const PropertyChanged& event);
@@ -184,7 +184,7 @@ namespace RBX
 		static World* getMyWorldFast(const Instance* context);
 	public:
 	};
-	
+
 	class WorkspaceStatsItem : public Stats::Item
 	{
 	public:

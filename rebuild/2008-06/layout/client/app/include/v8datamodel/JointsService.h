@@ -8,7 +8,6 @@
 #include "v8datamodel/JointInstance.h"
 #include "util/IRenderable.h"
 
-
 namespace RBX
 {
 	class JointsService : public NonFactoryProduct<Instance, NULL>,

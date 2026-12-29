@@ -46,9 +46,9 @@ namespace RBX
 		Controller() {}
 		virtual ~Controller() {}
 
-		virtual float getValue(InputType inputType) const 
-		{ 
-			return 0.0f; 
+		virtual float getValue(InputType inputType) const
+		{
+			return 0.0f;
 		}
 
 		virtual ControllerType getControllerType() const = 0;
@@ -88,7 +88,7 @@ namespace RBX
 	{
 	private:
 		bool values[Controller::NUM_CONTROLLER_TYPES];
-	  
+
 	public:
 		void clear()
 		{

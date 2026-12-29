@@ -88,7 +88,7 @@ namespace Ogre {
 		} CornerEnum;
 		inline AxisAlignedBox() : mpCorners(0)
 		{
-			// Default to a null box 
+			// Default to a null box
 			setMinimum( -0.5, -0.5, -0.5 );
 			setMaximum( 0.5, 0.5, 0.5 );
 			mExtent = EXTENT_NULL;
@@ -132,26 +132,25 @@ namespace Ogre {
 				delete [] mpCorners;
 		}
 
-
 		/** Gets the minimum corner of the box.
 		*/
 		inline const Vector3& getMinimum(void) const
-		{ 
-			return mMinimum; 
+		{
+			return mMinimum;
 		}
 
 		/** Gets a modifiable version of the minimum
 		corner of the box.
 		*/
 		inline Vector3& getMinimum(void)
-		{ 
-			return mMinimum; 
+		{
+			return mMinimum;
 		}
 
 		/** Gets the maximum corner of the box.
 		*/
 		inline const Vector3& getMaximum(void) const
-		{ 
+		{
 			return mMaximum;
 		}
 
@@ -159,10 +158,9 @@ namespace Ogre {
 		corner of the box.
 		*/
 		inline Vector3& getMaximum(void)
-		{ 
+		{
 			return mMaximum;
 		}
-
 
 		/** Sets the minimum corner of the box.
 		*/
@@ -303,7 +301,7 @@ namespace Ogre {
 			mpCorners[0] = mMinimum;
 			mpCorners[1].x = mMinimum.x; mpCorners[1].y = mMaximum.y; mpCorners[1].z = mMinimum.z;
 			mpCorners[2].x = mMaximum.x; mpCorners[2].y = mMaximum.y; mpCorners[2].z = mMinimum.z;
-			mpCorners[3].x = mMaximum.x; mpCorners[3].y = mMinimum.y; mpCorners[3].z = mMinimum.z;            
+			mpCorners[3].x = mMaximum.x; mpCorners[3].y = mMinimum.y; mpCorners[3].z = mMinimum.z;
 
 			mpCorners[4] = mMaximum;
 			mpCorners[5].x = mMinimum.x; mpCorners[5].y = mMaximum.y; mpCorners[5].z = mMaximum.z;
@@ -448,7 +446,7 @@ namespace Ogre {
 			// For each one, we transform it using the matrix
 			// Which gives the resulting point and merge the resulting point.
 
-			// First corner 
+			// First corner
 			// min min min
 			currentCorner = oldMin;
 			merge( matrix * currentCorner );
@@ -479,7 +477,7 @@ namespace Ogre {
 
 			// max min min
 			currentCorner.z = oldMin.z;
-			merge( matrix * currentCorner ); 
+			merge( matrix * currentCorner );
 		}
 
 		/** Transforms the box according to the affine matrix supplied.
@@ -506,7 +504,7 @@ namespace Ogre {
 
 			Vector3 newCentre = m.transformAffine(centre);
 			Vector3 newHalfSize(
-				Math::Abs(m[0][0]) * halfSize.x + Math::Abs(m[0][1]) * halfSize.y + Math::Abs(m[0][2]) * halfSize.z, 
+				Math::Abs(m[0][0]) * halfSize.x + Math::Abs(m[0][1]) * halfSize.y + Math::Abs(m[0][2]) * halfSize.z,
 				Math::Abs(m[1][0]) * halfSize.x + Math::Abs(m[1][1]) * halfSize.y + Math::Abs(m[1][2]) * halfSize.z,
 				Math::Abs(m[2][0]) * halfSize.x + Math::Abs(m[2][1]) * halfSize.y + Math::Abs(m[2][2]) * halfSize.z);
 
@@ -651,7 +649,7 @@ namespace Ogre {
 		/** Tests whether this box intersects a sphere. */
 		bool intersects(const Sphere& s) const
 		{
-			return Math::intersects(s, *this); 
+			return Math::intersects(s, *this);
 		}
 		/** Tests whether this box intersects a plane. */
 		bool intersects(const Plane& p) const
@@ -667,8 +665,8 @@ namespace Ogre {
 				return false;
 
 			case EXTENT_FINITE:
-				return(v.x >= mMinimum.x  &&  v.x <= mMaximum.x  && 
-					v.y >= mMinimum.y  &&  v.y <= mMaximum.y  && 
+				return(v.x >= mMinimum.x  &&  v.x <= mMaximum.x  &&
+					v.y >= mMinimum.y  &&  v.y <= mMaximum.y  &&
 					v.z >= mMinimum.z  &&  v.z <= mMaximum.z);
 
 			case EXTENT_INFINITE:

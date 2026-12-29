@@ -16,14 +16,14 @@
 using namespace RBX;
 using namespace RBX::Lua;
 
-const char* RBX::Lua::emptyString2008 = "";
+const char* RBX::Lua::emptyString = "";
 
 // lua_tostring, or "" for a non-string.
 const char* RBX::Lua::tostringOrEmpty(lua_State* L, int index)
 {
 	const char* s = lua_tostring(L, index);
 	if (!s)
-		return emptyString2008;
+		return emptyString;
 	return s;
 }
 

@@ -7,7 +7,6 @@
 #include "GLG3D/RenderDevice.h"
 #include "GLG3D/TextureManager.h"
 
-
 namespace RBX
 {
     class AdornG3D : public Adorn

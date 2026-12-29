@@ -14,7 +14,6 @@
 #include <functional>
 #include <vector>
 
-
 namespace RBX
 {
 	class Instance;

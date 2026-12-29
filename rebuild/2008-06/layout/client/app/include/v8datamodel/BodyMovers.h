@@ -10,7 +10,6 @@
 #include <G3D/Vector3.h>
 #include <G3D/CoordinateFrame.h>
 
-
 namespace RBX
 {
 	class World;

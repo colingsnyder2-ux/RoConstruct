@@ -53,7 +53,6 @@
 #include <OgreMatrix4.h>
 #include <OgreHardwareVertexBuffer.h>
 
-
 namespace RBX
 {
 	namespace RenderNew

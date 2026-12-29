@@ -7,7 +7,6 @@
 #include "util/MeshId.h"
 #include <G3D/Vector3.h>
 
-
 namespace RBX
 {
 	extern char sSpecialShape[];

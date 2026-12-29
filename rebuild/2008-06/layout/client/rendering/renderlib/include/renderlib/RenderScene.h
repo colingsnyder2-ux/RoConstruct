@@ -12,7 +12,6 @@
 #include "RenderLib/AggregateChunk.h"
 #include "RenderLib/RenderStats.h"     // donor RenderStats (6 Stopwatch + 10 ints = 0x238; ctor 00501c30)
 
-
 namespace G3D
 {
 	class RenderDevice;

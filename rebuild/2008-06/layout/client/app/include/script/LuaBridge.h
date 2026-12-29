@@ -14,9 +14,9 @@ namespace RBX { namespace Lua {
 // The 2008 name is not in the image; the declaration is a codegen analog.
 float tonumberClamped(lua_State* L, int index);
 // 0061c790 / 0061c7b0 (atomic unit, called from the instance bridge and ScriptContext): lua_tostring returning "" (the
-// pointer variable emptyString2008 0095b1cc) or throwing std::runtime_error("String expected") for a non-string.
+// pointer variable emptyString 0095b1cc) or throwing std::runtime_error("String expected") for a non-string.
 // Names are codegen analogs.
-extern const char* emptyString2008;
+extern const char* emptyString;
 const char* tostringOrEmpty(lua_State* L, int index);
 const char* tostringChecked(lua_State* L, int index);
 }}

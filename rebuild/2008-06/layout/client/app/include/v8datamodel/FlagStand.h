@@ -5,7 +5,6 @@
 #include "v8datamodel/PartInstance.h"
 #include <boost/signals/connection.hpp>
 
-
 namespace RBX
 {
 	class Flag;

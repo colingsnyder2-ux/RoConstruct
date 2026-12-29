@@ -60,7 +60,6 @@
 #include "v8kernel/KernelIndex.h"
 #include "util/Math.h"
 
-
 namespace RBX
 {
 	class Body;

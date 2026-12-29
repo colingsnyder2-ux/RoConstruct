@@ -112,7 +112,7 @@ namespace Ogre {
             ERR_ITEM_NOT_FOUND,
             ERR_FILE_NOT_FOUND,
             ERR_INTERNAL_ERROR,
-            ERR_RT_ASSERTION_FAILED, 
+            ERR_RT_ASSERTION_FAILED,
 			ERR_NOT_IMPLEMENTED
         };
 
@@ -163,7 +163,7 @@ namespace Ogre {
         */
         virtual long getLine() const { return line; }
 
-		/** Returns a string with only the 'description' field of this exception. Use 
+		/** Returns a string with only the 'description' field of this exception. Use
 			getFullDescriptionto get a full description of the error including line number,
 			error number and what function threw the exception.
         */
@@ -171,14 +171,13 @@ namespace Ogre {
 
 		/// Override std::exception::what
 		const char* what() const throw() { return getFullDescription().c_str(); }
-        
-    };
 
+    };
 
 	/** Template struct which creates a distinct type for each exception code.
 	@note
 	This is useful because it allows us to create an overloaded method
-	for returning different exception types by value without ambiguity. 
+	for returning different exception types by value without ambiguity.
 	From 'Modern C++ Design' (Alexandrescu 2001).
 	*/
 	template <int num>
@@ -190,7 +189,7 @@ namespace Ogre {
 	// Specialised exceptions allowing each to be caught specifically
 	// backwards-compatible since exception codes still used
 
-	class _OgreExport UnimplementedException : public Exception 
+	class _OgreExport UnimplementedException : public Exception
 	{
 	public:
 		UnimplementedException(int number, const String& description, const String& source, const char* file, long line)
@@ -245,7 +244,6 @@ namespace Ogre {
 			: Exception(number, description, source, "RuntimeAssertionException", file, line) {}
 	};
 
-
 	/** Class implementing dispatch methods in order to construct by-value
 		exceptions of a derived type based just on an exception code.
 	@remarks
@@ -253,7 +251,7 @@ namespace Ogre {
 		for throwing) without suffering from ambiguity - each code is turned into
 		a distinct type so that methods can be overloaded. This allows OGRE_EXCEPT
 		to stay small in implementation (desirable since it is embedded) whilst
-		still performing rich code-to-type mapping. 
+		still performing rich code-to-type mapping.
 	*/
 	class ExceptionFactory
 	{
@@ -262,80 +260,78 @@ namespace Ogre {
 		ExceptionFactory() {}
 	public:
 		static UnimplementedException create(
-			ExceptionCodeType<Exception::ERR_NOT_IMPLEMENTED> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_NOT_IMPLEMENTED> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return UnimplementedException(code.number, desc, src, file, line);
 		}
 		static FileNotFoundException create(
-			ExceptionCodeType<Exception::ERR_FILE_NOT_FOUND> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_FILE_NOT_FOUND> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return FileNotFoundException(code.number, desc, src, file, line);
 		}
 		static IOException create(
-			ExceptionCodeType<Exception::ERR_CANNOT_WRITE_TO_FILE> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_CANNOT_WRITE_TO_FILE> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return IOException(code.number, desc, src, file, line);
 		}
 		static InvalidStateException create(
-			ExceptionCodeType<Exception::ERR_INVALID_STATE> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_INVALID_STATE> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return InvalidStateException(code.number, desc, src, file, line);
 		}
 		static InvalidParametersException create(
-			ExceptionCodeType<Exception::ERR_INVALIDPARAMS> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_INVALIDPARAMS> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return InvalidParametersException(code.number, desc, src, file, line);
 		}
 		static ItemIdentityException create(
-			ExceptionCodeType<Exception::ERR_ITEM_NOT_FOUND> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_ITEM_NOT_FOUND> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return ItemIdentityException(code.number, desc, src, file, line);
 		}
 		static ItemIdentityException create(
-			ExceptionCodeType<Exception::ERR_DUPLICATE_ITEM> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_DUPLICATE_ITEM> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return ItemIdentityException(code.number, desc, src, file, line);
 		}
 		static InternalErrorException create(
-			ExceptionCodeType<Exception::ERR_INTERNAL_ERROR> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_INTERNAL_ERROR> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return InternalErrorException(code.number, desc, src, file, line);
 		}
 		static RenderingAPIException create(
-			ExceptionCodeType<Exception::ERR_RENDERINGAPI_ERROR> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_RENDERINGAPI_ERROR> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return RenderingAPIException(code.number, desc, src, file, line);
 		}
 		static RuntimeAssertionException create(
-			ExceptionCodeType<Exception::ERR_RT_ASSERTION_FAILED> code, 
-			const String& desc, 
+			ExceptionCodeType<Exception::ERR_RT_ASSERTION_FAILED> code,
+			const String& desc,
 			const String& src, const char* file, long line)
 		{
 			return RuntimeAssertionException(code.number, desc, src, file, line);
 		}
 
 	};
-	
 
-	
 #ifndef OGRE_EXCEPT
 #define OGRE_EXCEPT(num, desc, src) throw Ogre::ExceptionFactory::create( \
 	Ogre::ExceptionCodeType<num>(), desc, src, __FILE__, __LINE__ );

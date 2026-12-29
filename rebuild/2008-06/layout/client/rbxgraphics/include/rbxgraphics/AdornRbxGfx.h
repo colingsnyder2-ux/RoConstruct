@@ -9,7 +9,6 @@
 #include <OgreMaterial.h>
 #include <OgreMesh.h>
 
-
 namespace Ogre
 {
 	class SceneNode;

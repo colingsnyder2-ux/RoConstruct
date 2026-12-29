@@ -28,7 +28,7 @@ public:
 	static int chunkCount;
 	static int aggregatedChunkCount;
 	static int aggregateChunkCount;
-  
+
 public:
 	RenderStats();
 };

@@ -112,7 +112,7 @@ namespace RBX
 		}
 	public:
 		virtual const Name& getClassName() const = 0;
-	  
+
 	protected:
 		static std::map<const Name*, const ICreator*>& getCreators()
 		{
@@ -156,7 +156,7 @@ namespace RBX
 
 	private:
 		static const Creator creator;
-	  
+
 	protected:
 		FactoryProduct();
 		template<typename T> FactoryProduct(T value) : DerivedClass(value) {}
@@ -170,7 +170,7 @@ namespace RBX
 			return creator;
 		}
 		virtual const Name& getClassName() const;
-	  
+
 	public:
 		static const Name& className();
 		// INFERRED: ServiceProvider::find skips the search by name for a class without one, decided at compile time (004b34c0).

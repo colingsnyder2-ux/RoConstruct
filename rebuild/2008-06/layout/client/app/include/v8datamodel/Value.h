@@ -50,7 +50,7 @@ namespace RBX
 	typedef Value<double,		sDoubleValue>		DoubleValue;	// 2008-06: the only Value<double>; no Value<float> RTTI exists
 
 	extern char sObjectValue[];
-	
+
 	class ObjectValue : public DescribedCreatable<ObjectValue, Instance, sObjectValue>
 	{
 	private:

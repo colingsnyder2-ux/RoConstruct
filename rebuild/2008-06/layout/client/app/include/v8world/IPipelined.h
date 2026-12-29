@@ -6,7 +6,6 @@
 #include "v8kernel/IStage.h"
 #include "v8world/IWorldStage.h"   // donor IWorldStage (includes only v8kernel/IStage.h): world +0xc for getWorld
 
-
 namespace RBX
 {
 	class Kernel;

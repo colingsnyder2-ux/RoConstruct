@@ -46,8 +46,8 @@ namespace RBX
 			  high(highX, highY)
 		{
 		}
-		Rect(G3D::Rect2D rect) 
-			: low(rect.x0y0()), 
+		Rect(G3D::Rect2D rect)
+			: low(rect.x0y0()),
 			  high(rect.x1y1())
 		{
 		}

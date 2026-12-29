@@ -83,7 +83,6 @@ namespace RBX
 }
 #include "util/Math.h"
 
-
 namespace RBX
 {
 	class Connector : public KernelIndex

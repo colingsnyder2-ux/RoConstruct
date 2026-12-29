@@ -6,7 +6,6 @@
 #include <list>
 #include <boost/noncopyable.hpp>
 
-
 namespace RBX
 {
 	class MechanismTracker;

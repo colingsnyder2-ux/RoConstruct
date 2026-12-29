@@ -10,7 +10,6 @@
 #include "util/SurfaceType.h"
 #include "util/Face.h"
 
-
 namespace RBX
 {
 	class IJointOwner

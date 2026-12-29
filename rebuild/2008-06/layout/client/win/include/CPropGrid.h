@@ -85,7 +85,6 @@ public:
     virtual void update(boost::shared_ptr<RBX::DataModel>, boost::shared_ptr<RBX::DataModel>);
 };
 
-
 // RTTI vtables 0081c174/0081c168/0081c15c: no own CRuntimeClass; every slot equals CSelectionPropGrid's except
 // primary slot 90 (+0x168, data word 0081c2dc), the CPropGrid::addProperty 00440e30 slot, which holds the override
 // 00467000 (CSettingsPropGridProperties.cpp). Its scalar deleting destructor folds into 004307c0. Constructed

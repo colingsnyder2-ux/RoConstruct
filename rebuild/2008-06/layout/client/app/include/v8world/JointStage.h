@@ -6,7 +6,6 @@
 #include <map>
 #include "v8world/IWorldStage.h"
 
-
 namespace RBX
 {
 	class Joint;

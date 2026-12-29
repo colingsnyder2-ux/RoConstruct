@@ -44,7 +44,6 @@
 #include "RbxGraphics/TextureProxyBase.h"
 #include <OgreTexture.h>
 
-
 namespace RBX
 {
 	namespace RenderNew

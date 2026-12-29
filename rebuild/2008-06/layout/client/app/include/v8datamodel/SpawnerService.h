@@ -6,7 +6,6 @@
 #include "v8tree/Service.h"
 #include <list>
 
-
 namespace RBX
 {
 	class ModelInstance;

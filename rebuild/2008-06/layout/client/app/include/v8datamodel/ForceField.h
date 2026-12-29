@@ -5,7 +5,6 @@
 #include "v8tree/Instance.h"
 #include "util/IRenderable.h"
 
-
 namespace RBX
 {
 	extern char sForceField[];

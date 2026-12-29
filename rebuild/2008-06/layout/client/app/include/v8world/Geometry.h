@@ -6,7 +6,6 @@
 #include <G3D/Matrix3.h>
 #include <G3D/Ray.h>
 
-
 namespace RBX
 {
 	class Geometry

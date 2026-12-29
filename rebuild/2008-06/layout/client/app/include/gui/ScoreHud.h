@@ -6,7 +6,6 @@
 #include <map>
 #include <algorithm>
 
-
 namespace RBX
 {
 	class RunService;

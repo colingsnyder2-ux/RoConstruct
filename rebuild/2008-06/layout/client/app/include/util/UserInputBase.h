@@ -41,7 +41,7 @@ namespace RBX
 	private:
 		ContentId currentCursorId;
 		G3D::ReferenceCountedPointer<TextureProxyBase> currentCursor;
-	  
+
 	protected:
 		virtual G3D::Vector2 getCursorPosition() = 0;
 		virtual G3D::ReferenceCountedPointer<TextureProxyBase> getGameCursor(Adorn*);

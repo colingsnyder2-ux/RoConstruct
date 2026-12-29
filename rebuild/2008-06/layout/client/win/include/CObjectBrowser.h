@@ -152,7 +152,7 @@ public:
     int OnCreate(LPCREATESTRUCT cs);                        // 00433e30
     void OnSelChanged(NMHDR* nm, LRESULT* result);          // 00435fa0
 
-    void addClass(const RBX::Reflection::ClassDescriptor* descriptor);  // 00434ff0 
+    void addClass(const RBX::Reflection::ClassDescriptor* descriptor);  // 00434ff0
     void addEnum(const RBX::Reflection::EnumDescriptor* descriptor);    // 00433d00
     static int CALLBACK compareItems(LPARAM item1, LPARAM item2, LPARAM data);  // 004335d0
 

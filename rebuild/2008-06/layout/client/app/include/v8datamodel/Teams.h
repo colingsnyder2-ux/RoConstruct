@@ -6,7 +6,6 @@
 #include "v8tree/Service.h"
 #include "v8datamodel/BrickColor.h"
 
-
 namespace RBX
 {
 	extern const char sTeam[];

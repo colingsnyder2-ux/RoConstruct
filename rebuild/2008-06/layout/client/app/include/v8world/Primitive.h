@@ -55,7 +55,6 @@ namespace RBX
 #include "util/PV.h"
 #include "util/Velocity.h"
 
-
 namespace RBX
 {
 	class Body;

@@ -10,7 +10,6 @@
 #include <boost/bind.hpp>
 #include <string>
 
-
 namespace RBX
 {
 	namespace Profiling

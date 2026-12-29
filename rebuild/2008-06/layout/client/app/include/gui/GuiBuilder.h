@@ -9,7 +9,6 @@
 #include <vector>
 #include <string>
 
-
 namespace RBX
 {
 	class DataModel;

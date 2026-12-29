@@ -4,7 +4,6 @@
 #pragma once
 #include <G3D/Vector3.h>
 
-
 namespace RBX
 {
 	class IndexBox

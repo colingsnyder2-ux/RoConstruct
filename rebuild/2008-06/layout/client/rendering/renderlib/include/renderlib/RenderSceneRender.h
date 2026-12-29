@@ -40,7 +40,6 @@
 #include <GLG3D/VARArea.h>
 #include <algorithm>
 
-
 namespace RBX
 {
 	namespace Render

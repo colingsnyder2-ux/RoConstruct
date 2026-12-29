@@ -11,7 +11,6 @@
 #include <boost/signals/connection.hpp>
 #include <memory>
 
-
 namespace RBX
 {
 	extern bool shadowsEnabled;

@@ -28,7 +28,6 @@
 #include <boost/scoped_ptr.hpp>
 #include "v8kernel/IStage.h"
 
-
 namespace RBX
 {
 	class KernelData;

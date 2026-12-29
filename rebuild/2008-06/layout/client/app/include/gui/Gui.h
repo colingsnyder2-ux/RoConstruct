@@ -18,7 +18,7 @@ namespace RBX
 	private:
 		boost::shared_ptr<GuiItem> focus;
 		G3D::Vector2 guiSize;
-	  
+
 	private:
 		GuiResponse processNonFocus(const GuiEvent& event);
 		void switchFocus(GuiItem*);
@@ -121,7 +121,7 @@ namespace RBX
 		static const G3D::Color4& translucentBackdrop();
 		static const G3D::Color4& toolboxColor();
 	};
-	
+
 	class UnifiedWidget : public GuiItem
 	{
 	public:
@@ -237,7 +237,7 @@ namespace RBX
 		Rect::Location xLocation;
 		Rect::Location yLocation;
 		G3D::Vector2int16 offset;
-	  
+
 	protected:
 		void init(const Layout& layout);
 	public:
@@ -279,7 +279,7 @@ namespace RBX
 		virtual void render2d(Adorn*);
 	protected:
 		virtual bool askSetParent(const Instance*) const;
-	
+
 	private:
 		static bool preProcess(const GuiEvent&);
 	public:

@@ -15,7 +15,7 @@ namespace RBX
 	private:
 		IMovingManager* iMovingManager;
 		int stepsToSleep;
-  
+
 	private:
 		void makeMoving();
 	protected:

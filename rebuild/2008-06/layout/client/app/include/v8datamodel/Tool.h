@@ -8,7 +8,6 @@
 #include "util/ILocation.h"
 #include "util/ISelectable3d.h"
 
-
 namespace RBX
 {
 	namespace Network

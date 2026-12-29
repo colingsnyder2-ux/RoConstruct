@@ -11,7 +11,6 @@
 
 class RakPeerInterface;
 
-
 namespace RBX
 {
 	namespace Network

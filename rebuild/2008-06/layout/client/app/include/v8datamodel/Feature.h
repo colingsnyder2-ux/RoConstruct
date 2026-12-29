@@ -9,7 +9,6 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/signals/connection.hpp>
 
-
 namespace RBX
 {
 	extern const char sFeature[];

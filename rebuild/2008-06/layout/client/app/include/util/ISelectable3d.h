@@ -5,7 +5,7 @@
 
 namespace RBX
 {
-	class ISelectable3d 
+	class ISelectable3d
 	{
 	};
 }

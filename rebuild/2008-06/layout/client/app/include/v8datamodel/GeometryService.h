@@ -8,7 +8,6 @@
 #include <G3D/Vector3.h>
 #include <G3D/Ray.h>
 
-
 namespace RBX
 {
 	class Workspace;

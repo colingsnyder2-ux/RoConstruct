@@ -4,7 +4,6 @@
 #pragma once
 #include "gui/Gui.h"
 
-
 namespace RBX
 {
 	class EquationDisplay : public TextDisplay

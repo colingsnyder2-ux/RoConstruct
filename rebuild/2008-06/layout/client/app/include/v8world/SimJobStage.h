@@ -6,7 +6,6 @@
 #include "v8world/IWorldStage.h"
 #include "v8world/SimJob.h" // getNextSimJob reads SimJob::stageIterator (+0x1c)
 
-
 namespace RBX
 {
 	class Assembly;
