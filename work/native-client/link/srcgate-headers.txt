@@ -57,7 +57,6 @@ client/app/include/util/Color.h
 client/app/include/util/ComputeProp.h
 client/app/include/util/ContentId.h
 client/app/include/util/ContentProvider.h
-client/app/include/util/Controller.h
 client/app/include/util/Debug.h
 client/app/include/util/DxUserInput.h
 client/app/include/util/Events.h
@@ -194,7 +193,7 @@ client/app/include/v8tree/Service.inl
 client/app/include/v8tree/ServiceFind.h
 client/app/include/v8tree/Verb.h
 client/app/include/v8tree/VerbContainer.h
-client/app/include/v8world/AssemblyLayout.h
+client/app/include/v8world/Assembly.h
 client/app/include/v8world/AssemblyStage.h
 client/app/include/v8world/Ball.h
 client/app/include/v8world/Block.h
@@ -273,7 +272,6 @@ client/rendering/renderlib/include/RenderLib/Clusterer.h
 client/rendering/renderlib/include/RenderLib/Material.h
 client/rendering/renderlib/include/RenderLib/RenderScene.h
 client/rendering/renderlib/include/RenderLib/RenderSceneNew.h
-client/rendering/renderlib/include/RenderLib/RenderSceneRender.h
 client/rendering/renderlib/include/RenderLib/RenderSpecData.h
 client/rendering/renderlib/include/RenderLib/RenderStats.h
 client/rendering/renderlib/include/RenderLib/SceneManager.h
