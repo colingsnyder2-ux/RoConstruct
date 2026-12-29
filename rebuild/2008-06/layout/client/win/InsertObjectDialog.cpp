@@ -1,5 +1,5 @@
 // InsertObjectDialog.cpp
-// Insert Object dialog listing the classes that can be created.
+// Insert Object dialog: populates creatable class tree and inserts selected instance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInsertObjectDialog.h"
 #include "RobloxResource.h"
