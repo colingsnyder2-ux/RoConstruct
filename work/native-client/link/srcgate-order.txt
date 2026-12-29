@@ -4,7 +4,6 @@ client_app_humanoid_Freefall.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_network_Replicator.cpp.obj
-client_rendering_appdraw_TwoDManager.cpp.obj
 client_network_InterpolatingPhysicsReceiver.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 client_win_CRobloxTreeCtrl.cpp.obj
@@ -46,9 +45,7 @@ client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
 client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_util_Sound.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
-client_app_v8world_Contact.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
-client_win_MainFrm.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
 client_app_v8datamodel_PartInstance.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
@@ -123,7 +120,6 @@ client_app_v8datamodel_Feature.cpp.obj
 client_app_v8datamodel_Flagstand.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
-client_app_v8datamodel_Team.cpp.obj
 client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8kernel_Body.cpp.obj
@@ -141,7 +137,6 @@ client_app_v8world_MutilJoint.cpp.obj
 client_app_v8world_Primitive.cpp.obj
 client_app_v8world_RotateJoint.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
-client_app_v8world_TreeStage.cpp.obj
 client_app_v8world_World.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
