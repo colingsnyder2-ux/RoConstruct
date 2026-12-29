@@ -3,10 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/SceneManager.h"
 #include "RenderLib/Material.h"
-#include "RenderLib/AggregateChunk.h"
-
-#include <G3D/Vector3.h>
-#include <vector>
 
 namespace RBX {
 namespace RenderBase {

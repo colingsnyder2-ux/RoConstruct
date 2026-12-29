@@ -5,7 +5,6 @@
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/ContentProvider.h"
-#include <boost/bind.hpp>
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
     boost::_mfi::mf0<RBX::worker_thread::work_result, RBX::ContentProvider>,
@@ -1095,7 +1094,6 @@ namespace RBX
 	}
 }
 
-#include <windows.h>
 #include <atlutil.h>
 #include <wininet.h>
 #include <boost/iostreams/filtering_stream.hpp>
@@ -1813,7 +1811,6 @@ namespace RBX
 	}
 }
 
-#include "reflection/property.h"
 #include "util/Log.h"
 #include <G3D/format.h>
 

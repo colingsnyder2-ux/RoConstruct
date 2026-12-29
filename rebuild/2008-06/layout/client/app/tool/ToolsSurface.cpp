@@ -23,7 +23,6 @@
 #include "tool/DragTool.h"
 #include "v8datamodel/Explosion.h"
 #include "humanoid/Humanoid.h"
-#include "v8datamodel/Camera.h"
 #include "AppDraw/HitTest.h"
 #include "v8tree/ServiceFind.h"
 
@@ -31,13 +30,10 @@
 #include "tool/NullTool.h"
 #include "v8datamodel/UserController.h"
 #include "Network/Players.h"
-#include "v8datamodel/PartInstance.h"
 #include "tool/RunDragger.h"
 #include "v8datamodel/Filters.h"
-#include "v8datamodel/MouseCommand.h"
 #include "v8world/ContactManager.h"
 #include "v8world/Contact.h"
-#include "v8datamodel/RootInstance.h"
 namespace RBX
 {
 	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@

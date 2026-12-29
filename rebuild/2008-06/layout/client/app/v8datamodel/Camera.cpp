@@ -5,13 +5,10 @@
 #include "v8datamodel/ICharacterSubject.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8world/ContactManager.h"
-#include "v8world/Primitive.h"
 #include "v8datamodel/Filters.h" // FilterCharacterOcclusion 00660210 (testOcclusion)
 #include "v8tree/ServiceFind.h"
-#include "v8datamodel/BrickColor.h"
 #include "humanoid/Humanoid.h"
 #include "Network/Players.h"
-#include "v8datamodel/ModelInstance.h" // complete type for the askSetParent dynamic_cast
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/BodyColors.h"
 #include "v8datamodel/Accoutrement.h"

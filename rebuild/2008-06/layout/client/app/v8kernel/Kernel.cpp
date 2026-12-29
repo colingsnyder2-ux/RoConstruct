@@ -4,13 +4,8 @@
 #include "v8kernel/Connector.h"
 #include "util/Profiling.h"
 #include "v8kernel/Kernel.h"
-#include <G3D/Array.h>
-#include "util/IndexArray.h"
-#include "v8kernel/Body.h"
-#include "v8kernel/Point.h"
 #include "v8datamodel/BrickColor.h"
 #include <boost/thread/recursive_mutex.hpp>
-#include "v8kernel/Constants.h"
 #include "util/Units.h"
 
 namespace RBX

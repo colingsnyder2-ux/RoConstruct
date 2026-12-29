@@ -12,20 +12,14 @@
 #include "security/SecurityContext.h"
 #include "Network/API.h"
 #include "CRobloxDHtmlDialog.h"
-#include <exception>
-#include <boost/scoped_ptr.hpp>
 #include "CScriptEditor.h"
 #include "v8datamodel/DebugSettings.h"
 #include "CMainFrame.h"
 #include "CRenderSettings.h"
 #include "VersionInfo.h" // PJ Naughter CVersionInfo
 #include "AuthoringSettings.h"
-#include "LogManager.h"
 #include "Network/CrashReporter.h"
-#include <atlbase.h>
 #include "v8datamodel/GameSettings.h"
-#include <string>
-#include <vector>
 #include "util/Http.h"
 #include "EventHandler.h"
 #include "DHTMLWindow.h"
@@ -56,7 +50,6 @@
 #include <exdispid.h>
 #include "CRobloxControlColorSelector.h"
 #include <sstream>
-#include "util/standardout.h"
 #include "CChildFrame.h"
 #include "CRobloxView.h"
 #include "CRobloxReportView.h"

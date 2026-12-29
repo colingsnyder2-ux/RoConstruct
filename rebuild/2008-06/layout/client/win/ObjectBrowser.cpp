@@ -20,7 +20,6 @@
 #include "v8xml/XmlSerializer.h"
 #include <fstream>
 #include "util/LDrawEntities.h"
-#include "util/Name.h"
 #include "CScriptEditor.h"
 #include "script/Script.h"
 #include "util/ContentProvider.h"

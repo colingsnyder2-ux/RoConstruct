@@ -6,7 +6,6 @@
 #include <OgreSceneManager.h>
 #include "ViewNew/RenderBaseMesh.h"
 
-#include <G3D/Vector3.h>
 #include <ddraw.h>
 #include <OgreRoot.h>
 #include <OgreStringConverter.h>
@@ -23,8 +22,6 @@
 #include <d3d9.h>
 #include <OgreHardwareBufferManager.h>
 #include <OgreVertexIndexData.h>
-#include <OgreVector3.h>
-#include <G3D/Color4.h>
 #include "OgreRbx/RbxSubMesh.h"
 // INFERRED: analog 00679ae0 names receiver OgreUtil; target consumes position/normal triples and four-float colors.
 namespace RBX {

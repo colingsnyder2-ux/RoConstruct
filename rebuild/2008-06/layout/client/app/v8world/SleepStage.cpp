@@ -3,20 +3,17 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SleepStage.h"
 #include "v8world/SimJobStage.h"
-#include "v8kernel/Body.h"
 #include "v8world/Joint.h"
 #include "v8world/Primitive.h"
 #include "util/Profiling.h"
 #include "v8world/World.h"
 
 #include "v8world/SpatialHash.h"
-#include "v8world/Contact.h"
 #include "v8world/ContactManager.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
 #include "v8world/TreeStage.h"
 #include "v8world/AssemblyStage.h"
-#include "v8world/Assembly.h"
 namespace RBX
 {
 	class Joint;

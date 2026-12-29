@@ -6,7 +6,6 @@
 #include "util/ContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase.h"
-#include "RenderLib/Material.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/SpecialShape.h"
 #include "humanoid/Humanoid.h"
@@ -16,9 +15,6 @@
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/BrickMesh.h"
 #include "v8tree/ServiceFind.h"
-#include <boost/thread/once.hpp>
-#include <boost/thread/recursive_mutex.hpp>
-#include "ViewNew/MaterialFactory.h"
 #include "OgreRbx/OgreException.h"
 #include <winsock2.h>
 #include "RenderLib/ViewNew.h"
@@ -31,7 +27,6 @@
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>
 #include "rbxview/ViewG3D.h"
-#include "RenderLib/RenderScene.h"
 #include "ViewNew/QuadVolumeFace.h"
 // The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard
 // that util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
@@ -1917,7 +1912,6 @@ namespace RBX
 }
 
 #include "util/GuidRegistry.h"
-#include "ViewNew/BevelMesh.h"
 // INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.
 
 namespace RBX

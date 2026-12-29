@@ -4,7 +4,6 @@
 #include "util/ContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase.h"
-#include "RenderLib/Material.h"
 #include "util/TextureId.h"
 #include "v8datamodel/Decal.h"
 #include "script/ScriptContext.h"
@@ -13,17 +12,11 @@
 #include "RenderLib/TextureProxy.h"
 #include "v8tree/ServiceFind.h"
 #include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/PartInstance.h"
 #include "G3D/GImage.h"
-#include "G3D/Color4uint8.h"
-#include "util/Name.h"
-#include <string>
 #include <io.h>
 #include <sys/stat.h>
 #include "v8datamodel/Lighting.h"
 #include "v8datamodel/Sky.h"
-#include "util/RunStateOwner.h"
-#include <GLG3D/Sky.h>
 #include "v8datamodel/Sparkles.h"
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/FlagStand.h"
@@ -40,14 +33,12 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8world/Assembly.h"
 #include "v8datamodel/Teams.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Feature.h"
 #include "AppDraw/Draw.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/GameSettings.h"
 #include "reflection/Metadata.h"
-#include "v8datamodel/Tool.h"
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/Backpack.h"
 #include "tool/DragUtilities.h"
@@ -56,7 +47,6 @@
 #include "tool/DecalTool.h"
 #include "v8datamodel/LocalBackpack.h"
 #include "v8datamodel/DataModel.h"
-#include "util/Debug.h"
 
 namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); } } // Type::singleton<TextureId> = singleton<ContentId>
  namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } }

@@ -7,7 +7,6 @@
 #include <G3D/RegistryUtil.h>
 #include <GLG3D/DXCaps.h>
 #include "RenderLib/TextureProxy.h"
-#include "util/ContentProvider.h"
 #include "RenderLib/RenderSceneNew.h"
 #include "OgreRbx/RbxSceneNode.h"
 #include "OgreRbx/RbxEntity.h"
@@ -1659,7 +1658,6 @@ namespace RBX
 }
 
 #include "RenderLib/SceneManager.h"
-#include "RenderLib/RenderScene.h"
 
 namespace RBX
 {

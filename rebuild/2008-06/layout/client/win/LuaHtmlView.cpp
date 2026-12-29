@@ -4,7 +4,6 @@
 #include "LuaHtmlBinder.h"
 #include "DHTMLWindowService.h"
 #include "v8datamodel/DataModel.h"
-#include <G3D/format.h>
 #include "LuaArgs.h"
 
 namespace

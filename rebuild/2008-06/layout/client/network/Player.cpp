@@ -643,8 +643,6 @@ void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_
 	}
 }
 
-#include "v8tree/Instance.h"
-
 namespace RBX
 {
 	namespace Reflection
@@ -703,7 +701,6 @@ namespace RBX
 
 #include "Network/Client.h"
 #include "Network/Server.h"
-#include <PacketLogger.h>
 
 // RTTI of vtable 00822d3c: Exposer : PacketLogger : PluginInterface (no other bases, no members). The only object
 // is the stack Exposer of IDTOString 0049f180: PacketLogger::PacketLogger 004baa10 into a 0x20c-byte frame, then
@@ -1002,7 +999,6 @@ namespace RBX
 		};
 	}
 }
-#include "script/Script.h"
 #include "MessageIdentifiers.h"
 #include "Network/PacketIds.h"
 #include "util/Streaming.h"
@@ -1275,9 +1271,7 @@ namespace RBX
 }
 
 #include "Network/PhysicsSenders.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8world/Assembly.h"
-#include "v8world/Joint.h"
 #include "v8datamodel/PhysicsService.h"
 #include <GetTime.h>
 #include "util/AssociationTimeStamp.h"

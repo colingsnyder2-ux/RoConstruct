@@ -2,14 +2,9 @@
 // G3D implementation of the 2D and 3D drawing interface, plus raw shape drawing helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppDraw/AdornG3D.h"
-#include "G3D/AABox.h"
-#include "G3D/Vector2.h"
-#include "G3D/Color4.h"
-#include "GLG3D/RenderDevice.h"
 #include "util/Rect.h"
 #include "AppDraw/Textures.h"
 #include "GLG3D/Draw.h"
-#include "RenderLib/TextureProxy.h"
 #include "util/IndexBox.h"
 
 namespace RBX
