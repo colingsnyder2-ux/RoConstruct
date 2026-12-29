@@ -12,7 +12,6 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
     boost::_bi::list1<boost::_bi::value<RBX::ContentProvider*> > > ContentProviderBind;
 #include "util/Http.h"
 #include "v8xml/SerializerV2.h"
-#include "util/ImageContent.h"
 #include <boost/iostreams/copy.hpp>
 #include "util/LDrawMapRoot.h"
 #include <atlpath.h>

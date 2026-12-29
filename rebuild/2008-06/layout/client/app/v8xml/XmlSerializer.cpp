@@ -4,7 +4,6 @@
 #include "v8xml/XmlSerializer.h"
 #include "util/base64.hpp"
 #include "util/ContentProvider.h"
-#include "util/ImageContent.h"
 #include "v8xml/SerializerV2.h"
 #include <G3D/Log.h>
 #include "reflection/Metadata.h"

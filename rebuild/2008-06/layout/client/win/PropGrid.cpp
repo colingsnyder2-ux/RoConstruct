@@ -248,7 +248,7 @@ inline DataModel::Lock::~Lock() { delete lock; }
 template class boost::shared_ptr<boost::recursive_mutex>;
 #include "CRobloxControlColorSelector.h"
 #include <G3D/GImage.h>
-#include "util/ImageContent.h"
+#include "util/ContentProvider.h"
 #include "v8datamodel/Selection.h"
 #include "LuaHtmlBinder.h"
 #include "v8tree/PropertyChanged.h"
