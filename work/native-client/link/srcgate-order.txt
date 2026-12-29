@@ -4,7 +4,6 @@ client_win_ObjectBrowser.cpp.obj
 client_network_Replicator.cpp.obj
 client_network_InterpolatingPhysicsReceiver.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
-client_win_CRobloxTreeCtrl.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
@@ -39,7 +38,6 @@ client_app_v8world_ContactManager.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
 client_app_v8datamodel_PartInstance.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
-client_app_script_ScriptContext.cpp.obj
 client_app_util_ContentProvider.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPImageManager_fr.cpp.obj
