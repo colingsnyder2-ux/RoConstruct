@@ -24,8 +24,6 @@ namespace RBX
 			DepthBlur();
 
 			void apply(G3D::RenderDevice* rd);
-
-			~DepthBlur();
 			//DepthBlur& operator=(const DepthBlur&);
 		};
 	}

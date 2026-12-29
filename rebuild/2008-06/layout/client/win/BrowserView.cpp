@@ -1565,7 +1565,7 @@ bool InsertObject::isEnabled() const
 InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
 
 #include "v8datamodel/Decal.h"
-#include "v8datamodel/custommesh.h"
+#include "v8datamodel/SpecialShape.h"
 #include "util/Sound.h"
 #include "InsertDecal.h"
 #include "util/ImageContent.h"

@@ -1201,7 +1201,7 @@ namespace RBX
 	}
 }
 
-#include "RenderLib/RenderEffects.h"
+#include "RenderLib/EffectSettings.h"
 
 bool compareLights(const G3D::GLight& A, const G3D::GLight& B);
 

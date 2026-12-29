@@ -10,7 +10,7 @@
 #include "RenderLib/ViewBase.h"
 #include "RenderLib/Material.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/custommesh.h"
+#include "v8datamodel/SpecialShape.h"
 #include "humanoid/Humanoid.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"

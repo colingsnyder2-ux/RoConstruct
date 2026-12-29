@@ -5,6 +5,8 @@
 #include "v8datamodel/Hopper.h"
 #include "Network/Player.h"
 #include "v8tree/InstanceEvents.h"
+#include "v8tree/ChildRemovedEvent.h"
+#include "v8tree/InstanceDescendantRemoving.h"
 
 struct NativeLocalBackpackLayout;
 
@@ -12,24 +14,6 @@ namespace RBX
 {
 	class Backpack;
 	namespace Network { class Players; }
-
-	// By-value event payloads of the onEvent slots (only declared in the native v8tree/Instance.h): the ChildRemoved
-	// listener 005fc230 returns `ret 0xc` (source + one shared_ptr<Instance>), the DescendantRemoving listener
-	// 005fbd10 `ret 0x14` (source + two shared_ptrs) and destroys the payload with the two-shared_ptr destructor
-	// 00422c60 (the same one the DescendantAdded listener 005fd330 uses). Same definitions as CRobloxReportView.h /
-	// CInstanceExplorer.h; proposal: move both next to ChildAdded / DescendantAdded in v8tree/InstanceEvents.h.
-#ifndef RBX_CHILD_REMOVED_DEFINED // CRobloxReportView.h and LocalBackpack2008.h both need it
-#define RBX_CHILD_REMOVED_DEFINED
-	struct ChildRemoved
-	{
-		boost::shared_ptr<Instance> child;
-	};
-#endif
-	struct DescendantRemoving
-	{
-		const boost::shared_ptr<Instance> instance;
-		const boost::shared_ptr<Instance> parent;
-	};
 
 	extern const char sLocalBackpackItem[];
 	class LocalBackpackItem : public DescribedCreatable<LocalBackpackItem, Widget, sLocalBackpackItem>
