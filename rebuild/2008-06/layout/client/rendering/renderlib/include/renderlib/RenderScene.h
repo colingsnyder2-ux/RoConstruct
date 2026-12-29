@@ -10,11 +10,9 @@
 #include <GLG3D/Sky.h>
 #include <GLG3D/LightingParameters.h>
 #include "RenderLib/AggregateChunk.h"
-#include "RenderLib/RenderStats.h"
 #include "RenderLib/Material.h"
 #include "RenderLib/EffectSettings.h"
 #include <G3D/CoordinateFrame.h>
-#include <GLG3D/VAR.h>
 #include <GLG3D/VARArea.h>
 
 namespace G3D

@@ -7,7 +7,6 @@
 #include "PacketLogger.h"
 #include "v8tree/Instance.h"
 #include "util/RunStateOwner.h"
-#include <boost/scoped_ptr.hpp>
 
 class RakPeerInterface;
 

@@ -5,7 +5,6 @@
 #include "util/ContentProvider.h"
 #include <windows.h>
 #include <wincrypt.h>
-#include <string>
 #include <istream>
 
 namespace RBX

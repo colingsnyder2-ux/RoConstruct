@@ -4,8 +4,6 @@
 #pragma once
 #include "v8tree/Service.h"
 #include "v8world/Controller.h"
-#include <boost/shared_ptr.hpp>
-#include <algorithm>
 #include <boost/get_pointer.hpp>
 
 namespace RBX {

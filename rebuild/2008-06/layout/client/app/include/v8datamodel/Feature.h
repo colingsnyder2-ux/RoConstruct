@@ -6,7 +6,6 @@
 #include "util/IRenderable.h"
 #include "util/NormalId.h"
 #include "v8datamodel/JointInstance.h"
-#include <boost/shared_ptr.hpp>
 #include <boost/signals/connection.hpp>
 
 namespace RBX

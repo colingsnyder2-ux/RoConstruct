@@ -4,9 +4,6 @@
 #pragma once
 //                pointer-sized INFERRED placeholders: pair 8 bytes, value trivially destructible, 4-aligned, exactly what
 #include "RenderLib/ViewBase.h"
-#include <G3D/ReferenceCount.h>
-#include <GLG3D/Sky.h>
-#include <map>
 
 struct fn_004db760_Buffer;
 extern "C" void fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op);

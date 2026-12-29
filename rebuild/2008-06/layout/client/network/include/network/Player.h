@@ -8,7 +8,6 @@
 #include <boost/signals/connection.hpp>
 #include <G3D/Vector2int16.h>
 #include <G3D/G3DGameUnits.h>
-#include <string>
 
 namespace G3D
 {

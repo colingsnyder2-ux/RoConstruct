@@ -4,7 +4,6 @@
 #pragma once
 #include "v8datamodel/MouseCommand.h"
 #include "tool/MegaDragger.h"
-#include "util/Name.h"
 
 namespace RBX
 {

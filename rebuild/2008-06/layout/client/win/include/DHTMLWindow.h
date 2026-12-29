@@ -4,8 +4,6 @@
 #pragma once
 #include "DHTMLWindowService.h"   // first: MFC/ATL before windows.h; Marshaller, htmlMarshaller
 #include "script/ThreadRef.h"                       // RBX::Lua::FunctionRef (SetCallback argument, 0x24 bytes)
-#include <boost/function.hpp>
-#include <boost/thread/recursive_mutex.hpp>
 
 // The browser view the window drives. Opaque here: its (partial) declaration is in
 class CLuaHtmlView;

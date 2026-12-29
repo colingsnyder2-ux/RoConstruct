@@ -7,17 +7,11 @@
 #include "script/ThreadRef.h"
 #include "util/RunStateOwner.h"
 #include "lua.h"
-#include "v8tree/Instance.h"
-#include "v8tree/Service.h"
 #include "v8datamodel/Stats.h"
 #include "util/Events.h"
 #include "security/SecurityContext.h"
-#include "boost/shared_ptr.hpp"
 #include "boost/date_time.hpp"
 #include <set>
-#include <boost/thread/mutex.hpp>
-#include <boost/thread/condition.hpp>
-#include <boost/thread/thread.hpp>
 
 namespace RBX
 {

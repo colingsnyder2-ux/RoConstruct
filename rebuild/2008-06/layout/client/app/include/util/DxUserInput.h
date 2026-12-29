@@ -8,11 +8,7 @@
 #include "util/Events.h"
 #include "util/RunStateOwner.h"
 #include "util/UIEvent.h"
-#include <boost/shared_ptr.hpp>
-#include <G3D/Vector2.h>
-#include <G3D/Vector2int16.h>
 #include <G3D/Rect2D.h>
-#include "util/standardout.h"
 
 // INFERRED: minimal DirectInput 8 COM subset (no dinput.h in the toolchain). Slot numbers come from the call sites:
 // device vtable +0x1c Acquire, +0x20 Unacquire, +0x24 GetDeviceState, +0x28 GetDeviceData, +0x18 SetProperty,

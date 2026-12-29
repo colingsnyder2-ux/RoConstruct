@@ -5,7 +5,6 @@
 #include "gui/Gui.h"
 #include "v8tree/Verb.h"
 #include "v8datamodel/SafeChat.h"
-#include <string>
 
 namespace RBX
 {

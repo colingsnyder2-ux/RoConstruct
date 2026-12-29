@@ -3,14 +3,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "reflection/reflection.h"
-#include "reflection/signal.h"
 #include "util/Events.h"
 #include "v8tree/Service.h"
 #include <boost/thread/condition.hpp>
-#include <boost/thread/mutex.hpp>
 #include <boost/thread/thread.hpp>
-#include <boost/scoped_ptr.hpp>
-#include <boost/function.hpp>
 #include <G3D/Stopwatch.h>
 #include <deque>
 

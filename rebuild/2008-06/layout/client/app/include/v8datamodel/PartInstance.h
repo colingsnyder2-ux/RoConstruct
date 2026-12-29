@@ -10,7 +10,6 @@
 #include "v8datamodel/BrickColor.h"
 #include "v8datamodel/Surfaces.h"
 #include "v8world/World.h"
-#include "v8world/IMoving.h"
 #include "util/ICameraSubject.h"
 #include "util/IRenderable.h"
 #include "util/ISelectable3d.h"

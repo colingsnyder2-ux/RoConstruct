@@ -4,7 +4,6 @@
 #pragma once
 #include "util/Name.h"
 #include "util/UIEvent.h"
-#include "util/TextureId.h"
 #include "util/IRenderable.h"
 
 namespace RBX

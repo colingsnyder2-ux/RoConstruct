@@ -8,7 +8,6 @@
 #include "v8world/IWorldStage.h"
 #include "v8world/CleanStage.h"
 #include "v8world/Primitive.h"
-#include "util/IndexArray.h"
 #include "util/Events.h"
 #include "util/Profiling.h"
 

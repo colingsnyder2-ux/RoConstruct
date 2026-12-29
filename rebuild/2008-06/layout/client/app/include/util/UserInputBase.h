@@ -4,7 +4,6 @@
 #pragma once
 #include "RbxGraphics/TextureProxyBase.h"
 #include "util/TextureId.h"
-#include <G3D/Vector2.h>
 #include <SDL.h>
 namespace RBX {
 // Original byte field order established by 005ce960 SDL key queries.

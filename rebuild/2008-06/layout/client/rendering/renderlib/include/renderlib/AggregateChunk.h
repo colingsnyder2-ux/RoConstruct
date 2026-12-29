@@ -9,7 +9,6 @@
 #include <GLG3D/VAR.h>
 #include "ViewNew/RenderBaseMesh.h"
 #include "RenderLib/RenderStats.h"     // donor: RenderStats::chunkCount (0097288c) and the aggregate counters
-#include <vector>
 
 namespace G3D
 {

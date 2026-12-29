@@ -3,8 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8datamodel/GlobalSettings.h"
-#include "util/Debug.h"
-#include <string>
 #include "v8world/World.h"
 
 namespace RBX

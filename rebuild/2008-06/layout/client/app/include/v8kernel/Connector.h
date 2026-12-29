@@ -8,7 +8,6 @@
 #include "v8kernel/Pair.h"
 #include "v8kernel/Point.h"
 #include "v8kernel/Constants.h"
-#include "util/Math.h"
 
 namespace RBX
 {

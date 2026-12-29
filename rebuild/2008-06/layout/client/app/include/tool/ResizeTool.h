@@ -5,7 +5,6 @@
 
 #include "v8datamodel/PVInstance.h"
 #include "tool/ToolsArrow.h"
-#include "util/NormalId.h"
 
 namespace RBX {
 extern char sResizeTool[];

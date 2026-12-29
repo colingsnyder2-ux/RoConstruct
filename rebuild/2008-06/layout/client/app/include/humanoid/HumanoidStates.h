@@ -3,9 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "humanoid/HumanoidState.h"
-#include "util/Name.h"
 #include "v8world/SimJob.h"
-#include <G3D/Vector3.h>
 #include <boost/signals/connection.hpp>
 
 namespace RBX {

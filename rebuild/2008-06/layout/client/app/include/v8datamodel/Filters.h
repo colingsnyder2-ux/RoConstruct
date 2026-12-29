@@ -5,7 +5,6 @@
 #include "util/HitTestFilter.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/PartInstance.h"
-#include <boost/shared_ptr.hpp>
 
 namespace RBX
 {

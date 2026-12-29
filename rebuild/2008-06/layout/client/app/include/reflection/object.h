@@ -7,8 +7,6 @@
 #include "reflection/member.h"
 #include "reflection/signal.h"
 #include "reflection/property.h"
-#include "reflection/function.h"
-#include "util/Name.h"
 #include "util/Object.h"
 
 namespace RBX

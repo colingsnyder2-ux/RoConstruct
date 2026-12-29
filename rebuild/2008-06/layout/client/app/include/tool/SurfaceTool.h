@@ -5,7 +5,6 @@
 
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Surface.h"
 
 namespace RBX {
 class SurfaceTool : public MouseCommand {

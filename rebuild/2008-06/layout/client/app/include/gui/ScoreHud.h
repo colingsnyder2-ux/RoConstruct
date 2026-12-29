@@ -9,8 +9,6 @@
 #include "Network/Players.h"
 #include "util/RunStateOwner.h"
 #include "v8world/Controller.h"
-#include <deque>
-#include <map>
 
 namespace RBX
 {

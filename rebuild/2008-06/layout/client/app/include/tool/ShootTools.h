@@ -5,7 +5,6 @@
 
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
-#include "util/PV.h"
 
 namespace RBX {
 class ShootTool : public MouseCommand {

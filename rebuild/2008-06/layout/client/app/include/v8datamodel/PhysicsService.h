@@ -4,7 +4,6 @@
 #pragma once
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
-#include "reflection/reflection.h"
 #include <set>
 
 namespace RBX

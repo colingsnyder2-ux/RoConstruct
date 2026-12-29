@@ -3,10 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8datamodel/PVInstance.h"
-#include <vector>
-#include <G3D/GCamera.h>
 #include "v8datamodel/Camera.h"
-#include "util/Extents.h"
 #include "util/IRenderable.h"
 #include "util/ICameraSubject.h"
 #include "util/ISelectable3d.h"

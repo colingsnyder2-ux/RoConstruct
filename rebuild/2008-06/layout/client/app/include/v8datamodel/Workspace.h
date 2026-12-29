@@ -9,9 +9,6 @@
 #include "v8world/IMoving.h"
 #include "gui/GuiEvent.h"
 #include "util/RunStateOwner.h"
-#include "util/ContentProvider.h"
-#include "util/Profiling.h"
-#include "util/UIEvent.h"
 
 namespace RBX
 {

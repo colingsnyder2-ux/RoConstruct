@@ -6,8 +6,6 @@
 #include "v8world/Joint.h"
 #include "v8tree/Instance.h"
 #include "v8datamodel/PartInstance.h"
-#include "util/IRenderable.h"
-#include "reflection/reflection.h"
 
 namespace RBX {
 extern const char sJointInstance[];

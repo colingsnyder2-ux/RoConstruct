@@ -10,11 +10,6 @@
 #include "v8datamodel/ICharacterSubject.h"
 #include "v8datamodel/Clothing.h"           // IModelModifier (defined there; see the Clothing.h comment)
 #include "humanoid/HumanoidState.h"
-#include "reflection/signal.h"
-#include <boost/shared_ptr.hpp>
-#include <memory>
-#include <vector>
-#include <G3D/Vector3.h>
 
 namespace G3D
 {

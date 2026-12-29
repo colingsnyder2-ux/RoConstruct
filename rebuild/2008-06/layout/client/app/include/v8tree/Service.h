@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8tree/Instance.h"
-#include <map>
 
 namespace RBX {
 namespace Reflection { template<class Class, typename Signature, int N> class BoundFuncDesc; }

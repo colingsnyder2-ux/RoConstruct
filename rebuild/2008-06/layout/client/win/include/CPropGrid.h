@@ -8,7 +8,6 @@
 #include <map>
 #include <set>
 #include "SelectionGroup.h"
-#include <boost/shared_ptr.hpp>
 #include "ActiveDocView.h"
 
 #ifndef _XTP_EXCLUDE_CALENDAR

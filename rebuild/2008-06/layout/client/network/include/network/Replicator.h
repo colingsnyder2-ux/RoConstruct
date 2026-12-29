@@ -12,16 +12,9 @@
 // units that also need v8datamodel/Workspace.h, whose v8datamodel/Stats.h redefines RBX::Stats::Item
 // (NetworkPhysics.cpp: RoundRobinPhysicsSender::sendPackets 004cd420 reads Workspace::getWorld).
 #include "v8datamodel/Stats.h"
-#include "reflection/signal.h"
-#include <boost/scoped_ptr.hpp>
-#include <boost/noncopyable.hpp>
 #include <boost/signals/connection.hpp>
-#include <boost/shared_ptr.hpp>
-#include <list>
-#include <map>
 #include <queue>
 #include <set>
-#include <vector>
 
 class RakPeerInterface;
 struct RakNetStatistics;

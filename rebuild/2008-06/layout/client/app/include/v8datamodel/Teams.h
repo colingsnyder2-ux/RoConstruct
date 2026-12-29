@@ -5,7 +5,6 @@
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
 #include "v8datamodel/BrickColor.h"
-#include <vector>
 
 namespace RBX
 {

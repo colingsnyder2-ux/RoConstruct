@@ -5,9 +5,6 @@
 #include "reflection/reflection.h"
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
-#include "util/Object.h"
-#include <boost/shared_ptr.hpp>
-#include <boost/thread/mutex.hpp>
 
 namespace RBX
 {

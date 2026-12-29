@@ -5,9 +5,6 @@
 #include "script/LuaAtomicClasses.h"
 #include "script/Script.h"
 #include "script/ScriptContext.h"
-#include "script/ThreadRef.h"
-#include "reflection/reflection.h"
-#include "boost/signals.hpp"
 
 namespace RBX
 {

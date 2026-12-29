@@ -5,7 +5,6 @@
 #include "v8xml/XmlElement.h"
 #include <boost/scoped_ptr.hpp>
 #include <vector>
-#include <string>
 
 namespace RBX
 {

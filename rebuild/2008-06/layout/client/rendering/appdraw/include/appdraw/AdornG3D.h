@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "RbxGraphics/Adorn.h"
-#include "G3D/ReferenceCount.h"
 #include "GLG3D/RenderDevice.h"
 #include "GLG3D/TextureManager.h"
 

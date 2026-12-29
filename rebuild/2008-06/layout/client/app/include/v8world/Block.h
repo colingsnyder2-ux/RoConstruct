@@ -6,7 +6,6 @@
 // GeoPairType (getBallInsideInfo / getBallBlockInfo): the 2008 Pair.h, not the donor v8kernel/Pair.h (which
 // pulls the donor Body.h and cannot share a unit with Body.h / Pair.h, e.g. BlockBlockContactStep.cpp).
 #include "v8kernel/Pair.h"
-#include "util/NormalId.h"
 #include <G3D/Vector2.h>
 #include <G3D/Vector3int16.h>
 

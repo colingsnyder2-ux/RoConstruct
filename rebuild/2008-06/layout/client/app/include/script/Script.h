@@ -3,8 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8tree/Instance.h"
-#include "boost/shared_ptr.hpp"
-#include "boost/signals.hpp"
 
 namespace RBX
 {

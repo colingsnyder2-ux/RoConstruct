@@ -4,7 +4,6 @@
 #pragma once
 #include "AppDraw/Part.h"
 #include "G3D/Ray.h"
-#include "G3D/Vector3.h"
 #include "util/NormalId.h"
 
 namespace RBX

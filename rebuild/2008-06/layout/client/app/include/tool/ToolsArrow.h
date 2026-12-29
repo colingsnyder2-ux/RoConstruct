@@ -5,8 +5,6 @@
 #include <G3D/Vector2int16.h>
 #include <set>
 #include "v8datamodel/MouseCommand.h"
-#include "v8tree/Service.h"
-#include "util/Name.h"
 
 namespace RBX
 {

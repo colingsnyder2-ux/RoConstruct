@@ -6,7 +6,6 @@
 #include <iterator>
 #include <vector>
 #include <algorithm>
-#include <boost/thread/once.hpp>
 
 namespace RBX
 {

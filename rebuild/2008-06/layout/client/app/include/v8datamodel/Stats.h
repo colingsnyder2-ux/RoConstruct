@@ -6,9 +6,6 @@
 #include "reflection/reflection.h"
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <string>
 
 namespace RBX
 {

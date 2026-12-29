@@ -4,7 +4,6 @@
 #pragma once
 #include <G3D/Vector3.h>
 #include "v8kernel/Body.h"
-#include "util/NormalId.h"
 
 namespace RBX
 {

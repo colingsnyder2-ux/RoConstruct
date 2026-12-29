@@ -3,8 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8datamodel/ModelInstance.h"
-#include "v8world/Controller.h"
-#include <G3D/Rect2D.h>
 
 namespace RBX
 {

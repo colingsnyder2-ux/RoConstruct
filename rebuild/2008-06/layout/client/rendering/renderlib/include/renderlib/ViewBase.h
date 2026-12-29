@@ -4,7 +4,6 @@
 #pragma once
 #include "RenderLib/SceneManager.h"
 #include "RenderLib/RenderScene.h"
-#include "RenderLib/RenderStats.h"
 #include "ViewNew/MaterialFactory.h"
 #include <GLG3D/TextureManager.h>
 #include <boost/shared_ptr.hpp>

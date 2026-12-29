@@ -15,8 +15,6 @@
 #include "util/SurfaceType.h"
 #include "util/ComputeProp.h"
 #include "util/Face.h"
-#include "util/PV.h"
-#include "util/Velocity.h"
 
 namespace RBX
 {

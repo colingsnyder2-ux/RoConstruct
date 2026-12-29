@@ -5,7 +5,6 @@
 #include "RbxGraphics/Adorn.h"
 #include "AppDraw/Part.h"
 #include "AppDraw/SelectState.h"
-#include "G3D/Rect2D.h"
 
 namespace RBX
 {

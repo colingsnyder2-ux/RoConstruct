@@ -4,8 +4,6 @@
 #pragma once
 #include "util/LDrawMapRoot.h"
 #include <ostream>
-#include <string>
-#include <vector>
 
 // Class names from the binary's RTTI: .?AVLuaObjectWriter@LDraw2Lua@RBX@@ (vtable 0081ca00),
 // .?AVLDrawCommand@LDraw2Lua@RBX@@ : LuaObjectWriter (0081ca0c), .?AVLuaWriter@LDraw2Lua@RBX@@ (0081cbd4).

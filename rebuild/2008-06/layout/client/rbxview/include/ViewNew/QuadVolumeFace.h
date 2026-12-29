@@ -5,7 +5,6 @@
 #include "ViewNew/QuadVolume.h"
 #include <G3D/g3dmath.h>
 #include <G3D/vectorMath.h>
-#include <G3D/Rect2D.h>
 #include <algorithm>
 
 namespace RBX

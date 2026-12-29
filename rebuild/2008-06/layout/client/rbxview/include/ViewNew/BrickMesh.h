@@ -6,7 +6,6 @@
 #include <boost/thread/once.hpp>
 #include <boost/thread/recursive_mutex.hpp>
 #include <map>
-#include <vector>
 #include "ViewNew/QuadVolume.h"
 #include "v8datamodel/BrickColor.h"
 #include "ViewNew/MeshFactory.h"

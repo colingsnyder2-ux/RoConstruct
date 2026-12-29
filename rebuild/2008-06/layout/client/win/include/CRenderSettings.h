@@ -4,7 +4,6 @@
 #pragma once
 #include "v8datamodel/GlobalSettings.h"
 #include <G3D/Vector2int16.h>
-#include <string>
 
 extern const char sRenderSettings[];
 

@@ -4,18 +4,11 @@
 #pragma once
 #include "util/ContentId.h"
 #include <iosfwd>
-#include <string>
 #include <boost/function.hpp>
 #include <boost/shared_ptr.hpp>
 #include "util/boost.hpp"
 #include "v8tree/Service.h"
-#include "v8tree/Instance.h"     // INFERRED: 2008 ContentProvider inherits DescribedNonCreatable<ContentProvider, Instance, sContentProvider>
-#include <list>
-#include <map>
-#include <vector>
 #include <boost/date_time.hpp>
-#include <boost/scoped_ptr.hpp>
-#include "util/Name.h"
 
 namespace RBX {
 enum RequestResult { Waiting, Succeeded, Failed };

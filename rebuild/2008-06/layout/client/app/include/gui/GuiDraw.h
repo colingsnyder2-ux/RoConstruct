@@ -4,7 +4,6 @@
 #pragma once
 #include "gui/Gui.h"
 #include "gui/Widget.h"
-#include "util/TextureId.h"
 
 namespace RBX
 {

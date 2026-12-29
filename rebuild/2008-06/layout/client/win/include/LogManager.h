@@ -8,7 +8,6 @@
 #include <atlpath.h>
 #include <boost/scoped_ptr.hpp>
 #include <exception>
-#include <string>
 #include <vector>
 
 class RobloxCrashReporter;

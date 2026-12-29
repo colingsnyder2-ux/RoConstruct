@@ -6,7 +6,6 @@
 #include "EventHandler.h"
 #include <afxext.h>                           // CFormView (afxhtml.h needs it first)
 #include <afxhtml.h>                          // CHtmlView, the base of CLuaHtmlView
-#include <atlbase.h>
 #include <atlcom.h>                           // CComObjectRootEx, the reference count of CLuaFunction
 #include <mshtml.h>
 #include <list>

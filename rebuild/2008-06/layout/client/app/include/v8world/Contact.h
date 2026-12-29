@@ -173,7 +173,6 @@ namespace RBX
 }
 
 #include "v8kernel/Connector.h"
-#include "util/NormalId.h"
 #include <G3D/Array.h>
 
 namespace G3D

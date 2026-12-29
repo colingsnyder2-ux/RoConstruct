@@ -5,7 +5,6 @@
 #include "v8tree/Verb.h"
 #include "v8tree/Service.h"
 #include <G3D/Matrix3.h>
-#include <boost/thread/once.hpp>
 #include <cstddef>
 namespace RBX {
 class DataModel;

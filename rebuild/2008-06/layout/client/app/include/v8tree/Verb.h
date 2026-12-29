@@ -5,7 +5,6 @@
 #include "v8tree/VerbContainer.h"
 #include "util/Name.h"
 #include "util/Debug.h"
-#include <string>
 
 namespace RBX {
 // Original DataModel RTTI has no StateStack base beneath IDataState.

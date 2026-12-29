@@ -4,7 +4,6 @@
 #pragma once
 #include "lua.h"
 #include "lua/LuaBridge.h"
-#include "boost/shared_ptr.hpp"
 #include "boost/thread.hpp"
 
 namespace RBX

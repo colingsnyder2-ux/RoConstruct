@@ -5,7 +5,6 @@
 #include <boost/thread/once.hpp>
 #include "util/Guid.h"
 #include <boost/thread/recursive_mutex.hpp>
-#include <map>
 
 namespace RBX
 {

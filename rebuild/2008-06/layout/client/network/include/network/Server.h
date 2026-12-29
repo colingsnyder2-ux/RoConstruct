@@ -3,12 +3,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "Network/Peer.h"
-#include "v8tree/Service.h"
-#include "reflection/signal.h"
 #include <boost/signals/connection.hpp>
-#include <boost/shared_ptr.hpp>
 #include <set>
-#include <string>
 
 class XmlElement;
 

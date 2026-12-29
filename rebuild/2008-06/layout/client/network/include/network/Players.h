@@ -5,7 +5,6 @@
 #include "Network/Player.h"
 #include "v8tree/Service.h"
 #include "util/boost.hpp"
-#include <list>
 #include <queue>
 
 namespace RBX

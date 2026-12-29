@@ -5,7 +5,6 @@
 #include <boost/type_traits.hpp>
 #include "reflection/object.h"
 #include <boost/cast.hpp>
-#include <reflection/type.h>
 
 class ArchiveBinder;
 

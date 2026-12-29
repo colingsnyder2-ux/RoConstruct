@@ -4,7 +4,6 @@
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/UIEvent.h"
-#include "util/TextureId.h"
 #include <G3D/CoordinateFrame.h>
 
 namespace RBX

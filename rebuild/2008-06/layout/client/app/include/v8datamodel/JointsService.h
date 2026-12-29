@@ -6,7 +6,6 @@
 #include "v8tree/Service.h"
 #include "v8world/World.h"
 #include "v8datamodel/JointInstance.h"
-#include "util/IRenderable.h"
 
 namespace RBX
 {

@@ -4,8 +4,6 @@
 #pragma once
 #include <reflection/type.h>
 #include <boost/shared_ptr.hpp>
-#include <map>
-#include <string>
 
 namespace RBX {
 class ChangeHistoryService;

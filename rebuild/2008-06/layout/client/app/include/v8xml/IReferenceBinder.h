@@ -4,7 +4,6 @@
 #pragma once
 #include "v8xml/XmlElement.h"
 #include "v8tree/Instance.h"
-#include "reflection/reflection.h"
 
 namespace RBX
 {

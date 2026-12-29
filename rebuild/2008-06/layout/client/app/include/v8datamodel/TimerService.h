@@ -5,8 +5,6 @@
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
 #include "util/RunStateOwner.h"
-#include <boost/function.hpp>
-#include <list>
 
 namespace RBX
 {
