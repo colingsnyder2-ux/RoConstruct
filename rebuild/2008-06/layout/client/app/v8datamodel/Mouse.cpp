@@ -508,3 +508,386 @@ namespace RBX
 		setName("Selection");
 	}
 }
+
+#include "v8datamodel/UserController.h"
+#include "humanoid/Humanoid.h"
+#include "v8tree/ServiceFind.h"
+
+namespace RBX
+{
+	char sControllerService[] = "ControllerService";
+
+	ControllerService::ControllerService()
+	    : playerController(NULL),
+	      hardwareDevice(NULL),
+	      keyboardPrimaryController(new KeyboardPrimaryController(this)),
+	      keyboardSecondaryController(new KeyboardSecondaryController(this)),
+	      nullController(new NullController)
+	{
+	}
+
+	// Returns the controller of the requested type, creating player and AI ones.
+	G3D::ReferenceCountedPointer<Controller> ControllerService::getController(
+	    Controller::ControllerType type, const PVInstance* controlledInstance)
+	{
+		switch (type)
+		{
+			case Controller::PLAYER_CONTROLLER:
+				return new PlayerController(this, controlledInstance);
+
+			case Controller::PRIMARY_CONTROLLER:
+				return keyboardPrimaryController;
+
+			case Controller::SECONDARY_CONTROLLER:
+				return keyboardSecondaryController;
+
+			case Controller::AI_CHASE_CONTROLLER:
+				return new AIChaseController(controlledInstance);
+
+			case Controller::AI_FLEE_CONTROLLER:
+				return new AIFleeController(controlledInstance);
+
+			default:
+				return nullController;
+		}
+	}
+
+	const UserInputBase* HardwareController::getHardwareDevice() const
+	{
+		return controllerService ? controllerService->getHardwareDevice() : NULL;
+	}
+
+	inline bool UserInputBase::altKeyDown() const
+	{
+		return keyDown(SDLK_RALT) || keyDown(SDLK_LALT);
+	}
+
+	// Returns the value of a control input from the primary keyboard bindings.
+	float KeyboardPrimaryController::getValue(Controller::InputType inputType) const
+	{
+		if (!getHardwareDevice())
+			return 0.0f;
+		const UserInputBase* hardware = getHardwareDevice();
+
+		switch (inputType)
+		{
+			case Controller::UP_DOWN_INPUT:
+				return hardware->keyDown(SDLK_SPACE) ? 1.0f : 0.0f;
+			case Controller::BUTTON_1_INPUT:
+				return hardware->keyDown(SDLK_1) ? 1.0f : 0.0f;
+			case Controller::BUTTON_2_INPUT:
+				return hardware->keyDown(SDLK_2) ? 1.0f : 0.0f;
+			case Controller::BUTTON_3_INPUT:
+				return hardware->keyDown(SDLK_3) ? 1.0f : 0.0f;
+			case Controller::BUTTON_4_INPUT:
+				return hardware->keyDown(SDLK_4) ? 1.0f : 0.0f;
+			case Controller::BUTTON_3_4_INPUT:
+				return hardware->keyDown(SDLK_3) ? 1.0f : (getHardwareDevice()->keyDown(SDLK_4) ? -1.0f : 0.0f);
+			default:
+				break;
+		}
+
+		if (hardware->altKeyDown())
+			return 0.0f;
+		if (getHardwareDevice()->ctrlKeyDown())
+			return 0.0f;
+
+		bool forward = getHardwareDevice()->keyDown(SDLK_u);
+		bool backward = getHardwareDevice()->keyDown(SDLK_j);
+		bool left = getHardwareDevice()->keyDown(SDLK_h);
+		bool right = getHardwareDevice()->keyDown(SDLK_k);
+
+		switch (inputType)
+		{
+			case Controller::RIGHT_LEFT_INPUT:
+				return left ? 1.0f : (right ? -1.0f : 0.0f);
+			case Controller::BACK_FORWARD_INPUT:
+				return forward ? 1.0f : (backward ? -1.0f : 0.0f);
+			case Controller::LEFT_TRACK_INPUT:
+				if ((forward && !left) || (right && !backward) || (forward && right))
+					return 1.0f;
+				if ((backward && !right) || (left && !forward) || (backward && left))
+					return -1.0f;
+				return 0.0f;
+			case Controller::RIGHT_TRACK_INPUT:
+				if ((forward && !right) || (left && !backward) || (forward && left))
+					return 1.0f;
+				if ((backward && !left) || (right && !forward) || (backward && right))
+					return -1.0f;
+				return 0.0f;
+			default:
+				return 0.0f;
+		}
+	}
+
+	// Returns the value of a control input from the secondary keyboard bindings.
+	float KeyboardSecondaryController::getValue(Controller::InputType inputType) const
+	{
+		if (!getHardwareDevice())
+			return 0.0f;
+		const UserInputBase* hardware = getHardwareDevice();
+
+		switch (inputType)
+		{
+			case Controller::UP_DOWN_INPUT:
+				return hardware->keyDown(SDLK_RSHIFT) ? 1.0f : 0.0f;
+			default:
+				break;
+		}
+
+		if (hardware->altKeyDown())
+			return 0.0f;
+		if (getHardwareDevice()->ctrlKeyDown())
+			return 0.0f;
+
+		bool forward = getHardwareDevice()->keyDown(SDLK_w);
+		bool backward = getHardwareDevice()->keyDown(SDLK_s);
+		bool left = getHardwareDevice()->keyDown(SDLK_a);
+		bool right = getHardwareDevice()->keyDown(SDLK_d);
+
+		switch (inputType)
+		{
+			case Controller::RIGHT_LEFT_INPUT:
+				return left ? 1.0f : (right ? -1.0f : 0.0f);
+			case Controller::BACK_FORWARD_INPUT:
+				return forward ? 1.0f : (backward ? -1.0f : 0.0f);
+			case Controller::LEFT_TRACK_INPUT:
+				if ((forward && !left) || (right && !backward) || (forward && right))
+					return 1.0f;
+				if ((backward && !right) || (left && !forward) || (backward && left))
+					return -1.0f;
+				return 0.0f;
+			case Controller::RIGHT_TRACK_INPUT:
+				if ((forward && !right) || (left && !backward) || (forward && left))
+					return 1.0f;
+				if ((backward && !left) || (right && !forward) || (backward && right))
+					return -1.0f;
+				return 0.0f;
+			default:
+				return 0.0f;
+		}
+	}
+
+	// Zeroes the input buffer apart from the constant input.
+	AIController::AIController(const PVInstance* controlledInstance)
+	    : SteppingController(controlledInstance), retargetTime(0.0f)
+	{
+		for (int i = 0; i < Controller::NUM_INPUT_TYPES; i++)
+		{
+			buffer[i] = 0.0f;
+		}
+
+		buffer[Controller::CONSTANT_INPUT] = 1.0f;
+	}
+
+	AIController::~AIController() {}
+
+	float AIController::getValue(Controller::InputType inputType) const
+	{
+		return buffer[inputType];
+	}
+
+	// Sets track inputs to turn toward and drive at the target point.
+	void AIController::chaseTarget(const G3D::Vector3& localChasePoint)
+	{
+		float chaseAngle = atan2f(-localChasePoint.x, -localChasePoint.z);
+		float leftInput, rightInput;
+
+		if (chaseAngle > Math::pi() * 144.0f / 360.0f)
+		{
+			leftInput = -0.9f;
+			rightInput = 0.9f;
+		}
+		else if (chaseAngle < Math::pi() * -144.0f / 360.0f)
+		{
+			leftInput = 0.9f;
+			rightInput = -0.9f;
+		}
+		else if (chaseAngle > Math::pi() * 54.0 / 360.0)
+		{
+			leftInput = 0.0f;
+			rightInput = 0.9f;
+		}
+		else if (chaseAngle < Math::pi() * -54.0 / 360.0)
+		{
+			leftInput = 0.9f;
+			rightInput = 0.0f;
+		}
+		else
+		{
+			leftInput = 0.9f;
+			rightInput = 0.9f;
+		}
+
+		buffer[Controller::LEFT_TRACK_INPUT] = leftInput;
+		buffer[Controller::RIGHT_TRACK_INPUT] = rightInput;
+		buffer[Controller::RIGHT_LEFT_INPUT] = chaseAngle * (1.0f / Math::pi());
+		buffer[Controller::BACK_FORWARD_INPUT] = localChasePoint.z < 0.0f ? 0.9f : 0.0f;
+	}
+
+	// Returns the target's position relative to the controlled object.
+	G3D::Vector3 AIController::getLocalTargetPosition() const
+	{
+		G3D::Vector3 result;
+
+		boost::shared_ptr<const PVInstance> lockPV = controlledInstance.lock();
+		boost::shared_ptr<const PVInstance> lockTarget = target.lock();
+
+		if (lockPV && lockTarget)
+		{
+			G3D::CoordinateFrame controlledCoord = lockPV->getLocation();
+			G3D::Vector3 targetLoc = lockTarget->getLocation().translation;
+
+			result = controlledCoord.pointToObjectSpace(targetLoc);
+		}
+
+		return result;
+	}
+
+	// Every few seconds, picks a new target for the AI.
+	void AIController::updateTarget(Controller::ControllerType excludeType, float time)
+	{
+		if (time < retargetTime)
+			return;
+
+		retargetTime = time + G3D::uniformRandom(1.0f, 3.0f);
+
+		boost::shared_ptr<const PVInstance> pvLock = controlledInstance.lock();
+		if (!pvLock)
+			return;
+
+		const PVInstance* pvRoot = pvLock->getTypedRoot<PVInstance>();
+		if (!pvRoot)
+			return;
+
+		float bestDistance = 1e+20f;
+		G3D::CoordinateFrame controlledCoord = pvLock->getLocation();
+
+		for (size_t i = 0; i < pvRoot->numChildren(); i++)
+		{
+			const PVInstance* current = dynamic_cast<const PVInstance*>((*pvRoot->children)[i].get());
+
+			if (current && current != pvLock.get() && current->isChaseable() &&
+			    current->getTopPVController()->getControllerType() != excludeType)
+			{
+				float distance = (current->getLocation().translation - controlledCoord.translation).magnitude();
+				if (distance < bestDistance)
+				{
+					bestDistance = distance;
+					target = shared_from(current);
+				}
+			}
+		}
+	}
+
+	// Chases the target if there is one, otherwise spins in place.
+	void AIChaseController::updateBuffer(float time)
+	{
+		updateTarget(Controller::AI_CHASE_CONTROLLER, time);
+
+		if (!target.expired())
+		{
+			chaseTarget(getLocalTargetPosition());
+		}
+		else
+		{
+			buffer[Controller::LEFT_TRACK_INPUT] = -1.0f;
+			buffer[Controller::RIGHT_TRACK_INPUT] = 1.0f;
+			buffer[Controller::RIGHT_LEFT_INPUT] = 1.0f;
+		}
+	}
+
+	// Updates the flee AI so it steers directly away from its target.
+	void AIFleeController::updateBuffer(float time)
+	{
+		updateTarget(Controller::AI_FLEE_CONTROLLER, time);
+
+		if (!target.expired())
+		{
+			chaseTarget(-getLocalTargetPosition());
+		}
+	}
+
+	SteppingController::SteppingController(const PVInstance* _controlledInstance)
+	    : runService(shared_from(ServiceProvider::create<RunService>(_controlledInstance))),
+	      controlledInstance(shared_from(_controlledInstance))
+	{
+		Notifier<RunService, Heartbeat>::connect(runService, this);
+	}
+
+	SteppingController::~SteppingController()
+	{
+		Notifier<RunService, Heartbeat>::disconnect(runService, this);
+	}
+
+	PlayerController::PlayerController(ControllerService* _controllerService, const PVInstance* _controlledInstance)
+	    : SteppingController(_controlledInstance), controllerService(shared_from(_controllerService)), stepsRotating(0)
+	{
+	}
+
+	const UserInputBase* PlayerController::getHardwareDevice() const
+	{
+		return controllerService.expired() ? NULL : controllerService.lock()->getHardwareDevice();
+	}
+
+	// Turns keyboard state into character walking, jumping and camera panning.
+	void PlayerController::onEvent(const RunService*, Heartbeat event)
+	{
+		const UserInputBase* hardware = getHardwareDevice();
+		Humanoid* humanoid = 0;
+		const PVInstance* controlled = controlledInstance.lock().get();
+		ModelInstance* character = Network::Players::findLocalCharacter(controlled);
+		if (controlled == character)
+			humanoid = Humanoid::modelIsCharacter(character);
+		Workspace* workspace = ServiceProvider::find<Workspace>(character);
+		if (hardware && humanoid && workspace)
+		{
+			Camera* camera = workspace->getCamera();
+			MovementKeys keys;
+			hardware->getMovementKeys(keys);
+			if (keys.arrowKeyDown())
+			{
+				if (keys.left || keys.right)
+				{
+					camera->panRadians(keys.leftRightArrow() * event.step * 1.8f);
+					++stepsRotating;
+				}
+				else
+					stepsRotating = 0;
+				float amount = keys.up ? 1.f : (keys.down ? -1.f : 0.f);
+				G3D::Vector3 forward = camera->getCameraCoordinateFrame().lookVector();
+				forward.y = 0.f;
+				forward.unitize(.000001f);
+				G3D::Vector3 walk = G3D::Vector3(forward.x, 0.f, forward.z) * amount;
+				humanoid->setWalkDirection(walk);
+			}
+			else if (keys.anyASDW())
+			{
+				float forwardAmount = keys.forwardBackwardASDW();
+				float leftAmount = keys.leftRightASDW();
+				G3D::Vector3 forward = camera->getCameraCoordinateFrame().lookVector();
+				forward.y = 0.f;
+				forward.unitize(.000001f);
+				G3D::Vector3 walk = G3D::Vector3(forward.x, 0.f, forward.z) * forwardAmount;
+				walk += G3D::Vector3(forward.z, 0.f, -forward.x) * leftAmount;
+				if (walk.squaredLength() > 1.f)
+					walk.unitize(.000001f);
+				humanoid->setWalkDirection(walk);
+				if (camera->isFirstPersonCamera())
+					humanoid->setStrafe(true);
+				else
+					humanoid->setStrafe(false);
+			}
+			else
+				humanoid->setWalkDirection(G3D::Vector3::zero());
+			if (keys.space)
+			{
+				humanoid->setSit(false);
+				humanoid->setJump(true);
+			}
+			hardware->altKeyDown();
+		}
+	}
+}
+
+// INFERRED: std::allocator<void> (boost default).
