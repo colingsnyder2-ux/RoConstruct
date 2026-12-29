@@ -6787,20 +6787,6 @@
    "rebuild/2008-06/native-classes/NMX_ExplosionDoBlast.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n255_client_app_v8datamodel_Surfaces.cpp",
-   "rebuild/2008-06/native-classes/ControllerInputTypeStringConverter.cpp",
-   "rebuild/2008-06/native-classes/SurfaceTypeValueGenericConvert.cpp",
-   "rebuild/2008-06/native-classes/ControllerInputTypeValueGenericConvert.cpp",
-   "work/native-client/layout/roclib-units/005ed620.cpp",
-   "work/native-client/layout/roclib-units/005ed690.cpp",
-   "rebuild/2008-06/native-classes/SurfacePropDescriptor.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8kernel/Body.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/BodyPrimitive2008Body.cpp",
@@ -7435,87 +7421,6 @@
    "work/native-client/one-build-extras/OneBuildPrimitiveGetContact.cpp",
    "rebuild/2008-06/native-classes/PrimitiveSurfaceData.cpp",
    "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/RotateJoint.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/RotateJointChannel.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 RBX::RotateJoint members that read the native Primitive / Body (inactive): getChannelValue 00645af0,",
-     "// canBuildJoint 00645f60 and putInKernel 00646550. The other rows of the RotateJoint unit live in WorldJointRotate.cpp.",
-     "//",
-     "// Earlier batches took the donor v8world/RotateJoint.h with the donor Body (pv +0x88, wrong displacements); with",
-     "// NATIVE_PRIMITIVE_NATIVE_BODY the part-embedded Primitive.h no longer conflicts with v8world/Joints2008.h (same",
-     "// RotateJoint / MultiJoint / Joint fields and decorated names: rotateConnector +0xc0, MultiJoint +0x88..+0xbc,",
-     "// jointCoord0 +0x28 / jointCoord1 +0x58).",
-     "//",
-     "// The 2008 Body path (batch 16): NATIVE_PRIMITIVE_NATIVE_BODY makes the part-embedded Primitive.h reach",
-     "// native-headers/v8kernel/Body2008.h (pv +0x94) and IPipelined2008.h, so the unit takes v8world/Joints2008.h,",
-     "// v8kernel/Kernel2008.h (newPoint 005fb260) and v8kernel/Connector2008.h (whose switch half includes Body2008.h /",
-     "// Point2008.h / GeoPair2008.h). The donor RotateJoint inlines getAxlePrim / getHolePrim / getAxleId are in",
-     "// Joints2008.h."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 00645af0: Matrix3ToNormalId 005ec310 (getAxleId), Primitive::getSurfaceData inline (SurfaceData::empty static",
-     "// under guard 0097abd0), Controller slot 1 getValue, Constants::uiDt 006492f0 (folded), jump table on inputType.",
-     "// Batch 16: on the native Body path the code bytes are unchanged, but prove.py reports \"reference identity differs:",
-     "// $LN13 (bound 00643689)\": the jump-table label is bound from a foreign receipt"
-    ]
-   },
-   {
-    "line": 75,
-    "text": [
-     "// ROTATE is 6 (cmp eax, 6 at 00645f84 / 00645fa0; donor util/SurfaceType.h order). The core native",
-     "// util/SurfaceType.h currently stops at GLUE (proposal filed), so the unit names the value locally."
-    ]
-   },
-   {
-    "line": 79,
-    "text": [
-     "// 00645f60: surfaceTypeToJoint 00645e40."
-    ]
-   },
-   {
-    "line": 104,
-    "text": [
-     "// Cross checks (006461af receiver f1 with center0, 006461ce receiver f0 with center1): the centre of each",
-     "// face must lie in the extrusion of the other face."
-    ]
-   },
-   {
-    "line": 149,
-    "text": [
-     "// 00646460 (placeholder func_00646460; only caller putInKernel 00646550 at its RotateConnector construction):",
-     "// geometry (+0x9c, gridSize +4), getAxleId is Matrix3ToNormalId 005ec310 on jointCoord0 (+0x28) and the donor",
-     "// getHoleId inline is normalIdOpposite 005ec180 of Matrix3ToNormalId on jointCoord1 (+0x58); the result is",
-     "// scaled by 0.1f (0081e704)."
-    ]
-   },
-   {
-    "line": 160,
-    "text": [
-     "// INFERRED: donor RotateJoint.h getHoleId inline (Joints2008.h does not declare it): 006464b8 / 006464be."
-    ]
-   },
-   {
-    "line": 172,
-    "text": [
-     "// 00646550: MultiJoint::putInKernel 00646970, Body::updatePV 00599360 (getCoordinateFrame inline, pv +0x94),",
-     "// IPipelined::getKernel 00645850, Kernel::newPoint 005fb260, new PointToPointBreakConnector (0x1c, constructor",
-     "// inline, vtable 0084ada8, Math::inf static), addToMultiJoint 00646980, getTorqueArmLength 00646460, new",
-     "// RotateConnector (0x34, constructor 00606170) on getPoint(0) / getPoint(2) 006469d0."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/World.cpp": {
