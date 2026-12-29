@@ -874,3 +874,137 @@ namespace RBX
 		}
 	}
 }
+
+// INFERRED: table names from the updateMesh call-site order (torso, left/right arm, left/right leg); data identical to
+// exe.
+#include "rbxview/ViewNewPartMeshTables.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include "ViewNew/TorsoMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/MeshFactoryCache.h"
+#include "util/NativeContentProvider.h"
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		const float atlasRects[72] = {0.333333343f, 0.0f, 0.166666672f, 0.333333343f, 0.0f, 0.333333343f, 0.333333343f,
+		    0.333333343f, 0.5f, 0.0f, 0.166666672f, 0.333333343f, 0.666666687f, 0.0f, 0.333333343f, 0.333333343f, 0.0f,
+		    0.166666672f, 0.333333343f, 0.166666672f, 0.0f, 0.0f, 0.333333343f, 0.166666672f, 0.333333343f,
+		    0.333333343f, 0.166666672f, 0.333333343f, 0.5f, 0.333333343f, 0.166666672f, 0.333333343f, 0.666666687f,
+		    0.333333343f, 0.166666672f, 0.333333343f, 0.833333313f, 0.333333343f, 0.166666672f, 0.333333343f, 0.0f,
+		    0.666666687f, 0.166666672f, 0.166666672f, 0.0f, 0.833333313f, 0.166666672f, 0.166666672f, 0.333333343f,
+		    0.666666687f, 0.166666672f, 0.333333343f, 0.5f, 0.666666687f, 0.166666672f, 0.333333343f, 0.666666687f,
+		    0.666666687f, 0.166666672f, 0.333333343f, 0.833333313f, 0.666666687f, 0.166666672f, 0.333333343f,
+		    0.166666672f, 0.666666687f, 0.166666672f, 0.166666672f, 0.166666672f, 0.833333313f, 0.166666672f,
+		    0.166666672f};
+		const int torsoIndices[6] = {3, 1, 2, 0, 4, 5}; // 941568
+		const int rightArmIndices[6] = {7, 9, 6, 8, 10, 11}; // 941580
+		const int leftArmIndices[6] = {14, 12, 13, 15, 16, 17}; // 941598
+		const int rightLegIndices[6] = {7, 9, 6, 8, 10, 11}; // 9415b0
+		const int leftLegIndices[6] = {14, 12, 13, 15, 16, 17}; // 9415c8
+		const int torsoFlags[6] = {2, 2, 2, 2, 2, 1}; // 9415e0
+		const int rightArmFlags[6] = {2, 2, 2, 2, 2, 1}; // 9415f8
+		const int leftArmFlags[6] = {2, 2, 2, 2, 2, 1}; // 941610
+		const int rightLegFlags[6] = {2, 2, 2, 2, 2, 1}; // 941628
+		const int leftLegFlags[6] = {2, 2, 2, 2, 2, 1}; // 941640
+
+		template class MeshFactory<SphereMesh, 1>;
+		template class MeshFactory<CylinderAlongXMesh, 1>;
+		template class MeshFactory<HeadMesh, 1>;
+		template class MeshFactory<WedgeMesh, 1>;
+		template class MeshFactory<TorsoMesh, 1>;
+		template class MeshFactory<PBBMesh, 4>;
+
+		LevelBuilder::LevelBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size,
+		    RenderSurfaceTypes surfaceTypes)
+		    : halfSize(size * 0.5f), surfaceTypes(surfaceTypes), level(level), textureScale(2.0f, 2.0f)
+		{
+		}
+
+		// Builds all six faces.
+		void LevelBuilder::build(Purpose purpose)
+		{
+			buildTop(purpose);
+			buildBottom(purpose);
+			buildLeft(purpose);
+			buildRight(purpose);
+			buildFront(purpose);
+			buildBack(purpose);
+		}
+
+		// Appends a triangle, expressed as a degenerate quad if needed.
+		void LevelBuilder::appendQuadFromVertexIndices(unsigned int a, unsigned int b, unsigned int c)
+		{
+			switch (level->primitive)
+			{
+				case G3D::RenderDevice::TRIANGLES:
+					level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
+					    RenderBase::Mesh::allocVertex(c, 1));
+					break;
+				case G3D::RenderDevice::QUADS:
+					level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(a, 1),
+					    RenderBase::Mesh::allocVertex(b, 1), RenderBase::Mesh::allocVertex(c, 1));
+					break;
+			}
+		}
+
+		// Appends a quad as two triangles or one quad.
+		void LevelBuilder::appendQuadFromVertexIndices(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
+		{
+			switch (level->primitive)
+			{
+				case G3D::RenderDevice::TRIANGLES:
+					level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
+					    RenderBase::Mesh::allocVertex(c, 1));
+					level->indexArray.append(RenderBase::Mesh::allocVertex(c, 1), RenderBase::Mesh::allocVertex(d, 1),
+					    RenderBase::Mesh::allocVertex(a, 1));
+					break;
+				case G3D::RenderDevice::QUADS:
+					level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
+					    RenderBase::Mesh::allocVertex(c, 1), RenderBase::Mesh::allocVertex(d, 1));
+					break;
+			}
+		}
+
+		void LevelBuilder::appendQuadFromIndexArray(int a, int b, int c)
+		{
+			appendQuadFromVertexIndices(level->indexArray[a], level->indexArray[b], level->indexArray[c]);
+		}
+
+		void LevelBuilder::appendQuadFromIndexArray(int a, int b, int c, int d)
+		{
+			appendQuadFromVertexIndices(
+			    level->indexArray[a], level->indexArray[b], level->indexArray[c], level->indexArray[d]);
+		}
+
+		// Builds only the face for the given side.
+		void LevelBuilder::buildFace(NormalId normalId, Purpose purpose)
+		{
+			switch (normalId)
+			{
+				case NORM_X:
+					buildRight(purpose);
+					break;
+				case NORM_Y:
+					buildTop(purpose);
+					break;
+				case NORM_Z:
+					buildBack(purpose);
+					break;
+				case NORM_X_NEG:
+					buildLeft(purpose);
+					break;
+				case NORM_Y_NEG:
+					buildBottom(purpose);
+					break;
+				case NORM_Z_NEG:
+					buildFront(purpose);
+					break;
+			}
+		}
+	}
+}

@@ -1012,15 +1012,6 @@
    "rebuild/2008-06/native-classes/TmplInst_005c1810.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/HealthHud.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/HealthHud.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00656640.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubject.cpp": {
   "source": "rebuild/2008-06/native-classes/ICharacterSubject.cpp",
   "build": {
@@ -1077,51 +1068,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8world/JointBuilder.cpp": {
-  "source": "rebuild/2008-06/native-classes/JointBuilder.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::JointBuilder (inactive): the whole original unit is one function, canJoin 0064d410",
-     "// (?canJoin@JointBuilder@RBX@@SAPAVJoint@2@PAVPrimitive@2@0@Z, registry decorated signature; it sits between the",
-     "// agrees with the target: Primitive::getFastFuzzyExtents 005e7a50 (twice), Extents::separatedByMoreThan 0060f750 with",
-     "// 0.05f (0081c430), Primitive::getCoordinateFrame 005e82c0 (twice), the i % 3 / i / 3 column pick (0x55555556),",
-     "// Math::getClosestObjectNormalId 005de560, then RotateJoint::canBuildJoint 00645f60, WeldJoint::canBuildJoint 00669e20",
-     "// (surface WELD test), SnapJoint::canBuildJoint 00669d30 (STUDS 3 / INLET 4 test at 00669d73) and",
-     "// GlueJoint::canBuildJoint 00646f60 for each of the six faces.",
-     "// Flags copied from RigidJointAlign.cpp (same joint subsystem, /fp:fast).",
-     "//",
-     "// Primitive is redeclared unit-locally, following RigidJointAlign.cpp (the part-embedded v8world/Primitive.h includes",
-     "// the donor v8world/RigidJoint.h, which cannot be declared next to v8world/Joints2008.h). Only the two out-of-line",
-     "// members called here are declared, with the declarations of part-embedded/v8world/Primitive.h.",
-     "//",
-     "// Batch 36: WeldJoint::canBuildJoint 00669e20 / SnapJoint::canBuildJoint 00669d30 are now declared in",
-     "// native-headers/v8world/Joints2008.h (batch 32 measured this body byte-exact against that declaration)."
-    ]
-   },
-   {
-    "line": 37,
-    "text": [
-     "// 0064d410 ?canJoin@JointBuilder@RBX@@SAPAVJoint@2@PAVPrimitive@2@0@Z"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/JointsService.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/JointsService.cpp",
-   "rebuild/2008-06/native-classes/Inferred_004ac550.cpp",
-   "rebuild/2008-06/native-classes/analog_004afc70.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/ijg/jcapimin.c": {
   "source": "rebuild/2008-06/native-classes/Jpegjcapimin.cpp",
@@ -1295,24 +1241,6 @@
     "text": [
      "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC",
      "// 2008-06 native Jpegjutils (inactive): IJG JPEG 6b with OpenRBX robust temporary-file helpers."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/IndexBox.cpp": {
-  "source": "rebuild/2008-06/native-classes/Leaves2008IndexBox.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::IndexBox (inactive), declared in native-headers/leaves2008/IndexBox2008.h. Original unit",
-     "// 007bbe30 getFaceCorners, 007bbed0 IndexBox(min, max) and the tables 00875da0..00875fc7; the inline destructor",
-     "// 0066f8d0 / ??_G 0066f8e0 are emitted with the vtable. Built with /fp:fast (the constructor 007bbed0 chains the corner stores without spills).",
-     "// Verified by tests/record_native_leaves2008.py.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
     ]
    }
   ]
@@ -1946,26 +1874,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/TimerService.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TimerService.cpp",
-   "rebuild/2008-06/native-classes/AppUnit48C_2008CreatorsHumanoid.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00490580.cpp",
-   "rebuild/2008-06/native-classes/AppUnit48C_2008Creators.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_005d0360.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_005d18b0.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_0048e810.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_006cbb90.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_006d4470.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005d8740.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005d88d0.cpp",
-   "rebuild/2008-06/native-classes/Thunk_0045b820.cpp",
-   "rebuild/2008-06/native-classes/Thunk_004969f0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/UserController.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/UserController.cpp",
@@ -1979,45 +1887,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
- },
- "rebuild/2008-06/layout/client/rbxview/FileMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewFileMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/file-mesh-provider"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::FileMesh (inactive): the unit 00500780..00500c98 (/fp:fast like the other ViewNew units)."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// 00500780. Needs ContentProvider::requestContentFile(const ContentId&, Status*, std::string&) (00562670) and its",
-     "// status enum (1 = succeeded); declarations live in this unit's file-mesh-provider profile."
-    ]
-   },
-   {
-    "line": 65,
-    "text": [
-     "// 00500b90"
-    ]
-   },
-   {
-    "line": 79,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rbxview/TorsoMesh.cpp": {
   "build": {
@@ -4764,16 +4633,6 @@
    "rebuild/2008-06/native-classes/Fn_005b3860.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/NullDoc.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CBrowserFrameWnd.cpp",
-   "rebuild/2008-06/native-classes/CBrowserDoc.cpp",
-   "rebuild/2008-06/native-classes/CNullDoc.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/win/BrowserView.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -4895,20 +4754,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
  },
- "rebuild/2008-06/layout/client/win/MultiPlayerPane.cpp": {
-  "source": "rebuild/2008-06/native-classes/CMultiPlayerPane.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 23,
-    "text": [
-     "// 00432e60: create the pane and its chat view."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/SecureHtmlView.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -4930,96 +4775,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/CSecureHtmlView.cpp",
    "rebuild/2008-06/native-classes/SecureHtmlAdSyndicator.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/SettingsDialog.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_win_SettingsDialog.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 8,
-    "text": [
-     "// CSettingsExplorer's runtime class is in this unit: GetRuntimeClass 00466b80 and CreateObject 00466b90 follow",
-     "// CSettingsDialog::GetRuntimeClass 00466b60, and its base getter 00466b70 is `jmp` to CInstanceExplorer's",
-     "// GetThisClass (CInstanceExplorer is another TU). Its vtables 0081bdcc..0081bdf4 sit in this unit's .rdata."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// Original 00466e10."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// Original 00466ca0."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// Original 00466c00."
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// Original 00467030."
-    ]
-   },
-   {
-    "line": 58,
-    "text": [
-     "// DxUserInput mouse-delta helpers with the C++ names/signatures that util/DxUserInput.h declares (0046a010, 0046a130, 004672e0).",
-     "// Bodies are the byte-proved analog drafts AutoRecover_0046a010 / AutoRecover_0046a130 / AutoRecover_004672e0 (extern \"C\" fn_<addr>",
-     "// spellings, which no layout caller can reference), re-spelled with the declared parameter types.",
-     "// Byte status (native-asm --obj vs 2008-06 exe): sub_004672e0 IDENTICAL; sub_0046a010 and sub_0046a130 are behavioural analogs, NOT byte-exact",
-     "// (the extern \"C\" drafts score 54.2 / 85.3 under exact_check.py; these respellings compile to the same instruction shape).",
-     "// INFERRED: names sub_<addr> are the registry placeholders the header already uses."
-    ]
-   },
-   {
-    "line": 151,
-    "text": [
-     "// 2008-06 RBX::DxUserInput window helper, using the existing native declaration."
-    ]
-   },
-   {
-    "line": 156,
-    "text": [
-     "// INFERRED: 00467380 belongs to DxUserInput, not CSettingsDialog: its caller is",
-     "// DxUserInput::applyMouseDelta and window is the existing +0x16c CWnd member."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/WebToolbox.cpp": {
-  "source": "rebuild/2008-06/native-classes/CWebToolbox.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// Original 004060d0 returns the application-owned base URL CString."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistoryService.cpp": {
@@ -5344,15 +5099,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Rect.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/RectPositioning.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_Rect.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL"
-  }
- },
  "rebuild/2008-06/layout/client/rbxview/Part.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ViewNewPartMaterial.cpp",
@@ -5370,34 +5116,6 @@
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast"
   }
- },
- "rebuild/2008-06/layout/client/app/gui/Button.cpp": {
-  "source": "rebuild/2008-06/native-classes/WidgetButtons.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native gui Button unit (inactive): KeyButton, ImageWidget, ImageButton, ImageKeyButton, 0064ef90..0064f6a0.",
-     "// Layout and addresses in native-headers/gui/WidgetButtons.h; verified by tests/record_native_widget.py."
-    ]
-   },
-   {
-    "line": 7,
-    "text": [
-     "// The unit-local inline accessor of the other Verb users (RunStateCommands.cpp, ControllerActions.cpp): ImageButton",
-     "// reads the verb's name inline (mov edi, [edi+4]; add edi, 4 at 0064f3c4)."
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// 0064f340"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/win/ActiveDocView.h": {
   "source": "rebuild/2008-06/native-headers/ActiveDocView.h",
@@ -7330,40 +7048,6 @@
    "rebuild/2008-06/native-classes/GuiHudBuilder2008.cpp",
    "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp",
    "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/gui/GuiDraw.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// GuiDraw.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/gui/GuiDraw.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_gui_GuiDraw.cpp",
-   "rebuild/2008-06/native-classes/Fn_00642750.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/gui/ScoreHud.cpp": {
@@ -9372,45 +9056,6 @@
    "rebuild/2008-06/native-classes/GeoPair.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/Point.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/BodyPrimitive2008Point.cpp",
-   "rebuild/2008-06/native-classes/Leaves2008Point.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Point rows of the original Point unit (0064dc00..0064dde3) that read 2008 Body fields",
-     "// (inactive): forceToBody 0064dc70, step 0064dc90 and setWorldPos 0064dd40, against native-headers/v8kernel/",
-     "// Point2008.h and Body2008.h. Point(Body*) 0064dc00 and the scalar deleting destructor 0064dc50 are counted by",
-     "// leaves2008-working.json (native-classes/Leaves2008Point.cpp, donor Point.h) and are not rebuilt here.",
-     "// Verified by tests/record_native_body_primitive2008.py."
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// 0064dc70"
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 0064dc90"
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 0064dd40"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8kernel/SimBody.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8kernel_SimBody.cpp",
   "build": {
@@ -9555,74 +9200,6 @@
    "rebuild/2008-06/native-classes/AutoRecover_005d2670.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/Verb.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/VerbContainerLookup.cpp",
-   "rebuild/2008-06/native-classes/Verb.cpp",
-   "rebuild/2008-06/native-classes/VerbBaseLifetime.cpp",
-   "rebuild/2008-06/native-classes/VerbContainer.cpp",
-   "rebuild/2008-06/native-classes/Fn_005833e0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// RBX::VerbContainer destructor and lookups (2008-06 Verb unit 005832e0..005834ab, beside Verb::Verb 005833e0; the",
-     "// ctor and setVerbParent are in native-classes/VerbContainer.cpp). Identities from work/2008-06/identity-registry.json",
-     "//   ~VerbContainer 005832e0: vtable 00830b7c, loop deleting verbs.begin()->second through Verb's virtual deleting",
-     "//                  destructor (slot 1, arg 1; ~Verb removes itself from the map), then the map destructor 00553d80.",
-     "//   getVerb(Name)  00583220: Name::getNullName 00554270 compared by address, map find 00451600, the parent recursion",
-     "//                  turned into a loop by the compiler.",
-     "//   getVerb(string) 00583380: Name::lookup(const std::string&) 00554180, then getVerb(Name) 00583220."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 005832e0 ??1VerbContainer@RBX@@UAE@XZ (vector deleting destructor 00583490 calls it)"
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 00583380 ?getVerb@VerbContainer@RBX@@QAEPAVVerb@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// 00583220 ?getVerb@VerbContainer@RBX@@QAEPAVVerb@2@ABVName@2@@Z"
-    ]
-   },
-   {
-    "line": 49,
-    "text": [
-     "// 005833e0: intern the name, remember the container, register in its verb map."
-    ]
-   },
-   {
-    "line": 56,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 78,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/Block.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/Block.cpp",
@@ -9703,71 +9280,6 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_GlueJoint.cpp",
    "rebuild/2008-06/native-classes/GlueJointKernel2008.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/IMoving.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/IMovingManagerLifetime.cpp",
-   "rebuild/2008-06/native-classes/IMovingCtor2008.cpp",
-   "rebuild/2008-06/native-classes/IMovingManager.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 RBX::IMovingManager destructor (inactive). Kept out of IMovingManager.cpp (another batch's file); flags",
-     "// line copied from it. Declaration: native-headers/v8world/IMoving.h (__declspec(novtable), std::set moving at +0x4)."
-    ]
-   },
-   {
-    "line": 7,
-    "text": [
-     "// 00614db0 ??1IMovingManager@RBX@@UAE@XZ (registry): no vtable store (novtable), only the std::set<IMoving*>",
-     "// member destructor 0064b230 on +0x4 (tail jump). Callers: ~Workspace 005a2bed and two EH unwind funclets",
-     "// (007d2a94 / 007d2d8c)."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// 2008-06 native RBX::IMoving::IMoving 00614bd0 (inactive): the novtable base stores no vptr, only",
-     "// iMovingManager (+4) = NULL and stepsToSleep (+8) = 0. Header: native-headers/v8world/IMoving.h."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 00614be0"
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// 00614dc0 ??0IMovingManager@RBX@@QAE@XZ: std::set ctor 0064b2a0, the iterator default-constructed (zeroed",
-     "// +0x24/+0x28) and then assigned moving.end(); no vtable store (__declspec(novtable))."
-    ]
-   },
-   {
-    "line": 61,
-    "text": [
-     "// 00614c20"
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// 00614cc0"
-    ]
-   },
-   {
-    "line": 91,
-    "text": [
-     "// 00614d50"
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/Joint.cpp": {
@@ -10114,65 +9626,6 @@
    "work/native-client/one-build-extras/OneBuildPrimitiveGetContact.cpp",
    "rebuild/2008-06/native-classes/PrimitiveSurfaceData.cpp",
    "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/RigidJoint.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/RigidJointAlign.cpp",
-   "rebuild/2008-06/native-classes/WorldJointRigid.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 RBX::RigidJoint methods that read the native Primitive (inactive): isAligned 00645870, align 006458d0 and",
-     "// faceIdToCoords 00645980. getChildInParent 00645930 lives in WorldJointRigid.cpp.",
-     "//",
-     "// Primitive is redeclared unit-locally (unit-local redeclaration as in ContactUnit2008ConnectorBody.cpp): the",
-     "// part-embedded v8world/Primitive.h includes the donor v8world/RigidJoint.h, which cannot be declared next to",
-     "// v8world/Joints2008.h, and the native v8world/Primitive2008.h (used by AppUnit5E4MotorJoint.cpp) does not declare",
-     "// getFaceCoordInObject 005e7680 (header proposal: add it there, then include Primitive2008.h instead). Only the two",
-     "// out-of-line members called here are declared, with the declarations of part-embedded/v8world/Primitive.h:",
-     "// getCoordinateFrame 005e82c0 and getFaceCoordInObject 005e7680."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 00645870: CoordinateFrame::operator* 00476700, Math::fuzzyEq(CoordinateFrame) 005de2a0, 1e-5f 0082b3b0"
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// 006458d0: CoordinateFrame::inverse 00478330"
-    ]
-   },
-   {
-    "line": 39,
-    "text": [
-     "// 00645980: Primitive::getFaceCoordInObject 005e7680, CoordinateFrame::toObjectSpace 0060e8f0 (nId1 unused)"
-    ]
-   },
-   {
-    "line": 49,
-    "text": [
-     "// 2008-06 native RBX::RigidJoint (inactive); evidence in native-headers/v8world/Joints2008.h.",
-     "// Verified by tests/record_native_world_joints.py. Rows of the RigidJoint unit (00645870..00645980): getChildInParent",
-     "// 00645930 (CoordinateFrame::inverse 00478330, CoordinateFrame::operator* 00476700). isAligned 00645870, align",
-     "// 006458d0 and faceIdToCoords 00645980 read the native Primitive (coordinate frame, face coordinates) and are not part",
-     "// of this unit yet."
-    ]
-   },
-   {
-    "line": 57,
-    "text": [
-     "// 00645930"
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/RotateJoint.cpp": {
@@ -11819,43 +11272,6 @@
    "rebuild/2008-06/native-classes/ContentProviderWorkerBinding.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ClickDetector.cpp": {
-  "source": "rebuild/2008-06/native-classes/ClickDetector.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ClickDetector (inactive); evidence in native-headers/v8datamodel/ClickDetector.h.",
-     "// Verified by tests/record_native_click_detector.py. Original unit 00629340..00629b9a, initializers",
-     "// 007f7d20..007f7d90, atexit 00800330..00800370; classDescriptor 005c02b0, doDeclare 005bf800.",
-     "// ServiceProvider::findServiceProvider (004898d0), Instance::findFirstChildOfType<T> (006294a0), RBX::Workspace and",
-     "// RBX::ModelInstance come from the committed native headers.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 31,
-    "text": [
-     "// Dynamic initializers 007f7d20, 007f7d50, 007f7d90 (in this order)."
-    ]
-   },
-   {
-    "line": 90,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 93,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/BodyMovers.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -12316,37 +11732,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/app/util/Utilities.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n260_client_app_util_Utilities.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
-     "// =============================================================================",
-     "// utilities.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/util/utilities.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Flagstand.cpp": {
   "sources": [
@@ -13770,106 +13155,11 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/rbxview/ViewNewPartMesh.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::MeshFactory<Mesh, numMeshes> static caches (inactive): the per-mesh cache constructors",
-     "// 004d91f0..004d9560, initCache 004d9750..004d9930, flushCache 004daf50..004db400 and the create / createDecal /",
-     "// createTexture / releaseUnused instances 004ec220..004ef7b0 (bodies in ViewNewPartMesh2008/MeshFactoryCache2008.h).",
-     "// PBBMesh::create 004edb20 calls the PBBMesh surface constructor 004f4cb0 declared in ViewNew/PBBMesh.h.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/ViewNewPartMesh2008.cpp",
-   "rebuild/2008-06/native-classes/ViewNewPartUpdateMesh.cpp",
-   "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp",
-   "rebuild/2008-06/native-classes/Fn_00500ca0.cpp",
-   "rebuild/2008-06/native-classes/ViewNewDecalTextureDtors.cpp",
-   "rebuild/2008-06/native-classes/ViewNewCharacterMeshTables2008.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RootInstance.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit588_2008RootInstance.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /DNOMINMAX"
   }
- },
- "rebuild/2008-06/layout/client/app/v8world/IPipelined.cpp": {
-  "source": "rebuild/2008-06/native-classes/IPipelined2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// Native 2008-06 IPipelined; declarations and layout evidence in IPipelined2008.h."
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// 006457e0",
-     "// Signed comparison is evidenced by jle at 00645801."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 00645820"
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// 00645830"
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// 00645830 (ICF-folded with putInKernel): upstream IPipelined.cpp bodies."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 00645840"
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 00645850"
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// INFERRED: original 00645850 pushes 7; donor IStage enum has an extra stage."
-    ]
-   },
-   {
-    "line": 31,
-    "text": [
-     "// 00645860"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/libraries/jpeg/jdatasrc.cpp": {
   "source": "rebuild/2008-06/native-classes/Jpegjdatasrc.cpp",
@@ -14536,69 +13826,6 @@
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
   }
  },
- "rebuild/2008-06/layout/client/app/v8world/MotorJoint.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit5E4MotorJoint.cpp",
-   "rebuild/2008-06/native-classes/WorldJointMotor.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 v8world/MotorJoint.cpp row MotorJoint::isAligned 005e5d00 (vtable 0083f764 slot 9; inactive native unit),",
-     "// against the native v8world/Joints2008.h and v8world/Primitive2008.h (read-only; both now build on the native 2008",
-     "// Edge / IPipelined2008.h, so no donor-IPipelined switch). /fp:fast. The other MotorJoint rows are in",
-     "// native-classes/WorldJointMotor.cpp (world-joints owner). Verified by tests/record_native_app_unit5e4.py."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 005e5d00: Primitive::getCoordinateFrame 005e82c0 of prim0 (+0xc) / prim1 (+0x10) times jointCoord0 (+0x28) /",
-     "// jointCoord1 (+0x58) (CoordinateFrame::operator* 00476700), Math::fuzzyEq(Vector3, Vector3, float) 005de1d0 on the",
-     "// translations, then on Matrix3::getColumn(2) 00513240; tolerance 1e-5 (0082b3b0)."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 2008-06 native RBX::MotorJoint (inactive); evidence in native-headers/v8world/Joints2008.h.",
-     "// Verified by tests/record_native_world_joints.py. Rows of the MotorJoint unit (005e5bf0..005e5ee0): the constructor",
-     "// 005e5bf0, setCurrentAngle 005e5da0, the destructor 005e5e00, stepUi 005e5e70 and the scalar deleting destructor",
-     "// 005e5ee0 (vtable 0083f764 is emitted here); setCurrentAngle 005e5da0 through the opt-in kernel-stages IStage (KERNEL_STAGE 7). resetLink 005e5c90 and isAligned 005e5d00 read the native Primitive",
-     "// (body, coordinate frame) and are not part of this unit yet."
-    ]
-   },
-   {
-    "line": 50,
-    "text": [
-     "// 005e5bf0: new RevoluteLink (0xd0; Link() 00613d20, RevoluteLink vtable 0083f75c)."
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// 005e5e00: non-virtual ~Link (0047d410, folded empty body) then operator delete."
-    ]
-   },
-   {
-    "line": 65,
-    "text": [
-     "// 005e5da0: IPipelined::getWorld inline (IPipelined2008.h, the 2008 KERNEL_STAGE 7 of the opt-in kernel-stages",
-     "// IStage: `cmp eax, 7` at 005e5dc8); RevoluteLink::setJointAngle inline (+0xcc, Link::dirty 00613cb0)."
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// 005e5e70"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/appdraw/RbxEntity.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/OgreRbxEntityAppend2008.cpp",
@@ -15053,54 +14280,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/WF_range_00455d70_00455d70_00455d70.cpp",
    "rebuild/2008-06/native-classes/LogPropertyLine2008.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/BevelMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewBevelMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::BevelMesh::Builder (inactive): build 00501040."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/CylinderMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewCylinderMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::CylinderBuilder / CylinderAlongXMesh (inactive): the unit 004fd430..004fdaef.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 004fd4a0: rounds the square end cap (face-local x / y) onto the circle"
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// G3D 6 Vector2::direction() of the 2008 build: no `lenSquared != 1` shortcut (004fd530 always takes",
-     "// 1 / sqrt and multiplies); the donor G3D header has the shortcut, so the 2008 form is spelled out here."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 004fd530"
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/HeadMesh.cpp": {
@@ -16032,98 +15211,6 @@
    "work/native-client/layout/roclib-units/00551730.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/AssemblyStage.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// 2008-06 native RBX::AssemblyStage (inactive); layout evidence in native-headers/AppUnit66C/AssemblyStage.h.",
-     "// Verified by tests/record_native_app_unit66c.py. Built here: stepWorld 0066f570, the destructor 0066f790 and the scalar",
-     "// deleting destructor 0066f8b0 (vtable 0084d1a4 is emitted here).",
-     "// Built since batch 24: AssemblyStage() 0066f800 and the SleepStage(IStage*, World*) 0064b8e0 it news (0x1ec).",
-     "// Built since batch 25: wakeAssembly 0066f510 / onAssemblyAdded 0066f530 / onAssemblyRemoving 0066f550 (SleepStage members",
-     "// 0064b890 / 0064aff0 / 0064b0a0 declared in v8world/SleepStage2008.h). Not built: onEdgeAdded 0066f5f0 / onEdgeRemoving 0066f6e0 write the 2008 Assembly +0x14 flag and call the",
-     "// 2008 Primitive::getContact / getJoint (005e7ce0 / 005e7d30) on the Edge primitives (see the recorder's proposals);",
-     "// getStageType 006fa3f0 (ASSEMBLY_STAGE 4) is built through the kernel-stages opt-in (the donor IStage.h numbers it 3)."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// SleepStage(IStage*, World*) 0064b8e0 (batch 24): the only stage AssemblyStage() 0066f800 creates; its own unit",
-     "// native-classes/SleepStage2008.cpp was read-only this batch, so the body is drafted here on the same headers."
-    ]
-   },
-   {
-    "line": 21,
-    "text": [
-     "// 006fa3f0 (folded `mov eax, 4`): ASSEMBLY_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h",
-     "// through the native-flags line)."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 0064b8e0 (`ret 8`; native-headers/v8world/SleepStage2008.h): downstream = new(0x2c) SimJobStage(this, world)",
-     "// 0064d300, upstream +0x4, world +0xc, vtable 0084b088; the eight vectors (4-byte proxy each), the counters +0xd0 /",
-     "// +0xd4 = 0, +0xd8 = false, uiStepId +0xdc = -1, the six assembly sets (_Tree ctor 0064b2a0), both IndexArrays",
-     "// zeroed, steppingJoints +0x1b8, +0x1d8 = 0, +0x1dc = false, then three new(0xc048) CodeProfiler 005c43a0 named",
-     "// \"Collision\" 0084b0b4, \"Wake\" 0084b0ac and \"Sleep\" 0084b0a4 (donor SleepStage2.cpp names and member order)."
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// 0066f800 (`ret 8`): downstream = new(0x1ec) SleepStage(this, world) 0064b8e0, upstream +0x4, world +0xc, vtable",
-     "// 0084d1a4, then the two sets +0x10 / +0x30 (_Tree ctor 0064b2a0)."
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// 0066f790"
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// 0066f570: every joint's slot 13 (Joints2008.h stepWorld), then the downstream stage (IStage::stepWorld inline)"
-    ]
-   },
-   {
-    "line": 67,
-    "text": [
-     "// 0066f510 (`ret 4`): donor AssemblyStage::wakeAssembly -> SleepStage::onWakeUpRequest(a, false) 0064b890."
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// 0066f530 (`ret 4`): IPipelined::putInStage 00645830, then SleepStage::onAssemblyAdded 0064aff0."
-    ]
-   },
-   {
-    "line": 80,
-    "text": [
-     "// 0066f550 (`ret 4`): SleepStage::onAssemblyRemoving 0064b0a0, then IPipelined::removeFromStage 00645840."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit66CAssemblyStage.cpp",
-   "rebuild/2008-06/native-classes/Fn_0066f6e0.cpp",
-   "rebuild/2008-06/native-classes/Fn_0066f5f0.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/Clump.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -16751,37 +15838,6 @@
     "text": [
      "// 2008-06 native Ogre::RbxAdornState (inactive): SGI GLU quad.c (gluCylinder/gluPartialDisk/gluDisk/gluSphere) on",
      "// Ogre::ManualObject. Bodies follow the server-exact analog of each address; upstream: mesa glu src/libutil/quad.c."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/Balancing.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_fp_0066e6a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// BalancingFix2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/BalancingFix2008.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]

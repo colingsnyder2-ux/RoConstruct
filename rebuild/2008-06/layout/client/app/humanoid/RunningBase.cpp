@@ -144,3 +144,48 @@ namespace RBX
 		}
 	}
 }
+
+#include <math.h>
+#include "v8datamodel/PartInstance.h"
+
+namespace RBX
+{
+	namespace HUMAN
+	{
+		// Computes a damped corrective torque from torso tilt and spin and applies it to the root body.
+		void Balancing::onComputeForce(float)
+		{
+			// INFERRED: three unused locals.
+			float unused0 = 0;
+			float unused1 = 0;
+			float unused2 = 0;
+			Body* torso = getHumanoid()->getTorsoBody();
+			if (!torso)
+				return;
+			Body* root = getHumanoid()->getRootBody();
+			if (!root)
+				return;
+			G3D::Vector3 yAxis = torso->getCoordinateFrame().rotation.getColumn(1);
+			G3D::Vector3 tilt = G3D::Vector3::unitY().cross(yAxis);
+			G3D::Vector3 angularVelocity = torso->getVelocity().rotational;
+			G3D::Vector3 torque = root->getBranchTorque();
+			const G3D::CoordinateFrame& rootFrame = root->getCoordinateFrame();
+			const G3D::Vector3 localTilt = rootFrame.vectorToObjectSpace(tilt);
+			G3D::Vector3 localAngularVelocity = rootFrame.vectorToObjectSpace(angularVelocity);
+			G3D::Vector3 localTorque = rootFrame.vectorToObjectSpace(torque);
+			G3D::Vector3 desiredTorque = (-kP * root->getBranchIBody()) * localTilt;
+			G3D::Vector3 totalTorque = localTorque + desiredTorque;
+			G3D::Vector3 inertia = RBX::Math::toDiagonal(root->getBranchIBody());
+			for (int i = 0; i < 3; i += 2)
+			{
+				if (fabs(desiredTorque[i] - localTorque[i]) < inertia[i] * 4000.0f)
+					totalTorque[i] = desiredTorque[i];
+			}
+			totalTorque -= kD * inertia * localAngularVelocity;
+			G3D::Vector3 torqueWorld = root->getPVUnsafe().position.vectorToWorldSpace(totalTorque);
+			G3D::Vector3 addedTorque = torqueWorld;
+			addedTorque -= torque;
+			root->accumulateTorque(addedTorque);
+		}
+	}
+}
