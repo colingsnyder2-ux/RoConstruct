@@ -115,7 +115,6 @@ client/app/include/util/MeshId.h
 client/app/include/util/MeshIdType.h
 client/app/include/util/MovementKeys.h
 client/app/include/util/Name.h
-client/app/include/util/NativeContentProvider.h
 client/app/include/util/NormalId.h
 client/app/include/util/NormalIdVector.h
 client/app/include/util/Object.h
