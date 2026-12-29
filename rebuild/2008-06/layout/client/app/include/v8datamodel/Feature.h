@@ -9,7 +9,6 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/signals/connection.hpp>
 
-struct NativeFeatureLayout;
 
 namespace RBX
 {
@@ -18,7 +17,6 @@ namespace RBX
 	class Feature : public DescribedNonCreatable<Feature, Instance, sFeature>,
 					public IRenderable
 	{
-		friend struct ::NativeFeatureLayout; // tests/NativeFeatureLayout.cpp offset asserts
 	public:
 		enum TopBottom
 		{
@@ -154,7 +152,6 @@ namespace RBX
 
 	class VelocityMotor : public DescribedCreatable<VelocityMotor, JointInstance, sVelocityMotor>
 	{
-		friend struct ::NativeFeatureLayout; // tests/NativeFeatureLayout.cpp offset asserts
 	private:
 		boost::shared_ptr<Hole> hole;                            // +0x154
 		boost::signals::scoped_connection holeAncestorChanged;  // +0x15c

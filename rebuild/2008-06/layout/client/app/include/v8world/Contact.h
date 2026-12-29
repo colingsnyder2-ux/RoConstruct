@@ -4,7 +4,6 @@
 #pragma once
 #include "v8world/Edge.h"
 
-struct NativeWorldShapesLayout;
 namespace G3D { class Vector3; class Vector3int16; }
 
 namespace RBX
@@ -17,7 +16,6 @@ namespace RBX
 
 	class __declspec(novtable) Contact : public Edge
 	{
-		friend struct ::NativeWorldShapesLayout;
 
 	public:
 		// Donor Contact.h inline (steppingIndexFunc is the IndexArray accessor of +0x24): SleepStage's steppingContacts /
@@ -88,7 +86,6 @@ namespace RBX
 	{
 	public:
 		~BallBallContact() {}  // n23 bdiff 0060cb70: explicit dtor stores vptr before delete test
-		friend struct ::NativeWorldShapesLayout;
 
 	private:
 		ContactConnector* ballBallConnector;            // +0x34
@@ -127,7 +124,6 @@ namespace RBX
 	{
 	public:
 		~BallBlockContact() {}  // n23 bdiff 0060cbd0: explicit dtor stores vptr before delete test
-		friend struct ::NativeWorldShapesLayout;
 
 	private:
 		ContactConnector* ballBlockConnector;           // +0x34
@@ -189,7 +185,6 @@ namespace G3D
 	class Vector2;   // intersectRectQuad 00608160 takes it by reference only
 }
 
-struct NativeLeaves2008Layout;
 
 namespace RBX
 {
@@ -197,7 +192,6 @@ namespace RBX
 
 	class BlockBlockContact : public Contact
 	{
-		friend struct ::NativeLeaves2008Layout;
 
 	private:
 		G3D::Array<ContactConnector*> connectors;   // +0x34

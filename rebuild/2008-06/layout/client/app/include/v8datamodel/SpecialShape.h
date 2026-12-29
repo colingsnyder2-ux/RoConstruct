@@ -7,7 +7,6 @@
 #include "util/MeshId.h"
 #include <G3D/Vector3.h>
 
-struct NativeSpecialShapeLayout;
 
 namespace RBX
 {
@@ -15,7 +14,6 @@ namespace RBX
 
 	class SpecialShape : public DescribedCreatable<SpecialShape, Instance, sSpecialShape>
 	{
-		friend struct ::NativeSpecialShapeLayout; // tests/NativeSpecialShapeLayout.cpp offset asserts
 	public:
 		enum MeshType
 		{

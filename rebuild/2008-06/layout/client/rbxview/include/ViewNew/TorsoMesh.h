@@ -11,7 +11,6 @@ namespace RBX
 	{
 		class TorsoBuilder : public BevelMesh::Builder
 		{
-			friend struct ::NativeViewNewLayout;
 		public:
 			const float shoulderInset;                            // +0x24
 		public:

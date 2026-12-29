@@ -4,7 +4,6 @@
 #pragma once
 #include "v8datamodel/GlobalSettings.h"
 
-struct NativeServicesLayout;
 
 namespace RBX
 {
@@ -12,7 +11,6 @@ namespace RBX
 
 	class NetworkSettings : public GlobalSettingsItem<NetworkSettings, sNetworkSettings>
 	{
-		friend struct ::NativeServicesLayout; // tests/NativeServicesLayout.cpp offset asserts
 
 	public:
 		enum PhysicsSendMethod

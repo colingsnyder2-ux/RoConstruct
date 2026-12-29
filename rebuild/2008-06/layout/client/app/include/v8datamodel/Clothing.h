@@ -46,7 +46,6 @@ namespace RBX
 
 	class Clothing : public DescribedCreatable<Clothing, CharacterAppearance, sClothing>
 	{
-		friend struct NativeClothingLayout;  // tests/NativeClothingLayout.cpp
 	protected:
 		TextureId outfit1;                                               // +0x134 "Outfit1" (Pants template)
 		TextureId outfit2;                                               // +0x154 "Outfit2" (Shirt template)
@@ -92,7 +91,6 @@ namespace RBX
 
 	class ShirtGraphic : public DescribedCreatable<ShirtGraphic, CharacterAppearance, sShirtGraphic>
 	{
-		friend struct NativeClothingLayout;  // tests/NativeClothingLayout.cpp
 	protected:
 		TextureId graphic;                                               // +0x134 "Graphic"
 	public:
@@ -104,7 +102,6 @@ namespace RBX
 
 	class Skin : public DescribedCreatable<Skin, CharacterAppearance, sSkin>
 	{
-		friend struct NativeClothingLayout;  // tests/NativeClothingLayout.cpp
 	protected:
 		BrickColor skinColor;                                            // +0x134 "SkinColor", default 226
 	public:

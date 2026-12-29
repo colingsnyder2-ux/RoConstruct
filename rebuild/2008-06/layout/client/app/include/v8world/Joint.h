@@ -10,7 +10,6 @@
 #include "util/SurfaceType.h"
 #include "util/Face.h"
 
-struct NativeWorldJointsLayout;
 
 namespace RBX
 {
@@ -25,7 +24,6 @@ namespace RBX
 
 	class Joint : public Edge
 	{
-		friend struct ::NativeWorldJointsLayout; // tests/NativeWorldJointsLayout.cpp offset asserts
 
 	public:
 		enum JointType
@@ -168,7 +166,6 @@ namespace RBX
 
 	class RigidJoint : public Joint
 	{
-		friend struct ::NativeWorldJointsLayout;
 
 	public:
 		RigidJoint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0,
@@ -264,7 +261,6 @@ namespace RBX
 	// by 4; isBroken 00646a80 walks connector[] up to numBreakingConnectors.
 	class MultiJoint : public Joint
 	{
-		friend struct ::NativeWorldJointsLayout;
 
 	private:
 		int numConnector;                 // +0x88
@@ -291,7 +287,6 @@ namespace RBX
 
 	class RotateJoint : public MultiJoint
 	{
-		friend struct ::NativeWorldJointsLayout;
 
 	protected:
 		RotateConnector* rotateConnector; // +0xc0 (ctors 00645a70 / 00645a90 clear it)
@@ -340,7 +335,6 @@ namespace RBX
 	// getChannelValue 00645af0 by the shared stepUi 006463f0; both stepWorld bodies read it.
 	class __declspec(novtable) DynamicRotateJoint : public RotateJoint
 	{
-		friend struct ::NativeWorldJointsLayout;
 
 	protected:
 		float channelValue;               // +0xc4 (analog name)
@@ -413,7 +407,6 @@ namespace RBX
 	// overlapInP0 corners c0 +0xc0, c1 +0xcc, c3 +0xe4 (Face::size).
 	class GlueJoint : public MultiJoint
 	{
-		friend struct ::NativeWorldJointsLayout;
 
 	private:
 		Face overlapInP0;                 // +0xc0
@@ -452,7 +445,6 @@ namespace RBX
 	// ~MotorJoint 005e5e00 deletes the link (non-virtual ~Link 0047d410) before ~Joint.
 	class MotorJoint : public Joint
 	{
-		friend struct ::NativeWorldJointsLayout;
 
 	private:
 		RevoluteLink* link;               // +0x88

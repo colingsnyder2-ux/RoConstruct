@@ -10,7 +10,6 @@
 #include <boost/bind.hpp>
 #include <string>
 
-struct NativeStatsServiceLayout;
 
 namespace RBX
 {
@@ -25,7 +24,6 @@ namespace RBX
 
 		class Item : public DescribedNonCreatable<Item, Instance, sStatsItem>
 		{
-			friend struct ::NativeStatsServiceLayout; // tests/NativeStatsServiceLayout.cpp offset asserts
 		protected:
 			double val;          // +0x130
 			std::string sValue;  // +0x138
@@ -89,7 +87,6 @@ namespace RBX
 		template<typename T>
 		class TypedStatsItem : public Item
 		{
-			friend struct ::NativeStatsServiceLayout;
 		protected:
 			boost::function0<T> func; // +0x158
 

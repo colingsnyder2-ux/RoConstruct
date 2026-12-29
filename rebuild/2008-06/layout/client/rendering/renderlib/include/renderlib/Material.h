@@ -10,7 +10,6 @@
 #include "RbxGraphics/TextureProxyBase.h"
 #include <OgreMaterial.h>
 
-struct NativeRenderMaterialLayout;
 
 namespace RBX
 {
@@ -102,13 +101,11 @@ namespace RBX
 	{
 		class Material : public RenderBase::MaterialBase
 		{
-			friend struct ::NativeRenderMaterialLayout;
 
 		public:
 			class Level : public RenderBase::MaterialBase::Level
 			{
 				friend class Material;
-				friend struct ::NativeRenderMaterialLayout;
 
 			private:
 				bool emptyLevel;                                                         // +0x04
@@ -161,13 +158,11 @@ namespace RBX
 	{
 		class Material : public RenderBase::MaterialBase
 		{
-			friend struct ::NativeRenderMaterialLayout;
 
 		public:
 			class Level : public RenderBase::MaterialBase::Level
 			{
 				friend class Material;
-				friend struct ::NativeRenderMaterialLayout;
 				// RenderScene::render 007ab0a0 reads and assigns ogreMaterial (+0x2c, MaterialPtr pRep +0x30 at 007abbad /
 				// 007abc3c / 007abe45 / 007ac483 / 007ac9ab) after dynamic_cast of getLevel(i) to this class (RTTI 0096be2c).
 				friend class RenderScene;

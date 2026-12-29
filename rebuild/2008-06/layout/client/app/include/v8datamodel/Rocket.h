@@ -13,7 +13,6 @@ namespace RBX
 
 	class Rocket : public DescribedCreatable<Rocket, BodyMover, sRocket>
 	{
-		friend struct ::NativeBodyMoverLayout;
 	private:
 		bool active;                                   // +0x148 (fire 0062e1c0 / abort 0062e290)
 		boost::shared_ptr<PartInstance> target;        // +0x14c (setTarget 00632fd0)

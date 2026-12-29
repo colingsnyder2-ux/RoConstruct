@@ -33,7 +33,6 @@ namespace RBX
 
 		class LevelBuilder
 		{
-			friend struct ::NativeViewNewLayout;
 		public:
 			enum Purpose
 			{

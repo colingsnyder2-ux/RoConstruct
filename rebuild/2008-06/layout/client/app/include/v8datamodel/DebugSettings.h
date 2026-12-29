@@ -7,7 +7,6 @@
 #include <string>
 #include "v8world/World.h"
 
-struct NativeSettingsItemsLayout;
 
 namespace RBX
 {
@@ -15,7 +14,6 @@ namespace RBX
 
 	class DebugSettings : public GlobalSettingsItem<DebugSettings, sDebugSettings>
 	{
-		friend struct ::NativeSettingsItemsLayout; // tests/NativeSettingsItemsLayout.cpp offset asserts
 
 	public:
 		enum ErrorReporting

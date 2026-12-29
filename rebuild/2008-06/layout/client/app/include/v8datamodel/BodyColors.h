@@ -10,7 +10,6 @@ namespace RBX
 
 	class BodyColors : public DescribedCreatable<BodyColors, CharacterAppearance, sBodyColors>
 	{
-		friend struct NativeAppearanceLayout;  // tests/NativeAppearanceLayout.cpp
 	protected:
 		BrickColor headColor;                                            // +0x134 "HeadColor", default 226
 		BrickColor leftArmColor;                                         // +0x138 "LeftArmColor", default 226

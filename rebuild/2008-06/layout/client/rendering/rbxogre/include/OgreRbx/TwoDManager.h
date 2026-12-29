@@ -11,7 +11,6 @@
 #include <OgreResource.h>
 #include <G3D/Color4.h>
 
-struct NativeOgreRbxNodeLayout;
 
 namespace Ogre
 {
@@ -20,7 +19,6 @@ namespace Ogre
 
 	class TwoDManager : public RenderQueueListener
 	{
-		friend struct ::NativeOgreRbxNodeLayout;
 
 	public:
 		struct Quad                                                         // 0x30 bytes (list node 0x38)

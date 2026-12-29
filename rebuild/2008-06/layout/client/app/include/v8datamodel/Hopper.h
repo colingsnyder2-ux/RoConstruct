@@ -6,7 +6,6 @@
 #include "gui/Widget.h"
 #include "gui/GuiDraw.h"
 
-struct NativeHopperLayout;
 
 namespace RBX
 {
@@ -42,7 +41,6 @@ namespace RBX
 	extern const char sBackpackItem[];
 	class BackpackItem : public DescribedNonCreatable<BackpackItem, Widget, sBackpackItem>
 	{
-		friend struct ::NativeHopperLayout;
 
 	private:
 		GuiDrawImage guiImageDraw;                                   // +0x148
@@ -85,7 +83,6 @@ namespace RBX
 	extern const char sHopperBin[];
 	class HopperBin : public DescribedCreatable<HopperBin, BackpackItem, sHopperBin>
 	{
-		friend struct ::NativeHopperLayout;
 
 	public:
 		enum BinType

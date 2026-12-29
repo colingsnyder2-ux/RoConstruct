@@ -6,7 +6,6 @@
 #include "v8tree/Service.h"
 #include <list>
 
-struct NativeSpawnLayout;
 
 namespace RBX
 {
@@ -26,7 +25,6 @@ namespace RBX
 	class SpawnerService : public DescribedCreatable<SpawnerService, Instance, sSpawnerService>,
 						   public Service
 	{
-		friend struct ::NativeSpawnLayout; // tests/NativeSpawnLayout.cpp offset asserts
 
 	private:
 		std::list<SpawnLocation*> spawners;  // +0x130

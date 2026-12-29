@@ -6,8 +6,6 @@
 #include <map>
 #include <algorithm>
 
-struct NativeHudLayout;
-struct NativeScoreHudLeaderboardLayout;
 
 namespace RBX
 {
@@ -73,7 +71,6 @@ namespace RBX
 
 	private:
 		void AddTuple(std::string playerName, Team* team, std::string statName, int statValue);  // 006546d0
-		friend struct ::NativeScoreHudLeaderboardLayout;
 	};
 
 	class ScoreHud : public GuiItem,
@@ -105,6 +102,5 @@ namespace RBX
 	public:
 		ScoreHud(const ServiceProvider*);                            // 00652510
 		virtual ~ScoreHud();                                         // 00650f80
-		friend struct ::NativeHudLayout;
 	};
 }

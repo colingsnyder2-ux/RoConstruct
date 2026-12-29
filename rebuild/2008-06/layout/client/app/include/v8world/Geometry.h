@@ -6,13 +6,11 @@
 #include <G3D/Matrix3.h>
 #include <G3D/Ray.h>
 
-struct NativeWorldShapesLayout;
 
 namespace RBX
 {
 	class Geometry
 	{
-		friend struct ::NativeWorldShapesLayout; // tests/NativeWorldShapesLayout.cpp offset asserts
 
 	public:
 		enum GeometryType

@@ -70,7 +70,6 @@ END_COM_MAP()
 #include "script/ScriptContext.h"
 #include "LuaArgs.h"
 #include "LogReports.h"
-#include "WorkspaceSiteChecks.h"
 #include "v8tree/ServiceFind.h"
 
 // ATL/base constructors and both shared owners initialize themselves.

@@ -101,7 +101,6 @@ class RakPeerInterface;
 struct RakNetStatistics;
 class XmlElement;
 
-struct NativeNetworkReplicator2008Layout;
 
 namespace RBX
 {
@@ -183,7 +182,6 @@ namespace RBX
 
 		class Replicator : public DescribedNonCreatable<Replicator, IdSerializer, sReplicator>, public PluginInterface
 		{
-			friend struct ::NativeNetworkReplicator2008Layout; // layout probe of tests/record_native_network_replicator2008.py
 			// INFERRED: PhysicsSender::step 004cd920 calls the protected findTargetPlayer 004ab9a0.
 			friend class PhysicsSender;
 			// INFERRED: InterpolatingPhysicsReceiver::receivePacket 004c9120 calls the protected findTargetPlayer (slot 17,
@@ -488,7 +486,6 @@ namespace RBX
 
 		class Replicator::ReplicatorStatsItem : public Stats::Item
 		{
-			friend struct ::NativeNetworkReplicator2008Layout;
 		private:
 			Stats::Item* waitingRefs;                                               // +0x158 "Waiting Refs"
 			Stats::Item* packetLoss;                                                // +0x15c "Packet Loss"

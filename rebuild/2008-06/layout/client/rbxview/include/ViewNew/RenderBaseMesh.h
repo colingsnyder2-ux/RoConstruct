@@ -10,7 +10,6 @@
 #include <GLG3D/RenderDevice.h>
 #include <vector>
 
-struct NativeViewNewLayout;
 namespace G3D { class VAR; }
 
 namespace Ogre
@@ -37,7 +36,6 @@ namespace RBX
 		class Chunk;
 		class Mesh : public G3D::ReferenceCountedObject
 		{
-			friend struct ::NativeViewNewLayout;
 			// INFERRED (the 2007 analog, openrbx RenderLibNew Mesh.h, declares friend class RenderScene): RenderNew::
 			// RenderScene::render 007ab0a0 reads levels (+0xc size), subMesh +0x80 (007ab7ed / 007ac5fa), meshKind +0x84
 			// (007ab889 / 007abf45 / 007ac613) and the sharedMesh static 009738b8 directly.
@@ -60,7 +58,6 @@ namespace RBX
 			static void flushVAR(); // INFERRED: donor name; inlined in CRobloxWnd::tryPaint 0045e910 (makeVAR, then VARs dirty)
 			class Level : public G3D::ReferenceCountedObject
 			{
-				friend struct ::NativeViewNewLayout;
 			public:
 				G3D::Array<unsigned int> indexArray;     // +0x0c
 				G3D::RenderDevice::Primitive primitive;  // +0x18

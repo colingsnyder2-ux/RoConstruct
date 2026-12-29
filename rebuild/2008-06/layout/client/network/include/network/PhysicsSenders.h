@@ -14,7 +14,6 @@
 #include <functional>
 #include <vector>
 
-struct NativeNetworkPhysicsSendersLayout;
 
 namespace RBX
 {
@@ -32,7 +31,6 @@ namespace RBX
 	{
 		class PhysicsSender : public IPhysicsSender
 		{
-			friend struct ::NativeNetworkPhysicsSendersLayout; // tests/NativeNetworkPhysicsSenders2008Layout.cpp
 		public:
 			struct PartItem
 			{
@@ -86,7 +84,6 @@ namespace RBX
 
 		class InterpolatingPhysicsReceiver : public IPhysicsReceiver
 		{
-			friend struct ::NativeNetworkPhysicsSendersLayout; // tests/NativeNetworkPhysicsSenders2008Layout.cpp
 		public:
 			struct History
 			{

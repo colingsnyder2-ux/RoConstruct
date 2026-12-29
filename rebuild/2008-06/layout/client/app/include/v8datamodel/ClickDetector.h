@@ -5,7 +5,6 @@
 #include "v8tree/Instance.h"
 #include "util/IRenderable.h"
 
-struct NativeClickDetectorLayout;
 
 namespace RBX
 {
@@ -16,7 +15,6 @@ namespace RBX
 	class ClickDetector : public DescribedCreatable<ClickDetector, Instance, sClickDetector>,
 						  public IRenderable
 	{
-		friend struct ::NativeClickDetectorLayout; // tests/NativeClickDetectorLayout.cpp offset asserts
 
 	private:
 		int zeroInitialized;          // +0x140 (constructor stores 0; no other access in the binary)

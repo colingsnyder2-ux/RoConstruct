@@ -6,7 +6,6 @@
 #include "v8kernel/IStage.h"
 #include "v8world/IWorldStage.h"   // donor IWorldStage (includes only v8kernel/IStage.h): world +0xc for getWorld
 
-struct NativeBodyPrimitive2008Layout;
 
 namespace RBX
 {
@@ -15,7 +14,6 @@ namespace RBX
 
 	class __declspec(novtable) IPipelined
 	{
-		friend struct ::NativeBodyPrimitive2008Layout; // tests/NativeBodyPrimitive2008Layout.cpp offset asserts
 
 	private:
 		IStage* currentStage;                          // +0x4

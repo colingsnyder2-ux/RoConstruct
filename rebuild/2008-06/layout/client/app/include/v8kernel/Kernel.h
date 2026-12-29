@@ -28,7 +28,6 @@
 #include <boost/scoped_ptr.hpp>
 #include "v8kernel/IStage.h"
 
-struct NativeKernelStagesLayout;
 
 namespace RBX
 {
@@ -43,7 +42,6 @@ namespace RBX
 
 	class Kernel : public IStage
 	{
-		friend struct ::NativeKernelStagesLayout; // tests/NativeKernelStagesLayout.cpp offset asserts
 
 	private:
 		// 005fb1a0 (thiscall `ret 4`, called out of line by deletePoint 005fb3c0): KernelData points +0x18 swap-remove

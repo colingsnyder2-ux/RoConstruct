@@ -8,7 +8,6 @@ namespace RBX
 {
 	class Ball : public Geometry
 	{
-		friend struct ::NativeWorldShapesLayout;
 
 	private:
 		float realRadius; // +0x10

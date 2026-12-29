@@ -11,7 +11,6 @@ namespace RBX
 	{
 		class SphereBuilder : public LevelBuilder
 		{
-			friend struct ::NativeViewNewLayout;
 		public:
 			const int elements;                                   // +0x20
 		public:

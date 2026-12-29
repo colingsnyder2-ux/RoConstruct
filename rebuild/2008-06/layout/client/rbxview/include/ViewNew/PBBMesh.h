@@ -12,7 +12,6 @@ namespace RBX
 	{
 		class PBBBuilder : public LevelBuilder
 		{
-			friend struct ::NativeViewNewLayout;
 		public:
 			G3D::Vector3int16 strips;                             // +0x20
 		public:

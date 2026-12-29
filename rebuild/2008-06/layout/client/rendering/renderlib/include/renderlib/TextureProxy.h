@@ -44,7 +44,6 @@
 #include "RbxGraphics/TextureProxyBase.h"
 #include <OgreTexture.h>
 
-struct NativeRenderMaterialLayout;
 
 namespace RBX
 {
@@ -60,7 +59,6 @@ namespace RBX
 	{
 		class TextureProxy : public TextureProxyBase
 		{
-			friend struct ::NativeRenderMaterialLayout;
 
 		protected:
 			G3D::ReferenceCountedPointer<G3D::Texture> texture;                  // +0x30
@@ -86,7 +84,6 @@ namespace RBX
 
 		class MegaTextureProxy : public TextureProxy
 		{
-			friend struct ::NativeRenderMaterialLayout;
 
 		protected:
 			float scalar;                                                         // +0x54 (ctor: 0; size 0x58; name is a choice)
@@ -117,7 +114,6 @@ namespace RBX
 
 		class TextureProxy : public TextureProxyBase
 		{
-			friend struct ::NativeRenderMaterialLayout;
 			// RenderScene::render 007ab0a0 copies ogreTexture (+0x54: dynamic_cast to RTTI 00942f14, add eax 0x54,
 			// TexturePtr copy ctor at 007ac040).
 			friend class RenderScene;
@@ -148,7 +144,6 @@ namespace RBX
 
 		class MegaTextureProxy : public TextureProxy
 		{
-			friend struct ::NativeRenderMaterialLayout;
 
 		protected:
 			float scalar;                                                         // +0x60 (ctor: 0; size 0x64; name is a choice)

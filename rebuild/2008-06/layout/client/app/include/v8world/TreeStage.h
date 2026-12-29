@@ -5,7 +5,6 @@
 #include <set>
 #include "v8world/IWorldStage.h"
 
-struct NativeAppUnit668Layout;
 
 namespace RBX
 {
@@ -17,7 +16,6 @@ namespace RBX
 
 	class TreeStage : public IWorldStage
 	{
-		friend struct ::NativeAppUnit668Layout; // tests/record_native_app_unit668.py offset probes
 
 	private:
 		int maxTreeDepth;                       // +0x10

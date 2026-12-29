@@ -7,7 +7,6 @@
 #include <G3D/Vector3.h>
 #include "v8world/Joint.h" // RBX::MechanismTracker (2008 shape; was the global v8world/Mechanism.h stub)
 
-struct NativeNetworkPhysicsLayout;
 
 namespace RakNet
 {
@@ -47,7 +46,6 @@ namespace RBX
 
 		class DirectPhysicsReceiver : public IPhysicsReceiver
 		{
-			friend struct ::NativeNetworkPhysicsLayout; // tests/NativeNetworkPhysicsLayout.cpp offset asserts
 		private:
 			Replicator* replicator;                                               // +0x4
 
@@ -62,7 +60,6 @@ namespace RBX
 
 		class RoundRobinPhysicsSender : public IPhysicsSender
 		{
-			friend struct ::NativeNetworkPhysicsLayout; // tests/NativeNetworkPhysicsLayout.cpp offset asserts
 		public:
 			// The 0x134-byte packet writer local to sendPackets 004cd420 (constructor 004cbd40, destructor 004c9a70,
 			// close 004c9a10, report 004cac30): the 2008 form of the donor Replicator::JobSender. Defined in

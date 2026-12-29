@@ -7,7 +7,6 @@
 #include "v8datamodel/PartInstance.h"
 #include <boost/shared_ptr.hpp>
 
-struct NativeHitTestFilterLayout;
 
 namespace RBX
 {
@@ -29,7 +28,6 @@ namespace RBX
 
 	class PartByLocalCharacter : public HitTestFilter
 	{
-		friend struct ::NativeHitTestFilterLayout;   // tests/NativeHitTestFilterLayout.cpp offset asserts
 
 	protected:
 		boost::shared_ptr<ModelInstance> character;   // +0x04 (px), +0x08 (pn)
@@ -49,7 +47,6 @@ namespace RBX
 
 	class FilterStairs : public HitTestFilter
 	{
-		friend struct ::NativeHitTestFilterLayout;
 
 	private:
 		boost::shared_ptr<Instance> model;   // +0x04 (px), +0x08 (pn)

@@ -16,7 +16,6 @@ namespace RBX
 {
 	class Block : public Geometry
 	{
-		friend struct ::NativeWorldShapesLayout;
 
 	private:
 		const G3D::Vector3* vertices; // +0x10

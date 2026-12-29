@@ -8,7 +8,6 @@
 #include "util/ILocation.h"
 #include "util/ISelectable3d.h"
 
-struct NativeHopperLayout;
 
 namespace RBX
 {
@@ -27,7 +26,6 @@ namespace RBX
 				 public virtual ILocation,
 				 public virtual ISelectable3d
 	{
-		friend struct ::NativeHopperLayout;
 
 	private:
 		enum ToolState

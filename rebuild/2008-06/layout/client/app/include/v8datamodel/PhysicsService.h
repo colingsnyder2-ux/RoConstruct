@@ -7,7 +7,6 @@
 #include "reflection/reflection.h"
 #include <set>
 
-struct NativeServicesLayout;
 
 namespace RBX
 {
@@ -35,7 +34,6 @@ namespace RBX
 						   public Listener<World, AssemblyPhysicsOn>,
 						   public Listener<World, AssemblyPhysicsOff>
 	{
-		friend struct ::NativeServicesLayout; // tests/NativeServicesLayout.cpp offset asserts
 		friend class HUMAN::MovingNoPhysicsBase; // release 0066ed50 calls the private onRemoved 005e9040 (decorated AAE)
 		// INFERRED: PhysicsSender::step 004cd920 walks parts and connects eventAdded.
 		friend class Network::PhysicsSender;

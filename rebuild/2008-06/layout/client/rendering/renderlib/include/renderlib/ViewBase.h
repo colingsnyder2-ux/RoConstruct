@@ -11,7 +11,6 @@
 #include <boost/signals/connection.hpp>
 #include <memory>
 
-struct NativeRenderSceneLayout;
 
 namespace RBX
 {
@@ -21,7 +20,6 @@ namespace RBX
 
 	class ViewBase
 	{
-		friend struct ::NativeRenderSceneLayout;
 	public:
 		std::auto_ptr<RenderBase::SceneManager> sceneManager;           // +0x04
 		std::auto_ptr<RenderBase::RenderSceneBase> renderLibScene;      // +0x08

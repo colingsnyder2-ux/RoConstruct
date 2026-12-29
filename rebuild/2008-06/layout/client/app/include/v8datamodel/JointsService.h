@@ -8,7 +8,6 @@
 #include "v8datamodel/JointInstance.h"
 #include "util/IRenderable.h"
 
-struct NativeServicesLayout;
 
 namespace RBX
 {
@@ -18,7 +17,6 @@ namespace RBX
 						  public Listener<World, AutoJoin>,
 						  public Listener<World, AutoDestroy>
 	{
-		friend struct ::NativeServicesLayout; // tests/NativeServicesLayout.cpp offset asserts
 
 	public:
 		World* world;                                                     // +0x150

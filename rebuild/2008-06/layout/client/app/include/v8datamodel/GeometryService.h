@@ -8,7 +8,6 @@
 #include <G3D/Vector3.h>
 #include <G3D/Ray.h>
 
-struct NativeGeometryServiceLayout;
 
 namespace RBX
 {
@@ -22,7 +21,6 @@ namespace RBX
 	class GeometryService : public DescribedCreatable<GeometryService, Instance, sGeometryService>,
 							public Service
 	{
-		friend struct ::NativeGeometryServiceLayout; // tests/NativeGeometryServiceLayout.cpp offset asserts
 
 	private:
 		Workspace* workspace;                           // +0x130

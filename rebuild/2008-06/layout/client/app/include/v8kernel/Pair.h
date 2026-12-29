@@ -6,7 +6,6 @@
 #include "v8kernel/Body.h"
 #include "util/NormalId.h"
 
-struct NativeBodyPrimitive2008Layout;
 
 namespace RBX
 {
@@ -45,7 +44,6 @@ namespace RBX
 
 	class GeoPair
 	{
-		friend struct ::NativeBodyPrimitive2008Layout;
 
 	private:
 		struct GeoPairData

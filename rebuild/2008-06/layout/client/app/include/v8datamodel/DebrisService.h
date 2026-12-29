@@ -7,7 +7,6 @@
 #include <boost/weak_ptr.hpp>
 #include <queue>
 
-struct NativeDebrisForceFieldLayout;
 
 namespace RBX
 {
@@ -18,7 +17,6 @@ namespace RBX
 	class DebrisService : public DescribedCreatable<DebrisService, Instance, sDebrisService>,
 						  public Service
 	{
-		friend struct ::NativeDebrisForceFieldLayout; // tests/NativeDebrisForceFieldLayout.cpp offset asserts
 
 	private:
 		std::queue<boost::weak_ptr<Instance> > queue;   // +0x130 (deque: aux +0x130, map +0x140, size +0x14c)

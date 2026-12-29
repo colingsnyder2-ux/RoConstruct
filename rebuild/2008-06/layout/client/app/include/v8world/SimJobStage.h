@@ -6,7 +6,6 @@
 #include "v8world/IWorldStage.h"
 #include "v8world/SimJob.h" // getNextSimJob reads SimJob::stageIterator (+0x1c)
 
-struct NativeKernelStagesLayout;
 
 namespace RBX
 {
@@ -18,7 +17,6 @@ namespace RBX
 
 	class SimJobStage : public IWorldStage
 	{
-		friend struct ::NativeKernelStagesLayout; // tests/NativeKernelStagesLayout.cpp offset asserts
 
 	private:
 		std::list<SimJob*> simJobs;                       // +0x10

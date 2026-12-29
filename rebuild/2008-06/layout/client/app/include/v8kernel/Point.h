@@ -6,13 +6,11 @@
 #include "v8kernel/KernelIndex.h"
 #include "v8kernel/Body.h"
 
-struct NativeBodyPrimitive2008Layout;
 
 namespace RBX
 {
 	class Point : public KernelIndex
 	{
-		friend struct ::NativeBodyPrimitive2008Layout;
 
 	public:
 		int numOwners;                                    // +0x8

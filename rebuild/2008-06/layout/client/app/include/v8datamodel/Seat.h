@@ -6,7 +6,6 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/signals/connection.hpp>
 
-struct NativeSeatLayout;
 
 namespace RBX
 {
@@ -17,7 +16,6 @@ namespace RBX
 
 	class Seat : public DescribedCreatable<Seat, PartInstance, sSeat>
 	{
-		friend struct ::NativeSeatLayout; // tests/NativeSeatLayout.cpp offset asserts (pending PartInstance)
 
 	private:
 		boost::signals::scoped_connection seatTouched;      // +0x3e8

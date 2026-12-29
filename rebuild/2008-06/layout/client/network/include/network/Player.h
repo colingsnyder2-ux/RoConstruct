@@ -29,7 +29,6 @@
 #include <G3D/G3DGameUnits.h>
 #include <string>
 
-struct NativeNetworkPlayerLayout;
 
 namespace G3D
 {
@@ -75,7 +74,6 @@ namespace RBX
 					   public Notifier<Player, CharacterAdded>,
 					   public Notifier<Player, CharacterRemoving>
 		{
-			friend struct ::NativeNetworkPlayerLayout; // tests/NativeNetworkPlayerLayout.cpp offset asserts
 			friend class Players;
 		private:
 			boost::shared_ptr<ModelInstance> character;               // +0x170

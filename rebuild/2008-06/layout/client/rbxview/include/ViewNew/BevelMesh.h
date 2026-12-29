@@ -13,7 +13,6 @@ namespace RBX
 		public:
 			class Builder : public LevelBuilder
 			{
-				friend struct ::NativeViewNewLayout;
 			protected:
 				const float bevel;                   // +0x20
 			protected:

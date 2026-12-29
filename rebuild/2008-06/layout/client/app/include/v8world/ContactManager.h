@@ -32,7 +32,6 @@
 #include <G3D/Array.h>
 #include "util/HitTestFilter.h"
 
-struct NativeContactUnit2008Layout;
 
 namespace RBX
 {
@@ -44,7 +43,6 @@ namespace RBX
 
 	class ContactManager
 	{
-		friend struct ::NativeContactUnit2008Layout;
 
 	private:
 		static bool ignoreBool;                                                                // getHitLegacy 0060da00 passes it as `inside`

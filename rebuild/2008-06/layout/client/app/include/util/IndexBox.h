@@ -4,13 +4,11 @@
 #pragma once
 #include <G3D/Vector3.h>
 
-struct NativeLeaves2008Layout;
 
 namespace RBX
 {
 	class IndexBox
 	{
-		friend struct ::NativeLeaves2008Layout;
 
 	private:
 		G3D::Vector3 corner[8];        // +0x04

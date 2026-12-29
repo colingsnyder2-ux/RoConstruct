@@ -40,7 +40,6 @@
 #include <GLG3D/VARArea.h>
 #include <algorithm>
 
-struct NativeRenderSceneLayout;
 
 namespace RBX
 {
@@ -69,7 +68,6 @@ namespace RBX
 
 		class RenderScene : public RenderBase::RenderSceneBase
 		{
-			friend struct ::NativeRenderSceneLayout;
 		private:
 			G3D::Array<RenderSurface> proxyArray;                                     // +0x268
 			G3D::Array<RenderSurface*> diffuseProxyArray;                             // +0x274

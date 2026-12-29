@@ -7,13 +7,11 @@
 #include "GLG3D/RenderDevice.h"
 #include "GLG3D/TextureManager.h"
 
-struct NativeAdornLayout;
 
 namespace RBX
 {
     class AdornG3D : public Adorn
     {
-            friend struct ::NativeAdornLayout;
 
         private:
             G3D::RenderDevice* renderDevice;            // +0x04

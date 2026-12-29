@@ -4,7 +4,6 @@
 #pragma once
 #include "RenderLib/ViewBase.h"
 
-struct NativeRenderSceneLayout;
 namespace Ogre { class VisualEngine; }
 
 namespace RBX
@@ -13,7 +12,6 @@ namespace RBX
 	{
 		class ViewRbxGfx : public ViewBase
 		{
-			friend struct ::NativeRenderSceneLayout;
 		private:
 			bool skyValid;                                                  // +0x48 (cleared by invalidateLighting)
 

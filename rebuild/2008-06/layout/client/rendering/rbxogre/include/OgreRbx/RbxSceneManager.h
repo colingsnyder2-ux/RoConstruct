@@ -9,7 +9,6 @@
 #include "OgreRbx/RbxSky.h"   // minimal Ogre::RbxSky interface (virtual destructor, update); no layout claimed
 
 namespace RBX { namespace ViewNew { class ViewRbxGfx; } }
-struct NativeOgreRbxSceneManagerLayout;
 
 namespace Ogre
 {
@@ -17,7 +16,6 @@ namespace Ogre
 
 	class RbxSceneManager : public SceneManager
 	{
-		friend struct ::NativeOgreRbxSceneManagerLayout;
 		// INFERRED: updateSkybox004d9e00 writes mRbxSkyName at +8bbc.
 		friend class RBX::ViewNew::ViewRbxGfx;
 

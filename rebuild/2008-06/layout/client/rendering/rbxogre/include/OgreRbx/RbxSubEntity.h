@@ -53,7 +53,6 @@
 #include <OgreMatrix4.h>
 #include <OgreHardwareVertexBuffer.h>
 
-struct NativeAppUnit67CLayout;
 
 namespace RBX
 {
@@ -68,7 +67,6 @@ namespace Ogre
 {
 	class RbxSubEntity : public SubEntity, public ShadowCaster
 	{
-		friend struct ::NativeAppUnit67CLayout;
 		friend class RbxEntity;   // updateForCamera reads mTransform (+0xf0)
 		friend class RbxSceneManager;   // renderSingleObject 0069bc50 copies mTransform (+0xf0)
 		// RenderScene::render 007ab0a0 writes mCastShadows (+0x13c, 007ac5b1 / 007ac61c / 007ac630), mShadowSubMesh
@@ -80,7 +78,6 @@ namespace Ogre
 	public:
 		class RbxSubEntityShadowRenderable : public ShadowRenderable
 		{
-			friend struct ::NativeAppUnit67CLayout;
 
 		protected:
 			HardwareVertexBufferSharedPtr mPositionBuffer;                  // +0x4c

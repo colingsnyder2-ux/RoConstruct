@@ -5,7 +5,6 @@
 #include "gui/WidgetButtons.h"
 #include "v8world/Controller.h"
 
-struct NativeWidgetLayout;
 
 namespace RBX
 {
@@ -21,7 +20,6 @@ namespace RBX
 		ArrowPanel(Adorn*, DataModel*, Controller::ControllerType);  // 00657780 (not attempted)
 		virtual bool isVisible() const;                              // slot 21, 00656db0 (not attempted)
 		virtual G3D::Vector2 getSize() const;                        // slot 23, 00656bf0
-		friend struct ::NativeWidgetLayout;
 		public:
 		void init(RBX::Adorn *,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &,SDLKey,SDLKey,SDLKey,SDLKey);
 };
@@ -35,6 +33,5 @@ namespace RBX
 	public:
 		ArrowButton(Adorn*, const std::string&, SDLKey, Controller::ControllerType, DataModel*);  // 006570a0
 		virtual bool isEnabled();                                    // slot 30, 00657be0 (not attempted)
-		friend struct ::NativeWidgetLayout;
 	};
 }

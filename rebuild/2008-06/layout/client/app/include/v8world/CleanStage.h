@@ -4,7 +4,6 @@
 #pragma once
 #include "v8world/IWorldStage.h"
 
-struct NativeKernelStagesLayout;
 
 namespace RBX
 {
@@ -16,7 +15,6 @@ namespace RBX
 
 	class CleanStage : public IWorldStage
 	{
-		friend struct ::NativeKernelStagesLayout; // tests/NativeKernelStagesLayout.cpp size asserts
 
 	private:
 		JointStage* getJointStage()

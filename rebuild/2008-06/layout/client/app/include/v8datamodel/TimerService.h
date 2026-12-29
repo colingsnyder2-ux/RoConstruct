@@ -8,7 +8,6 @@
 #include <boost/function.hpp>
 #include <list>
 
-struct NativeSpawnLayout;
 
 namespace RBX
 {
@@ -18,7 +17,6 @@ namespace RBX
 						 public Service,
 						 public Listener<RunService, Heartbeat>
 	{
-		friend struct ::NativeSpawnLayout; // tests/NativeSpawnLayout.cpp offset asserts
 
 		class Item
 		{

@@ -5,7 +5,6 @@
 #include "gui/Widget.h"
 #include "gui/GuiDraw.h"
 
-struct NativeWidgetLayout;
 
 namespace RBX
 {
@@ -22,7 +21,6 @@ namespace RBX
 		virtual GuiResponse process(const GuiEvent&);                // 0064ef90
 	public:
 		KeyButton(const std::string&, SDLKey);                       // 0064f110
-		friend struct ::NativeWidgetLayout;
 	};
 
 	class ImageWidget : public Widget
@@ -34,7 +32,6 @@ namespace RBX
 		ImageWidget(Adorn*, const std::string&);                     // 0064f1c0
 		virtual void render2d(Adorn*);                               // slot 24, 0064f070
 		virtual G3D::Vector2 getSize() const;                        // slot 23, 0064f280
-		friend struct ::NativeWidgetLayout;
 	};
 
 	class ImageButton : public VerbWidget
@@ -46,7 +43,6 @@ namespace RBX
 		ImageButton(Adorn*, Verb*, const std::string&);              // 0064f340
 		virtual void render2d(Adorn*);                               // slot 24, 0064f0c0
 		virtual G3D::Vector2 getSize() const;                        // slot 23, 0064f410
-		friend struct ::NativeWidgetLayout;
 	};
 
 	class ImageKeyButton : public KeyButton
@@ -58,6 +54,5 @@ namespace RBX
 		ImageKeyButton(Adorn*, const std::string&, SDLKey);          // 0064f500
 		virtual void render2d(Adorn*);                               // slot 24, 0064f010
 		virtual G3D::Vector2 getSize() const;                        // slot 23, 0064f5c0
-		friend struct ::NativeWidgetLayout;
 	};
 }

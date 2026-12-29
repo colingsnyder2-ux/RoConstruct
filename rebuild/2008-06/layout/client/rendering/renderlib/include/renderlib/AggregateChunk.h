@@ -11,7 +11,6 @@
 #include "RenderLib/RenderStats.h"     // donor: RenderStats::chunkCount (0097288c) and the aggregate counters
 #include <vector>
 
-struct NativeRenderSceneLayout;
 
 namespace G3D
 {
@@ -39,7 +38,6 @@ namespace RBX
 
 		class __declspec(novtable) Chunk : public G3D::ReferenceCountedObject
 		{
-			friend struct ::NativeRenderSceneLayout;
 		public:
 			Ogre::RbxEntity* entity;                                  // +0x0c
 			Ogre::RbxSubEntity* subEntity;                            // +0x10
@@ -90,7 +88,6 @@ namespace RBX
 
 		class AggregateChunk : public Chunk
 		{
-			friend struct ::NativeRenderSceneLayout;
 		private:
 			G3D::ReferenceCountedPointer<MaterialBase> material;         // +0x28
 			G3D::ReferenceCountedPointer<Mesh> mesh;                 // +0x2c

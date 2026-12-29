@@ -11,7 +11,6 @@ namespace RBX
 	{
 		class HeadBuilder : public LevelBuilder
 		{
-			friend struct ::NativeViewNewLayout;
 		public:
 			const float bevel;                                    // +0x20
 			const int elements;                                   // +0x24 (signed: the face slots compute (elements + 1) / 2 with cdq / sar)

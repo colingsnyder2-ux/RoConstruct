@@ -4,7 +4,6 @@
 #pragma once
 #include "v8world/IPipelined.h"
 
-struct NativeAppUnit658Layout;
 
 namespace RBX
 {
@@ -24,7 +23,6 @@ namespace RBX
 
 	class __declspec(novtable) Edge : public IPipelined
 	{
-		friend struct ::NativeAppUnit658Layout; // tests/record_native_app_unit658.py offset checks
 		friend class BlockBlockContact;                // INFERRED: 00607ea0 / 00608030 read prim0/prim1 without the inline accessor
 
 	public:

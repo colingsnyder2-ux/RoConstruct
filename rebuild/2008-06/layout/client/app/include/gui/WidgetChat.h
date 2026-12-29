@@ -5,7 +5,6 @@
 #include "gui/Widget.h"
 #include "gui/GuiDraw.h"
 
-struct NativeWidgetLayout;
 
 namespace RBX
 {
@@ -19,7 +18,6 @@ namespace RBX
 		virtual GuiResponse process(const GuiEvent&);                // 0064ead0 (not attempted)
 	public:
 		ChatWidget(const std::string&, std::string);                 // 0064e8c0
-		friend struct ::NativeWidgetLayout;
 	};
 
 	class UnifiedImageWidget : public UnifiedWidget
@@ -31,7 +29,6 @@ namespace RBX
 		UnifiedImageWidget(Adorn*, const std::string&);              // 00601c50
 		virtual void render2dMe(Adorn*);                             // slot 28, 0064e840
 		virtual G3D::Vector2 getSize() const;                        // slot 23, 0064f280
-		friend struct ::NativeWidgetLayout;
 	};
 
 	class ChatButton : public UnifiedImageWidget

@@ -9,7 +9,6 @@
 #include <OgreMaterial.h>
 #include <OgreMesh.h>
 
-struct NativeAdornRbxGfxLayout;
 
 namespace Ogre
 {
@@ -24,7 +23,6 @@ namespace RBX
 {
 	class AdornRbxGfx : public Adorn
 	{
-		friend struct ::NativeAdornRbxGfxLayout;
 
 	private:
 		Ogre::VisualEngine* visualEngine;                                   // +0x04

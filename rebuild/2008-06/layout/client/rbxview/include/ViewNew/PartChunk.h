@@ -7,7 +7,6 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/signals/connection.hpp>
 
-struct NativeViewNewPartLayout;
 
 namespace RBX
 {
@@ -28,7 +27,6 @@ namespace RBX
 	{
 		class PartChunk : public RenderBase::Chunk
 		{
-			friend struct ::NativeViewNewPartLayout;
 		private:
 			G3D::CoordinateFrame coordinateFrame;                               // +0x28
 			boost::signals::scoped_connection childAddedConnection;             // +0x58
@@ -75,7 +73,6 @@ namespace RBX
 
 		class Part : public PartChunk, public Listener<PartInstance, CanAggregateChanged>
 		{
-			friend struct ::NativeViewNewPartLayout;
 		private:
 			boost::signals::scoped_connection connection;                       // +0xdc (signal 009761d4, slot 004e73a0)
 
@@ -94,7 +91,6 @@ namespace RBX
 
 		class Decal : public PartChunk
 		{
-			friend struct ::NativeViewNewPartLayout;
 		private:
 			boost::shared_ptr<RBX::Decal> decal;                                // +0xd8
 			boost::signals::scoped_connection decalAncestorChangedConnection;   // +0xe0
@@ -116,7 +112,6 @@ namespace RBX
 
 		class Texture : public PartChunk
 		{
-			friend struct ::NativeViewNewPartLayout;
 		private:
 			boost::shared_ptr<RBX::Texture> decal;                              // +0xd8
 			boost::signals::scoped_connection textureAncestorChangedConnection; // +0xe0

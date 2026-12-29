@@ -11,7 +11,6 @@ namespace RBX
 	{
 		class CylinderBuilder : public LevelBuilder
 		{
-			friend struct ::NativeViewNewLayout;
 		public:
 			const size_t elements;                                // +0x20
 		public:

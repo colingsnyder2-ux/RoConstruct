@@ -8,7 +8,6 @@
 #include <GLG3D/Sky.h>
 #include <map>
 
-struct NativeViewG3D2008Layout;
 struct fn_004db760_Buffer;
 extern "C" void fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op);
 
@@ -18,7 +17,6 @@ namespace RBX
 	{
 		class ViewG3D : public ViewBase
 		{
-			friend struct ::NativeViewG3D2008Layout;
 			friend void ::fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op);
 		private:
 			G3D::ReferenceCountedPointer<G3D::Sky> sky;                     // +0x48

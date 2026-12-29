@@ -5,7 +5,6 @@
 #include "v8tree/Instance.h"
 #include "util/IRenderable.h"
 
-struct NativeDebrisForceFieldLayout;
 
 namespace RBX
 {
@@ -14,7 +13,6 @@ namespace RBX
 	class ForceField : public DescribedCreatable<ForceField, Instance, sForceField>,
 					   public IRenderable
 	{
-		friend struct ::NativeDebrisForceFieldLayout; // tests/NativeDebrisForceFieldLayout.cpp offset asserts
 
 	private:
 		bool rendered;                                 // +0x140: set after the first render3dAdorn

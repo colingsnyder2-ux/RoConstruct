@@ -60,7 +60,6 @@
 #include "v8kernel/KernelIndex.h"
 #include "util/Math.h"
 
-struct NativeBodyPrimitive2008Layout;
 
 namespace RBX
 {
@@ -69,7 +68,6 @@ namespace RBX
 
 	class SimBody
 	{
-		friend struct ::NativeBodyPrimitive2008Layout;
 
 	private:
 		void update();                                    // 00658d20
@@ -136,7 +134,6 @@ namespace RBX
 
 	class Cofm
 	{
-		friend struct ::NativeBodyPrimitive2008Layout;
 
 	private:
 		Body* body;                                       // +0x0
@@ -164,7 +161,6 @@ namespace RBX
 
 	class Body : public KernelIndex
 	{
-		friend struct ::NativeBodyPrimitive2008Layout;
 		// INFERRED: the 2007 openrbx v8kernel/Body.h declares both friends; the KernelData leaf-body helpers and Kernel::insert/removeBody
 		// (005faed0..005fb110, measured IDENTICAL in batch 46) read the private leafBodyIndex +0x4 / numConnectors +0x8 / simBody +0x2c.
 		friend class Kernel;

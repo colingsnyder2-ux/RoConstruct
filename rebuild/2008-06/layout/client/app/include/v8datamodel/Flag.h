@@ -6,7 +6,6 @@
 #include "v8datamodel/BrickColor.h"
 #include <boost/signals/connection.hpp>
 
-struct NativeFlagFamilyLayout;
 
 namespace RBX
 {
@@ -21,7 +20,6 @@ namespace RBX
 
 	class Flag : public DescribedCreatable<Flag, Tool, sFlag>
 	{
-		friend struct ::NativeFlagFamilyLayout;
 
 		enum FlagState
 		{

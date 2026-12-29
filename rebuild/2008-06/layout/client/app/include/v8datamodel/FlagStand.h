@@ -5,7 +5,6 @@
 #include "v8datamodel/PartInstance.h"
 #include <boost/signals/connection.hpp>
 
-struct NativeFlagFamilyLayout;
 
 namespace RBX
 {
@@ -15,7 +14,6 @@ namespace RBX
 
 	class FlagStand : public DescribedCreatable<FlagStand, PartInstance, sFlagStand>
 	{
-		friend struct ::NativeFlagFamilyLayout; // tests/NativeFlagFamilyLayout.cpp offset asserts (pending PartInstance)
 
 	private:
 		boost::signals::scoped_connection standTouched;     // +0x3e8

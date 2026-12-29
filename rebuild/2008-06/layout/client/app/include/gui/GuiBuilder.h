@@ -9,7 +9,6 @@
 #include <vector>
 #include <string>
 
-struct NativeGuiHudBuilderLayout;
 
 namespace RBX
 {
@@ -38,6 +37,5 @@ namespace RBX
 		Verb* getVerb(const std::string&);                           // inline (0060285d)
 	public:
 		void buildGui(Adorn*, DataModel*, Workspace*);               // 00605c20
-		friend struct ::NativeGuiHudBuilderLayout;
 	};
 }

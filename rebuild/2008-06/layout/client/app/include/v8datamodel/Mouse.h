@@ -7,7 +7,6 @@
 #include "util/TextureId.h"
 #include <G3D/CoordinateFrame.h>
 
-struct NativeMouseLayout;
 
 namespace RBX
 {
@@ -18,7 +17,6 @@ namespace RBX
 
 	class Mouse : public DescribedNonCreatable<Mouse, Instance, sMouse>
 	{
-		friend struct ::NativeMouseLayout; // tests/NativeMouseLayout.cpp offset asserts
 
 	private:
 		UIEvent lastEvent;        // +0x130

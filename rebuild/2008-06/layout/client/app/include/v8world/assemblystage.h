@@ -5,7 +5,6 @@
 #include <set>
 #include "v8world/IWorldStage.h"
 
-struct NativeAppUnit66CLayout;
 
 namespace RBX
 {
@@ -16,7 +15,6 @@ namespace RBX
 
 	class AssemblyStage : public IWorldStage
 	{
-		friend struct ::NativeAppUnit66CLayout; // tests/record_native_app_unit66c.py offset probes
 
 	private:
 		std::set<Assembly*> assemblies;         // +0x10 (only the pointer-set shape is proven)

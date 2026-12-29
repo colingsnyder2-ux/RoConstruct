@@ -6,7 +6,6 @@
 #include "CApp.h"
 #include <shlguid.h>
 #include "LogReports.h"
-#include "WorkspaceSiteChecks.h"
 #include "CRobloxDoc.h"
 #include <LogManager.h>
 #include "CRobloxApp.h"

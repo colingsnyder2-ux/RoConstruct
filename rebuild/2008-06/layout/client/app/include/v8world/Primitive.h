@@ -8,7 +8,44 @@
 #include "v8kernel/Body.h"
 #include "v8world/Geometry.h"
 #include "v8world/IMoving.h"
-#include "v8world/SurfaceData.h"
+#include "v8world/Controller.h"
+
+namespace RBX
+{
+	class SurfaceData
+	{
+	public:
+		Controller::InputType inputType;
+		float paramA;
+		float paramB;
+
+	public:
+		SurfaceData() // forceinlined for Primitive::setSurfaceData
+			: paramA(-0.5f),
+			  paramB(0.5f),
+			  inputType(Controller::NO_INPUT)
+		{
+		}
+		bool operator==(const SurfaceData& other) const // forceinlined for Primitive::setSurfaceData
+		{
+			return
+				inputType == other.inputType &&
+				paramA == other.paramA &&
+				paramB == other.paramB;
+		}
+		bool isEmpty() const
+		{
+			return *this == empty();
+		}
+
+	public:
+		static const SurfaceData& empty()
+		{
+			static SurfaceData s;
+			return s;
+		}
+	};
+}
 #include "util/Guid.h"
 #include "util/Vector3int32.h"
 #include "util/Extents.h"
@@ -18,8 +55,6 @@
 #include "util/PV.h"
 #include "util/Velocity.h"
 
-struct NativeBodyPrimitive2008Layout;
-struct NativeContactUnit2008Layout;
 
 namespace RBX
 {
@@ -39,8 +74,6 @@ namespace RBX
 
 	class EdgeList
 	{
-		friend struct ::NativeBodyPrimitive2008Layout;
-		friend struct ::NativeContactUnit2008Layout;
 
 	public:
 		Primitive* owner;                                // +0x0
@@ -57,8 +90,6 @@ namespace RBX
 
 	class Primitive : public IPipelined
 	{
-		friend struct ::NativeBodyPrimitive2008Layout;   // tests/NativeBodyPrimitive2008Layout.cpp offset asserts
-		friend struct ::NativeContactUnit2008Layout;
 		// Donor Primitive.h: SpatialHash links its nodes through spatialNodes (+0x64): the SpatialHash node insert 0065a220
 		// reads and writes [prim + 0x64] directly.
 		friend class SpatialHash;

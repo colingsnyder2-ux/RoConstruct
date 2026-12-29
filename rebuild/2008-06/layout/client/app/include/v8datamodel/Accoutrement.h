@@ -24,7 +24,6 @@ namespace RBX
 						 public virtual ICameraSubject,
 						 public virtual ISelectable3d
 	{
-		friend struct NativeAccoutrementLayout;  // tests/NativeAppearanceLayout.cpp
 	protected:
 		enum AccoutrementState
 		{

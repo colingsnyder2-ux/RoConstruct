@@ -11,7 +11,6 @@
 
 class RakPeerInterface;
 
-struct NativeNetworkClientServer2008Layout;
 
 namespace RBX
 {
@@ -25,7 +24,6 @@ namespace RBX
 					 public PluginInterface,
 					 public Listener<RunService, Heartbeat>
 		{
-			friend struct ::NativeNetworkClientServer2008Layout; // NetworkClientServer2008Layout.cpp offset asserts
 
 		private:
 			boost::scoped_ptr<PacketLogger> logger;                                 // +0x138

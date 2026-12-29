@@ -6,7 +6,6 @@
 #include <map>
 #include "v8world/IWorldStage.h"
 
-struct NativeKernelStagesLayout;
 
 namespace RBX
 {
@@ -17,7 +16,6 @@ namespace RBX
 
 	class JointStage : public IWorldStage
 	{
-		friend struct ::NativeKernelStagesLayout; // tests/NativeKernelStagesLayout.cpp offset asserts
 
 		// INFERRED: the byte-exact analog src/2008-06/00668280.cpp declares the map as a subclass with a
 		// noinline lower_bound wrapper; the binary call at 006682a1 reaches the tree's lower_bound (see

@@ -15,10 +15,76 @@
 // The 2008 KernelInput (RotateConnector +0x24): its setGoal returns the goal before the increment is added
 // (RotateConnector::computeForce 006064a0, 006064e6..006064f0), unlike the donor v8kernel/KernelInput.h; same
 // 0x10-byte layout. The donor path keeps the donor header (WorldJointRotate.cpp uses its setGoalCalc / setDelta).
-#include "v8kernel/KernelInput.h"
+#include "v8kernel/Constants.h"
+// 2008-06 native RBX::KernelInput (inactive). Declared under a non-colliding name: the original path
+// v8kernel/KernelInput.h is the donor header (reached through the donor v8kernel/Connector.h by every kernel / joint
+// unit); a unit must not include both this header and the donor v8kernel/KernelInput.h (or v8kernel/Connector.h).
+// Every field and inline body below is read from the 2008-06 binary (KernelInput is embedded in RotateConnector at
+// +0x24, so the offsets below are given relative to the KernelInput and to the connector):
+//   ctor     RotateConnector() 00606170 zeroes lastGoal +0x0 (+0x24), currentGoal +0x4 (+0x28), increment +0x8
+//            (+0x2c) with fldz/fst and latchToZero +0xc (+0x30) with a byte store.
+//   setGoal  RotateConnector::computeForce 006064a0: if latchToZero (006064ce), clear it and set
+//            currentGoal = (currentGoal + goal) * 0.5f (006064d4..006064e3, constant 00819bac); then the current goal
+//            is read (006064e6) before the increment is added (006064ea..006064f0 `fld +0x2c; fadd +0x28`), and the
+//            value read is the one the connector uses (006064f9 fsubrp). The donor setGoal adds the increment
+//            first and get() then returns the new value.
+namespace RBX
+{
+	class KernelInput
+	{
+	private:
+		float lastGoal;      // +0x0
+		float currentGoal;   // +0x4
+		float increment;     // +0x8
+		bool latchToZero;    // +0xc
+
+		static float calculateIncrement(float value, float currentGoal, int steps)
+		{
+			return (value - currentGoal) / steps;
+		}
+
+	public:
+		KernelInput() : lastGoal(0), currentGoal(0), increment(0), latchToZero(false) {}
+
+		// 006064ce..006064f0 (inlined): returns the goal of this step and advances by the increment.
+		float setGoal(float goal)
+		{
+			if (latchToZero)
+			{
+				latchToZero = false;
+				currentGoal = (currentGoal + goal) * 0.5f;
+			}
+			float answer = currentGoal;
+			currentGoal = increment + currentGoal;
+			return answer;
+		}
+
+		// RotateVJoint::stepWorld 00645d00 (inlined)
+		void setDelta(float value)
+		{
+			increment = value;
+			if (value == 0.0f)
+				latchToZero = true;
+		}
+
+		// RotatePJoint::stepWorld 00645cb0 (inlined): spreads the way to a new goal over the kernel steps
+		void setGoalCalc(float value)
+		{
+			if (value == lastGoal)
+			{
+				currentGoal = value;
+				increment = 0.0f;
+			}
+			else
+			{
+				lastGoal = value;
+				increment = calculateIncrement(value, currentGoal, Constants::kernelStepsPerWorldStep());
+			}
+		}
+	};
+}
 #include "util/Math.h"
 
-struct NativeWorldJointsConnectorLayout;
 
 namespace RBX
 {
@@ -50,7 +116,6 @@ namespace RBX
 	// Vector3::zero(), k +0x2c, kNeg +0x34, kFriction +0x30, firstApproach +0x38, threshold +0x3c, forceMagLast +0x40.
 	class ContactConnector : public Connector
 	{
-		friend struct ::NativeWorldJointsConnectorLayout;
 
 	protected:
 		GeoPair geoPair;                  // +0x8
@@ -137,7 +202,6 @@ namespace RBX
 	// broken +0x18 (getBroken 00645a60).
 	class PointToPointBreakConnector : public Connector
 	{
-		friend struct ::NativeWorldJointsConnectorLayout;
 
 	protected:
 		Point* point0;                    // +0x8
@@ -175,7 +239,6 @@ namespace RBX
 
 	class NormalBreakConnector : public PointToPointBreakConnector
 	{
-		friend struct ::NativeWorldJointsConnectorLayout;
 
 	private:
 		NormalId normalIdBody0;           // +0x1c
@@ -194,7 +257,6 @@ namespace RBX
 	// base0 +0xc, ray0 +0x10, ref0 +0x14, ref1 +0x18, lastRotation +0x1c = 0, windings +0x20 = 0, kernelInput +0x24.
 	class RotateConnector : public Connector
 	{
-		friend struct ::NativeWorldJointsConnectorLayout;
 
 	private:
 		float k;                          // +0x8

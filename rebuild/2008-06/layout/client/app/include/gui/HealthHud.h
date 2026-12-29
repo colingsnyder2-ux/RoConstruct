@@ -4,7 +4,6 @@
 #pragma once
 #include "gui/Gui.h"
 
-struct NativeWidgetLayout;
 
 namespace RBX
 {
@@ -19,6 +18,5 @@ namespace RBX
 		virtual void render2d(Adorn*);                               // slot 24, 00656690
 	public:
 		HealthHud();                                                 // 00656490
-		friend struct ::NativeWidgetLayout;
 	};
 }

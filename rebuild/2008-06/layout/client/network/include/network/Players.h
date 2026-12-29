@@ -21,7 +21,6 @@ namespace RBX
 class RakPeerInterface;
 struct Packet;
 
-struct NativeNetworkPlayersLayout;
 
 namespace RBX
 {
@@ -97,7 +96,6 @@ namespace RBX
 						public Notifier<Players, SuperSafeChanged>,
 						public Listener<Player, CharacterAdded>
 		{
-			friend struct ::NativeNetworkPlayersLayout; // tests/NativeNetworkPlayersLayout.cpp offset asserts
 		private:
 			class Plugin;
 

@@ -8,7 +8,6 @@
 #include <OgreMaterial.h>
 #include <OgreMesh.h>
 
-struct NativeRenderSceneLayout;
 
 namespace Ogre
 {
@@ -23,7 +22,6 @@ namespace RBX
 	{
 		class EffectSettings
 		{
-			friend struct ::NativeRenderSceneLayout;
 		private:
 			bool _stencilShadows;                                                     // +0x0
 			bool _alphaBlendShadowLights;                                             // +0x1
@@ -57,7 +55,6 @@ namespace RBX
 
 		class RenderScene : public RenderBase::RenderSceneBase
 		{
-			friend struct ::NativeRenderSceneLayout;
 		private:
 			Ogre::RbxSceneNode* rootNode;                                             // +0x268
 			Ogre::RbxEntity* entity;                                                  // +0x26c

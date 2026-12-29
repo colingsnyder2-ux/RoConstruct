@@ -7,7 +7,6 @@
 #include "util/UserInputBase.h"
 #include "util/RunStateOwner.h"
 
-struct NativeUserControllerLayout;
 
 namespace RBX
 {
@@ -17,7 +16,6 @@ namespace RBX
 
 	class ControllerService : public DescribedCreatable<ControllerService, Instance, sControllerService>, public Service
 	{
-		friend struct ::NativeUserControllerLayout; // tests/NativeUserControllerLayout.cpp offset asserts
 
 	private:
 		UserInputBase* hardwareDevice;                                      // +0x130
@@ -45,7 +43,6 @@ namespace RBX
 
 	class HardwareController : public Controller
 	{
-		friend struct ::NativeUserControllerLayout;
 
 	private:
 		ControllerService* controllerService;                               // +0x0c
@@ -103,7 +100,6 @@ namespace RBX
 
 	class SteppingController : public Controller, public Listener<RunService, Heartbeat>
 	{
-		friend struct ::NativeUserControllerLayout;
 
 	private:
 		boost::shared_ptr<RunService> runService;                           // +0x10
@@ -117,7 +113,6 @@ namespace RBX
 
 	class PlayerController : public SteppingController
 	{
-		friend struct ::NativeUserControllerLayout;
 
 	private:
 		boost::weak_ptr<ControllerService> controllerService;               // +0x20
@@ -148,7 +143,6 @@ namespace RBX
 
 	class AIController : public SteppingController
 	{
-		friend struct ::NativeUserControllerLayout;
 
 	private:
 		float retargetTime;                                                 // +0x20

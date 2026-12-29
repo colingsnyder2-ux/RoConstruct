@@ -48,7 +48,6 @@ namespace RBX
 		class Server : public DescribedCreatable<Server, Peer, sServer>,
 					   public Service
 		{
-			friend struct ::NativeNetworkClientServer2008Layout; // NetworkClientServer2008Layout.cpp offset asserts
 
 		public:
 			class ClientProxy;

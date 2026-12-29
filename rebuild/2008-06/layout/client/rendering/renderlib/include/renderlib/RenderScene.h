@@ -12,7 +12,6 @@
 #include "RenderLib/AggregateChunk.h"
 #include "RenderLib/RenderStats.h"     // donor RenderStats (6 Stopwatch + 10 ints = 0x238; ctor 00501c30)
 
-struct NativeRenderSceneLayout;
 
 namespace G3D
 {
@@ -28,7 +27,6 @@ namespace RBX
 		class RenderSceneBase
 		{
 			friend class SceneManager;
-			friend struct ::NativeRenderSceneLayout;
 
 		protected:
 			// Read directly by the derived RenderNew::RenderScene::render 007ab0a0 ([ebp+8] / [ebp+0xc] at 007ab4dc /

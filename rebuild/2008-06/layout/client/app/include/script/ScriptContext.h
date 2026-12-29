@@ -4,7 +4,51 @@
 #pragma once
 #define SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 #include "script/Script.h"
-#include "script/ScriptEvent.h"
+#include "script/ScriptContext.h"
+#include "script/ThreadRef.h"
+#include "util/RunStateOwner.h"
+#include "lua.h"
+
+namespace RBX
+{
+    class ScriptContext;
+
+    namespace Lua
+    {
+        class YieldingThreads
+        {
+        private:
+            struct WaitingThread
+            {
+            public:
+                boost::shared_ptr<ThreadRef> thread;
+                double requestedDelay; // 2008-06: double (0x18-byte WaitingThread, 00620b10)
+                double elapsedTime;
+  
+            public: 
+                WaitingThread(lua_State* L, double requestedDelay)
+                    : thread(new ThreadRef(L)),
+                      requestedDelay(requestedDelay),
+                      elapsedTime(0.0)
+                {
+                }
+            };
+
+        private:
+            ScriptContext* context;
+            std::vector<WaitingThread> waitingThreads;
+
+        public:
+            YieldingThreads(ScriptContext* context);
+            void queueWaiter(lua_State* L, double delay);
+            void queueWaiter(lua_State* L);
+            void resume(Heartbeat heartbeat);
+  
+        private:
+            void clearAllSinks();
+        };
+    }
+}
 class LuaAllocator
 {
 private:

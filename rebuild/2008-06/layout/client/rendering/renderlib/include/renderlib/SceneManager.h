@@ -7,7 +7,6 @@
 #include <map>
 #include <set>
 
-struct NativeRenderSceneLayout;
 
 namespace RBX
 {
@@ -17,7 +16,6 @@ namespace RBX
 
 		class SceneManager
 		{
-			friend struct ::NativeRenderSceneLayout;
 		protected:
 			RenderSceneBase* renderScene;                             // +0x4
 
@@ -54,12 +52,10 @@ namespace RBX
 
 		class AggregatingSceneManager : public SceneManager
 		{
-			friend struct ::NativeRenderSceneLayout;
 		public:
 			static unsigned int aggregationSize; // 00942df8; unsigned comparison in 0053fd80; donor declaration agrees.
 			class Bucket : public G3D::ReferenceCountedObject, public boost::noncopyable
 			{
-				friend struct ::NativeRenderSceneLayout;
 			private:
 				std::vector<G3D::ReferenceCountedPointer<Chunk> > queue;     // +0xc
 			public:

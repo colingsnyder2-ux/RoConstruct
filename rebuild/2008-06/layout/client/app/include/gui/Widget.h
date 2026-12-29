@@ -5,7 +5,6 @@
 #include "gui/Gui.h"
 #include "v8tree/Verb.h"
 
-struct NativeWidgetLayout;
 
 namespace RBX
 {
@@ -72,7 +71,6 @@ namespace RBX
 
 	public:
 		Widget();                                                    // 006422b0
-		friend struct ::NativeWidgetLayout;
 	};
 
 	class VerbWidget : public Widget
@@ -89,6 +87,5 @@ namespace RBX
 	public:
 		VerbWidget(Verb*);                                           // 00642370
 		virtual ~VerbWidget();                                       // 006424a0
-		friend struct ::NativeWidgetLayout;
 	};
 }

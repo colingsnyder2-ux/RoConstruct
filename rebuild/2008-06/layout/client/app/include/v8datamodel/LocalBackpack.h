@@ -8,7 +8,6 @@
 #include "v8tree/InstanceEvents.h"
 #include "v8tree/InstanceEvents.h"
 
-struct NativeLocalBackpackLayout;
 
 namespace RBX
 {
@@ -18,7 +17,6 @@ namespace RBX
 	extern const char sLocalBackpackItem[];
 	class LocalBackpackItem : public DescribedCreatable<LocalBackpackItem, Widget, sLocalBackpackItem>
 	{
-		friend struct ::NativeLocalBackpackLayout;
 
 	private:
 		boost::shared_ptr<BackpackItem> myItem;                      // +0x148
@@ -53,7 +51,6 @@ namespace RBX
 						  public Listener<Network::Player, Network::CharacterAdded>,
 						  public Listener<Network::Player, Network::CharacterRemoving>
 	{
-		friend struct ::NativeLocalBackpackLayout;
 
 	private:
 		boost::shared_ptr<Network::Players> players;                 // +0x180

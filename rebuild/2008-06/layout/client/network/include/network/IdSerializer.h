@@ -9,7 +9,6 @@
 #include <string>
 #include <vector>
 
-struct NativeReplicatorLayout;
 
 namespace RakNet
 {
@@ -31,7 +30,6 @@ namespace RBX
 	{
 		class StringSender
 		{
-			friend struct ::NativeReplicatorLayout; // tests/NativeReplicatorLayout.cpp offset asserts
 		private:
 			std::map<std::string, unsigned char> dictionary;                          // +0x00
 			std::string strings[128];                                                 // +0x20
@@ -53,7 +51,6 @@ namespace RBX
 
 		class StringReceiver
 		{
-			friend struct ::NativeReplicatorLayout;
 		private:
 			std::string strings[256];                                                 // +0x00
 
@@ -71,7 +68,6 @@ namespace RBX
 
 		class IdSerializer : public Instance
 		{
-			friend struct ::NativeReplicatorLayout;
 		protected:
 			// 0xc bytes: _Destroy_range<WaitItem> 004a79e0 (called from ~vector<WaitItem> 004a7fa0) steps by 0xc
 			// and releases the shared_ptr count at +8 (instance at +4).

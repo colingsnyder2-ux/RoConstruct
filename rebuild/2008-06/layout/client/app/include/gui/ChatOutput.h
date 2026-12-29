@@ -8,7 +8,6 @@
 #include "util/RunStateOwner.h"
 #include <deque>
 
-struct NativeHudLayout;
 
 namespace RBX
 {
@@ -47,6 +46,5 @@ namespace RBX
 	public:
 		ChatOutput();                                                // 0064fb60
 		virtual ~ChatOutput();                                       // 00650440
-		friend struct ::NativeHudLayout;
 	};
 }

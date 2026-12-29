@@ -21,7 +21,6 @@ namespace RBX
 					   public Service,
 					   public Listener<ServiceProvider, Closing>
 		{
-			friend struct ::NativeNetworkClientServer2008Layout; // NetworkClientServer2008Layout.cpp offset asserts
 
 		private:
 			SystemAddress serverId;                                                 // +0x148

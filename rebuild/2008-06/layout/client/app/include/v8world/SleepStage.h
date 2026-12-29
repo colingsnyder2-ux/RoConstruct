@@ -14,7 +14,6 @@
 #include "util/RunningAverage.h"
 #include "v8world/AssemblyLayout.h"
 
-struct NativeKernelStagesLayout;
 
 namespace RBX
 {
@@ -57,7 +56,6 @@ namespace RBX
 
 	class SleepStage : public IWorldStage
 	{
-		friend struct ::NativeKernelStagesLayout;
 
 	public:
 		typedef std::set<Assembly*> AssemblySet;

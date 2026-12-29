@@ -6,7 +6,6 @@
 #include <list>
 #include <boost/noncopyable.hpp>
 
-struct NativeKernelStagesLayout;
 
 namespace RBX
 {
@@ -16,7 +15,6 @@ namespace RBX
 
 	class SimJob : public boost::noncopyable
 	{
-		friend struct ::NativeKernelStagesLayout; // tests/NativeKernelStagesLayout.cpp offset asserts
 		friend class MechanismTracker;            // stopTracking 005e5320 edits mechanisms
 
 	private:
@@ -45,7 +43,6 @@ namespace RBX
 
 	class AssemblySimJob : public SimJob
 	{
-		friend struct ::NativeKernelStagesLayout;
 
 	private:
 		Assembly* assembly;                                    // +0x24

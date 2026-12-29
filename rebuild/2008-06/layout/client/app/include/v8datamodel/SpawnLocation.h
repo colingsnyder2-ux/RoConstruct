@@ -5,7 +5,6 @@
 #include "v8datamodel/PartInstance.h"
 #include <boost/signals/connection.hpp>
 
-struct NativeSpawnLayout;
 
 namespace RBX
 {
@@ -13,7 +12,6 @@ namespace RBX
 
 	class SpawnLocation : public DescribedCreatable<SpawnLocation, PartInstance, sSpawnLocation>
 	{
-		friend struct ::NativeSpawnLayout; // tests/NativeSpawnLayout.cpp offset asserts (pending PartInstance)
 
 	private:
 		BrickColor teamColor;                               // +0x3e8

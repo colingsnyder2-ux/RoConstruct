@@ -11,7 +11,6 @@
 #include <G3D/Vector3.h>
 #include <G3D/CoordinateFrame.h>
 
-struct NativeBodyMoverLayout;
 
 namespace RBX
 {
@@ -20,7 +19,6 @@ namespace RBX
 
 	class BodyMover : public Instance, public Connector, public Listener<RunService, Stepped>
 	{
-		friend struct ::NativeBodyMoverLayout; // tests/NativeBodyMoverLayout.cpp offset asserts
 	protected:
 		World* world;                                  // +0x13c
 		boost::weak_ptr<PartInstance> part;            // +0x140
@@ -48,7 +46,6 @@ namespace RBX
 
 	class BodyGyro : public DescribedCreatable<BodyGyro, BodyMover, sBodyGyro>
 	{
-		friend struct ::NativeBodyMoverLayout;
 	private:
 		float kP;                                      // +0x148 (3000)
 		float kD;                                      // +0x14c (500)
@@ -72,7 +69,6 @@ namespace RBX
 
 	class BodyPosition : public DescribedCreatable<BodyPosition, BodyMover, sBodyPosition>
 	{
-		friend struct ::NativeBodyMoverLayout;
 	private:
 		float kP;                                      // +0x148 (10000)
 		float kD;                                      // +0x14c (1250)
@@ -95,7 +91,6 @@ namespace RBX
 
 	class BodyVelocity : public DescribedCreatable<BodyVelocity, BodyMover, sBodyVelocity>
 	{
-		friend struct ::NativeBodyMoverLayout;
 	private:
 		float kP;                                      // +0x148 (1250)
 		G3D::Vector3 maxForce;                         // +0x14c (4000, 4000, 4000)
@@ -122,7 +117,6 @@ namespace RBX
 
 	class BodyAngularVelocity : public DescribedCreatable<BodyAngularVelocity, BodyMover, sBodyAngularVelocity>
 	{
-		friend struct ::NativeBodyMoverLayout;
 	private:
 		float kP;                                      // +0x148 (1250)
 		G3D::Vector3 maxTorque;                        // +0x14c (4000, 4000, 4000)
@@ -144,7 +138,6 @@ namespace RBX
 
 	class BodyForce : public DescribedCreatable<BodyForce, BodyMover, sBodyForce>
 	{
-		friend struct ::NativeBodyMoverLayout;
 	private:
 		G3D::Vector3 force;                            // +0x148 (Vector3::unitY())
 	public:
@@ -161,7 +154,6 @@ namespace RBX
 
 	class BodyThrust : public DescribedCreatable<BodyThrust, BodyMover, sBodyThrust>
 	{
-		friend struct ::NativeBodyMoverLayout;
 	private:
 		G3D::Vector3 force;                            // +0x148 (Vector3::unitY())
 		G3D::Vector3 location;                         // +0x154 (Vector3::zero())

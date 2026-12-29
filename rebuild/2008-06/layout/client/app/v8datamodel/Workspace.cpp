@@ -24,7 +24,7 @@
 #include "v8xml/SerializerV2.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/JointsService.h"
-#include "WorkspaceSiteChecks.h"
+#include "LogReports.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 #include "v8kernel/Kernel.h"
