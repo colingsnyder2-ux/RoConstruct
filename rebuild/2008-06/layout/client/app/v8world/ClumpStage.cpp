@@ -1,3 +1,15 @@
+#pragma float_control(precise, off, push)
+#include "../../libraries/raknet30-2008/Source/BitStream.h"
+#include "Network/PhysicsSenders.h"
+#include "Network/NetworkSettings.h"
+#include "util/Streaming.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h"
+#include "Network/Replicator.h"
+#include "Network/Player.h"
+#include "v8world/Assembly.h"
+#include "v8datamodel/Backpack.h"
+#include "v8tree/InstanceAncestry.h"
 // ClumpStage.cpp
 // Clump/assembly/tree stages, reflection object descriptors, and Lua ThreadRef.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
@@ -12,7 +24,6 @@
 #include "v8world/SimJobStage.h"
 #include "v8kernel/Kernel.h"
 #include "reflection/Metadata.h"
-#include "Network/NetworkSettings.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/SpecialShape.h"
@@ -1278,3 +1289,211 @@ void* LuaAllocator::alloc(void* ud, void* ptr, size_t osize, size_t nsize)
 {
 	return static_cast<LuaAllocator*>(ud)->alloc(ptr, osize, nsize);
 }
+
+// the 2008 ReadNormQuat (signs picked by ?:) comes from the 2008 RakNet header
+
+namespace RBX
+{
+	namespace Network
+	{
+		InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
+			: replicator(replicator)
+		{
+		}
+
+		// Reads a timestamped transform and motor angles into the part's history ring buffer.
+		void InterpolatingPhysicsReceiver::PartItem::receive(RakNet::BitStream& bitStream, unsigned int timestamp, ModelInstance* character)
+		{
+			head = (head + 9) % 8;
+			if (count < 8)
+				count++;
+
+			History& item = history[head];
+			item.timestamp = timestamp;
+
+			IPhysicsSender::readPosition(bitStream, item.frame.translation);
+
+			Quaternion q;
+			if (!bitStream.ReadNormQuat(q.w, q.x, q.y, q.z))
+				throw std::runtime_error("Failed to read Quaternion");
+			q.toRotationMatrix(item.frame.rotation);
+
+			unsigned char numMotors;
+			bitStream >> numMotors;
+			if (numMotors > 50 && NetworkSettings::singleton().printPhysicsErrors)
+				StandardOut::singleton()->print(MESSAGE_WARNING, "Physics-in has %d motors", numMotors);
+
+			int n = numMotors;
+			item.motorAngles.resize(n, 0.0f);
+			for (int i = 0; i < n; i++)
+			{
+				unsigned char value;
+				bitStream >> value;
+				float angle = Math::rotationFromByte(value);
+				item.motorAngles[i] = angle;
+			}
+
+			if (character && part && part->isDescendentOf(character))
+			{
+				interval = 0.0;
+			}
+			else if (count >= 2)
+			{
+				const History& previous = history[(head + 7) % 8];
+				double delta = static_cast<unsigned int>(item.timestamp - previous.timestamp);
+				if (delta > interval)
+					interval = interval * 0.2 + delta * 0.8;
+				else
+					interval = interval * 0.8 + delta * 0.2;
+			}
+		}
+
+		// Reads a physics packet and feeds each part's update into its interpolation history.
+		void InterpolatingPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
+		{
+			PartItems::nth_index<0>::type& index = items.get<0>();
+
+			Player* player = replicator->findTargetPlayer();
+			ModelInstance* character = player ? player->getCharacter() : NULL;
+
+			while (true)
+			{
+				boost::shared_ptr<PartInstance> part;
+
+				Instance* instance;
+				Guid::Data id;
+				if (replicator->deserializeInstanceRef(bitStream, instance, id))
+				{
+					if (!instance)
+						return;
+					part = shared_from_polymorphic_downcast<PartInstance>(instance);
+				}
+				else if (NetworkSettings::singleton().printPhysicsErrors)
+				{
+					StandardOut::singleton()->print(MESSAGE_WARNING, "Physics-in of unidentified %s", id.readableString(4).c_str());
+				}
+
+				if (part)
+				{
+					if (!PartInstance::nonNullInWorkspace(part))
+					{
+						if (NetworkSettings::singleton().printPhysicsErrors)
+							StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in of part not in workspace %s", id.readableString(4).c_str());
+						part.reset();
+					}
+					else if (!part->getPrimitive()->getAssembly())
+					{
+						if (NetworkSettings::singleton().printPhysicsErrors)
+							StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in of primitive with no assembly %s", id.readableString(4).c_str());
+						part.reset();
+					}
+					else if (part->getPrimitive()->getAssembly()->getAnchored())
+					{
+						if (NetworkSettings::singleton().printPhysicsErrors)
+							StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in of anchored assembly %s", id.readableString(4).c_str());
+						part.reset();
+					}
+				}
+
+				PartItems::nth_index<0>::type::iterator it = index.find(part);
+				if (it != index.end())
+				{
+					index.modify(it, boost::bind(&PartItem::receive, _1, boost::ref(bitStream), timeStamp, character));
+				}
+				else
+				{
+					PartItem item(part);
+					item.receive(bitStream, timeStamp, character);
+					if (part)
+						index.insert(item);
+				}
+			}
+		}
+
+		// Blends the part's transform and motor angles between two snapshots.
+		void InterpolatingPhysicsReceiver::PartItem::interpolate(const History& from, const History& to, float alpha)
+		{
+			part->setPhysics(from.frame.lerp(to.frame, alpha));
+			if (from.motorAngles.size() == to.motorAngles.size())
+			{
+				Assembly* assembly = part->getPrimitive()->getAssembly();
+				if (assembly && assembly->numMotors() == from.motorAngles.size())
+				{
+					for (unsigned int i = 0; i < from.motorAngles.size(); i++)
+						assembly->getMotor(i)->setCurrentAngle(G3D::lerp(from.motorAngles[i], to.motorAngles[i], alpha));
+				}
+			}
+		}
+
+		void InterpolatingPhysicsReceiver::PartItem::setPosition(const History& history)
+		{
+			part->setPhysics(history.frame);
+			Assembly* assembly = part->getPrimitive()->getAssembly();
+			if (assembly && assembly->numMotors() == history.motorAngles.size())
+			{
+				for (unsigned int i = 0; i < history.motorAngles.size(); i++)
+					assembly->getMotor(i)->setCurrentAngle(history.motorAngles[i]);
+			}
+		}
+
+		// Positions a part for the given time from its history, returning false when it should be dropped.
+		bool InterpolatingPhysicsReceiver::PartItem::step(unsigned int time)
+		{
+			if (part->getDragging())
+				return false;
+			if (!part->getPrimitive()->getAssembly())
+				return false;
+			if (count == 0)
+				return true;
+			if (count == 1)
+			{
+				setPosition(history[head]);
+				return true;
+			}
+
+			double t = time - interval;
+			const History* newer = NULL;
+			for (int i = 0; i < count; i++)
+			{
+				const History& item = history[(head + 8 - i) % 8];
+				if (!(item.timestamp > t))
+				{
+					if (newer)
+					{
+						interpolate(item, *newer, static_cast<float>(t - item.timestamp) / static_cast<unsigned int>(newer->timestamp - item.timestamp));
+						return true;
+					}
+					newer = &item;
+					break;
+				}
+				newer = &item;
+			}
+			setPosition(*newer);
+			return true;
+		}
+
+		InterpolatingPhysicsReceiver::PartItem::PartItem(const boost::shared_ptr<PartInstance>& part)
+		    : part(part),
+		      interval(0.0),
+		      head(0),
+		      count(0)
+		{
+		}
+
+		// Steps every tracked part and erases those that are finished.
+		void InterpolatingPhysicsReceiver::step(unsigned int time)
+		{
+			PartItems::nth_index<0>::type& index = items.get<0>();
+			PartItems::nth_index<0>::type::iterator it = index.begin();
+			PartItems::nth_index<0>::type::iterator end = index.end();
+			while (it != end)
+			{
+				if (!const_cast<PartItem&>(*it).step(time))
+					it = index.erase(it);
+				else
+					++it;
+			}
+		}
+	}
+}
+#pragma float_control(pop)

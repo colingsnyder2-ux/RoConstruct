@@ -9918,7 +9918,8 @@
    "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp",
-   "rebuild/2008-06/native-classes/CleanStage2008.cpp"
+   "rebuild/2008-06/native-classes/CleanStage2008.cpp",
+   "rebuild/2008-06/native-classes/UpdateLightFix2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/BrickMesh.cpp": {
@@ -11523,12 +11524,6 @@
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/MD2Model.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  }
- },
- "rebuild/2008-06/layout/client/network/InterpolatingPhysicsReceiver.cpp": {
-  "source": "rebuild/2008-06/native-classes/UpdateLightFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Stopwatch.cpp": {
