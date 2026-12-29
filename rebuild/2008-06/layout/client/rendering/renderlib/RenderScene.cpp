@@ -6,7 +6,6 @@
 #include "RenderLib/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
 #include <GLG3D/DXCaps.h>
-#include "RenderLib/TextureProxy.h"
 #include "RenderLib/RenderSceneNew.h"
 #include "OgreRbx/RbxSceneNode.h"
 #include "OgreRbx/RbxEntity.h"
