@@ -57,7 +57,6 @@ libraries_g3d_source_g3dcpp_textinput.cpp.obj
 client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
 client_app_gui_GUI.cpp.obj
-client_app_gui_ProfanityFilter.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
@@ -98,7 +97,6 @@ libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_RobloxWnd.cpp.obj
 client_win_App.cpp.obj
 client_app_humanoid_MovingNoPhysicsBase.cpp.obj
-client_app_util_Log.cpp.obj
 client_app_util_NormalId.cpp.obj
 client_app_util_Sound_2.cpp.obj
 libraries_zlib_zutil.cpp.obj
@@ -199,7 +197,6 @@ client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
 client_rendering_rbxogre_RbxAdornState.cpp.obj
 client_rendering_appdraw_RbxEntity.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
-client_rendering_renderlib_Clusterer.cpp.obj
 client_rendering_appdraw_Draw.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
