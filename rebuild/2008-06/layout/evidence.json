@@ -16670,7 +16670,7 @@
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Win32Window.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DWin32Window.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FI{headers}/variants/g3d-image-2008/G3D/GImage.h"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FIG3D/GImage.h"
   }
  },
  "rebuild/2008-06/layout/client/network/PhysicsSender.cpp": {

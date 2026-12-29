@@ -1,7 +1,7 @@
 // Replicator.cpp
 // Replicates instances, property changes and deletions between peers over RakNet.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "variants/repl/util/scopedassign.h"
+#include "util/scopedassign.h"
 #define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf)
 #include "Network/Replicator.h"

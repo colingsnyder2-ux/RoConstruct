@@ -1,7 +1,6 @@
 // ViewG3D.cpp
 // 3D view setup and rendering: the G3D view and the Ogre view's scene tracking.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "variants/g3d-image-2008/G3D/GImage.h"
 #include "rbxview/ViewG3D.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
