@@ -81,7 +81,6 @@ namespace RBX
 
 			return static_cast<IWorldStage*>(upstream)->getWorld();
 		}
-	public:
 		void putInPipeline(IStage* stage);          // folds into 00645830 (upstream IPipelined.cpp body)
 		void putInStage(RBX::IStage *);
 	};

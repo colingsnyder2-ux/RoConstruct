@@ -30,7 +30,6 @@ namespace RBX
                 return push(returnValue, L);
             }
 
-        public:
             // 005ad380 (ScriptContext unit, external target bound by its evidence name).
             static bool get(lua_State* L, int luaIndex, Reflection::Value& value, bool nested);
             // 005aba50 (external target, outside this unit): cdecl (const Value& at [ebp+8], lua_State* at [ebp+0xc])

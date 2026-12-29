@@ -105,7 +105,6 @@ namespace RBX
 	protected:
 		boost::weak_ptr<const PVInstance> controlledInstance;               // +0x18
 
-	protected:
 		SteppingController(const PVInstance* _controlledInstance);          // 005cb2f0
 		virtual ~SteppingController();                                      // 005cb140
 	};
@@ -117,7 +116,6 @@ namespace RBX
 		boost::weak_ptr<ControllerService> controllerService;               // +0x20
 		int stepsRotating;                                                  // +0x28
 
-	private:
 		const UserInputBase* getHardwareDevice() const;
 
 		virtual bool hasIntelligence() const
@@ -149,7 +147,6 @@ namespace RBX
 		float buffer[Controller::NUM_INPUT_TYPES];                          // +0x24
 		boost::weak_ptr<const PVInstance> target;                           // +0x5c
 
-	protected:
 		AIController(const PVInstance* controlledInstance);                 // 005cb820
 		virtual ~AIController();                                            // 005cb210
 		void updateTarget(Controller::ControllerType excludeType, float time); // 005cadc0

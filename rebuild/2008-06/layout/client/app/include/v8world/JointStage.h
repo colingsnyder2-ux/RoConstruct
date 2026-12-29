@@ -29,7 +29,6 @@ namespace RBX
 		std::set<Joint*> incompleteJoints;                // +0x10
 		JointMap jointMap;                               // +0x30
 
-	private:
 		bool edgeHasPrimitivesDownstream(Edge* e);        // 00667f70
 		void insertToListAndMap(Edge* e);                 // 00668340 (analog name: set insert + one map insert per
 		                                                  // non-NULL primitive)

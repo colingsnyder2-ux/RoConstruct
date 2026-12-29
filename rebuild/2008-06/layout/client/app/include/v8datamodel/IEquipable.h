@@ -18,9 +18,7 @@ namespace RBX
 		boost::shared_ptr<Weld> weld;
 		Workspace* workspace;
 
-	protected:
 		void buildWeld(PartInstance* humanoidPart, PartInstance* gadgetPart, const G3D::CoordinateFrame& humanoidCoord, const G3D::CoordinateFrame& gadgetCoord, const std::string& name);
-	protected:
 		IEquipable();
 		virtual ~IEquipable();
 	};

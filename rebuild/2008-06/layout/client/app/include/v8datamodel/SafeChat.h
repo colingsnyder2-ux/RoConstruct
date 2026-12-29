@@ -15,7 +15,6 @@ namespace RBX
 		std::vector<ChatOption*> children;
 		std::string text;
 
-	public:
 		ChatOption(std::string text);
 		ChatOption();
 		~ChatOption();

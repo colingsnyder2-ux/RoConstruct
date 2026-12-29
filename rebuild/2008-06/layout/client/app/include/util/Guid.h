@@ -16,7 +16,6 @@ namespace RBX
 			const RBX::Name* scope;
 			int index;
 
-		public:
 			bool operator ==(const Data& other) const;
 			bool operator >(const Data& other) const;
 			bool operator <(const Data& other) const;
@@ -32,7 +31,6 @@ namespace RBX
 		static const RBX::Name& getLocalScope();   // 005a82e0 (registry symbol ?getLocalScope@Guid@RBX@@SAABVName@2@XZ)
 		~Guid() {}
 
-	public:
 		bool operator ==(const Guid& other) const;
 		bool operator >(const Guid& other) const;
 		bool operator <(const Guid& other) const;

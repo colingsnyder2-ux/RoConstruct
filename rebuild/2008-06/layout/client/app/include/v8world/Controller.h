@@ -42,7 +42,6 @@ namespace RBX
 			NUM_INPUT_TYPES
 		};
 
-	public:
 		Controller() {}
 		virtual ~Controller() {}
 
@@ -76,7 +75,6 @@ namespace RBX
 			return false;
 		}
 
-	public:
 		static NullController* getStaticNullController()
 		{
 			static NullController n;
@@ -95,12 +93,10 @@ namespace RBX
 			for (int i = 0; i < Controller::NUM_CONTROLLER_TYPES; ++i)
 				values[i] = false;
 		}
-	public:
 		ControllerTypeArray()
 		{
 			clear();
 		}
-	public:
 		void setController(Controller::ControllerType controllerType, bool value)
 		{
 			values[controllerType] = value;

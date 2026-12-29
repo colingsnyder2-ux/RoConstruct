@@ -43,7 +43,6 @@ namespace RBX
 			const boost::shared_ptr<Player> source;                                   // +0x38
 			const boost::shared_ptr<Player> destination;                              // +0x40
 
-		public:
 			ChatMessage(const char* message, boost::shared_ptr<Player> source);       // 00496c20
 		};
 
@@ -57,13 +56,11 @@ namespace RBX
 				std::string guid;   // +0x20 INFERRED: AbuseReport::Message size/offset from the 004971c0 area
 			};
 
-		public:
 			int submitterID;
 			int allegedAbuserID;
 			std::string comment;
 			std::list<Message> messages;
 
-		public:
 			void addMessage(const ChatMessage& cm);
 		};
 
@@ -76,7 +73,6 @@ namespace RBX
 				boost::mutex requestSync;
 			};
 
-		private:
 			boost::shared_ptr<data> _data;
 			boost::scoped_ptr<worker_thread> requestProcessor;
 
@@ -99,7 +95,6 @@ namespace RBX
 		private:
 			class Plugin;
 
-		private:
 			boost::scoped_ptr<AbuseReporter> abuseReporter;                           // +0x174
 			std::list<ChatMessage> chatHistory;                                       // +0x178
 			boost::scoped_ptr<Plugin> plugin;                                         // +0x194
@@ -117,7 +112,6 @@ namespace RBX
 		public:
 			Players();                                                                // 0049bdc0
 			virtual ~Players();                                                       // 00499630
-		public:
 			bool superSafeOn() const;
 			boost::shared_ptr<Instance> createLocalPlayer(int userId);                // 0049d480
 			Player* getLocalPlayer() const                                            // 0048a660 (ICF)

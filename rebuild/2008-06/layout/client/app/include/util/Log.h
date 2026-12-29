@@ -26,7 +26,6 @@ namespace RBX
 			Error
 		};
 
-	public:
 		std::string name;
 		Severity worstSeverity;
 		const std::string logFile;
@@ -40,11 +39,9 @@ namespace RBX
 	public:
 		void writeEntry(Severity severity, const char* message);
 		void timeStamp(bool);
-	public:
 		Log(const char* logFile, const char* name);
 		virtual ~Log();
 
-	public:
 		static std::string formatMem(unsigned bytes);
 		static std::string formatTime(double time);
 		static void setLogProvider(ILogProvider* provider);

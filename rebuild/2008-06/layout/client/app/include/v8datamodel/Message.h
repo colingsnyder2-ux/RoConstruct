@@ -14,7 +14,6 @@ namespace RBX
 	protected:
 		std::string text;                          // +0x140
 
-	protected:
 		void renderFullScreen(Adorn* adorn);       // 005dcb50
 		void renderPersonalMsg(Adorn* adorn);      // 005dcc60
 	public:

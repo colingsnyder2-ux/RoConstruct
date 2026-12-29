@@ -24,7 +24,6 @@ namespace RBX
 		{
 		public:
 			unsigned int data;
-		public:
 			RenderSurfaceTypes()
 				: data(0)
 			{

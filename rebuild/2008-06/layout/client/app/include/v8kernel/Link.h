@@ -34,11 +34,9 @@ namespace RBX
 	private:
 		float jointAngle;
 
-	private:
 		virtual void computeChildInParent(G3D::CoordinateFrame& answer) const;
 	public:
 		RevoluteLink() : jointAngle(0.0f) {}
-	public:
 		void setJointAngle(float value)
 		{
 			jointAngle = value;

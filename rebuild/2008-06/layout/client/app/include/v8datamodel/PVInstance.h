@@ -53,7 +53,6 @@ namespace RBX
 		PVInstance(const char* name);
 	public:
 		virtual ~PVInstance();
-	public:
 		Controller::ControllerType getControllerType() const
 		{
 			return controllerType;

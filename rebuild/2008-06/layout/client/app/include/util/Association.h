@@ -23,7 +23,6 @@ namespace RBX
 		public:
 			T t;
 
-		public:
 			TItem();
 		};
 

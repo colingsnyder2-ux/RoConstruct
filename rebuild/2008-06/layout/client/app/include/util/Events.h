@@ -18,7 +18,6 @@ namespace RBX
 		size_t index;
 		size_t upper;
 		RaiseRange* previous;
-	public:
 		void removeIndex(size_t);
 	};
 

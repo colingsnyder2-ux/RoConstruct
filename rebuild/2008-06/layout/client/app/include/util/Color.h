@@ -11,7 +11,6 @@ namespace RBX
 	private:
 		G3D::Color3 rgb;
 
-	private:
 		Color(float r, float g, float b)
 			: rgb(r/255.0f, g/255.0f, b/255.0f)
 		{

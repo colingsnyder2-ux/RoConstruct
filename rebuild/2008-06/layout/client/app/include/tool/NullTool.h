@@ -16,7 +16,6 @@ namespace RBX
 		bool hasWaypoint;
 		G3D::Vector3 waypoint;
 
-	private:
 		// Descriptive name; original symbol name unproven.
 		bool isLocalHeadHidden() const;
 		virtual void onMouseIdle(const UIEvent& uiEvent);

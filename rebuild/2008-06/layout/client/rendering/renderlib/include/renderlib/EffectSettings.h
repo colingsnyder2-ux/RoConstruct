@@ -19,7 +19,6 @@ namespace RBX
 			G3D::ReferenceCountedPointer<G3D::Shader> shader;
 			G3D::ReferenceCountedPointer<G3D::Texture> depth;
 			G3D::ReferenceCountedPointer<G3D::Texture> color;
-		private:
 			void allocateTextures(const G3D::Rect2D& screenRect);
 		public:
 			//DepthBlur(const DepthBlur&);

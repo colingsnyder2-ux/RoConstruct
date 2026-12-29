@@ -84,7 +84,6 @@ private:
 		mutable RBX::InstanceHandle* handleValue;
 	};
 
-private:
 	void clearValue() const;
 
 public:
@@ -132,13 +131,11 @@ public:
 		  valueType(NONE)
 	{
 	}
-public:
 	~XmlNameValuePair()
 	{
 		clearValue();
 	}
 
-public:
 	const RBX::Name& getTag() const
 	{
 		return tag;
@@ -224,7 +221,6 @@ public:
 
 	void replaceHandles(const std::map<RBX::Instance*, RBX::InstanceHandle>&);
 
-public:
 	template<typename Type>
 	bool isValueType() const;
 };
@@ -277,7 +273,6 @@ public:
 		}
 	}
 
-public:
 	bool isXsiNil() const;
 
 protected:
@@ -320,7 +315,6 @@ public:
 		return attribute->getValue(_value);
 	}
 
-public:
 	XmlElement* addChild(const RBX::Name& _tag)
 	{
 		return addChild(new XmlElement(_tag));

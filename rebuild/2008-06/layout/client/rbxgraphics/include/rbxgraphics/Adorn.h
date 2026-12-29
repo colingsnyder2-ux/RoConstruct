@@ -38,14 +38,12 @@ namespace RBX
 			YALIGN_BOTTOM
 		};
 
-	public:
 		Adorn()
 		{
 		}
 		virtual ~Adorn()                                                                    // slot 0  (+0x00)
 		{
 		}
-	public:
 		virtual TextureProxyBaseRef createTextureProxy(const std::string& filename) = 0;     // slot 1  (+0x04)
 		virtual void prepareRenderPass() {}                                                  // slot 2  (+0x08)
 		virtual void finishRenderPass() {}                                                   // slot 3  (+0x0c)

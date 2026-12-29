@@ -171,7 +171,6 @@ namespace RBX
 		__declspec(noalias) SpatialNode* findNode(Primitive* p, const Vector3int32& grid);     // 00659890
 		void removeTreeChild(int level, const Vector3int32& grid);         // 00659920
 
-	public:
 		// INFERRED: level-free helpers called by the mined analogs (SpatialHashGridHelpers.cpp, non-exact).
 		static Vector3int32 realToHashGrid(int level, const G3D::Vector3& realPoint);
 		static Vector3int32 realToHashGrid(const G3D::Vector3& realPoint);

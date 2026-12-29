@@ -52,7 +52,6 @@ namespace RBX
 			DIRECTION_MOVE
 		};
 
-	private:
 		float health;                                        // +0x1a8
 		float maxHealth;                                     // +0x1ac
 		float walkRotationalVelocity;                        // +0x1b0
@@ -80,7 +79,6 @@ namespace RBX
 		Humanoid();                                          // 005db280
 		virtual ~Humanoid();                                 // 005d7d20 (scalar deleting 005d8400)
 
-	public:
 		float getHealth() const { return health; }           // 005d74b0
 		float getMaxHealth() const { return maxHealth; }     // 005d74c0
 		// INFERRED: donor humanoid/Humanoid.h declares this inline helper; renderMultiplayer 005db878..005db884
@@ -177,7 +175,6 @@ namespace RBX
 		static Reflection::SignalDesc<Humanoid, void(bool)> event_FallingDown; // 0097a2f4
 		static Reflection::SignalDesc<Humanoid, void(bool)> event_Seated;     // 0097a558
 
-	public:
 		static ModelInstance* getCharacterFromHumanoid(Humanoid* humanoid);   // 005d7670
 		static PartInstance* getHeadFromCharacter(const ModelInstance* character); // 005d75a0
 		static Humanoid* modelIsCharacter(const Instance* testModel);         // 005d9a20

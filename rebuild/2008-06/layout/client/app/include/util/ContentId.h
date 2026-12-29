@@ -40,7 +40,6 @@ namespace RBX
 		{
 		}
 
-	public:
 		const Name& mimeType() const
 		{
 			return *mimeTypePtr;
@@ -70,7 +69,6 @@ namespace RBX
 			return id.substr(0, 4) == "http";
 		}
 
-	public:
 		static ContentId fromUrl(const std::string&);
 		static ContentId fromFile(const std::string&);
 		static ContentId fromAssets(const std::string& filePath);

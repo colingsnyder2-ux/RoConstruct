@@ -12,7 +12,6 @@ namespace RBX
 	private:
 		float realRadius; // +0x10
 
-	private:
 		G3D::Matrix3 getMomentSolid(float mass) const;   // 00649130
 		virtual void onSetSize();                        // 00649190
 

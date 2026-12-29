@@ -38,7 +38,6 @@ namespace RBX
 			ACTIVATED
 		};
 
-	private:
 		ToolState backendToolState;                         // +0x1c4
 		int frontendActivationState;                        // +0x1c8
 		G3D::CoordinateFrame grip;                          // +0x1cc
@@ -108,7 +107,6 @@ namespace RBX
 	public:
 		Tool();                                             // 00600240
 		virtual ~Tool();                                    // 005fe4b0
-	public:
 		virtual bool canUnequip()
 		{
 			return true;

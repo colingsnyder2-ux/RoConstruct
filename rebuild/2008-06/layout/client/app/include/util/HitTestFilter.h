@@ -17,7 +17,6 @@ namespace RBX
 			INCLUDE_PRIM
 		};
 
-	public:
 		virtual Result filterResult(const Primitive* testMe) const = 0;
 	};
 }

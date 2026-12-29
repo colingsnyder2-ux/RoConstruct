@@ -18,7 +18,6 @@ namespace RBX
 		bool softwareSound;     // +0x139
 		bool funnyPhysics;      // +0x13a
 
-	public:
 		GameSettings();         // 005bf680
 	};
 }

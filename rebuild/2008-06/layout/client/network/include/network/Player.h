@@ -28,7 +28,6 @@ namespace RBX
 		public:
 			const boost::shared_ptr<Instance> character;
 
-		public:
 			CharacterAdded(Instance* character)
 				: character(shared_from(character))
 			{
@@ -40,7 +39,6 @@ namespace RBX
 		public:
 			const boost::shared_ptr<Instance> character;
 
-		public:
 			CharacterRemoving(Instance* character)
 				: character(shared_from(character))
 			{
@@ -102,7 +100,6 @@ namespace RBX
 			Player();                                                 // 00493da0
 			virtual ~Player();                                        // 00494c60 (deleting 00494f60)
 
-		public:
 			virtual void setName(const std::string& value);           // 004937c0
 			ModelInstance* getCharacter() const                       // 005b6590 (ICF)
 			{

@@ -27,7 +27,6 @@ namespace RBX
 		bool drawCelestialBodies;      // +0x1f0
 		int numStars;                  // +0x1f4
 
-	public:
 		static Reflection::BoundProp<int, 1> prop_StarCount;
 		static Reflection::BoundProp<TextureId, 1> prop_SkyUp;
 		static Reflection::BoundProp<TextureId, 1> prop_SkyLf;
@@ -37,7 +36,6 @@ namespace RBX
 		static Reflection::BoundProp<TextureId, 1> prop_SkyDn;
 		static Reflection::BoundProp<bool, 1> prop_CelestialBodiesShown;
 
-	public:
 		Sky();                         // 005eb640 (destructor 005ebae0, deleting 005ebb90)
 
 		// 005ebbb0 (cdecl, hidden RCP result, one Sky* argument; caller ViewG3D::updateLighting 004dc040:

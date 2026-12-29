@@ -24,7 +24,6 @@ namespace RBX
 			const type_info& type;
 			const Name& tag;
 
-		public:
 			bool operator==(const Type& other) const
 			{
 				return this == &other;
@@ -87,7 +86,6 @@ namespace RBX
 			{
 			}
 
-		public:
 			const Type& type() const
 			{
 				return *_type;
@@ -98,7 +96,6 @@ namespace RBX
 				return isType<void>();
 			}
 
-		public:
 			template<typename T>
 			T cast() const
 			{
@@ -159,14 +156,11 @@ namespace RBX
 				const Value defaultValue;
 			};
 
-		public:
 			const Type* resultType;
 			std::list<Item> arguments;
 
-		public:
 			void addArgument(const Name& name, const Type& type, const Value& defaultValue);
 
-		public:
 			SignatureDescriptor();
 		};
 	}

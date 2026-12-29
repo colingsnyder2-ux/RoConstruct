@@ -18,7 +18,6 @@ namespace RBX
 		static const int INDEXBOX_EDGE_TO_VERTEX_AND_NORMALS[12][4];
 		static const int INDEXBOX_FACE_EDGE_TO_NORMAL[6][4];
 
-	public:
 		IndexBox(const G3D::Vector3& min, const G3D::Vector3& max);   // 007bbed0
 		virtual ~IndexBox()                                          // 0066f8d0 (??_G 0066f8e0)
 		{

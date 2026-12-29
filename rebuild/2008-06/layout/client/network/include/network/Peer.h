@@ -30,7 +30,6 @@ namespace RBX
 		protected:
 			boost::scoped_ptr<RakPeer> rakPeer;                                     // +0x140
 
-		protected:
 			Peer();                                                                 // 004b4640
 			virtual ~Peer();                                                        // 004ac830 (deleting 004ad7a0)
 			virtual bool askAddChild(const Instance* instance) const;               // 0049ee20

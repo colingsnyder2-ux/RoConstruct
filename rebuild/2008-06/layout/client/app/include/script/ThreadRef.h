@@ -22,7 +22,6 @@ namespace RBX
             typedef boost::shared_ptr<Node> NodePtr;
             typedef Bridge<NodePtr, true> NodeBridge;
 
-        public:
             class Node
             {
                 friend class ThreadRef;
@@ -31,7 +30,6 @@ namespace RBX
                 ThreadRef* first;
                 const boost::shared_ptr<boost::mutex> sync;
 
-            private:
                 Node()
                     : first(NULL),
                       sync(syncSingleton)
@@ -42,7 +40,6 @@ namespace RBX
                 ~Node();
                 void eraseAllRefs();
 
-            public:
                 static NodePtr create(lua_State* thread);
                 static NodePtr get(lua_State* thread);
             };
@@ -55,10 +52,8 @@ namespace RBX
             lua_State* L;
             int threadId;
 
-        private:
             static boost::shared_ptr<boost::mutex> syncSingleton;
 
-        private:
             void addRef()
             {
                 if (L)
@@ -151,13 +146,11 @@ namespace RBX
         public:
             int functionId;
 
-        public:
             FunctionRef(const FunctionRef& other);
             FunctionRef(lua_State* thread, int functionIndex);
             FunctionRef() : functionId(0) {} // INFERRED: original (openrbx donor) defines this inline
             ~FunctionRef();
 
-        public:
             FunctionRef& operator=(const FunctionRef&);
             bool operator==(const FunctionRef&) const;
             bool operator!=(const FunctionRef&) const;

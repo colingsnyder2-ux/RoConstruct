@@ -47,7 +47,6 @@ namespace RBX
 			{
 			};
 
-		public:
 			class Iterator : public std::iterator<std::forward_iterator_tag, typename TheDescriptor::Describing, void>
 			{
 			private:
@@ -61,7 +60,6 @@ namespace RBX
 				{
 				}
 
-			public:
 				typename TheDescriptor::Describing operator*() const
 				{
 					return TheDescriptor::Describing(**iter, instance);
@@ -79,7 +77,6 @@ namespace RBX
 				Iterator& operator++();
 			};
 
-		public:
 			class ConstIterator : public std::iterator<std::forward_iterator_tag, typename TheDescriptor::Describing, void>
 			{
 			private:
@@ -92,7 +89,6 @@ namespace RBX
 					  iter(iter)
 				{
 				}
-			public:
 				typename TheDescriptor::Describing operator*() const
 				{
 					return TheDescriptor::Describing(getDescriptor(), instance);
@@ -138,7 +134,6 @@ namespace RBX
 			std::vector<MemberDescriptorContainer*> derivedContainers;
 			MemberDescriptorContainer* base;
 
-		protected:
 			MemberDescriptorContainer(MemberDescriptorContainer* base)
 				: descriptors(),
 				  derivedContainers(),

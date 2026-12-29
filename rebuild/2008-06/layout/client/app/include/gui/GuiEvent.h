@@ -41,7 +41,6 @@ namespace RBX
 	private:
 		GuiResponse(ResponseType response, GuiTarget* target) : response(response), target(target) {}
 
-	private:
 		ResponseType response; // 0x00
 		GuiTarget* target;     // 0x04
 	};

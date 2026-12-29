@@ -71,7 +71,6 @@ namespace RBX
 	public:
 		static bool disableEnvironmentalThrottle;
 
-	public:
 		void createJoints(Primitive* p);
 	private:
 		void createJoints(Primitive* p, std::set<Primitive*>* ignoreGroup);
@@ -95,11 +94,9 @@ namespace RBX
 		};
 		static EThrottle environmentalThrottle; // 0097ac54
 
-	public:
 		float getThrottlePercentage() const { return throttlePercentage; }
 		World();
 		virtual ~World();
-	public:
 		void assertNotInStep()
 		{
 			RBXASSERT(!inStepCode);

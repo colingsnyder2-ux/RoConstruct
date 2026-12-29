@@ -22,7 +22,6 @@ namespace RBX
 	public:
 		const bool canClump;
 
-	public:
 		CanAggregateChanged(const CanAggregateChanged&);
 		CanAggregateChanged(bool canAggregate)
 			: canClump(canAggregate)
@@ -103,7 +102,6 @@ namespace RBX
 		// 00598c20 (vtable slot 1 of ??_7Seat 00849f74 / SpawnLocation / FlagStand / PartInstance 00832d4c, `ret 4`):
 		// Instance::setName 0055af90, then primitive (+0x228) setUnknown0x14 005e7420 with 5 when the name is "Torso"
 		virtual void setName(const std::string& name);
-	public:
 		const Primitive* getPrimitive() const
 		{
 			return &primitive;

@@ -37,7 +37,6 @@ namespace RBX
 	  	static const Reflection::PropDescriptor<Script, std::string> prop_EmbeddedSourceCode;
 	  	static const Reflection::PropDescriptor<Script, ContentId> prop_SourceCodeId;
 
-	public:
 	  	Script(const Script&);
 	  	Script();
 	  	virtual ~Script();

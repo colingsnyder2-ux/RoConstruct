@@ -53,9 +53,7 @@ namespace RBX
 		boost::shared_ptr<Instance> cameraSubject;
 		bool cameraExternallyAdjusted;
 
-	private:
 		ICameraOwner* getCameraOwner();
-	private:
 		void updateFocus();
 		void updateGoal();
 		bool characterZoom(float in);
@@ -77,7 +75,6 @@ namespace RBX
 	public:
 		Camera();
 		virtual ~Camera();
-	public:
 		const G3D::GCamera& getGCamera() const
 		{
 			return gCamera;
@@ -123,7 +120,6 @@ namespace RBX
 		// camera by a speed chosen from the held-key count (> 0x78 / > 0x3c); called by Workspace::onEvent 005a351f.
 		void moveWithKeys(const MovementKeys& keys, int count);
 
-	public:
 		static float distanceDefault();
 		static float distanceMin()
 		{

@@ -19,7 +19,6 @@
 #include <boost/thread/condition.hpp>
 #include <boost/thread/thread.hpp>
 
-
 namespace RBX
 {
     class ScriptContext;
@@ -36,7 +35,6 @@ namespace RBX
                 double requestedDelay; // 2008-06: double (0x18-byte WaitingThread, 00620b10)
                 double elapsedTime;
 
-            public:
                 WaitingThread(lua_State* L, double requestedDelay)
                     : thread(new ThreadRef(L)),
                       requestedDelay(requestedDelay),
@@ -45,7 +43,6 @@ namespace RBX
                 }
             };
 
-        private:
             ScriptContext* context;
             std::vector<WaitingThread> waitingThreads;
 
@@ -75,7 +72,6 @@ public:
     void getHeapStats(size_t& heapSize, size_t& heapCount, size_t& maxHeapSize, size_t& maxHeapCount) const;
     void* alloc(void* ptr, size_t osize, size_t nsize);
 
-public:
     static void* alloc(void* ud, void* ptr, size_t osize, size_t nsize);
 };
 
@@ -107,7 +103,6 @@ namespace RBX
         typedef boost::function1<size_t, lua_State*> PushArgumentsClosure;
         typedef boost::function2<void, lua_State*, size_t> ReadResultsClosure;
 
-    public:
         enum Result
         {
             Success,
@@ -115,7 +110,6 @@ namespace RBX
             Error
         };
 
-    public:
         class ScriptImpersonator : public Security::Impersonator
         {
         public:
@@ -147,7 +141,6 @@ namespace RBX
         boost::scoped_ptr<LuaAllocator> allocator;
         static Reflection::BoundProp<bool, true> propScriptsDisabled;
 
-    public:
         ScriptContext();
         virtual ~ScriptContext();
 
@@ -188,7 +181,6 @@ namespace RBX
         // void(double), 1> 00976b98 built by the static initializer 007f4f80).
         void setTimeout(double seconds);
 
-    public:
         void closeState();
         void addScript(Script* script);
         void removeScript(Script* script);

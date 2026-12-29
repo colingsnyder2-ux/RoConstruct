@@ -17,7 +17,6 @@ protected:
 	std::streambuf* buffer;
 	std::stack<XmlElement*> elements;
 
-protected:
 	XmlParser(std::streambuf* buffer);
 
 public:
@@ -34,7 +33,6 @@ public:
 		: XmlParser(buffer)
 	{
 	}
-public:
 	virtual std::auto_ptr<XmlElement> parse();
 
 private:
@@ -53,7 +51,6 @@ class BinaryXmlParser : public XmlParser
 public:
 	BinaryXmlParser(std::streambuf*);
 
-public:
 	virtual std::auto_ptr<XmlElement> parse();
 };
 
@@ -63,7 +60,6 @@ protected:
 	std::map<RBX::InstanceHandle, int> handles;
 	std::ostream& stream;
 
-protected:
 	XmlWriter(std::ostream& stream);
 
 public:

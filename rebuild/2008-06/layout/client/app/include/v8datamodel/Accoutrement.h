@@ -40,7 +40,6 @@ namespace RBX
 		boost::signals::scoped_connection characterChildAdded;           // +0x19c
 		boost::signals::scoped_connection characterChildRemoved;         // +0x1b0
 
-	protected:
 		virtual bool askSetParent(const Instance* instance) const        // slot 2 (00565ff0, ICF fold)
 		{
 			return true;
@@ -84,7 +83,6 @@ namespace RBX
 		void setDesiredState(AccoutrementState desiredState, const ServiceProvider* serviceProvider);   // 005b2510
 	public:
 		static bool writeUnlocked;                                        // 00976cad (read by write 005b1480)
-	public:
 		Accoutrement();
 		virtual ~Accoutrement();                                         // 005b0da0
 		virtual XmlElement* write();                                     // 005b1480

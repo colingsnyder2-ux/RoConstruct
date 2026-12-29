@@ -267,7 +267,6 @@ namespace RBX
 		}
 		static void addMotorChild(Primitive* parent, MotorJoint* motor, Primitive* child);   // 005e7050 ?addMotorChild@Assembly@RBX@@SAXPAVPrimitive@2@PAVMotorJoint@2@0@Z (registry; caller TreeStage::processEdge 00669560)
 		MotorJoint* getMotor(unsigned int index);        // 005e6400 ?getMotor@Assembly@RBX@@QAEPAVMotorJoint@2@I@Z (registry)
-		public:
 		RBX::PrimIterator assemblyPrimBegin(void)const; // 005e5fa0 (analog name: openrbx Assembly::assemblyPrimBegin; registry
 		                                                // func_005e5fa0: {[this+0x1c], IN_ASSEMBLY} in the hidden return slot,
 		                                                // next to assemblyPrimEnd 005e5fc0; caller World::onAssemblyExtentsChanged

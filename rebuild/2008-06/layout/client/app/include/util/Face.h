@@ -62,7 +62,6 @@ namespace RBX
 		Face projectOverlapOnMe(const Face& other) const;
 		bool fuzzyContainsInExtrusion(const G3D::Vector3& point, float tolerance) const;
 
-	public:
 		static Face fromExtentsSide(const Extents& e, NormalId faceId);
 		static bool cornersAligned(const Face& f0, const Face& f1, float tolerance);
 		static bool hasOverlap(const Face& f0, const Face& f1, float byAtLeast);

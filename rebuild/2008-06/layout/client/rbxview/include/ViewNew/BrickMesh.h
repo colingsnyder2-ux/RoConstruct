@@ -100,7 +100,6 @@ namespace RBX
 		{
 		public:
 			const size_t elements;                                // +0x20
-		public:
 			CylinderBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes, size_t slices); // 004fd430
 		protected:
 			virtual void buildRight(Purpose purpose);             // 004fd590
@@ -124,7 +123,6 @@ namespace RBX
 		public:
 			FileMesh() {}
 			bool loadFromMeshFile(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile);  // 00500780
-		public:
 			static G3D::ReferenceCountedPointer<RenderBase::Mesh> create(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile);  // 00500b90
 		};
 
@@ -133,7 +131,6 @@ namespace RBX
 		public:
 			const float bevel;                                    // +0x20
 			const int elements;                                   // +0x24 (signed: the face slots compute (elements + 1) / 2 with cdq / sar)
-		public:
 			HeadBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes, size_t elements, float bevel); // 004fdaf0
 		protected:
 			virtual void buildTop(Purpose purpose);               // 00500020
@@ -156,7 +153,6 @@ namespace RBX
 		{
 		public:
 			const int elements;                                   // +0x20
-		public:
 			SphereBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes, int elements)
 				: LevelBuilder(level, size, surfaceTypes),
 				  elements(elements)
@@ -183,7 +179,6 @@ namespace RBX
 		{
 		public:
 			const float shoulderInset;                            // +0x24
-		public:
 			TorsoBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes, float bevel, float shoulderInset)
 				: Builder(level, size, surfaceTypes, bevel),
 				  shoulderInset(shoulderInset)

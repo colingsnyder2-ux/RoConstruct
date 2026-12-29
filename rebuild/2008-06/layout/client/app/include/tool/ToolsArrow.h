@@ -17,7 +17,6 @@ namespace RBX
 	protected:
 		bool overInstance;
 
-	protected:
 		virtual void onMouseIdle(const UIEvent& uiEvent);
 		virtual void onMouseHover(const UIEvent& uiEvent);
 		virtual MouseCommand* onMouseDown(const UIEvent& uiEvent);
@@ -57,7 +56,6 @@ namespace RBX
 		G3D::Vector2int16 mouseCurrentView;
 		std::set<Instance*> previousItemsInBox;
 
-	private:
 		void getMouseInstances(std::set<Instance*>& instances, const UIEvent& uiEvent, G3D::Rect2D& selectBox);
 		void selectAnd(const std::set<Instance*>&);
 		void selectReverse(const std::set<Instance*>&);

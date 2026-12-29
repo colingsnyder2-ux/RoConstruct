@@ -16,14 +16,12 @@ namespace RBX
 			VERTICAL
 		};
 
-	public:
 		Rect::Location xLocation;
 		Rect::Location yLocation;
 		G3D::Vector2int16 offset;
 		Style layoutStyle;
 		G3D::Color4 backdropColor;
 
-	public:
 		Layout()
 			: backdropColor(G3D::Color4::clear()),
 			  offset(0, 0),

@@ -27,12 +27,10 @@ namespace RBX
 		virtual ~ICameraOwner()
 		{
 		}
-	public:
 		virtual Camera* getCamera() const = 0;
 		virtual const G3D::GCamera& getGCamera() const = 0;
 		virtual void cameraMoved() = 0;
 		virtual Extents computeCameraOwnerExtents() = 0;
-	public:
 		void setCameraIgnoreParts(const std::vector<PartInstance*>& _set);
 		void setCameraIgnoreParts(PartInstance* _set);
 		void clearCameraIgnoreParts()
@@ -88,7 +86,6 @@ namespace RBX
 	public:
 		ModelInstance();
 		virtual ~ModelInstance();
-	public:
 		// 005d8690 = <Humanoid> (162 bytes; callers Humanoid::modelIsCharacter 005d9a20, getLocalHumanoidFromContext 005d9bb0,
 		// render3dAdorn 005d9c30, 005db4c0, render2d 005db960), 005d4460 = <Skin> (BodyColors::apply 005d4b60): walks the
 		// modifiers vector (+0x1ec, first/last +0x1f8/+0x1fc) with checked const_iterators and dynamic_casts each entry

@@ -39,7 +39,6 @@ namespace RBX
 			MOVE_NO_DROP
 		};
 
-	private:
 		ComputeProp<ControllerTypeArray, RootInstance> ControllersUsed;
 		mutable G3D::Vector3 insertPoint;
 	protected:
@@ -72,7 +71,6 @@ namespace RBX
 			ControllersUsed.setDirty();
 		}
 		//RootInstance(RootInstance&);
-	protected:
 		RootInstance();
 		virtual ~RootInstance();
 	public:

@@ -55,7 +55,6 @@ namespace RBX
 		static const Reflection::PropDescriptor<Texture, float> prop_StudsPerTileU;
 		static const Reflection::PropDescriptor<Texture, float> prop_StudsPerTileV;
 
-	public:
 		Texture();
 		// INFERRED: 004f0605 passes the +0x16c Vector2 by address.
 		const G3D::Vector2& getStudsPerTile() { return studsPerTile; }

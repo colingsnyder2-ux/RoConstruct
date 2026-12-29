@@ -13,11 +13,9 @@ namespace RBX
 		int y;
 		int z;
 
-	public:
 		Vector3int32() : x(0), y(0), z(0) {}
 		Vector3int32(int x, int y, int z) : x(x), y(y), z(z) {}
 
-	public:
 		int& operator[](int i) { return ((int*)this)[i]; }
 		const int& operator[](int i) const { return ((int*)this)[i]; }
 

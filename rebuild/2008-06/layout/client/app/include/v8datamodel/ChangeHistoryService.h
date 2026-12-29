@@ -42,7 +42,6 @@ public:
     bool queryUnplay(std::string&, int);
     bool queryPlay(std::string&, int);
     void initializeBase();
-	public:
 		void setWaypoint(std::string name);   // INFERRED: 0058c540
 		// INFERRED: 00589d60, BoundFuncDesc N=0 registration at 007f40b0 pushes string "GetCanUndo" (0x8319a0); result Tuple (reflection.h; RTTI .?AUTuple@Reflection@RBX@@)
 		Reflection::Tuple getCanUndo();

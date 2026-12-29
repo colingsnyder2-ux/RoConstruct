@@ -14,7 +14,6 @@ namespace RBX
 	private:
 		G3D::Array<tInstance*> array;
 
-	private:
 		int& indexOf(tInstance* instance) const
 		{
 			return (instance->*getIndex)();

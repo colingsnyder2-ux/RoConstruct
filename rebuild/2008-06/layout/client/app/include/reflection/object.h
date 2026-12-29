@@ -38,7 +38,6 @@ namespace RBX
 		public:
 			static bool lockedDown;
 
-		public:
 			ClassDescriptor(ClassDescriptor& base, const char* name);
 
 		private:
@@ -64,7 +63,6 @@ namespace RBX
 			bool operator==(const ClassDescriptor& other) const;
 			bool operator!=(const ClassDescriptor& other) const;
 
-		public:
 			static ClassDescriptor& rootDescriptor()
 			{
 				static ClassDescriptor root;
@@ -84,7 +82,6 @@ namespace RBX
 				descriptor = &ClassDescriptor::rootDescriptor();
 			}
 
-		public:
 			const ClassDescriptor& getDescriptor() const
 			{
 				return *descriptor;
@@ -153,7 +150,6 @@ namespace RBX
 				return getDescriptor().SignalContainer::members_end(this);
 			}
 
-		public:
 			static ClassDescriptor& classDescriptor()
 			{
 				return ClassDescriptor::rootDescriptor();

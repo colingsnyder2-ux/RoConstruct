@@ -62,7 +62,6 @@ namespace Ogre
 		// Direct call 00696269 -> 0067e2f0 proves this exact non-virtual ABI.
 		// Its body remains unrecovered; declaration enables its proven SceneManager caller.
 		void collect(Camera* camera, Light* light, std::vector<ShadowCaster*>& output);             // 0067e2f0 (registry mangled name: non-const)
-	public:
 		void mergeBounds(Ogre::AxisAlignedBox box);   // INFERRED: 007a9c40
 	};
 

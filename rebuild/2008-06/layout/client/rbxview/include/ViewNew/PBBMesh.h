@@ -14,7 +14,6 @@ namespace RBX
 		{
 		public:
 			G3D::Vector3int16 strips;                             // +0x20
-		public:
 			PBBBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes); // 004f1eb0
 		protected:
 			virtual void buildTop(Purpose purpose);               // 004f4790

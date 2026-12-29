@@ -16,7 +16,6 @@ namespace RBX
 		IMovingManager* iMovingManager;
 		int stepsToSleep;
 
-	private:
 		void makeMoving();
 	protected:
 		virtual void onCanAggregateChanged(bool canAggregate) = 0;
@@ -28,7 +27,6 @@ namespace RBX
 		{
 			RBXASSERT(!iMovingManager);
 		}
-	public:
 		void notifyMoved();
 		virtual bool reportTouches() const = 0;
 		bool getCanAggregate() const
@@ -50,7 +48,6 @@ namespace RBX
 	public:
 		IMovingManager();
 		virtual ~IMovingManager();
-	public:
 		void onMovingHeartbeat();
 	};
 }

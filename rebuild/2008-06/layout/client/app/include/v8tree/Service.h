@@ -59,7 +59,6 @@ public:
     template<class Class> static Class* create(const ServiceProvider* provider) {
         return provider ? provider->create<Class>() : NULL;
     }
-public:
 	ServiceProvider(void);
 protected:
 	void clearServices(void);

@@ -25,7 +25,6 @@ namespace RBX
 		int intProperty;                                                          // +0x28 (ctor: 1)
 		float floatProperty;                                                      // +0x2c (ctor: 1.0f)
 
-	public:
 		TextureProxyBase();                                                       // 00551bf0
 		virtual ~TextureProxyBase()                                               // slot 0: 00551cf0 / ??_G 00551d50
 		{

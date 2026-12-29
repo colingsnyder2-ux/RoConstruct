@@ -19,7 +19,6 @@ namespace RBX
 		boost::shared_ptr<GuiItem> focus;
 		G3D::Vector2 guiSize;
 
-	private:
 		GuiResponse processNonFocus(const GuiEvent& event);
 		void switchFocus(GuiItem*);
 		virtual void onDescendentRemoving(const boost::shared_ptr<Instance>& instance);
@@ -46,7 +45,6 @@ namespace RBX
 		{
 			return getMyRect().toRect2D();
 		}
-	protected:
 		void label2d(Adorn*, const std::string&, const G3D::Color4&, const G3D::Color4&, Adorn::XAlign) const;
 
 		virtual void onLoseFocus()
@@ -94,10 +92,8 @@ namespace RBX
 		{
 			return;
 		}
-	public:
 		GuiItem(const GuiItem&);
 		GuiItem();
-	public:
 		void addGuiItem(boost::shared_ptr<GuiItem>);
 		void setGuiSize(const G3D::Vector2& guiSize)
 		{
@@ -109,7 +105,6 @@ namespace RBX
 		const GuiItem* getGuiItem(int index) const;
 		GuiItem* getGuiItem(int index);
 
-	public:
 		static const G3D::Color4& enabledFill();
 		static const G3D::Color4& disabledFill();
 		static const G3D::Color4& menuEnabledFill();
@@ -136,7 +131,6 @@ namespace RBX
 	private:
 		MenuState menuState;
 
-	private:
 		GuiResponse processShown_InTitle(const GuiEvent&);
 		GuiResponse processShown_OutOfTitle(const GuiEvent&);
 		GuiResponse processNothing(const GuiEvent&);
@@ -220,7 +214,6 @@ namespace RBX
 		{
 			init();
 		}
-	public:
 		virtual GuiResponse process(const GuiEvent& event);
 		virtual void render2d(Adorn* adorn);
 		virtual G3D::Vector2 getSize() const;
@@ -238,7 +231,6 @@ namespace RBX
 		Rect::Location yLocation;
 		G3D::Vector2int16 offset;
 
-	protected:
 		void init(const Layout& layout);
 	public:
 		RelativePanel(const Layout&);
@@ -246,7 +238,6 @@ namespace RBX
 		{
 			init(Layout());
 		}
-	public:
 		virtual G3D::Vector2 getPosition() const;
 	};
 
@@ -269,7 +260,6 @@ namespace RBX
 		static G3D::Matrix4 oldProjectionMatrix;
 		static G3D::CoordinateFrame oldCameraWorld;
 
-	private:
 		virtual G3D::Vector2 getSize() const
 		{
 			return getCanvasSize();

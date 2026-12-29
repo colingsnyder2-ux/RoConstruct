@@ -21,16 +21,13 @@ namespace RBX
 			NONE
 		};
 
-	public:
 		G3D::Vector2 low;
 		G3D::Vector2 high;
 
-	public:
 		static const float BORDER_RATIO;
 		static const float BORDER_RATIO_DRAG;
 		static const float BORDER_RATIO_THIN;
 
-	public:
 		Rect(const G3D::Vector2& low, const G3D::Vector2& high)
 			: low(low),
 			  high(high)
@@ -52,7 +49,6 @@ namespace RBX
 		{
 		}
 		Rect();
-	public:
 		G3D::Rect2D toRect2D() const
 		{
 			return G3D::Rect2D::xyxy(low, high);
@@ -90,7 +86,6 @@ namespace RBX
 		}
 		G3D::Vector2 clamp(const G3D::Vector2&);
 
-	public:
 		static bool legalX(Location);
 		static bool legalY(Location);
 		static Rect fromLowSize(const G3D::Vector2& low, const G3D::Vector2& size)

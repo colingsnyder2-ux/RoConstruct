@@ -65,7 +65,6 @@ namespace RBX
 				int vertexStart;                         // +0x20 (-1)
 				Ogre::RbxSubMesh* subMesh;               // +0x24
 
-			public:
 				Level(G3D::RenderDevice::Primitive primitive)  // 004dd2e0
 					: primitive(primitive),
 					  dirty(true),
@@ -98,7 +97,6 @@ namespace RBX
 				G3D::Array<G3D::MeshAlg::Face> faceArray;          // +0x18
 				G3D::Array<G3D::Vector3> geometry;                 // +0x24
 				G3D::ReferenceCountedPointer<Level> dropShadowGeometry; // +0x30
-			public:
 				ShadowSurface();                                   // 0054a9f0
 				~ShadowSurface();
 			};

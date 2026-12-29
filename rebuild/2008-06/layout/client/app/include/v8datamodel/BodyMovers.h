@@ -21,7 +21,6 @@ namespace RBX
 		World* world;                                  // +0x13c
 		boost::weak_ptr<PartInstance> part;            // +0x140
 
-	protected:
 		BodyMover(const char* name);                   // 0062e320
 	public:
 		virtual ~BodyMover();                          // 0062e460 (deleting 0062f980)
@@ -78,7 +77,6 @@ namespace RBX
 		static Reflection::BoundProp<G3D::Vector3, 1> prop_maxForce;
 		static Reflection::BoundProp<G3D::Vector3, 1> prop_position;
 
-	public:
 		BodyPosition();                                // 00632190
 		G3D::Vector3 getLastForce();                   // 0062e090
 		virtual void computeForce(const float dt, bool throttling);

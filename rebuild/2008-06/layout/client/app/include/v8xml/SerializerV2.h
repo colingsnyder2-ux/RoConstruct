@@ -22,7 +22,6 @@ namespace RBX
 			InstanceHandle value;
 		};
 
-	private:
 		std::vector<IDREFItem> deferredIDREFItems;
 
 	public:
@@ -105,7 +104,6 @@ private:
 		const RBX::IIDREF* idref;
 	};
 
-private:
 	std::map<std::string, RBX::InstanceHandle> idMap;
 	std::list<IDREFBinding> idrefBindings;
 
@@ -123,13 +121,11 @@ protected:
 public:
 	static const int CURRENT_SCHEMA_VERSION;
 
-public:
 	void loadInstances(XmlElement*, std::vector<boost::shared_ptr<RBX::Instance>>&);
 	void load(std::istream&, RBX::DataModel*);
 	void loadXML(std::istream& stream, RBX::DataModel* dataModel);
 	void merge(const XmlElement*, RBX::DataModel*);
 
-public:
 	static XmlElement* newRootElement();
 	static void isolateHandles(XmlElement* root);
 	static void load(XmlElement* root, RBX::DataModel* dataModel);

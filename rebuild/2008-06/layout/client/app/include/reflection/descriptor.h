@@ -24,7 +24,6 @@ namespace RBX
 		public:
 			const Name& name;
 
-		public:
 			Descriptor(const Name&);
 
 			Descriptor(const char* name)

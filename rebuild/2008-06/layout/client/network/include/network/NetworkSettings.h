@@ -24,7 +24,6 @@ namespace RBX
 			Interpolation
 		};
 
-	public:
 		bool printPhysicsErrors;                   // +0x130
 		bool printInstances;                       // +0x131
 		bool printProperties;                      // +0x132
@@ -44,7 +43,6 @@ namespace RBX
 		int minExtraPing;                          // +0x158
 		int extraPingVariance;                     // +0x15c
 
-	public:
 		NetworkSettings();                         // 004aabc0
 
 		PhysicsSendMethod getPhysicsSendMethod() const          // ICF-shared 00445220

@@ -26,7 +26,6 @@ namespace RBX
 				STANDARD  = UI | STREAMING // 5
 			};
 
-		public:
 			typedef Property Describing;
 
 		private:
@@ -83,7 +82,6 @@ namespace RBX
 			{
 				RBXASSERT(descriptor.isMemberOf(instance));
 			}
-		public:
 			const DescribedBase* getInstance() const
 			{
 				return instance;
@@ -101,7 +99,6 @@ namespace RBX
 			}
 			XmlElement* write() const;
 
-		public:
 			template<typename T>
 			T getValue() const;
 		};
@@ -115,7 +112,6 @@ namespace RBX
 			{
 			}
 
-		public:
 			Property& operator=(const Property&);
 			bool operator==(const Property&) const;
 			bool operator!=(const Property&) const;
@@ -129,7 +125,6 @@ namespace RBX
 				descriptor->read(getInstance(), propertyElement, binder);
 			}
 
-		public:
 			template<typename T>
 			void setValue(const T& value);
 		};
@@ -150,7 +145,6 @@ namespace RBX
 		protected:
 			std::auto_ptr<GetSet> getset;
 
-		protected:
 			TypedPropertyDescriptor(ClassDescriptor& classDescriptor, const char* name, const char* category, std::auto_ptr<GetSet> getset, Functionality flags)
 				: PropertyDescriptor(classDescriptor, Type::singleton<PropType>(), name, category, flags),
 				  getset(getset)
@@ -225,7 +219,6 @@ namespace RBX
             const EnumDescriptor& enumDescriptor;
             bool setEnumItem(DescribedBase* instance, const EnumDescriptor::Item& item) const;
 
-		public:
 			virtual unsigned getIndexValue(const DescribedBase*) const = 0;
 			virtual bool setIndexValue(DescribedBase*, unsigned) const = 0;
 			virtual int getEnumValue(const DescribedBase*) const = 0;

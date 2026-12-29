@@ -36,7 +36,6 @@ namespace RBX
 			return NULL;
 		}
 
-	public:
 		static worker_thread::work_result ping(std::string url, int interval);
 	};
 }

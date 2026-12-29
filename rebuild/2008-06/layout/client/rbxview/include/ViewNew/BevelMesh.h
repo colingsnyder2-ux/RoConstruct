@@ -15,7 +15,6 @@ namespace RBX
 			{
 			protected:
 				const float bevel;                   // +0x20
-			protected:
 				Builder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes, float bevel)
 					: LevelBuilder(level, size, surfaceTypes),
 					  bevel(bevel)

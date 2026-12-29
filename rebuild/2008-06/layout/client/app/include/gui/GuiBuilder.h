@@ -19,7 +19,6 @@ namespace RBX
 		DataModel* dataModel;                                        // +0x00 (00605c50)
 		Workspace* workspace;                                        // +0x04 (00605c4a)
 
-	private:
 		boost::shared_ptr<TopMenuBar> buildMenu();                   // 00602770
 		boost::shared_ptr<TopMenuBar> buildRightPalette(Adorn*);     // 00604070
 		boost::shared_ptr<TopMenuBar> buildScoreHud();               // 00603920

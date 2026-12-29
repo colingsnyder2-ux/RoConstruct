@@ -85,7 +85,6 @@ namespace RBX
 			// 005e50c0 ?getMechanismFromPrimitive@Mechanism@RBX@@SAPAV12@PBVPrimitive@2@@Z on the 2008 RBX::Mechanism
 			// (v8world/SimJob.h, not this lease), whose result this returns as the job (Assembly +0x40).
 			SimJob* findTargetPlayerCharacterMechanism();
-		private:
 			Replicator* replicator;                                               // +0x4
 			MechanismTracker tracker;                                             // +0x8
 			G3D::RealTime lastSendTime;                                           // +0x10

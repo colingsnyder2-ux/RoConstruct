@@ -176,7 +176,6 @@ namespace RBX
 			const SoundId id;
 			const bool is3D;
 
-		public:
 			Sound(FMOD::System*, SoundId, bool);
 			~Sound();
 			FMOD::Sound* get(const Instance* context); // 005bc6f0 (difference 1)
@@ -203,7 +202,6 @@ namespace RBX
 		public:
 			static Reflection::BoundProp<bool, 1> sound_desc_playOnRemove;
 
-		public:
 			SoundChannel();
 			virtual ~SoundChannel();
 			// INFERRED: from assembly at 005bd360, sets up PropDescriptor for soundId property
@@ -275,7 +273,6 @@ namespace RBX
 			static Reflection::BoundProp<float, 1> prop_rolloffscale;
 			static Reflection::EnumPropDescriptor<SoundService, ReverbType> prop_AmbientReverb;
 
-		public:
 			boost::shared_ptr<Sound> loadSound(SoundId, bool);
 			bool enabled() const;
 			void disable();
@@ -299,7 +296,6 @@ namespace RBX
 			void on3DSettingChanged(const Reflection::PropertyDescriptor&);
 			void updateAmbientReverb();
 
-		private:
 			static void getSoundStats(const std::map<SoundId, boost::shared_ptr<Sound>>&, size_t, size_t);
 			static void gcSounds(std::map<SoundId, boost::shared_ptr<Sound>>&);
 		};

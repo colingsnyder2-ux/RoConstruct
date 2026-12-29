@@ -25,7 +25,6 @@ namespace RBX
 			}
 		};
 
-	public:
 		static boost::recursive_mutex mutex;
 
 		GlobalSettings()
@@ -36,7 +35,6 @@ namespace RBX
 		void saveState();
 		void eraseSettingsStore();
 
-	public:
 		static boost::shared_ptr<GlobalSettings> singleton();
 	};
 

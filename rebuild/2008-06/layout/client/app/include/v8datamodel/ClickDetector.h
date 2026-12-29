@@ -24,7 +24,6 @@ namespace RBX
 		static Reflection::SignalDesc<ClickDetector, void(void)> event_MouseClick;
 		static Reflection::BoundProp<float, 1> prop_MaxActivationDistance;
 
-	public:
 		ClickDetector();              // 006297e0
 		virtual ~ClickDetector();     // 006299a0 (deleting 00629a50; resets the vtables, so user-declared)
 

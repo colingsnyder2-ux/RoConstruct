@@ -45,7 +45,6 @@ namespace RBX
 		GuiDrawImage guiImageDraw;                                   // +0x148
 		TextureId textureId;                                         // +0x180
 
-	private:
 		bool inBackpack();
 		virtual bool askSetParent(const Instance* instance) const;   // 00565ff0
 		virtual bool askAddChild(const Instance* instance) const;    // 00565ff0
@@ -100,7 +99,6 @@ namespace RBX
 		BinType binType;                                             // +0x1a0
 		bool active;                                                 // +0x1a4
 
-	private:
 		void onSelectScript();
 		void onSelectCommand();                                      // 005d0ec0
 		int getCursor();
@@ -110,7 +108,6 @@ namespace RBX
 		}
 	public:
 		HopperBin();                                                 // 005d15a0
-	public:
 		BinType getBinType() const
 		{
 			return binType;

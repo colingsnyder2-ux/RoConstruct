@@ -20,14 +20,11 @@ namespace RBX
 			double wallTimeSpan;
 			int frames;
 
-		public:
 			double getActualFPS() const;
 			double getNominalFPS() const;
 			double getFrameTime() const;
 			double getTotalTime() const { return wallTimeSpan; }
-		public:
 			Bucket();
-		public:
 			Bucket& operator+=(const Bucket& other);
 		};
 
@@ -41,10 +38,8 @@ namespace RBX
 		public:
 			const std::string name;
 
-		public:
 			Profiler(const char* name);
 			virtual ~Profiler() {}
-		public:
 			Bucket getData(double window) const;
 		};
 
@@ -64,7 +59,6 @@ namespace RBX
 		public:
 			CodeProfiler *parent;
 
-		public:
 			CodeProfiler(const char* name);
 		private:
 			void log(bool frameTick, double wallTimeElapsed);

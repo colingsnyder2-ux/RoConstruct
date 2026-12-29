@@ -21,7 +21,6 @@ namespace RBX
 	public:
 		std::list<SimJob*>::iterator stageIterator;            // +0x1c
 
-	public:
 		SimJob();                                              // 005e50f0
 		// 005e5150 (slot 0 ??_G 005e5190). Inline in the class: the MovingNoPhysicsBase destructor 0066ee10 writes the
 		// SimJob vptr 0083f72c and frees the vector (+0xb0 / +0xa4 from its SimJob base at +0xa0) inline, so the original

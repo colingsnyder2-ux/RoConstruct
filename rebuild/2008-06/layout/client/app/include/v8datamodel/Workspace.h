@@ -75,7 +75,6 @@ namespace RBX
 		boost::scoped_ptr<Profiling::CodeProfiler> profileRunServiceHeartbeat;
 		int imageServerViewHack;
 
-	public:
 		static bool showWorldCoord;
 		static bool showHashGrid;
 
@@ -116,7 +115,6 @@ namespace RBX
 		virtual ~Workspace();
 		// INFERRED: 005a05c0, placeholder name (identity tier), body byte-proved
 		Camera* getCurrentCamera() const;   // INFERRED: reads currentCamera (+0x3fc, shared_ptr<Camera> px), proved against 005a05c0 asm
-	public:
 		World* getWorld() const
 		{
 			return world.get();
@@ -174,7 +172,6 @@ namespace RBX
 			Notifier<Workspace, DrawChanged>::raise(DrawChanged());
 		}
 
-	public:
 		static Instance* findTopInstance(Instance*);
 		static Workspace* findWorkspace(const Instance* context);
 		static Workspace* getMyWorkspaceFast(const Instance* context);

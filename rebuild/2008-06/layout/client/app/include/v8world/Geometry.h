@@ -22,7 +22,6 @@ namespace RBX
 	protected:
 		G3D::Vector3 gridSize; // +0x4
 
-	protected:
 		virtual void onSetSize() {}                                       // slot 0
 
 	public:

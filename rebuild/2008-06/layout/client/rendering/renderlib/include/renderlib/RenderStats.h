@@ -24,11 +24,9 @@ public:
 	int shadowedLightTriangles;
 	int unshadowedTriangles;
 
-public:
 	static int chunkCount;
 	static int aggregatedChunkCount;
 	static int aggregateChunkCount;
 
-public:
 	RenderStats();
 };

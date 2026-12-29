@@ -47,13 +47,11 @@ namespace RBX
 		G3D::CoordinateFrame jointCoord0;     // +0x28
 		G3D::CoordinateFrame jointCoord1;     // +0x58
 
-	protected:
 		virtual Edge::EdgeType getEdgeType() const         // slot 3
 		{
 			return JOINT;
 		}
 
-	protected:
 		Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0,
 		      const G3D::CoordinateFrame& _jointCoord1);   // 006455c0
 		Joint();                                           // 006456a0
@@ -63,7 +61,6 @@ namespace RBX
 		IJointOwner* getJointOwner() const;                // 006cb020
 		void setJointOwner(IJointOwner* value);            // 006454a0
 
-	public:
 		virtual void setPrimitive(int i, Primitive* p);    // slot 4 (006456e0)
 		virtual JointType getJointType() const             // slot 5
 		{
@@ -179,7 +176,6 @@ namespace RBX
 		}
 		virtual ~RigidJoint() {}                           // ??_G 005e2760 (calls ~Joint 00645490)
 
-	public:
 		virtual bool isAligned();                                                  // slot 9 (00645870)
 		virtual G3D::CoordinateFrame align(Primitive* pMove, Primitive* pStay);   // slot 10 (006458d0)
 		G3D::CoordinateFrame getChildInParent(Primitive* parent, Primitive* child);   // 00645930
@@ -226,7 +222,6 @@ namespace RBX
 		}
 		virtual ~WeldJoint() {}                            // ??_G folds with RigidJoint's 005e2760
 
-	public:
 		// Donor v8world/WeldJoint.h; called by JointBuilder::canJoin 0064d410 (surface WELD test, `push 0x88; call new`).
 		static WeldJoint* canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1);   // 00669e20
 	};
@@ -251,7 +246,6 @@ namespace RBX
 		}
 		virtual ~SnapJoint() {}                            // ??_G folds with RigidJoint's 005e2760
 
-	public:
 		// Donor v8world/SnapJoint.h; called by JointBuilder::canJoin 0064d410 (STUDS 3 / INLET 4 test at 00669d73).
 		static SnapJoint* canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1);   // 00669d30
 	};
@@ -268,7 +262,6 @@ namespace RBX
 		Connector* connector[4];          // +0xac
 		int numBreakingConnectors;        // +0xbc
 
-	private:
 		void init(int numBreaking);                                      // 006468a0
 	protected:
 		virtual void putInKernel(Kernel* _kernel);                      // slot 1 (00646970)
@@ -278,7 +271,6 @@ namespace RBX
 		Point* getPoint(int id);                                        // 006469d0
 		float getJointK();                                              // 00646af0
 
-	protected:
 		MultiJoint(Primitive* p0, Primitive* p1, const G3D::CoordinateFrame& jointCoord0,
 		           const G3D::CoordinateFrame& jointCoord1, int numBreaking);   // 00646920
 		MultiJoint(int numBreaking);                                    // 00646900
@@ -412,7 +404,6 @@ namespace RBX
 		Face overlapInP0;                 // +0xc0
 		Face overlapInP1;                 // +0xf0
 
-	private:
 		float getMaxForce();                                            // 00646c10
 		virtual void putInKernel(Kernel* _kernel);                      // slot 1 (00647190)
 		virtual Joint::JointType getJointType() const                   // slot 5 (006fa3f0)
@@ -431,7 +422,6 @@ namespace RBX
 		// No user-declared destructor: the scalar deleting destructor 00646ca0 calls ~MultiJoint 00646960 without
 		// storing the GlueJoint vtable first (an implicit destructor).
 
-	public:
 		static GlueJoint* canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1);   // 00646f60
 
 	private:
@@ -475,14 +465,11 @@ namespace RBX
 		void setCurrentAngle(float value);                              // 005e5da0
 		virtual void stepUi(int uiStepId);                              // slot 14 (005e5e70)
 
-	public:
 		MotorJoint();                                                   // 005e5bf0
 		virtual ~MotorJoint();                                          // 005e5e00 (??_G 005e5ee0)
 
-	public:
 		RevoluteLink* resetLink();                                      // 005e5c90
 
-	public:
 		// 00599330 ?isMotorJoint@MotorJoint@RBX@@SA_NPAVEdge@2@@Z: donor v8world/MotorJoint.h inline, emitted out of
 		// line next to isRigidJoint 00599300 (slot 3 getEdgeType == JOINT, then slot 5 getJointType == MOTOR_JOINT 8).
 		static bool isMotorJoint(Edge* e)

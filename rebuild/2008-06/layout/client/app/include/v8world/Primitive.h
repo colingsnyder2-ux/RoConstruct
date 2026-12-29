@@ -27,7 +27,6 @@ namespace RBX
 		float paramA;
 		float paramB;
 
-	public:
 		SurfaceData() // forceinlined for Primitive::setSurfaceData
 			: paramA(-0.5f),
 			  paramB(0.5f),
@@ -46,7 +45,6 @@ namespace RBX
 			return *this == empty();
 		}
 
-	public:
 		static const SurfaceData& empty()
 		{
 			static SurfaceData s;
@@ -76,7 +74,6 @@ namespace RBX
 		G3D::Array<Edge*> edges;                         // +0x4
 		G3D::Array<Primitive*> otherPrimitives;          // +0x10
 
-	public:
 		EdgeList(Primitive* owner) : owner(owner) {}
 		~EdgeList();                                     // 005e7910
 
@@ -126,7 +123,6 @@ namespace RBX
 		Controller* controller;                          // +0xe8
 		ComputeProp<float, Primitive> JointK;            // +0xec
 
-	protected:
 		float computeJointK() const;                     // 005e7580
 
 	private:

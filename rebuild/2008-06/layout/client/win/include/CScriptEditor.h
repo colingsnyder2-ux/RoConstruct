@@ -106,15 +106,10 @@ protected:
     DECLARE_DYNCREATE(CScintillaView)
 protected:
 	void OnUpdateNeedPaste(CCmdUI *);
-protected:
 	void OnUpdateNeedFind(CCmdUI *);
-protected:
 	void OnEditCut(void);
-protected:
 	void OnEditRepeat(void);
-protected:
 	void OnDestroy(void);
-protected:
 	void OnFilePageSetup(void);
 };
 }

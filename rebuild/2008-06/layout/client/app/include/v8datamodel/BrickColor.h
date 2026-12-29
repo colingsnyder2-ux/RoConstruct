@@ -148,7 +148,6 @@ namespace RBX
 			void generatePaletteMap(Number number);
 
 			//BrickMap(const BrickMap&);
-		private:
 			BrickMap();
 		public:
 			~BrickMap()
@@ -157,21 +156,17 @@ namespace RBX
 
 			//BrickMap& operator=(const BrickMap&);
 
-		public:
 			static BrickMap& singleton();
 		};
 
 	public:
 		Number number;
 
-	public:
 		static const unsigned paletteSize;
 		static const unsigned paletteSizeMSB;
 
-	public:
 		unsigned getClosestPaletteIndex() const;
 
-	public:
 		BrickColor(int number);
 		BrickColor()
 			: number(lego_194)
@@ -183,7 +178,6 @@ namespace RBX
 		}
 
 		//BrickColor& operator=(const BrickColor&);
-	public:
 		G3D::Color4uint8 color4uint8() const;
 		G3D::Color3uint8 color3uint8() const;
 		G3D::Color4 color4() const;
@@ -195,7 +189,6 @@ namespace RBX
 			return number;
 		}
 
-	public:
 		bool operator==(const BrickColor& other) const
 		{
 			return this->number == other.number;
@@ -213,20 +206,16 @@ namespace RBX
 			return this->number < other.number;
 		}
 
-	public:
 		static const std::vector<BrickColor>& colorPalette();
 		static const std::vector<BrickColor>& allColors();
 
-	public:
 		static BrickColor closest(G3D::Color4 color);
 		static BrickColor closest(G3D::Color3 color);
 		static BrickColor closest(G3D::Color4uint8);
 		static BrickColor closest(G3D::Color3uint8);
 
-	public:
 		static BrickColor parse(const char* name);
 
-	public:
 		static BrickColor random();
 		static BrickColor legoWhite()
 		{

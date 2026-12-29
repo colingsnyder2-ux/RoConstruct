@@ -122,7 +122,6 @@ namespace RBX
 			return "ArrowCursor";
 		}
 
-	private:
 		static const float maxSearch();
 	public:
 		static G3D::Ray getUnitMouseRay(const UIEvent& uiEvent, ICameraOwner* _workspace);

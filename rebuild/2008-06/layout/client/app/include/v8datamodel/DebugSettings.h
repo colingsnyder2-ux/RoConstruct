@@ -22,7 +22,6 @@ namespace RBX
 			Report
 		};
 
-	public:
 		bool stackTracingEnabled;      // +0x130
 		bool ioEnabled;                // +0x131
 	private:
@@ -31,7 +30,6 @@ namespace RBX
 		bool soundWarnings;            // +0x133
 		ErrorReporting errorReporting; // +0x134
 
-	public:
 		DebugSettings();                                   // 00565ac0
 
 		// "Profile" (read only)

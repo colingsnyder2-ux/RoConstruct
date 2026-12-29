@@ -22,7 +22,6 @@ namespace RBX
 		TextureId icon;           // +0x144
 		MouseCommand* command;    // +0x164
 
-	private:
 		void cacheUIEvent(const UIEvent& uiEvent)  // 0064df60 (emitted out of line)
 		{
 			lastEvent = uiEvent;

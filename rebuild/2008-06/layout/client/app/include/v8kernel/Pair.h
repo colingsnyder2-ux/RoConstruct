@@ -33,7 +33,6 @@ namespace RBX
 		G3D::Vector3 position;                            // +0x10
 		float rotVel;                                     // +0x1c
 
-	public:
 		PairParams()
 			: normal(0, 0, 0),
 			  position(0, 0, 0)
@@ -64,7 +63,6 @@ namespace RBX
 			};
 		};
 
-	private:
 		GeoPairType geoPairType;                          // +0x0
 		const G3D::Vector3* offset0;                      // +0x4
 		const G3D::Vector3* offset1;                      // +0x8
@@ -73,7 +71,6 @@ namespace RBX
 		float edgeLength0;                                // +0x14
 		GeoPairData pairData;                             // +0x18
 
-	private:
 		// the GeoPair unit 00613060..00613cb0; ContactConnector::computeForce 00606780 dispatches on geoPairType through
 		// the jump table 00606a34 (0 -> 00613290, 1 -> 006131e0, 2 -> 00613320, 3 -> 00613440, 4 -> 00613560,
 		// 5 -> 006136a0, 6 -> 006139c0) in the case order of computeLengthNormalPosition below.

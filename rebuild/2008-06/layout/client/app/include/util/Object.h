@@ -144,7 +144,6 @@ namespace RBX
 			virtual boost::shared_ptr<Object> create() const;
 			const Name& getClassName() const;
 
-		public:
 			Creator();
 			~Creator();
 			// INFERRED: Object.h Creator::wasConstructed() asserts isConstructed == 0x29a (iOS 2013 reference: getClassName /
@@ -154,7 +153,6 @@ namespace RBX
 			static bool wasConstructed() { return isConstructed == 666; }
 		};
 
-	private:
 		static const Creator creator;
 
 	protected:
@@ -171,7 +169,6 @@ namespace RBX
 		}
 		virtual const Name& getClassName() const;
 
-	public:
 		static const Name& className();
 		// INFERRED: ServiceProvider::find skips the search by name for a class without one, decided at compile time (004b34c0).
 		static bool isNullClassName() { return ClassName == 0; }
@@ -199,7 +196,6 @@ namespace RBX
 		// specializations (Marker's original vtable has only its destructor).
 		const Name& getClassName() const;
 
-	public:
 		static const Name& className();
 		// INFERRED: ServiceProvider::find skips the search by name for a class without one, decided at compile time (004b34c0).
 		static bool isNullClassName() { return ClassName == 0; }

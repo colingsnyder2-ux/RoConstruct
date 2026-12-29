@@ -22,7 +22,6 @@ namespace RBX
 				const int value;
 				const size_t index;
 
-			public:
 				Item(const char* name, int value, size_t index, const EnumDescriptor& owner)
 					: Descriptor(name),
 					  owner(owner),
@@ -32,14 +31,12 @@ namespace RBX
 				}
 			};
 
-        public:
             virtual const Item* lookup(const char*) const = 0;
 		protected:
 			std::vector<const Item*> allItems;
 			size_t enumCount;
 			size_t enumCountMSB;
 
-		protected:
 			EnumDescriptor(const char* typeName, const type_info& type);
 			virtual ~EnumDescriptor();
 
@@ -65,12 +62,10 @@ namespace RBX
 				return std::find_if(begin(), end(), boost::bind(&equalValue, _1, intValue)) != end();
 			}
 
-		public:
 			// Out of line: 0056bff0 / 0056c020 sit after allEnums 0056bf90 in the registry unit, and CClassTreeView::OnInitialUpdate
 			// 00435eb0 calls them (EnumDescriptorRegistry.cpp).
 			static std::vector<const EnumDescriptor*>::const_iterator enumsBegin();
 			static std::vector<const EnumDescriptor*>::const_iterator enumsEnd();
-		public:
 			// Finds an enum descriptor by name, or NULL (exact at 0061f080).
 			static const EnumDescriptor* lookupDescriptor(const Name& name)
 			{
@@ -100,9 +95,7 @@ namespace RBX
 			std::vector<Enum> indexToEnum;
 			std::vector<size_t> enumToIndex;
 
-		private:
 			EnumDesc();
-		private:
 			// 00446570 deletes the items before its members are destroyed.
 			virtual ~EnumDesc()
 			{
@@ -113,7 +106,6 @@ namespace RBX
 				delete item;
 			}
 
-		private:
 			void addPair(Enum value, const char* name)
 			{
 				Item* item = new Item(name, value, enumCount, *this);

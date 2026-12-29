@@ -12,14 +12,12 @@ namespace RBX
 		const std::string url;
 		std::string additionalHeaders;
 
-	public:
 		Http(const std::string& url)
 			: url(url)
 		{
 		}
 
 		Http(const char* value) : url(value) {}
-	public:
 		void post(std::istream&, bool, std::string&);
 		void get(std::string&);
 

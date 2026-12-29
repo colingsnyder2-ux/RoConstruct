@@ -17,7 +17,6 @@
 #include <boost/scoped_ptr.hpp>
 #include "util/Name.h"
 
-
 namespace RBX {
 enum RequestResult { Waiting, Succeeded, Failed };
 typedef boost::function<void(RequestResult, std::istream&)> RequestCallback;
@@ -67,7 +66,6 @@ namespace RBX
 			std::string url;
 			boost::posix_time::ptime expiration;
 
-		public:
 			FailedUrl(const char* url);
 			bool expired() const;
 		};
@@ -79,11 +77,9 @@ namespace RBX
 		std::map<ContentId, CachedContent> contentCache;   // +0x178
 		boost::scoped_ptr<worker_thread> requestProcessor; // +0x198
 
-	public:   // INFERRED: registry names ??0ContentProvider@RBX@@QAE@XZ 00562c30 / ??1ContentProvider@RBX@@UAE@XZ 00562e60 are public (was private: E/A spellings never bound to the exe symbols)
 		ContentProvider();
 		virtual ~ContentProvider();
 
-	public:
 		static ContentId registerContent(std::istream& content, const Name& mimeType);
 		ContentId registerContent(const char*, const Name&);
 		void clearFileCache();
@@ -137,7 +133,6 @@ namespace RBX
 		virtual std::string toString() = 0;
 		virtual const char* c_str() = 0;
 
-	public:
 		static MD5Hasher* create();
 		// INFERRED: 0055bf20 (called only by TextXmlParser::parse 0058f6c0); donor/2007 MD5Hasher::convertToLegacyHash.
 		static std::string convertToLegacyHash(std::string hash);

@@ -20,12 +20,10 @@ namespace RBX
 			~NamMap();
 		};
 
-	private:
 		int dictionaryIndex;
 	public:
 		const std::string name;
 
-	public:
 		int getDictionaryIndex() const { return dictionaryIndex; }
 
 		bool empty() const { return &getNullName() == this; }
@@ -148,7 +146,6 @@ namespace RBX
 
 		virtual const Name& getName() const;
 
-	public:
 		static const Name& name();
 	};
 }

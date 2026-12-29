@@ -94,7 +94,6 @@ namespace Ogre
 			const Quaternion& orientation,
 			const String& groupName);
 
-	public:
 		MeshPtr createSkydomePlane(
 			BoxPlane bp,
 			Real curvature, Real tiling, Real distance,
@@ -136,7 +135,6 @@ namespace Ogre
 	public:
 		virtual void prepareShadowTextures(Camera* cam, Viewport* vp);
 
-	public:
 		virtual void renderShadowVolumesToStencil(const Light* light, const Camera* cam);
 	protected:
 		virtual void setShadowVolumeStencilState(bool secondpass, bool zfail, bool twosided);

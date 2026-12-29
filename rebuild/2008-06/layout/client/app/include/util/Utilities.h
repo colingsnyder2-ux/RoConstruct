@@ -22,7 +22,6 @@ namespace RBX
 		CopyOnWrite()
 		{
 		}
-	public:
 		// this allows functions to easily check if object is NULL
 		// VERY hacky...
 		operator typename boost::shared_ptr<T>::unspecified_bool_type() const
@@ -87,7 +86,6 @@ namespace RBX
 		{
 		}
 
-	public:
 		void pushBackChild(Class* child)
 		{
 			if (!last)

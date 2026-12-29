@@ -30,7 +30,6 @@ namespace RBX
 			  world(world)
 		{
 		}
-	public:
 		IWorldStage* getUpstreamWS()
 		{
 			return rbx_static_cast<IWorldStage*>(getUpstream());
@@ -43,7 +42,6 @@ namespace RBX
 		virtual void onEdgeAdded(Edge* e);
 		virtual void onEdgeRemoving(Edge* e);
 		virtual int getMetric(MetricType metricType);
-	public:
 		virtual ~IWorldStage() {}
 		//IWorldStage& operator=(const IWorldStage&);
 	};

@@ -19,7 +19,6 @@ namespace RBX
 		const G3D::Vector3* vertices; // +0x10
 		float cornerRadius;           // +0x14
 
-	private:
 		// inlined into getBallBlockInfo 00647a20
 		const G3D::Vector3* getCornerPoint(const G3D::Vector3int16& clip) const
 		{

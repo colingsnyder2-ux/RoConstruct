@@ -32,7 +32,6 @@ namespace RBX
 		float elasticJointK;   // +0x2c
 		float kFriction;       // +0x30
 
-	private:
 		virtual void putInKernel(Kernel* _kernel)       // slot 1 (0060cb10)
 		{
 			IPipelined::putInKernel(_kernel);
@@ -94,7 +93,6 @@ namespace RBX
 		// (BallBallContactStep.cpp: computeIsColliding 00606e90 / stepContact 00606f80).
 		Ball* ball(int i);
 
-	private:
 		virtual void deleteAllConnectors()              // slot 5 (0060cb50)
 		{
 			if (ballBallConnector)
@@ -149,7 +147,6 @@ namespace RBX
 		Ball* ball();
 		Block* block();
 
-	private:
 		virtual void deleteAllConnectors()              // slot 5 (0060cb50, folded with BallBallContact's)
 		{
 			if (ballBlockConnector)

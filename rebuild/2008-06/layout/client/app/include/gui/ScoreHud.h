@@ -35,7 +35,6 @@ namespace RBX
 		std::vector<std::vector<std::string> > data;                 // +0x00 (00654080)
 		std::vector<std::string> fields;                             // +0x18 (00654080)
 
-	public:
 		BoardData()                                                  // 00654080
 		{
 		}
@@ -91,11 +90,9 @@ namespace RBX
 			TEAM_LIST
 		};
 
-	protected:
 		RunService* runService;                                      // +0x14c (00652617)
 		Network::Players* players;                                   // +0x150 (00652629)
 
-	protected:
 		virtual void onServiceProvider(const ServiceProvider*, const ServiceProvider*);  // slot 12, 00652600
 		virtual void onEvent(const Instance*, ChildRemoved);         // 00651210
 		virtual void onEvent(const Instance*, ChildAdded);           // 00651210
@@ -127,7 +124,6 @@ namespace RBX
 	private:
 		boost::shared_ptr<Visit> visit;                              // +0x144
 
-	private:
 		virtual void render2d(Adorn*);                               // slot 24, 00656690
 	public:
 		HealthHud();                                                 // 00656490
@@ -140,7 +136,6 @@ namespace RBX
 	protected:
 		bool keyIsDown;                                              // +0x14c (read by ImageKeyButton::render2d 0064f021)
 
-	protected:
 		virtual void onDown(const UIEvent&);                         // slot 27, 0064efd0
 		virtual void onUp(const UIEvent&);                           // slot 28, 0064eff0
 		virtual GuiResponse process(const GuiEvent&);                // 0064ef90
@@ -212,7 +207,6 @@ namespace RBX
 	private:
 		std::string code;                                            // +0x148
 
-	private:
 		virtual void onMenuStateChanged();                           // slot 25, 0064e8a0
 		virtual GuiResponse process(const GuiEvent&);                // 0064ead0
 	public:
@@ -247,7 +241,6 @@ namespace RBX
 		float dieTime;                                               // +0x44
 		bool profane;                                                // +0x48
 
-	public:
 		ChatLine(Network::Player*, const std::string&, float);       // 00650560
 	};
 
@@ -262,7 +255,6 @@ namespace RBX
 		std::deque<ChatLine*> fifo;                                  // +0x174
 		float time;                                                  // +0x194
 
-	private:
 		void removeOldest();                                         // 0064fd70
 		bool frontIsOld();                                           // inlined into onEvent 0064fe10 (the loop condition; donor: void)
 		bool ParseCommand(Network::ChatMessage);                     // 00650660 (ChatOutputCommands.cpp)

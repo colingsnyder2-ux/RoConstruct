@@ -38,7 +38,6 @@ namespace RBX
 			// (systemAddress.ToString(), shared_ptr<ClientProxy> converted to shared_ptr<Instance>).
 			static Reflection::SignalDesc<Server, void(std::string, boost::shared_ptr<Instance>)> event_IncommingConnection;
 
-		public:
 			Server();                                                               // 004a4b30
 			virtual ~Server();                                                      // 004a3540
 			// 004a1560 (`mov eax, [ecx+0x144]; ret`; identical-code folded with Feature::getTopBottom): the getter of the

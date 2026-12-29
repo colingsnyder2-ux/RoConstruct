@@ -26,7 +26,6 @@ namespace RBX
 	public:
 		static Reflection::BoundProp<bool, 1> prop_Enabled;
 
-	public:
 		Sparkles();                    // 0063da90
 		virtual ~Sparkles();           // 0063dc20 (deleting 0063dce0; resets the vtables, so user-declared)
 

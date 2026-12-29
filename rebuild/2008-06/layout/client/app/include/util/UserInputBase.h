@@ -44,11 +44,8 @@ struct MovementKeys {
 		virtual G3D::ReferenceCountedPointer<TextureProxyBase> getGameCursor(Adorn*);
 	public:
 		UserInputBase();
-	public:
 		void init(Adorn*);
-	public:
 		~UserInputBase();
-	public:
 		virtual void setWrapMode(WrapMode) = 0;
 		virtual WrapMode getWrapMode() const = 0;
 		virtual void centerCursor() = 0;
@@ -60,7 +57,6 @@ struct MovementKeys {
 		virtual void setKeyState(SDLKey, bool) = 0;
 		virtual void setCursorId(Adorn*, const TextureId&);
 		void renderGameCursor(Adorn*);
-	public:
 		bool isMovementKeyDown();   // INFERRED: 004674a0
 	};
 }

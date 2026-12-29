@@ -23,13 +23,11 @@ namespace RBX
 	{
 	private:
 		ValueType value;
-	private:
 		static const ValueType defaultValue;
 	public:
 		static Reflection::BoundProp<ValueType, 1> desc_Value;
 		static Reflection::SignalDesc<Value, void(ValueType)> desc_ValueChanged;
 
-	public:
 		Value();
 		const Value& getValue() const;
 		void setValue(const Value&);
@@ -59,7 +57,6 @@ namespace RBX
 		static Reflection::RefPropDescriptor<ObjectValue, Instance> desc_Value;
 		static Reflection::SignalDesc<ObjectValue, void(boost::shared_ptr<Instance>)> desc_ValueChanged;
 
-	public:
 		ObjectValue();
 		Instance* getValue() const;
 		void setValue(Instance*);

@@ -15,7 +15,6 @@ namespace RBX {
 	public:
 		G3D::CoordinateFrame position;
 		RBX::Velocity velocity;
-	public:
 		PV(const G3D::CoordinateFrame& _position, const Velocity& _velocity)
 			: position(_position),
 			  velocity(_velocity)
@@ -28,7 +27,6 @@ namespace RBX {
 
 		PV() : position(), velocity() {};
 		~PV() {};
-	public:
 		bool operator==(const PV&) const;
 		bool operator!=(const PV&) const;
 		PV inverse() const;

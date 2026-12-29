@@ -43,7 +43,6 @@ namespace RBX
 		static Reflection::BoundFuncDesc<Rocket, void(void), 0> func_Abort;
 		static Reflection::SignalDesc<Rocket, void(void)> event_ReachedTarget;
 
-	public:
 		Rocket();                                      // 00632b50
 		void fire();                                   // 0062e1c0
 		void abort();                                  // 0062e290

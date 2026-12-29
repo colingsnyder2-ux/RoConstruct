@@ -17,7 +17,6 @@ namespace RBX
 		virtual ~ICameraSubject()
 		{
 		}
-	public:
 		virtual void onCameraNear(float distance)
 		{
 		}

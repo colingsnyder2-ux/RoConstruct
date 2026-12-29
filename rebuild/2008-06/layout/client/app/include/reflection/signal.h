@@ -26,7 +26,6 @@ namespace RBX
 			virtual ~GenericSlotWrapper();
 			virtual void execute(const std::vector<boost::any>&) = 0;
 
-		public:
 			template<typename T>
 			static GenericSlotWrapper* create(T slot)
 			{
@@ -42,7 +41,6 @@ namespace RBX
 		private:
 			T slot;
 
-		private:
 		  	TGenericSlotWrapper(const T& s)
 				: slot(s)
 			{
@@ -81,13 +79,11 @@ namespace RBX
 		public:
 			virtual ~SignalInstance();
 
-		public:
 			SignalSource* getSource()
 			{
 				return source;
 			}
 
-		public:
 			template<typename T>
 			boost::signals::connection connectGeneric(T slot, boost::signals::connect_position pos)
 			{
@@ -104,7 +100,6 @@ namespace RBX
 
 		public:
 			virtual ~SignalSource();
-		public:
 			void disconnect_all_slots();
 		};
 
@@ -116,16 +111,13 @@ namespace RBX
 		public:
 			typedef Signal Describing;
 
-		public:
 			void (*signalCreatedHook)(SignalSource*);
 
 		protected:
 			SignatureDescriptor signature;
 
-		protected:
 			SignalDescriptor(ClassDescriptor& classDescriptor, const char* name);
 
-		protected:
 			SignalInstance* findSignalInstance(const SignalSource* source) const;
 
 		private:
@@ -151,7 +143,6 @@ namespace RBX
 			{
 			}
 
-		public:
 			Signal& operator=(const Signal&);
 			const Name& getName() const;
 			const SignalDescriptor* getDescriptor() const;
@@ -172,7 +163,6 @@ namespace RBX
 				}
 			};
 
-		protected:
 			TSignalDesc(ClassDescriptor& classDescriptor, const char* name)
 				: SignalDescriptor(classDescriptor, name)
 			{
@@ -231,13 +221,11 @@ namespace RBX
 			public:
 				GenericSlotAdapter(GenericSlotWrapper*);
 
-			public:
 				void operator()(typename boost::function_traits<CallbackSignature>::arg1_type arg1,
 								typename boost::function_traits<CallbackSignature>::arg2_type arg2,
 								typename boost::function_traits<CallbackSignature>::arg3_type arg3);
 			};
 
-		public:
 			// INFERRED: 004a0f00 (out-of-line fire of the arity-3 signal, thiscall ret 0x40); body provided by LiveASignalFire.cpp.
 			void fire(SignalSource* source, typename boost::function_traits<CallbackSignature>::arg1_type arg1,
 					  typename boost::function_traits<CallbackSignature>::arg2_type arg2,
@@ -267,7 +255,6 @@ namespace RBX
 			public:
 				GenericSlotAdapter(GenericSlotWrapper*);
 
-			public:
 				void operator()();
 			};
 
@@ -301,7 +288,6 @@ namespace RBX
 			public:
 				GenericSlotAdapter(GenericSlotWrapper*);
 
-			public:
 				void operator()(typename boost::function_traits<CallbackSignature>::arg1_type arg1)
 				{
 					std::vector<boost::any> args(1);
@@ -341,7 +327,6 @@ namespace RBX
 			public:
 				GenericSlotAdapter(GenericSlotWrapper*);
 
-			public:
 				void operator()(typename boost::function_traits<CallbackSignature>::arg1_type arg1, typename boost::function_traits<CallbackSignature>::arg2_type arg2);
 			};
 

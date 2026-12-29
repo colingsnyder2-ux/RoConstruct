@@ -68,7 +68,6 @@ namespace RBX
                 lua_pop(L, 1);
             }
 
-        public:
             template<typename Param1Type>
             static T* pushNewObject(lua_State* L, Param1Type param1)
             {
@@ -201,7 +200,6 @@ namespace RBX
                 }
             }
 
-        public:
             template<typename ValueType>
             static bool getPtr(lua_State* L, size_t index, ValueType& value)
             {

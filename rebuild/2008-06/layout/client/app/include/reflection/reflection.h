@@ -34,7 +34,6 @@ namespace RBX
 			// helps with constructors
 			typedef Described<Class, ClassName, DerivedClass> Base;
 
-		public:
 			Described()
 				: DerivedClass()
 			{
@@ -47,7 +46,6 @@ namespace RBX
 				this->descriptor = &classDescriptor();
 			}
 
-		public:
 			static const type_info& classType();
 			static const type_info& baseClassType();
 			static ClassDescriptor& classDescriptor()
@@ -115,7 +113,6 @@ namespace RBX
 					  changed(changed)
 				{
 				}
-			public:
 				virtual bool isReadOnly() const
 				{
 					return false;
@@ -139,7 +136,6 @@ namespace RBX
 				}
 			};
 
-		public:
 			template<typename Class>
 			BoundProp(const char* name, const char* category, PropType (Class::*member), Functionality flags)
 				: TypedPropertyDescriptor(Class::classDescriptor(), name, category, std::auto_ptr<GetSet>(), flags)
@@ -173,7 +169,6 @@ namespace RBX
 					  get(get)
 				{
 				}
-			public:
 				virtual bool isReadOnly() const
 				{
 					return true;
@@ -203,7 +198,6 @@ namespace RBX
 					  set(set)
 				{
 				}
-			public:
 				virtual bool isReadOnly() const
 				{
 					return false;
@@ -235,7 +229,6 @@ namespace RBX
 					  set(set)
 				{
 				}
-			public:
 				virtual bool isReadOnly() const
 				{
 					return false;
@@ -260,7 +253,6 @@ namespace RBX
 			{
 			}
 
-		public:
 			// Note: int indicates that the input value is NULL
 			template<typename GetFunction>
 			static std::auto_ptr<GetSet> getset(GetFunction get, int set)
@@ -329,7 +321,6 @@ namespace RBX
 				  enumDescPtr(&EnumDesc<Enum>::singleton())   // INFERRED: 00448220 stores a second EnumDesc<Enum>::singleton() (call_once + accessor) at +0x20 after the getset auto_ptr temporary is destroyed
 			{
 			}
-		public:
 			virtual bool isReadOnly() const
 			{
 				return getset->isReadOnly();
@@ -457,9 +448,7 @@ namespace RBX
 			{
 				element->setValue(getValue(instance));
 			}
-		public:
 			const EnumDescriptor* enumDescPtr;   // INFERRED (header-add): evidence: asm +0x20 loaded into ecx before call to EnumDescriptor::isValue(int) 0x448450 - byte-proved by 00448c20
-		public:
 			bool setIntValue(DescribedBase* instance, int intValue) const;   // INFERRED: 00448c20
 		};
 
@@ -489,7 +478,6 @@ namespace RBX
 		private:
 			typename FunctionSig function;
 
-		private:
 			void declareSignature()
 			{
 				signature.resultType = &Type::singleton<typename result_type>();
@@ -506,7 +494,6 @@ namespace RBX
 				declareSignature();
 			}
 
-		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
 
@@ -542,7 +529,6 @@ namespace RBX
 			typename FunctionSig function;
 			Value default1;
 
-		private:
 			void declareSignature(const char* arg1Name)
 			{
 				signature.resultType = &Type::singleton<typename result_type>();
@@ -569,7 +555,6 @@ namespace RBX
 				typename Arg1 default1,
 				Security security);
 
-		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
 				Value arg1 = default1;
@@ -609,7 +594,6 @@ namespace RBX
 			Value default1;
 			Value default2;
 
-		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name)
 			{
 				signature.resultType = &Type::singleton<typename result_type>();
@@ -649,7 +633,6 @@ namespace RBX
 				typename Arg2 default2,
 				Security security);
 
-		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
 				Value arg1 = default1;
@@ -693,7 +676,6 @@ namespace RBX
 			Value default2;
 			Value default3;
 
-		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name, const char* arg3Name);
 
 		public:
@@ -735,7 +717,6 @@ namespace RBX
 				typename Arg3 default3,
 				Security security);
 
-		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const;
 
 		private:
@@ -775,7 +756,6 @@ namespace RBX
 			Value default3;
 			Value default4;
 
-		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name, const char* arg3Name, const char* arg4Name);
 
 		public:
@@ -835,7 +815,6 @@ namespace RBX
 				typename Arg4 default4,
 				Security security);
 
-		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const;
 		};
 	}

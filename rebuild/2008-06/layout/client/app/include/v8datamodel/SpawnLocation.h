@@ -21,12 +21,10 @@ namespace RBX
 		bool allowTeamChangeOnTouch;                        // +0x401
 		int duration;                                       // +0x404 ("Duration", category "Forcefield")
 
-	public:
 		static Reflection::BoundProp<int, 1> prop_Duration;
 		static Reflection::BoundProp<bool, 1> prop_Neutral;
 		static Reflection::BoundProp<bool, 1> prop_AllowTeamChangeOnTouch;
 
-	public:
 		SpawnLocation();                                    // 005d3490
 
 		BrickColor getTeamColor() const;                    // 005d1ba0

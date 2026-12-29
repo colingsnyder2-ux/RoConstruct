@@ -76,7 +76,6 @@ namespace RBX
 				}
 			};
 
-		public:
 			virtual ~MaterialBase()
 			{
 			}
@@ -175,7 +174,6 @@ namespace RBX
 			public:
 				Ogre::MaterialPtr& getOgreMaterial() { return ogreMaterial; }            // INFERRED: name (render 007ab0a0)
 
-			public:
 				Level();                                                                 // 007ad1a0
 				Level(TextureProxyBaseRef baseTexture, G3D::Color3 color, float specular, float shiny, float reflect,
 				      float transparent);                                                // 007ad230

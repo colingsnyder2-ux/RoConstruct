@@ -22,7 +22,6 @@ namespace RBX
 	public:
 		static Reflection::BoundProp<bool, 1> prop_AutoColorCharacters;
 
-	public:
 		Team();                    // 005665e0
 		virtual ~Team() {}         // 00565f90 (deleting 00566170)
 
@@ -57,7 +56,6 @@ namespace RBX
 		Teams();                   // 005d6850
 		virtual ~Teams();          // 005d5c90 (deleting 005d5f00)
 
-	public:
 		virtual bool askAddChild(const Instance* instance) const; // 005d5d60
 
 		void assignNewPlayerToTeam(Network::Player* player); // 005d6250

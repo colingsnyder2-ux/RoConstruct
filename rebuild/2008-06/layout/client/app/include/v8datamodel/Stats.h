@@ -27,7 +27,6 @@ namespace RBX
 			double val;          // +0x130
 			std::string sValue;  // +0x138
 
-		protected:
 			virtual void update() // slot 16; the empty body is 0047d410 (ICF-shared)
 			{
 			}

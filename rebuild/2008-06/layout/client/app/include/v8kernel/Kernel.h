@@ -42,7 +42,6 @@ namespace RBX
 	public:
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingKernel;   // +0x20
 
-	public:
 		Kernel(IStage* upstream);                                     // 005fb650
 		virtual ~Kernel();                                            // 005faca0 (slot 0 ??_G 005fb0c0)
 		virtual StageType getStageType();                             // slot 1 (0077d800; opt-in kernel-stages IStage)

@@ -55,7 +55,6 @@ namespace RBX
 		public:
 			void receive(RakNet::BitStream& stream, std::string& value);             // 004a6e20
 			void receive(RakNet::BitStream& stream, const Name*& value);             // 004a6f70
-		public:
 			void deserializeString(Reflection::Property& property, RakNet::BitStream& bitStream);   // INFERRED (header-add): evidence: ?deserializeString@StringReceiver@Network@RBX@@QAEXAAVProperty@Reflection@3@AAVBitStream@RakNet@@@Z - byte-proved by 004a7150
 		};
 

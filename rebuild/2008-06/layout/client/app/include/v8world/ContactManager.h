@@ -26,7 +26,6 @@ namespace RBX
 		World* world;                                                                          // +0x4
 		G3D::Array<Primitive*> candidates;                                                     // +0x8 (INFERRED name; 0060d140 resize/append)
 
-	private:
 		Contact* createContact(Primitive* p0, Primitive* p1);                                  // 0060d770 (evidence name)
 		Primitive* getFastHit(const G3D::Ray& worldRay, const G3D::Array<const Primitive*>* ignorePrim,
 			const HitTestFilter* filter, G3D::Vector3& hitPointWorld, bool& inside, bool& stopped) const;   // 0060d2d0
@@ -56,9 +55,7 @@ namespace RBX
 		// and removePrimitive 005ea8b0.
 		void onPrimitiveAdded(Primitive* p);
 		void onPrimitiveRemoved(Primitive* p);
-		public:
 		void doStats(void);
-	public:
 		ContactManager(World* value);
 		~ContactManager(void);
 		void stepWorld(const G3D::Array<Primitive*>& primitives);   // 0060cc60

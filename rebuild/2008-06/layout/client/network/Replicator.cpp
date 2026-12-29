@@ -52,7 +52,6 @@ namespace RBX
 	{
 		class ClassDescriptor;
 		class PropertyDescriptor;
-		extern boost::once_flag propertyRegistryOnce;
 		std::vector<ClassDescriptor*>& allClassDescriptors();
 		std::vector<PropertyDescriptor*>& allPropertyDescriptors();
 		void initPropertyRegistry();

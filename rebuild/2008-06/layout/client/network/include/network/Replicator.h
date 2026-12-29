@@ -131,7 +131,6 @@ namespace RBX
 			protected:
 				Replicator& replicator;                                             // +0x04
 
-			protected:
 				Item(Replicator& replicator)
 					: replicator(replicator)
 				{
@@ -142,7 +141,6 @@ namespace RBX
 				}
 				virtual void write(RakNet::BitStream& bitStream) = 0;
 
-			public:
 				static void writeItemType(RakNet::BitStream& stream, ItemType value); // 004ab5d0
 
 			private:
@@ -356,7 +354,6 @@ namespace RBX
 			// 004b01e0 (donor Replicator::onParentChanged; Instance::propParent 00973d34 change item or delete item).
 			void onParentChanged(boost::shared_ptr<Instance> instance);
 
-		protected:
 			// 004b4bb0 (donor Replicator::getDefault; thiscall, ret 4: looks the class name up in defaultObjects +0x2cfc).
 			// Body in NetworkReplicator2008StatsItem.cpp.
 			const Instance* getDefault(const Name& className);
@@ -415,7 +412,6 @@ namespace RBX
 			size_t instanceCount;                                                   // +0x174
 			size_t instanceBits;                                                    // +0x178
 
-		public:
 			ReplicatorStatsItem(const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics); // 004b62c0 (open)
 			virtual void update();                                                  // 004b6530 (NetworkReplicator2008StatsItem.cpp)
 		};

@@ -89,7 +89,6 @@ namespace RBX
 			G3D::LightingParameters desiredSkyParameters;                             // +0x3a0
 			G3D::LightingParameters skyParameters;                                    // +0x498
 
-		public:
 			RenderScene();                                                            // 007aae40
 			virtual ~RenderScene();                                                   // 007aaa30 (??_G 007aae20)
 

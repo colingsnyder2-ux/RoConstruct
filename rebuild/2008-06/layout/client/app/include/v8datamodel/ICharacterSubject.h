@@ -26,7 +26,6 @@ namespace RBX
 		bool hasGoalInFocus;
 		G3D::Vector3 goalInFocus;
 
-	private:
 		G3D::CoordinateFrame getFocusLookingAtGoal(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal);
 		bool testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance);
 		G3D::CoordinateFrame goalFromDistance(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, const float distance);
@@ -34,7 +33,6 @@ namespace RBX
 		virtual void stepGoalAndFocus(G3D::CoordinateFrame&, G3D::CoordinateFrame&, bool);
 	public:
 		ICharacterSubject();
-	public:
 		virtual ContactManager* getContactManager() = 0;
 		virtual void getIgnorePrims(std::vector<const Primitive*>&);
 		virtual void tellCameraNear(float);

@@ -26,7 +26,6 @@ namespace RBX
 		const std::string message;
 		__time64_t time;
 
-	public:
 		//StandardOutMessage(const StandardOutMessage&);
 		StandardOutMessage(MessageType type, const char* message)
 			: type(type),
@@ -44,15 +43,12 @@ namespace RBX
 	public:
 		boost::mutex sync;
 
-	public:
 		void print(MessageType, const std::exception&);
 		void print(MessageType type, const char* format, ...);
-	public:
 		//StandardOut(const StandardOut&);
 		StandardOut();
 		//StandardOut& operator=(const StandardOut&);
 
-	public:
 		static boost::shared_ptr<StandardOut> singleton();
 		static void print_exception(const boost::function0<void>&, MessageType, bool);
 	};

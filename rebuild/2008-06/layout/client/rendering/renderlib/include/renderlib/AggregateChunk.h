@@ -47,7 +47,6 @@ namespace RBX
 			float radius;                                             // +0x1c
 			G3D::WeakReferenceCountedPointer<AggregateChunk> aggregate; // +0x20
 
-		public:
 			virtual ~Chunk();                                         // 004e81d0
 			virtual bool cachesShadows() const
 			{
@@ -103,7 +102,6 @@ namespace RBX
 			std::vector<G3D::ReferenceCountedPointer<Chunk> > components; // +0xf0
 			static bool randomColors;                                // 009738a0 (read by the ctor 0055203b / 005520a6)
 
-		public:
 			virtual ~AggregateChunk();                               // 00552160
 			virtual bool cachesShadows() const;                      // 005526d0
 			virtual void renderShadows(G3D::RenderDevice* rd, const G3D::GLight& light, bool caps, float shadowVertexDistance); // 00552300

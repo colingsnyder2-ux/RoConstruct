@@ -37,7 +37,6 @@ namespace RBX
 			// C2259). Pending a core-header proposal.
 			static Reflection::SignalDesc<Client, void(std::string)> event_ConnectionRejected;                              // 00970c7c
 
-		public:
 			Client();                                                               // 004a0990
 			virtual ~Client();                                                      // 0049f2e0
 			virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet); // 004a1070

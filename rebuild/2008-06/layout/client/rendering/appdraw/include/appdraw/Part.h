@@ -20,14 +20,12 @@ namespace RBX
 			CYLINDER_PART
 		};
 
-	public:
 		PartType type;
 		G3D::Vector3 gridSize;
 		G3D::Color4 color;
 		Vector6<SurfaceType> surfaceType;
 		mutable G3D::CoordinateFrame coordinateFrame;
 
-	public:
 		Part(PartType type, const G3D::Vector3& gridSize, const G3D::Color4 color, const Vector6<SurfaceType>& surfaceType, const G3D::CoordinateFrame& c)
 			: type(type),
 			  gridSize(gridSize),

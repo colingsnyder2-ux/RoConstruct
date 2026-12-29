@@ -19,7 +19,6 @@ namespace RBX
 		boost::shared_ptr<BackpackItem> myItem;                      // +0x148
 		GuiDrawImage guiImageDraw;                                   // +0x150
 
-	private:
 		virtual bool askSetParent(const Instance* instance) const    // 00565ff0 (shared `return true`)
 		{
 			return true;
@@ -57,7 +56,6 @@ namespace RBX
 		boost::shared_ptr<BackpackItem> pendingClick;                // +0x1a0
 		int lastRemovedIndex;                                        // +0x1a8
 
-	private:
 		virtual bool askSetParent(const Instance* instance) const    // 00565ff0
 		{
 			return true;

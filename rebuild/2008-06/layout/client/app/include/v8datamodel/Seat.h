@@ -22,7 +22,6 @@ namespace RBX
 		double sleepTime;                                   // +0x410 (getLocalTime() when the character left)
 		boost::shared_ptr<Weld> weld;                       // +0x418
 
-	private:
 		// 0063cf30: bound to PartInstance::event_Touched by onServiceProvider. Not defined here: see the receipt.
 		void onEvent_seatTouched(boost::shared_ptr<Instance> other);
 		// 0063c810: bound to the Humanoid "Seated" signal (argument "active") by onEvent_seatTouched.

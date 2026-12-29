@@ -43,14 +43,11 @@ namespace RBX
 	public:
 		boost::shared_ptr<Sky> sky;                     // +0x2d4
 
-	public:
 		// SignalDesc ctor 005e1490 ("LightingChanged", "skyboxChanged"); initializer 007f69b0, atexit 007ff8c0.
 		static Reflection::SignalDesc<Lighting, void(bool)> event_LightingChanged;   // 0097a88c
 
-	public:
 		Lighting();                                     // 005e1a40
 
-	public:
 		void replaceSky(Sky* newSky);                   // 005e0650
 
 		// Inline const getters (donor shape). Readers: ViewRbxGfx::suppressSkybox 004d9c90 reads skyParameters +0x130,
