@@ -8217,39 +8217,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/win/LDraw2RobloxMapRoot.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AnalogConv_0046d080.cpp",
-   "rebuild/2008-06/native-classes/LDrawMapRootConstructor.cpp",
-   "rebuild/2008-06/native-classes/LDrawMapRootLifetime.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_LDraw2Lua_LDrawModel.cpp",
-   "rebuild/2008-06/native-classes/LDrawModelWrite.cpp",
-   "rebuild/2008-06/native-classes/LDrawStringCompare.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 0046d080 ?mapColor@LDraw2RobloxMapRoot@LDraw2Lua@RBX@@QAEHH@Z: mechanical analog rewrite (analog_convert2.py), byte-proved standalone"
-    ]
-   },
-   {
-    "line": 119,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 140,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/LDrawParser.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/LDrawParser.cpp",
