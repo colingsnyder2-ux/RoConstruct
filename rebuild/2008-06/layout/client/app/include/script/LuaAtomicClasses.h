@@ -1,9 +1,12 @@
 // LuaAtomicClasses.h
-// Declares Lua, CoordinateFrameBridge, Vector3Bridge and related types.
+// Declares Lua atomic, object/instance bridge classes, and bridge helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8datamodel/BrickColor.h"
 #include "lua/LuaBridge.h"
+#include "reflection/reflection.h"
+#include "v8tree/Instance.h"
+#include "G3D/format.h"
 #include "G3D/CoordinateFrame.h"
 #include "G3D/Vector3.h"
 #include "G3D/Color3.h"
@@ -204,5 +207,57 @@ namespace RBX
 
             lua_pop(L, 1);
         }
+
+        void newweaktable(lua_State* L, const char* mode);
+
+        template <>
+        int SharedPtrBridge<Reflection::DescribedBase>::on_tostring(const boost::shared_ptr<Reflection::DescribedBase>& object, lua_State* L)
+        {
+            Instance* instance = dynamic_cast<Instance*>(object.get());
+
+            if (instance)
+                lua_pushstring(L, instance->getName().c_str());
+            else
+                lua_pushstring(L, object->getDescriptor().name.c_str());
+
+            return 1;
+        }
+
+        class ObjectBridge : public SharedPtrBridge<Reflection::DescribedBase>
+        {
+        private:
+            static const luaL_Reg classLibrary[2];
+
+        public:
+            static int callMemberFunction(lua_State* L);
+            static void registerInstanceClassLibrary(lua_State* L)
+            {
+                luaL_register(L, "Instance", classLibrary);
+                lua_pop(L, 1);
+            }
+            static int newInstance(lua_State* thread);
+            // 0061aac0: the message reads the descriptor pointer at +8 inline (getDescriptor), not classDescriptor().
+            static boost::shared_ptr<Instance> getInstance(lua_State* L, size_t index)
+            {
+                boost::shared_ptr<Reflection::DescribedBase> object = getPtr(L, index);
+                Reflection::DescribedBase* object2 = object.get();
+
+                if (object2 && !dynamic_cast<Instance*>(object2))
+                    throw std::runtime_error(G3D::format("Object %s is not an Instance", object2->getDescriptor().name.c_str()));
+
+                return shared_from(static_cast<Instance*>(object2));
+            }
+        };
+
+        // 0061c830 (atomic bridge unit, also called from the instance bridge 0061b255 / 0061b29c): lapi lua_tonumber 00611f60
+        // clamped into float range (+-inf -> float infinities via the MSVCP90 _Inf/_FInf imports, NaN passes, +-FLT_MAX clamp).
+        // The 2008 name is not in the image; the declaration is a codegen analog.
+        float tonumberClamped(lua_State* L, int index);
+        // 0061c790 / 0061c7b0 (atomic unit, called from the instance bridge and ScriptContext): lua_tostring returning "" (the
+        // pointer variable emptyString 0095b1cc) or throwing std::runtime_error("String expected") for a non-string.
+        // Names are codegen analogs.
+        extern const char* emptyString;
+        const char* tostringOrEmpty(lua_State* L, int index);
+        const char* tostringChecked(lua_State* L, int index);
     }
 }

@@ -2,7 +2,7 @@
 // Declares SingletonBridge, AllEnumDescriptors, Enums, Enum.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "script/LuaBridge.h"
+#include "script/LuaAtomicClasses.h"
 #include "reflection/enumconverter.h"
 
 namespace RBX
