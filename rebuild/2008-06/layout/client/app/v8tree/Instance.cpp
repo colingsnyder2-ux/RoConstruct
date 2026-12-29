@@ -394,7 +394,6 @@ namespace RBX
 		}
 	}
 
-#if !defined(NATIVE_DESCENDANT_HELPERS_ONLY) && !defined(NATIVE_DESCENDANT_REMOVE_ONLY)
 	// Fires the descendant added events.
 	void Instance::onDescendentAdded(Instance* instance)
 	{
@@ -402,9 +401,7 @@ namespace RBX
 			Notifier<Instance, DescendantAdded>::raise(DescendantAdded(instance, instance->getParent()));
 		event_descendentAdded.fire(this, shared_from(instance));
 	}
-#endif
 
-#if !defined(NATIVE_DESCENDANT_HELPERS_ONLY) && !defined(NATIVE_DESCENDANT_ADD_ONLY)
 	// Fires the descendant removing events.
 	void Instance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
 	{
@@ -412,7 +409,6 @@ namespace RBX
 		if (Notifier<Instance, DescendantRemoving>::hasListeners())
 			Notifier<Instance, DescendantRemoving>::raise(DescendantRemoving(instance, shared_from(instance->parent)));
 	}
-#endif
 
 	// Returns the index of a child in the child list.
 	int Instance::findChildIndex(const Instance* child) const

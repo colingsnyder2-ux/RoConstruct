@@ -1,7 +1,6 @@
 // MovingNoPhysicsBase.cpp
 // Humanoid movement without physics: the torso is joint-anchored and moved by hand.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_SIMJOB_PENDING
 #include "util/Units.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"

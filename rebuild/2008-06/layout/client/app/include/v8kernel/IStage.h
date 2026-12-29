@@ -51,4 +51,3 @@ namespace RBX {
 }
 
 // Headers that include this one offer the 2008 stage-type compares.
-#define NATIVE_KERNEL_STAGE_NUMBERING 1

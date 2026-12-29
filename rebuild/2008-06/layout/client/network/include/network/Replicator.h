@@ -84,10 +84,8 @@
 // and the ReplicatorStatsItem definition (the Replicator itself only holds a shared_ptr to the nested class), for
 // units that also need v8datamodel/Workspace.h, whose v8datamodel/Stats.h redefines RBX::Stats::Item
 // (NetworkPhysics.cpp: RoundRobinPhysicsSender::sendPackets 004cd420 reads Workspace::getWorld).
-#ifndef NATIVE_REPLICATOR_NO_STATS_ITEM
 #include "v8datamodel/Stats.h"
 #include "reflection/signal.h"
-#endif
 #include <G3D/System.h>
 #include <boost/scoped_ptr.hpp>
 #include <boost/noncopyable.hpp>
@@ -488,7 +486,6 @@ namespace RBX
 			void onDescendentAdded(boost::shared_ptr<Instance> instance);
 		};
 
-#ifndef NATIVE_REPLICATOR_NO_STATS_ITEM
 		class Replicator::ReplicatorStatsItem : public Stats::Item
 		{
 			friend struct ::NativeNetworkReplicator2008Layout;
@@ -507,6 +504,5 @@ namespace RBX
 			ReplicatorStatsItem(const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics); // 004b62c0 (open)
 			virtual void update();                                                  // 004b6530 (NetworkReplicator2008StatsItem.cpp)
 		};
-#endif
 	}
 }

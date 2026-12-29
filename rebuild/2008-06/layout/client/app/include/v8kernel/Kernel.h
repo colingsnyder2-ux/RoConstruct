@@ -50,12 +50,10 @@ namespace RBX
 		// through the KernelIndex getter 005fa610 and Array<Point*>::resize 005fa870 (donor: private inline).
 		void removePoint(Point* point);                               // 005fb1a0
 
-#ifdef NATIVE_KERNEL_STAGE_NUMBERING
 		// 005fae00 (thiscall `ret 4`, 196 B; registry placeholder func_005fae00): called by stepWorld 005fb3f0 with
 		// worldStepId when its fourth argument is true. INFERRED: analog name and private access (no symbol or donor
 		// declaration; its only caller is stepWorld).
 		void stepMoveBodiesTest(int worldStepId);                     // 005fae00
-#endif
 		// 005faaa0 (thiscall `ret 4`, 169 B; registry placeholder func_005faaa0): its only caller is stepMoveBodiesTest
 		// 005fae00. Every KernelData body's frame is shifted by the argument, turned about the global y axis by 0.01 and
 		// re-orthonormalized. INFERRED: analog name and private access (no symbol or donor declaration).
@@ -77,11 +75,7 @@ namespace RBX
 		// so the 2008 IStage slot 2 takes four arguments. Units that opt in to native-headers/variants/kernel-stages (its
 		// v8kernel/IStage.h defines NATIVE_KERNEL_STAGE_NUMBERING and declares that 4-argument slot 2) get the 2008
 		// override; other units keep the 3-argument override of the donor IStage.h slot 2.
-#ifdef NATIVE_KERNEL_STAGE_NUMBERING
 		virtual void stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest);   // slot 2 (005fb3f0)
-#else
-		virtual void stepWorld(int worldStepId, int uiStepId, bool throttling);   // slot 2 (005fb3f0, not built)
-#endif
 		virtual Kernel* getKernel()                                   // slot 3 (007188c0)
 		{
 			return this;

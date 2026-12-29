@@ -46,7 +46,7 @@ namespace RBX
 		desc_ValueChanged.fire(this, value);
 	}
 
-#define NATIVE_APPUNIT634_VALUE(T, N, D) \
+#define DEFINE_VALUE_TYPE(T, N, D) \
 	template <> \
 	const T Value<T, N>::defaultValue = D; \
 	template <> \
@@ -55,14 +55,14 @@ namespace RBX
 	template <> \
 	Reflection::SignalDesc<Value<T, N>, void(T)> Value<T, N>::desc_ValueChanged("Changed", "value");
 
-	NATIVE_APPUNIT634_VALUE(int, sIntValue, 0)
-	NATIVE_APPUNIT634_VALUE(bool, sBoolValue, false)
-	NATIVE_APPUNIT634_VALUE(double, sDoubleValue, 0)
-	NATIVE_APPUNIT634_VALUE(std::string, sStringValue, std::string())
-	NATIVE_APPUNIT634_VALUE(G3D::Vector3, sVector3Value, G3D::Vector3())
-	NATIVE_APPUNIT634_VALUE(G3D::CoordinateFrame, sCFrameValue, G3D::CoordinateFrame())
-	NATIVE_APPUNIT634_VALUE(G3D::Color3, sColor3Value, G3D::Color3())
-	NATIVE_APPUNIT634_VALUE(BrickColor, sBrickColorValue, BrickColor::random())
+	DEFINE_VALUE_TYPE(int, sIntValue, 0)
+	DEFINE_VALUE_TYPE(bool, sBoolValue, false)
+	DEFINE_VALUE_TYPE(double, sDoubleValue, 0)
+	DEFINE_VALUE_TYPE(std::string, sStringValue, std::string())
+	DEFINE_VALUE_TYPE(G3D::Vector3, sVector3Value, G3D::Vector3())
+	DEFINE_VALUE_TYPE(G3D::CoordinateFrame, sCFrameValue, G3D::CoordinateFrame())
+	DEFINE_VALUE_TYPE(G3D::Color3, sColor3Value, G3D::Color3())
+	DEFINE_VALUE_TYPE(BrickColor, sBrickColorValue, BrickColor::random())
 
 	Reflection::RefPropDescriptor<ObjectValue, Instance> ObjectValue::desc_Value(
 	    "Value", "Data", &ObjectValue::getValue, &ObjectValue::setValue, Reflection::PropertyDescriptor::STANDARD);

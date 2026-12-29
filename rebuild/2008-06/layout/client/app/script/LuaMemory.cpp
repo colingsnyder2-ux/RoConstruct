@@ -2,7 +2,8 @@
 // Lua memory allocator with pooled small blocks, plus heap usage counters.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "script/LuaMemory.h"
-#include "Replicator.h"
+#include "v8datamodel/Stats.h"
+#include <G3D/Stopwatch.h>
 #include "util/Log.h"
 #include <boost/pool/singleton_pool.hpp>
 

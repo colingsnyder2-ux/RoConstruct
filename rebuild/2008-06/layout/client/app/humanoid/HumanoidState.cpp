@@ -9,13 +9,12 @@
 #include "AppDraw/DrawAdorn.h"
 // The state factories construct every leaf state (constructors are out of line in their own units).
 #include "humanoid/HumanoidStates2.h"
-#define NATIVE_SIMJOB_PENDING // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
 #include "humanoid/HumanoidStates3.h"
 #include "v8world/ContactManager.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/GameSettings.h"
-#include "Replicator.h"
+#include "network/Replicator.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 

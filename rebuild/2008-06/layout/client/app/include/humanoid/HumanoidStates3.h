@@ -68,7 +68,6 @@ public:
 }
 }
 
-#ifdef NATIVE_SIMJOB_PENDING
 // RBX::SimJob is the native v8world/SimJob2008.h (vptr, boost::noncopyable, std::vector at +4,
 // std::list iterator at +0x1c; sizeof 0x24, constructor 005e50f0, inline destructor 005e5150).
 #include "v8world/SimJob.h"
@@ -154,4 +153,3 @@ public:
 };
 }
 }
-#endif

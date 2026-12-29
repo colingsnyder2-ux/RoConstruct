@@ -12,7 +12,6 @@
 #include "v8world/Contact.h"
 #include "util/IndexArray.h"
 #include "util/RunningAverage.h"
-#define NATIVE_CLUMP_DECL
 #include "v8world/AssemblyLayout.h"
 
 struct NativeKernelStagesLayout;

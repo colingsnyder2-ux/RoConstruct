@@ -2,7 +2,6 @@
 // Clumps and assemblies: primitives joined rigidly, and clumps joined by motors.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#define NATIVE_CLUMP_DECL
 namespace RBX
 {
 	class Assembly;
@@ -61,7 +60,6 @@ namespace RBX
 	}
 }
 
-#ifdef NATIVE_CLUMP_DECL
 #include <vector>
 #include <boost/noncopyable.hpp>
 #include <G3D/Array.h>
@@ -286,4 +284,3 @@ namespace RBX
 	// 005e5f60 (analog name: openrbx lessAssembly; cdecl, the comparator addChild 005e6f70 passes to std::_Sort 005e6e90).
 	bool lessAssembly(const Assembly* a0, const Assembly* a1);
 }
-#endif

@@ -2,23 +2,16 @@
 // An object that moves through the simulation stages.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#ifdef NATIVE_IPIPELINED2008_DONOR
-#include "v8world/IPipelined.h"
-#else
 #include <stddef.h>
 #include "v8kernel/IStage.h"
-#ifdef NATIVE_KERNEL_STAGE_NUMBERING
 #include "v8world/IWorldStage.h"   // donor IWorldStage (includes only v8kernel/IStage.h): world +0xc for getWorld
-#endif
 
 struct NativeBodyPrimitive2008Layout;
 
 namespace RBX
 {
 	class Kernel;
-#ifdef NATIVE_KERNEL_STAGE_NUMBERING
 	class World;
-#endif
 
 	class __declspec(novtable) IPipelined
 	{
@@ -69,7 +62,6 @@ namespace RBX
 		Kernel* getKernel() const;                     // 00645850
 		virtual void putInKernel(Kernel* kernel);      // slot 1 (00645830)
 		virtual void removeFromKernel();               // slot 2 (00645860)
-#ifdef NATIVE_KERNEL_STAGE_NUMBERING
 		// Donor v8world/IPipelined.h inlines (no code of their own). They compare stage types, so they are declared
 		// only in units that opt in to the 2008 StageType (native-headers/variants/kernel-stages v8kernel/IStage.h, KERNEL_STAGE 7).
 		// inKernel: BlockBlockContact::updateConnectors 006087a0 (currentStage +0x4, slot 1, `cmp eax, 7`, no assert).
@@ -93,10 +85,8 @@ namespace RBX
 
 			return static_cast<IWorldStage*>(upstream)->getWorld();
 		}
-#endif
 	public:
 		void putInPipeline(IStage* stage);          // folds into 00645830 (upstream IPipelined.cpp body)
 		void putInStage(RBX::IStage *);   // INFERRED: ?putInStage@IPipelined@RBX@@QAEXPAVIStage@2@@Z (header gap, header_gap_fill.py)
 	};
 }
-#endif

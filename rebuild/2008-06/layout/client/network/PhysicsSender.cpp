@@ -1,7 +1,6 @@
 // PhysicsSender.cpp
 // Replicates part positions over the network, both sending and receiving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_REPLICATOR_NO_STATS_ITEM
 #include "Network/PhysicsSenders.h"
 #include "Network/PacketIds.h"
 #include <MessageIdentifiers.h>
