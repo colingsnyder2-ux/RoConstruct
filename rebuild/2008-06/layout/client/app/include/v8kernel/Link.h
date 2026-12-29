@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <G3D/CoordinateFrame.h>
-//#include "v8kernel/Body.h"
 
 namespace RBX
 {

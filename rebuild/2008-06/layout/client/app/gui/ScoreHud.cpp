@@ -1,5 +1,5 @@
 // ScoreHud.cpp
-// ScoreHud, HealthHud, ChatOutput, GuiBuilder widgets, and Players service.
+// ScoreHud, HealthHud, ChatOutput, GuiBuilder widgets, Players service, and AdornRbxGfx.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ScoreHud.h"
 #include "v8datamodel/LocalBackpack.h"
