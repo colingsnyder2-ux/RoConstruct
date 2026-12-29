@@ -299,7 +299,6 @@ client/win/include/ActiveDocView.h
 client/win/include/AuthoringSettings.h
 client/win/include/CApp.h
 client/win/include/CBrowserDoc.h
-client/win/include/CBrowserFrameWnd.h
 client/win/include/CBrowserView.h
 client/win/include/CChatPrompt.h
 client/win/include/CChildFrame.h
@@ -316,7 +315,6 @@ client/win/include/CRobloxApp.h
 client/win/include/CRobloxControlColorSelector.h
 client/win/include/CRobloxDHtmlDialog.h
 client/win/include/CRobloxDoc.h
-client/win/include/CRobloxReportSubViews.h
 client/win/include/CRobloxReportView.h
 client/win/include/CRobloxTreeCtrl.h
 client/win/include/CRobloxView.h
@@ -327,6 +325,7 @@ client/win/include/CSelectionTreeCtrl.h
 client/win/include/CSettingsDialog.h
 client/win/include/CWebToolbox.h
 client/win/include/CWorkspace.h
+client/win/include/CameraCommands.h
 client/win/include/DHTMLWindow.h
 client/win/include/DHTMLWindowService.h
 client/win/include/EventHandler.h
@@ -337,7 +336,6 @@ client/win/include/LogReports.h
 client/win/include/LuaArgs.h
 client/win/include/LuaHtmlBinder.h
 client/win/include/Marshaller.h
-client/win/include/NativeCameraCommands.h
 client/win/include/RBXImage.h
 client/win/include/RobloxLib.h
 client/win/include/RobloxResource.h
