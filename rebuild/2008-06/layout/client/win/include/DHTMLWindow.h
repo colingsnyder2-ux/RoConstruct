@@ -47,7 +47,7 @@ public:
 private:
     // Workers, run on the UI thread by the Marshaller (bind_t RTTI names give their signatures): each takes the
     // view lock and does nothing when the view pointer is null. CLuaHtmlView is declared in
-    // LuaHtmlBinder2008/LuaHtmlBinder2008.h (setBody 0042ae50, bindElement 0042c8c0, unbindAll 0042b5f0).
+    // LuaHtmlBinder2008/LuaHtmlBinder.h (setBody 0042ae50, bindElement 0042c8c0, unbindAll 0042b5f0).
     void doShow();                                        // 00417a10 GetParentFrame()->CenterWindow(0); ->ShowWindow(5)
     void doResize(int x, int y);                          // 00417aa0 GetParentFrame()->SetWindowPos(0, 0, 0, x, y, 6)
     void doSetCallback(RBX::Lua::FunctionRef function);   // 00417b40 view->callback->function = function

@@ -16,7 +16,7 @@ namespace Ogre
 {
 	class AxisAlignedBox;
 	class GeometryBuilder;
-	class VisualEngine; // OgreRbx/VisualEngine2008.h (makeSWSubMesh 00549a50 receiver)
+	class VisualEngine; // OgreRbx/VisualEngine.h (makeSWSubMesh 00549a50 receiver)
 	class MeshPtr;
 	class RbxSubMesh; // incomplete: only owned through a pointer (deleted via 0054ac70)
 }

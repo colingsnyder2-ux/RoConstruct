@@ -79,7 +79,7 @@ namespace RBX
 			float polygonOffset;                                              // +0x38
 			const RenderBase::Mesh::Level* mesh;                              // +0x3c
 			G3D::ReferenceCountedPointer<RenderBase::Mesh> fullMesh;          // +0x40
-			RenderSurface() : material(NULL), polygonOffset(0), mesh(NULL) {}   // INFERRED inline ctor (batch 47 scratch compile)
+			RenderSurface() : material(NULL), polygonOffset(0), mesh(NULL) {}   // INFERRED inline ctor
 		};
 
 		bool depthPtrSortProc(RenderSurface* const& A, RenderSurface* const& B);           // 00505240
@@ -139,7 +139,7 @@ namespace RBX
 			                            G3D::Color3 ambientTop, G3D::Color3 ambientBottom);   // 00503cc0
 			void setLighting(const G3D::ReferenceCountedPointer<G3D::Lighting>& L);    // 00502e70
 			virtual void setThrottle(float t, float m, bool s, float c);              // 00502d30
-			virtual void render(G3D::RenderDevice* rd, const G3D::GCamera& camera);    // 00504bf0 (RenderSceneRecovery_00504b60.cpp)
+			virtual void render(G3D::RenderDevice* rd, const G3D::GCamera& camera);    // 00504bf0
 		};
 	}
 }

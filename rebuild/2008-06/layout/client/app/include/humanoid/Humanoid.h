@@ -222,11 +222,11 @@ namespace RBX
 		virtual void getIgnorePrims(std::vector<const Primitive*>& ignore);   // 005db9e0
 	};
 
-	extern Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity; // 0097a2d8 (defined in Humanoid2008.cpp)
+	extern Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity; // 0097a2d8 (defined in Humanoid.cpp)
 
 	// 005dc090 (43 bytes): compare with +0x1b0, store, raisePropertyChanged 0040db00 with 0097a2d8. Inline in the header:
 	// cameraSetWalkOrientation 005dc7f0 inlines it twice (`add ecx, -0x14c; fcom [ecx + 0x1b0]` on the noAdjust path), and
-	// the out-of-line copy at 005dc090 is the one the WalkRotationalVelocity descriptor binds (Humanoid2008.cpp).
+	// the out-of-line copy at 005dc090 is the one the WalkRotationalVelocity descriptor binds (Humanoid.cpp).
 	inline void Humanoid::setWalkRotationalVelocity(const float& value)
 	{
 		if (walkRotationalVelocity != value)

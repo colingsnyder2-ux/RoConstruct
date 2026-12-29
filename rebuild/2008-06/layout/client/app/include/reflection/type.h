@@ -9,7 +9,7 @@
 #include "reflection/descriptor.h"
 
 // INFERRED: forward declaration for the Value::sub_00584750(const G3D::CoordinateFrame&) placeholder declaration
-// below (byte-proved in Inferred_00584750.cpp); every other includer of this header lacks G3D.
+// below; every other includer of this header lacks G3D.
 namespace G3D { class CoordinateFrame; }
 
 namespace RBX

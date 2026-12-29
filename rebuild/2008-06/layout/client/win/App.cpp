@@ -348,7 +348,7 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
 HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);
 
 // Checks that the hosting web page is from a trusted site before the control is allowed to run.
-// INFERRED: written as a member specialization following the CApp2008.h pattern for the other two slots, because
+// INFERRED: written as a member specialization following the App.h pattern for the other two slots, because
 template <>
 HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
 {

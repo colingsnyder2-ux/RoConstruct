@@ -280,7 +280,7 @@ namespace RBX
 
 namespace Ogre
 {
-	// INFERRED: converters returning by value (see RenderSceneNew2008.cpp).
+	// INFERRED: converters returning by value (see RenderSceneNew.cpp).
 	Vector3 toVector3(const G3D::Vector3& vector);
 	ColourValue toColourValue(const G3D::Color4& color);
 }

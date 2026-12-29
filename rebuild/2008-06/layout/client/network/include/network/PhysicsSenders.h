@@ -103,7 +103,7 @@ namespace RBX
 				// 004c76a0 over history[8]. The ordered key +8 is not written.
 				PartItem(const boost::shared_ptr<PartInstance>& part);
 				// 004c8150 (thiscall ret 0xc; only caller receivePacket 004c9120): pushes one received sample into the
-				// history ring (InterpolatingPhysicsReceiverRecovery_004b6290.cpp).
+				// history ring.
 				void receive(RakNet::BitStream& bitStream, unsigned int timestamp, ModelInstance* character);
 				// Reached from InterpolatingPhysicsReceiver::step 004c8fa0 (registry placeholders; analog names, bodies in
 				// InterpolatingPhysicsReceiverRecovery_004b6290.cpp): step 004c6f70, setPosition 004c6ed0 and

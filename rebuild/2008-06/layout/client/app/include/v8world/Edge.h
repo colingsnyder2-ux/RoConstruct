@@ -68,7 +68,7 @@ namespace RBX
 		{
 			inEdgeList = value;
 		}
-		Primitive* getPrimitive(int i) const           // donor Edge.h inline; the Joints2008.h / Contact2008.h includers
+		Primitive* getPrimitive(int i) const           // donor Edge.h inline; the Joint.h / Contact.h includers
 		{                                              // call it (exact bodies built against the donor copy)
 			return *(&this->prim0 + i);
 		}

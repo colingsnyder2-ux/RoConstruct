@@ -3,8 +3,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8world/Geometry.h"
-// GeoPairType (getBallInsideInfo / getBallBlockInfo): the 2008 GeoPair2008.h, not the donor v8kernel/Pair.h (which
-// pulls the donor Body.h and cannot share a unit with Body2008.h / GeoPair2008.h, e.g. BlockBlockContactStep.cpp).
+// GeoPairType (getBallInsideInfo / getBallBlockInfo): the 2008 Pair.h, not the donor v8kernel/Pair.h (which
+// pulls the donor Body.h and cannot share a unit with Body.h / Pair.h, e.g. BlockBlockContactStep.cpp).
 #include "v8kernel/Pair.h"
 #include "util/NormalId.h"
 #include <G3D/Vector2.h>

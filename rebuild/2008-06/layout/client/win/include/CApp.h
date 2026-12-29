@@ -1,4 +1,4 @@
-// CApp.h
+// App.h
 // Declares CApp COM automation object for Roblox Studio/Client.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once

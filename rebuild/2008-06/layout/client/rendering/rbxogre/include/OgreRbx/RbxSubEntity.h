@@ -11,9 +11,9 @@ namespace RBX
 {
 	namespace RenderNew
 	{
-		class RenderScene;   // RenderLib/RenderSceneNew2008.h
+		class RenderScene;   // RenderLib/RenderSceneNew.h
 	}
-	class AdornRbxGfx;       // RbxGraphics/AdornRbxGfx2008.h
+	class AdornRbxGfx;       // RbxGraphics/AdornRbxGfx.h
 }
 
 namespace Ogre
@@ -78,7 +78,7 @@ namespace Ogre
 		const AxisAlignedBox& getDarkCapBounds(const Light& light, Real dirLightExtrusionDist) const;   // 00685590
 		ShadowRenderableListIterator getShadowVolumeRenderableIterator(
 			ShadowTechnique shadowTechnique, const Light* light, HardwareIndexBufferSharedPtr* indexBuffer,
-			bool extrudeVertices, Real extrusionDistance, unsigned long flags = 0);   // 00685a40 (not built)
+			bool extrudeVertices, Real extrusionDistance, unsigned long flags = 0);   // 00685a40
 		Real getPointExtrusionDistance(const Light* l) const;                // 00685110
 
 		void setMaterial(const MaterialPtr& material);                       // 006850a0

@@ -90,7 +90,7 @@ namespace RBX
 		ContactConnector* ballBallConnector;            // +0x34
 
 		// Donor v8world/Contact.h inline accessor (rbx_static_cast of getGeometry; no code of its own). It needs the
-		// complete Ball (v8world/Ball2008.h), so it is only declared here and defined inline by the unit that uses it
+		// complete Ball (v8world/Ball.h), so it is only declared here and defined inline by the unit that uses it
 		// (BallBallContactStep.cpp: computeIsColliding 00606e90 / stepContact 00606f80).
 		Ball* ball(int i);
 
@@ -136,7 +136,7 @@ namespace RBX
 	private:
 		// Donor v8world/Contact.h inline accessors (no code of their own). prim0 is the ball, prim1 the block: 00607150
 		// reads the radius through +0xc -> +0x9c and the block geometry through +0x10 -> +0x9c. ball() / block() need
-		// the complete Ball / Block (v8world/Ball2008.h, Block2008.h, which this header does not include), so they are
+		// the complete Ball / Block (v8world/Ball.h, Block.h, which this header does not include), so they are
 		// only declared here and defined inline by the units that use them (BallBlockContactStep.cpp).
 		Primitive* ballPrim()
 		{

@@ -3043,8 +3043,8 @@ namespace RBX
 	double profilerBucketTimeSpan = 0.01;
 	double profilerWindow = 3.0;
 	long instanceCount = 0;
-	bool shadowsEnabled = false;          // 0096de64 (.bss; INFERRED name, ViewBase2008.h)
-	int spatialHashLevels = 4;            // 009625a8 (.data, initial 4; INFERRED name, SpatialHash2008.h)
+	bool shadowsEnabled = false;          // 0096de64 (.bss; INFERRED name, ViewBase.h)
+	int spatialHashLevels = 4;            // 009625a8 (.data, initial 4; INFERRED name, SpatialHash.h)
 	int renderMode = 0;                   // INFERRED: address unknown, zero-initialised
 
 	namespace ViewNew

@@ -13,7 +13,7 @@ namespace RBX
 {
 	namespace RenderNew
 	{
-		class RenderScene;   // RenderLib/RenderSceneNew2008.h
+		class RenderScene;   // RenderLib/RenderSceneNew.h
 	}
 
 	namespace RenderBase

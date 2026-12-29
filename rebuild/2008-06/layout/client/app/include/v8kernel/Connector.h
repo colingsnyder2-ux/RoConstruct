@@ -123,11 +123,11 @@ namespace RBX
 		}
 
 		// 00606770 (placeholder func_00606770, `add ecx, 8; jmp 00606270`): out of line forwarder to the GeoPair test
-		// GeoPair::isWithinPointPlaneTolerance 00606270 (GeoPair2008.h) of geoPair +0x8; BlockBlockContact::
+		// GeoPair::isWithinPointPlaneTolerance 00606270 (Pair.h) of geoPair +0x8; BlockBlockContact::
 		// deleteUnmatchedConnectors 00607e00 calls it on connectors[i] (00607e2f). No donor or registry name: analog
 		bool isGeoPairWithinTolerance();                                // 00606770
 
-		// Forwarders to the 2008 GeoPair2008.h inlines (the donor v8kernel/Pair.h has neither): setEdgeEdge is inlined
+		// Forwarders to the 2008 Pair.h inlines (the donor v8kernel/Pair.h has neither): setEdgeEdge is inlined
 		// into BlockBlockContact::loadGeoPairEdgeEdge 00607ea0 (00607f70..00607f81, geoPair +0x8), setBody into
 		// matchContactConnector 00607cc0 (00607d47 / 00607d50) and Contact::createConnector 00606e00 (00606e5a /
 		// 00606e5d), body0 / body1 at connector +0x14 / +0x18.
@@ -143,7 +143,7 @@ namespace RBX
 		{
 			geoPair.setBody(i, b);
 		}
-		// Forwarders to the GeoPair2008.h inlines setBallBlock (BallBlockContact::stepContact 00607150, 00607246..
+		// Forwarders to the Pair.h inlines setBallBlock (BallBlockContact::stepContact 00607150, 00607246..
 		// 00607252) and setBallBall (BallBallContact::stepContact 00606f80, 00606ff4..00607001), geoPair +0x8.
 		void setBallBlock(float radius0, const G3D::Vector3* offset1, NormalId normId, GeoPairType pairType)   // INFERRED: forwards to geoPair (+0x8)
 		{

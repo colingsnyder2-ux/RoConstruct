@@ -19,7 +19,7 @@ namespace G3D
 namespace Ogre
 {
 	class RbxSubEntity; // incomplete: only owned through a pointer
-	class RbxEntity; // Complete native class: OgreRbx/RbxEntity2008.h; include in callers.
+	class RbxEntity; // Complete native class: OgreRbx/RbxEntity.h; include in callers.
 }
 
 namespace RBX
@@ -27,7 +27,7 @@ namespace RBX
 	namespace RenderBase
 	{
 		class AggregateChunk;
-		class MaterialBase; // RTTI .?AVMaterialBase@RenderBase@RBX@@; declared by the material owner (RenderLib/Material2008.h)
+		class MaterialBase; // RTTI .?AVMaterialBase@RenderBase@RBX@@; declared by the material owner (RenderLib/Material.h)
 
 		// 00551730: new RenderNew::Material (0x18, ctor 007ad960) when the render-mode global 00942ec4 is 0, new
 		// Render::Material (0x18, ctor 007b80a0) when it is 1, else throws std::exception; returns the raw pointer in eax
@@ -64,7 +64,7 @@ namespace RBX
 #ifdef CHUNK_HEADER_INLINES_SORT_VALUE
 			// Inline in the 2008 header: the Part constructor 004ebcc0 inlines the devirtualized pair (fld / fstp
 			// [esi+0x14]); 004e5b60 / 004e5b70 are their vtable copies. Transitional switch for units that need the
-			// inline form while SceneManager2008.cpp still defines them out of line (proposal: make this unconditional
+			// inline form while SceneManager.cpp still defines them out of line (proposal: make this unconditional
 			// and drop those two definitions).
 			virtual void setSortValue(float value)                    // 004e5b60
 			{
@@ -80,7 +80,7 @@ namespace RBX
 #endif
 
 			// SimpleSceneManager::invalidateModel 004d7320 (inlined there)
-			void releaseEntity(); // Inline definition in SceneManager2008.cpp, its only caller unit.
+			void releaseEntity(); // Inline definition in SceneManager.cpp, its only caller unit.
 
 			Chunk(float polygonOffset);                               // 004e8160
 		};

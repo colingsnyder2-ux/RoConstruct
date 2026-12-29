@@ -91,7 +91,7 @@ public:
     std::auto_ptr<G3D::RenderDevice> renderDevice;   // INFERRED auto_ptr: reset() deletes then stores (shutdownGraphics 0045bde0, createRenderDevice 0045ba90) // 0xac, cleanup 0047c3e0 / ~RenderDevice 0047bec0 in 0045bde0
     std::auto_ptr<RBX::ViewBase> viewBase;   // 0xb0, RenderSettings reads it as RBX::ViewBase
     std::auto_ptr<RBX::Adorn> adornRbx;      // 0xb4, delete'd in releaseRenderer 0045be60
-    Ogre::VisualEngine* visualEngine;  // 0xb8, new(0x808) in CRobloxView 0045cc9c (VisualEngine2008.h)
+    Ogre::VisualEngine* visualEngine;  // 0xb8, new(0x808) in CRobloxView 0045cc9c (VisualEngine.h)
     unsigned unaccessed_bc;    // same evidence as unaccessed_8c
     explicit CRobloxWnd(int);
     void finishAttach();       // 0045ead0

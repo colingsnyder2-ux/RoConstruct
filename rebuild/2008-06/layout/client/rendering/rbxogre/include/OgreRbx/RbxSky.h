@@ -12,7 +12,7 @@ namespace G3D { class LightingParameters; }
 
 namespace Ogre
 {
-	class VisualEngine;     // OgreRbx/VisualEngine2008.h
+	class VisualEngine;     // OgreRbx/VisualEngine.h
 
 	class RbxSky
 	{

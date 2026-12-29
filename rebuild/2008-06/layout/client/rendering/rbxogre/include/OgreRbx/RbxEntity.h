@@ -16,14 +16,14 @@ namespace RBX
 
 	namespace RenderNew
 	{
-		class RenderScene;   // RenderLib/RenderSceneNew2008.h
+		class RenderScene;   // RenderLib/RenderSceneNew.h
 	}
 }
 
 namespace Ogre
 {
 	class RbxSubEntity;
-	class FrameHistory;    // OgreRbx/VisualEngine2008.h
+	class FrameHistory;    // OgreRbx/VisualEngine.h
 
 	class RbxEntity : public Entity
 	{
@@ -63,7 +63,7 @@ namespace Ogre
 		// Its body remains unrecovered; declaration enables its proven SceneManager caller.
 		void collect(Camera* camera, Light* light, std::vector<ShadowCaster*>& output);             // 0067e2f0 (registry mangled name: non-const)
 	public:
-		void mergeBounds(Ogre::AxisAlignedBox box);   // INFERRED: 007a9c40, placeholder name (identity tier), body byte-proved (Inferred_007a9c40.cpp)
+		void mergeBounds(Ogre::AxisAlignedBox box);   // INFERRED: 007a9c40
 	};
 
 	typedef char RbxEntity2008Size[(sizeof(RbxEntity) == 0x2bc) ? 1 : -1];

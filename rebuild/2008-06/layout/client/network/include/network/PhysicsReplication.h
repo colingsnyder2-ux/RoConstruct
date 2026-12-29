@@ -72,9 +72,9 @@ namespace RBX
 			//   q.normalize() 004c9d40; bitStream.WriteNormQuat(q.w, q.x, q.y, q.z) 004a5dd0; n = numMotors() 005e62d0;
 			//   bitStream << (unsigned char)n 004a6350; per motor getMotor(i) 005e6400 -> currentAngle +0x8c (0.0f
 			//   when NULL) -> Math::rotationToByte 005ded60 -> << }.
-			// NATIVE_CLUMP_DECL, v8world/Joints2008.h and IdSerializer::trySerializeId 004a8cc0, now declared). It stays
+			// NATIVE_CLUMP_DECL, v8world/Joint.h and IdSerializer::trySerializeId 004a8cc0, now declared). It stays
 			// behind ROUNDROBIN_SENDER_HEADERS_DECLARE_ISANCESTOROF until core v8tree/Instance.h declares
-			// Instance::isAncestorOf 004c9c50; Network/Replicator2008.h now has `friend class RoundRobinPhysicsSender;`
+			// Instance::isAncestorOf 004c9c50; Network/Replicator.h now has `friend class RoundRobinPhysicsSender;`
 			// for findTargetPlayer (slot 17). Measured byte-identical with both lines (batch 37 nw01).
 			void sendPhysicsData(RakNet::BitStream& bitStream, const Assembly* assembly);
 			// 004ca040 (thiscall, no arguments; registry placeholder): Replicator slot 17 findTargetPlayer, the player's
@@ -83,7 +83,7 @@ namespace RBX
 			// The donor Replicator::findTargetPlayerCharacterMechanism; analog name. Body not recovered: it needs
 			// friend access to the protected Replicator::findTargetPlayer and a declaration of the registry row
 			// 005e50c0 ?getMechanismFromPrimitive@Mechanism@RBX@@SAPAV12@PBVPrimitive@2@@Z on the 2008 RBX::Mechanism
-			// (v8world/SimJob2008.h, not this lease), whose result this returns as the job (Assembly +0x40).
+			// (v8world/SimJob.h, not this lease), whose result this returns as the job (Assembly +0x40).
 			SimJob* findTargetPlayerCharacterMechanism();
 		private:
 			Replicator* replicator;                                               // +0x4

@@ -4,8 +4,8 @@
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/RunStateOwner.h"
-// v8kernel/Connector.h is the 2008 Connector2008.h: a unit that defines NATIVE_PRIMITIVE_NATIVE_BODY (with the
-// part-embedded PartInstance.h) gets the native Body2008.h through it instead of the donor Body.h
+// v8kernel/Connector.h is the 2008 Connector.h: a unit that defines NATIVE_PRIMITIVE_NATIVE_BODY (with the
+// part-embedded PartInstance.h) gets the native Body.h through it instead of the donor Body.h
 #include "v8kernel/Connector.h"
 #include <G3D/Vector3.h>
 #include <G3D/CoordinateFrame.h>
@@ -34,8 +34,8 @@ namespace RBX
 			return true;                               // 00565950 (ICF-shared)
 		}
 		virtual void onEvent(const RunService* source, Stepped event); // 0062fae0 (not recovered: needs Primitive at PartInstance+0x228)
-		// Connector slot 4 (analog name of native v8kernel/Connector2008.h): 0062fa10 (`ret 4`) returns the part's Body for
-		// index 0 and NULL otherwise. Without this override every BodyMover subclass is abstract (Connector2008.h declares
+		// Connector slot 4 (analog name of native v8kernel/Connector.h): 0062fa10 (`ret 4`) returns the part's Body for
+		// index 0 and NULL otherwise. Without this override every BodyMover subclass is abstract (Connector.h declares
 		virtual Body* getBody(int i);
 	};
 

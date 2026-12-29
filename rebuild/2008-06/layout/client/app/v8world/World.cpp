@@ -21,7 +21,7 @@ namespace RBX
 	class Primitive;
 
 	// v8world/JointBuilder.h without its includes: that header brings in the 2007 Primitive.h and Joint.h, which cannot be
-	// combined with Primitive2008.h and Joints2008.h.
+	// combined with Primitive.h and Joint.h.
 	class JointBuilder
 	{
 	public:
@@ -217,7 +217,7 @@ namespace RBX
 			breakableJoints.insert(j);
 	}
 
-	// INFERRED name; see World2008.h.
+	// INFERRED name; see World.h.
 	void World::notifyAssemblyPhysics(Assembly* a, bool on)
 	{
 		Primitive* root = a->getRootClump()->getRootPrimitive();
@@ -247,7 +247,7 @@ namespace RBX
 	{
 		removeFromBreakable(j);
 
-		// INFERRED: World2008.h types jointStage as IStage* (2008: a CleanStage); the call is IWorldStage slot 5.
+		// INFERRED: World.h types jointStage as IStage* (2008: a CleanStage); the call is IWorldStage slot 5.
 		static_cast<IWorldStage*>(jointStage)->onEdgeRemoving(j);
 
 		numJoints--;

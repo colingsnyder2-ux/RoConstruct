@@ -23,7 +23,7 @@ namespace RBX
 		std::auto_ptr<RenderBase::SceneManager> sceneManager;           // +0x04
 		std::auto_ptr<RenderBase::RenderSceneBase> renderLibScene;      // +0x08
 		std::auto_ptr<G3D::TextureManager> textureManager;              // +0x0c
-		std::auto_ptr<ViewNew::MaterialFactory> materialFactory;        // +0x10 (ViewNew/MaterialFactory2008.h: dtor only)
+		std::auto_ptr<ViewNew::MaterialFactory> materialFactory;        // +0x10 (ViewNew/MaterialFactory.h: dtor only)
 	protected:
 		boost::shared_ptr<DataModel> dataModel;                         // +0x14
 		boost::signals::scoped_connection lightingChangedConnection;    // +0x1c

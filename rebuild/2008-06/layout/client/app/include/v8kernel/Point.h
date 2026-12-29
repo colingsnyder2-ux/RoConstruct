@@ -23,7 +23,7 @@ namespace RBX
 	public:
 		// KernelData points IndexArray accessor. Out of line in the binary: Kernel::removePoint 005fb1a0 and newPoint
 		// 005fb260 call 005fa610 (`lea eax, [ecx + 4]`: kernelIndex after the vptr), ICF-folded with
-		// Connector::getKernelIndex; hence noinline, as Connector2008.h declares Connector's. The donor v8kernel/Point.h
+		// Connector::getKernelIndex; hence noinline, as Connector.h declares Connector's. The donor v8kernel/Point.h
 		// declares it inline.
 		int& getKernelIndex()        // 005fa610 (folded)
 		{

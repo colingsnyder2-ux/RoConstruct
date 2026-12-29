@@ -41,7 +41,7 @@ namespace RBX
 		virtual void onEdgeRemoving(Edge* e);               // slot 5 (00669c70; not built)
 		virtual int getMetric(MetricType metricType);       // slot 6 (00669030)
 
-		void process();                                     // 00669410 (not built)
+		void process();                                     // 00669410
 		void onPrimitiveAdded(Primitive* p);                // 00668d30 (ClumpStage::onPrimitiveAdded 0064cb0d)
 		void onPrimitiveRemoving(Primitive* p);             // 00668d40 (ClumpStage 0064cc11)
 		// Helpers read from the 2008 binary; names are INFERRED (registry has no names for them).

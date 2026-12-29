@@ -302,7 +302,7 @@ namespace RBX
 		return guid;
 	}
 
-	// 005e7ae0 (INFERRED name, see Primitive2008.h): joints.edges[i] (data at +0x38), cast to Joint.
+	// 005e7ae0 (INFERRED name, see Primitive.h): joints.edges[i] (data at +0x38), cast to Joint.
 	Joint* Primitive::getJoint(int i) const
 	{
 		return rbx_static_cast<Joint*>(joints.edges[i]);
@@ -377,7 +377,7 @@ namespace RBX
 			sizeMultiplier = value;
 	}
 
-	// 005e7470 (INFERRED name, Primitive2008.h; callers 00669b83 / 00669b9a): depth of the body (+0xa0) in its body tree, parent +0x14 inline, rest via Body getDepth 005e7370.
+	// 005e7470 (INFERRED name, Primitive.h; callers 00669b83 / 00669b9a): depth of the body (+0xa0) in its body tree, parent +0x14 inline, rest via Body getDepth 005e7370.
 	int Primitive::getBodyDepth() const
 	{
 		Body* b = body;

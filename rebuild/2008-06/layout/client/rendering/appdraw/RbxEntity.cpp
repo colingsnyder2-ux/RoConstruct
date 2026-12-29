@@ -1,7 +1,7 @@
 // RbxEntity.cpp
 // Ogre entity subclass: sub-entities, shadow casting and level of detail.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NOMINMAX // VisualEngine2008.h pulls <windows.h>; std::max below
+#define NOMINMAX // VisualEngine.h pulls <windows.h>; std::max below
 #include "OgreRbx/RbxEntity.h"
 #include "OgreRbx/RbxSubEntity.h"
 #include "OgreRbx/RbxSubMesh.h"

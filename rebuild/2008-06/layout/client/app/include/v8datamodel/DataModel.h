@@ -74,9 +74,9 @@ public:
     bool renderEnabled;
     boost::shared_ptr<boost::recursive_mutex> mutex;
 
-    DataModel();   // 0057b9f0 (DataModelCtor2008.cpp)
+    DataModel();   // 0057b9f0 (DataModel.cpp)
     bool isRunState() const;   // 00575820, INFERRED name: forwards to RunService (donor RunService::isRunState has this test)
-    virtual void onChildAdded(Instance*);   // 00575750 (DataModelEvents2008.cpp)
+    virtual void onChildAdded(Instance*);   // 00575750 (DataModel.cpp)
     virtual void onEvent(const RunService*, RunTransition);   // 00575840 (Listener<RunService, RunTransition> override)
     // INFERRED: 0057ad70 donor destructor and DataModel RTTI/vtable evidence.
     virtual ~DataModel();

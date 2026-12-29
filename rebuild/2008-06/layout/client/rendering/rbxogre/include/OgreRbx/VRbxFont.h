@@ -16,7 +16,7 @@ namespace G3D
 
 namespace Ogre
 {
-	class VisualEngine;     // exe-local, size 0x808: OgreRbx/VisualEngine2008.h
+	class VisualEngine;     // exe-local, size 0x808: OgreRbx/VisualEngine.h
 
 	class RbxFont
 	{

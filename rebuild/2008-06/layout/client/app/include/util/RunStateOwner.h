@@ -172,7 +172,7 @@ namespace RBX
 		bool waitForRunViews();                                       // INFERRED: 00554ed0 placeholder (same note); returns bool in the exe (native RunServiceSubs.cpp: ?..AAE_NXZ), runProc ignores it
 		void sleepFor(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
 	public:
-		void adjustThrottle(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
+		void adjustThrottle(double throttle);   // INFERRED: 005550a0
 	public:
 	};
 }

@@ -12,7 +12,7 @@ namespace Ogre
 {
 	class RbxSceneNode;
 	class RbxEntity;
-	class VisualEngine;    // OgreRbx/VisualEngine2008.h (scene manager at +0x4)
+	class VisualEngine;    // OgreRbx/VisualEngine.h (scene manager at +0x4)
 }
 
 namespace RBX
@@ -49,7 +49,7 @@ namespace RBX
 			G3D::ReferenceCountedPointer<G3D::Lighting> update(float, float, bool, float,
 			                                                   const G3D::ReferenceCountedPointer<G3D::Lighting>&,
 			                                                   const G3D::LightingParameters&,
-			                                                   G3D::LightingParameters&);   // 007afce0 (not built)
+			                                                   G3D::LightingParameters&);   // 007afce0
 		};
 
 		class RenderScene : public RenderBase::RenderSceneBase
@@ -91,14 +91,14 @@ namespace RBX
 
 		public:
 			RenderScene();                                                            // 007aae40
-			virtual ~RenderScene();                                                   // 007aaa30 (not built; ??_G 007aae20)
+			virtual ~RenderScene();                                                   // 007aaa30 (??_G 007aae20)
 
 			virtual void presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky, G3D::LightingParameters skyParameters,
 			                            G3D::Color3 ambientTop, G3D::Color3 ambientBottom);   // 007aacc0
 			void setLighting(const G3D::ReferenceCountedPointer<G3D::Lighting>& L);    // 007aa8b0
 			virtual void setThrottle(float t, float m, bool s, float c);              // 007aa770
-			// 007ab0a0 (body: RenderSceneNew2008.cpp, near miss). Friend access it needs: RenderLib/Material2008.h
-			// RenderNew::Material::Level::ogreMaterial +0x2c, RenderLib/TextureProxy2008.h RenderNew::TextureProxy::ogreTexture
+			// 007ab0a0 (body: RenderSceneNew.cpp, near miss). Friend access it needs: RenderLib/Material.h
+			// RenderNew::Material::Level::ogreMaterial +0x2c, RenderLib/TextureProxy.h RenderNew::TextureProxy::ogreTexture
 			// levels / +0x80 / +0x84 / sharedMesh / varDirty. Still reached by fixed offsets in the unit (headers not owned
 			// here, proposals filed): RbxEntity +0x279 / +0x27c / +0x29c / +0x2a0, RbxSubMesh::bounds +0xcc and
 			// RenderSceneBase::chunkArray +0x8.

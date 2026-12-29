@@ -12,7 +12,7 @@ namespace RBX { namespace ViewNew { class ViewRbxGfx; } }
 
 namespace Ogre
 {
-	// RbxSky (exe-local; new(0xd4), constructor 0067fd60; SharedPtr<RbxSky> vtable 0084ec3c): OgreRbx/RbxSky2008.h
+	// RbxSky (exe-local; new(0xd4), constructor 0067fd60; SharedPtr<RbxSky> vtable 0084ec3c): OgreRbx/RbxSky.h
 
 	class RbxSceneManager : public SceneManager
 	{

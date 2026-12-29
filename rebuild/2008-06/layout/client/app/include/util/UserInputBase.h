@@ -20,7 +20,7 @@ struct MovementKeys {
     float leftRightASDW() const { if (a) return 1.0f; if (d) return -1.0f; return 0.0f; }   // 005ca3c0
     float leftRightArrow() const { if (left) return 1.0f; if (right) return -1.0f; return 0.0f; }   // 005ca3e0
     float forwardBackwardASDW() const { if (w) return 1.0f; if (s) return -1.0f; return 0.0f; }   // 005ca400
-    bool anyASDW() const;   // INFERRED: 005a0160, placeholder name (identity tier), body byte-proved (Inferred_005a0160.cpp)
+    bool anyASDW() const;   // INFERRED: 005a0160
 };
 
 	class Adorn;
@@ -61,6 +61,6 @@ struct MovementKeys {
 		virtual void setCursorId(Adorn*, const TextureId&);
 		void renderGameCursor(Adorn*);
 	public:
-		bool isMovementKeyDown();   // INFERRED: 004674a0, placeholder name (identity tier), body byte-proved (Inferred_004674a0.cpp)
+		bool isMovementKeyDown();   // INFERRED: 004674a0
 	};
 }

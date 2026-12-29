@@ -42,8 +42,8 @@ namespace RBX
 		virtual StageType getStageType();                 // slot 1 (007286a0; opt-in kernel-stages IStage)
 		virtual void onEdgeAdded(Edge* e);                // slot 4 (006683b0)
 		virtual void onEdgeRemoving(Edge* e);             // slot 5 (006683f0)
-		void onPrimitiveAdded(Primitive* p);              // 006685b0 (not built)
-		void onPrimitiveRemoving(Primitive* p);           // 00668850 (not built)
+		void onPrimitiveAdded(Primitive* p);              // 006685b0
+		void onPrimitiveRemoving(Primitive* p);           // 00668850
 	public:
 	public:
 	};
