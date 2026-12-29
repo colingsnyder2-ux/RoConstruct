@@ -1,5 +1,5 @@
 // Sound.cpp
-// FMOD sound playback: sound channels, the sound service, cached and stock sounds, stats.
+// SoundService, SoundChannel, StockSound, and FMOD audio playback.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <fmod.hpp>
 #include "util/ContentProvider.h"
