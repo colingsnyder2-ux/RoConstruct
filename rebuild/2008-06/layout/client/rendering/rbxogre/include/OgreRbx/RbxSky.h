@@ -8,6 +8,7 @@
 #include <OgreMaterial.h>
 #include <OgreVector3.h>
 #include <OgreRenderQueue.h>
+
 namespace G3D { class LightingParameters; }
 
 namespace Ogre

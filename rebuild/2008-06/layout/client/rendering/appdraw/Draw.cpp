@@ -12,7 +12,7 @@
 #include "v8datamodel/Workspace.h"
 #include "tool/ResizeTool.h"
 #include "v8datamodel/Selection.h"
-#include <AppDraw/HitTest.h>
+#include "AppDraw/HitTest.h"
 #include "util/Rect.h"
 #include "v8tree/ServiceFind.h"
 
@@ -28,6 +28,7 @@
 #include "OgreRbx/RbxSubMesh.h"
 #include <OgreEntity.h>
 #include <OgreEdgeListBuilder.h>
+
 namespace G3D
 {
 	const int Draw::WIRE_SPHERE_SECTIONS = 26;

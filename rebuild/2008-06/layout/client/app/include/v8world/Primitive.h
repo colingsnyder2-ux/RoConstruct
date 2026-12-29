@@ -307,7 +307,7 @@ namespace RBX
 		Contact* getNextContact(Contact* prev);          // 005e7be0
 
 		static void onNewTouch(Primitive* p0, Primitive* p1);   // 005e7530 (Contact::step 00606c6f)
-		// 005e7d30 (registry func_005e7d30, cdecl `add esp, 8` at the callers; donor static Primitive::getContact): scans the
+		// 005e7d30 (static Primitive::getContact): scans contacts for the pair (p0, p1).
 		static Contact* getContact(Primitive* p0, Primitive* p1);
 		// Donor Primitive::disableSleep (data 0097abc1, .bss right before the Primitive-unit statics from 0097abc4); its
 		// only readers are SleepStage::computeAssemblyState 0064a795 and 0064a95a (the inline computeCanSleep).

@@ -1401,7 +1401,7 @@ namespace Ogre
 		// Iterate through priorities
 		RenderQueueGroup::PriorityMapIterator groupIt = pGroup->getIterator();
 
-		// Override auto param ambient to force vertex programs and fixed function to
+		// Override auto param ambient for additive shadow mask.
 		if (isShadowTechniqueAdditive())
 		{
 			// Use simple black / white mask if additive

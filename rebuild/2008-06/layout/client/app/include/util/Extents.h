@@ -8,6 +8,7 @@
 #include <G3D/GCamera.h>
 #include "util/NormalId.h"
 #include "util/Vector3int32.h"
+
 namespace RBX {
 class Extents {
     G3D::Vector3 low, high;

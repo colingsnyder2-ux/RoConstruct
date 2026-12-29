@@ -1,7 +1,7 @@
 // ToolsArrow.cpp
 // The pointer tool: hovering, box selection, part and group dragging, and resize handle hit tests.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <AppDraw/HitTest.h>
+#include "AppDraw/HitTest.h"
 #include "tool/BasicMouseTools.h"
 #include "tool/PartDragTool.h"
 #include "tool/ToolsArrow.h"

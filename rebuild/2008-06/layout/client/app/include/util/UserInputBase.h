@@ -5,6 +5,7 @@
 #include "RbxGraphics/TextureProxyBase.h"
 #include "util/TextureId.h"
 #include <SDL.h>
+
 namespace RBX {
 // Original byte field order established by 005ce960 SDL key queries.
 // Byte fields + bool predicate jointly reproduce reader, predicate and render caller.

@@ -59,7 +59,7 @@ namespace RBX
 		{
 		public:
 			// The 0x134-byte packet writer local to sendPackets 004cd420 (constructor 004cbd40, destructor 004c9a70,
-			// close 004c9a10, report 004cac30): the 2008 form of the donor Replicator::JobSender. Defined in
+			// close 004c9a10, report 004cac30): 2008 Replicator::JobSender (defined in Replicator.cpp).
 			class JobSender;
 		private:
 			// 004caaf0 (thiscall (BitStream&, Assembly*), the assembly a SimJob's slot 1 returns; null-checked; reads

@@ -5,6 +5,7 @@
 #include <list>
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
+
 namespace RBX {
 class Flag; class FlagStand;
 extern const char sFlagStandService[];

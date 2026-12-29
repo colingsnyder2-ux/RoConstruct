@@ -815,8 +815,7 @@ namespace RBX
 		template <>
 		const char* Bridge<G3D::CoordinateFrame, true>::className = "CFrame";
 
-		// INFERRED: the layout objects reference these three under the ,true decoration (exe:
-		// Bridge<EnumDescriptorPtr,false> 0095b1d4/d8,
+		// INFERRED: layout objects reference these three under the ,true decoration (exe uses ,false).
 		template <>
 		const char* Bridge<AllEnumDescriptorsPtr, true>::className = "Enums";
 		template <>

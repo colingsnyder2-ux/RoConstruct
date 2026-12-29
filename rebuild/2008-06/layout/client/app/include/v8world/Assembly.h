@@ -7,6 +7,7 @@
 #include <G3D/Array.h>
 #include "util/ComputeProp.h"
 #include "v8world/IPipelined.h"
+
 namespace RBX
 {
 	class Assembly;

@@ -9,6 +9,7 @@
 #include <OgrePrerequisites.h>
 #include <OgreString.h>
 #include <OgreStringVector.h>
+
 namespace Ogre
 {
 	class TwoDManager;

@@ -1710,10 +1710,14 @@ namespace RBX
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Undo(
 	    &ChangeHistoryService::unplay, "Undo", Reflection::FunctionDescriptor::AnyCaller);
 
- namespace Reflection { template<> inline const Type& Type::singleton<SurfaceType>() { return EnumDesc<SurfaceType>::singleton(); }
+	namespace Reflection
+	{
+		template<> inline const Type& Type::singleton<SurfaceType>()
+		{
+			return EnumDesc<SurfaceType>::singleton();
+		}
 
-		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
-		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
+		// Same specialization as util/ControllerInputTypeType.h (kept inline to avoid Controller.h conflict).
 		template <>
 		inline const Type& Type::singleton<Controller::InputType>()
 		{
@@ -3495,7 +3499,7 @@ void ScriptContext::scriptHook(lua_State* L, lua_Debug* ar)
 }
 
 // Sets an xtime to the current time plus the given number of milliseconds.
-// INFERRED: a file-local copy of boost 1.34 libs/thread/src/timeconv.inl to_time(int milliseconds, xtime&) (that
+// INFERRED: file-local copy of boost 1.34 timeconv.inl to_time(int milliseconds, xtime&).
 static inline void to_time(int milliseconds, boost::xtime& xt)
 {
 	boost::xtime_get(&xt, boost::TIME_UTC);
@@ -3903,8 +3907,6 @@ void ScriptContext::disassociateState(Script* script)
 		assoc.remove<Lua::ThreadRef::NodePtr>();
 	}
 }
-
-// INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by
 
 // Tears down the Lua state, releasing every script and reference first.
 void ScriptContext::closeState()

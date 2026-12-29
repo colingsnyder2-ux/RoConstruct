@@ -1606,7 +1606,13 @@ namespace RBX
 		return c;
 	}
 
- namespace Reflection { template<> inline const Type& Type::singleton<MeshId>() { return Type::singleton<ContentId>(); } }
+	namespace Reflection
+	{
+		template<> inline const Type& Type::singleton<MeshId>()
+		{
+			return Type::singleton<ContentId>();
+		}
+	}
 
 	char sIntValue[] = "IntValue";
 	char sBoolValue[] = "BoolValue";

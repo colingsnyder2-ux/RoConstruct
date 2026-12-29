@@ -7,6 +7,7 @@
 #include <boost/thread/recursive_mutex.hpp>
 #include <boost/thread/once.hpp>
 #include <map>
+
 namespace Ogre {
 // INFERRED: receiver/method names and pointer signatures from 0067bcc0 analog; target preserves this for update call.
 class RbxSubMesh;

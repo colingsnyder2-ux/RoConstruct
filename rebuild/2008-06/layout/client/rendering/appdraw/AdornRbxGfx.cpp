@@ -185,7 +185,7 @@ namespace RBX
 	}
 
 	// Selects a cached solid-colour material, creating it if it does not exist.
-	// INFERRED: name and the int parameter's meaning (
+	// INFERRED: name and variant parameter meaning.
 	void AdornRbxGfx::setColorMaterial(const G3D::Color4& color, int variant)
 	{
 		char name[64];

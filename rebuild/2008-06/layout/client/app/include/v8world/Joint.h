@@ -424,7 +424,7 @@ namespace RBX
 		static GlueJoint* canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1);   // 00646f60
 
 	private:
-		// Donor v8world/GlueJoint.h private static; no address of its own (inlined into canBuildJoint 00646f60, which
+		// Inlined into canBuildJoint 00646f60.
 		static bool compatibleSurfaces(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1);
 	};
 

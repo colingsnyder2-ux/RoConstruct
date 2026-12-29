@@ -33,6 +33,7 @@
 #include "v8datamodel/Filters.h"
 #include "v8world/ContactManager.h"
 #include "v8world/Contact.h"
+
 namespace RBX
 {
 	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@

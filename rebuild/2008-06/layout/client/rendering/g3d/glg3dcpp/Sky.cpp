@@ -656,7 +656,7 @@ namespace G3D
 	}
 } // namespace
 
-// G3D::Sky::setNumStars(int) 007b45e0: not in the 6.09 source (exe G3D is later). INFERRED from the asm: resize star (+0x38) and
+// G3D::Sky::setNumStars(int) 007b45e0: not in G3D 6.09. INFERRED from asm: resizes star (+0x38) and starIntensity (+0x44).
 #include <GLG3D/Sky.h>
 #include <G3D/g3dmath.h>
 #include <G3D/Vector3.h>

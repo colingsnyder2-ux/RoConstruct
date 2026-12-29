@@ -424,7 +424,7 @@ namespace RBX
 	}
 
 	// Adds a rigidly jointed primitive to the parent's clump and fixes its body offset.
-	// INFERRED name: addRigidChild (AssemblyLayout.h).
+	// INFERRED name: addRigidChild (Assembly.h).
 	void Clump::addRigidChild(Primitive* parent, Joint* j, Primitive* child)
 	{
 		Clump* clump = parent->getClump();

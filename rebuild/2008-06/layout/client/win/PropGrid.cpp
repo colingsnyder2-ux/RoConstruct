@@ -72,10 +72,8 @@ void CPropGrid::addItem(Editor* item)
     items.push_back(item);
 }
 
-// Inactive recovery of the remaining Studio property-grid editor rows (2008-06).
-// Extends PropertyGridItems.h (XItem<T, GridItem, Descriptor>) without changing it.
-// Every layout below comes from the original editor factory 00440e30 (operator new sizes),
-// the constructors (vptr and field stores) and the RTTI hierarchies of the primary vtables.
+// Studio property-grid editor rows (CPropGrid.h XItem<T, GridItem, Descriptor> subclasses).
+// Layouts match editor factory 00440e30 and primary vtable RTTI.
 #ifndef _XTP_EXCLUDE_CALENDAR
 #define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
 #endif

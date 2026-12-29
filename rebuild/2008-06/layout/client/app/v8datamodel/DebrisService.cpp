@@ -647,7 +647,7 @@ namespace RBX
 
 static const RBX::Name& utterance = RBX::Name::declare("utterance", -1);
 
-// 00657c40 (file-local, result in esi): the SafeChat tree file. INFERRED name: the
+// 00657c40 (file-local): resolves the SafeChat XML path. INFERRED: function name.
 static std::string safeChatFile()
 {
 	return RBX::LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");

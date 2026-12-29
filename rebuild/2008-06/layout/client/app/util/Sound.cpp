@@ -20,7 +20,17 @@
 #include "v8world/ContactManager.h"
 #include "util/IndexBox.h"
 
-namespace RBX { namespace Soundscape { class SoundId; } namespace Reflection { template<> inline const Type& Type::singleton<Soundscape::SoundId>() { return Type::singleton<ContentId>(); } } }
+namespace RBX
+{
+	namespace Soundscape { class SoundId; }
+	namespace Reflection
+	{
+		template<> inline const Type& Type::singleton<Soundscape::SoundId>()
+		{
+			return Type::singleton<ContentId>();
+		}
+	}
+}
 
 char sStockSound[] = "StockSound";
 

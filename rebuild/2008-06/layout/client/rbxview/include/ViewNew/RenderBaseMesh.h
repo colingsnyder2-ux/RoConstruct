@@ -153,7 +153,7 @@ namespace RBX
 
 			// Bounds-checked visibleGeometry accessors (thiscall, `this` unused; throw std::exception "RBX Mesh::getVertex()
 			// index out of range" / "RBX Mesh::getNormal() index out of range"). Original out-of-line copies 007a9c90 /
-			// 007a9ce0 in the RenderScene image block (caller RenderScene::render 007ab0a0); bodies in
+			// 007a9ce0 in RenderScene (caller RenderScene::render 007ab0a0).
 			const G3D::Vector3& getVertex(int index) const;                           // 007a9c90
 			const G3D::Vector3& getNormal(int index) const;                           // 007a9ce0
 			// INFERRED: names. RenderScene::render 007ab0a0 is exact only when these fields go through inline accessors.

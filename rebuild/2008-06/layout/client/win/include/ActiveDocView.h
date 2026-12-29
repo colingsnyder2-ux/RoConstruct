@@ -4,6 +4,7 @@
 #pragma once
 #include <set>
 #include <boost/shared_ptr.hpp>
+
 namespace RBX { class DataModel; class Instance; }
 // Activation 00405aa0 passes current/previous DataModels from CRobloxDoc::getDataModel.
 class ActiveDocView {

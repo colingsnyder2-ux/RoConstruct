@@ -108,7 +108,7 @@ void CWorkspace::cleanup()
 	}
 }
 
-// declares ("INFERRED: 0046b740 tail-jumps to cleanup 0046b0e0") and no unit defined: the ATL FinalRelease hook a
+// INFERRED: 0046b740 ATL FinalRelease hook tail-jumping to cleanup (0046b0e0).
 void CWorkspace::FinalRelease()
 {
 	cleanup();

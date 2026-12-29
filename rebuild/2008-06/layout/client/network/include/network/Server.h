@@ -36,8 +36,7 @@ namespace RBX
 
 			Server();                                                               // 004a4b30
 			virtual ~Server();                                                      // 004a3540
-			// 004a1560 (`mov eax, [ecx+0x144]; ret`; identical-code folded with Feature::getTopBottom): the getter of the
-			int getPort() const { return outgoingPort; } // 004a1560
+			int getPort() const { return outgoingPort; }                            // 004a1560
 			void stop(int blockDuration);                                           // 004a1880 (donor Server::stop, bound as "Stop")
 			void start(int port, int threadSleepTime);                              // 004a1d80 (donor Server::start, bound as "Start" by 007f1c50)
 			int getClientCount();                                                   // 004a2250 (donor Server::getClientCount)

@@ -10,6 +10,7 @@
 #include <OgreEntity.h>
 #include <OgreAxisAlignedBox.h>
 #include <vector>
+
 namespace RBX
 {
 	class AdornRbxGfx;

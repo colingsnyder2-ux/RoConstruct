@@ -22,6 +22,7 @@
 #include "ActiveDocView.h"
 #include "v8tree/ServiceFind.h"
 #include "humanoid/HumanoidStates.h"
+
 namespace RBX
 {
 	Joint* Primitive::getNextJoint(Joint* prev) const
