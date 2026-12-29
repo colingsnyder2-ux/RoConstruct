@@ -9,7 +9,7 @@
 #include "util/Color.h"        // Color::lightGreen 005d7560
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/JointInstance.h"
-#include "humanoid/HumanoidStates1.h"
+#include "humanoid/HumanoidStates.h"
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Selection.h" // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
 #include "v8tree/ServiceFind.h"

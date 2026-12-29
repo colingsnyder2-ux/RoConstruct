@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid.h"
-#include "humanoid/HumanoidStates2.h"
+#include "humanoid/HumanoidStates.h"
 
 namespace RBX
 {

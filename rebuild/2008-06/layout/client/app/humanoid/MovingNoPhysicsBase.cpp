@@ -4,7 +4,7 @@
 #include "util/Units.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
-#include "humanoid/HumanoidStates3.h"
+#include "humanoid/HumanoidStates.h"
 #include "humanoid/Humanoid.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8world/SimJobStage.h"

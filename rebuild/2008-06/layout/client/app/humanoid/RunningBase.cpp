@@ -4,7 +4,7 @@
 #include "humanoid/Humanoid.h"
 
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/HumanoidStates2.h"
+#include "humanoid/HumanoidStates.h"
 namespace RBX
 {
 	namespace HUMAN
