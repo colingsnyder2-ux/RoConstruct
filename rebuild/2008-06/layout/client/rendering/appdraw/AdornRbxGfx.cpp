@@ -29,8 +29,7 @@
 #include "G3D/Capsule.h"
 #include "G3D/Sphere.h"
 #include "AppDraw/Textures.h"
-#include "AppDraw/Fonts.h"
-#include "ContentPaths.h"
+#include "util/ContentProvider.h"
 namespace RBX
 {
 	namespace LDraw2Lua

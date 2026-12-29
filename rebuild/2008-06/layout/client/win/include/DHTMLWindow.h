@@ -8,7 +8,6 @@
 #include <boost/thread/recursive_mutex.hpp>
 
 // The browser view the window drives. Opaque here: its (partial) declaration is in
-// native-headers/LuaHtmlBinder2008/LuaHtmlBinder2008.h, which the units that use its members include.
 class CLuaHtmlView;
 
 // Class name "HtmlWindow": a non-const char array in .data at 0092c204, next to "HtmlService" (0092c1f8);

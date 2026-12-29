@@ -12,7 +12,7 @@ namespace RBX { namespace Reflection { template<> inline const Type& Type::singl
 #include "script/ScriptContext.h"
 #include "util/Sound.h"
 #include "AppDraw/DrawAdorn.h"
-#include "rbxview/TextureProxyFactory.h"
+#include "RenderLib/TextureProxy.h"
 #include "v8tree/ServiceFind.h"
 
 #include "v8datamodel/SpecialShape.h"

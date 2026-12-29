@@ -41,7 +41,6 @@ namespace RBX
 			{
 			}
 
-			// Bodies in native-classes/AppUnit49C_2008IdSerializerTemplates.cpp (Network/Streaming.cpp unit).
 			bool trySend(RakNet::BitStream& stream, const std::string& value);       // 004a7ba0
 			void send(RakNet::BitStream& stream, const std::string& value);          // 004a7e20
 			// Donor Streaming.h StringSender::serializeString (thiscall, ret 8; caller Replicator::serializeValue
@@ -55,7 +54,6 @@ namespace RBX
 			std::string strings[256];                                                 // +0x00
 
 		public:
-			// Bodies in native-classes/AppUnit49C_2008IdSerializerTemplates.cpp (Network/Streaming.cpp unit).
 			void receive(RakNet::BitStream& stream, std::string& value);             // 004a6e20
 			void receive(RakNet::BitStream& stream, const Name*& value);             // 004a6f70
 		public:
@@ -92,16 +90,12 @@ namespace RBX
 			// 004a8cc0 (registry placeholder func_004a8cc0; donor Streaming.h IdSerializer::trySerializeId): thiscall, ret 8,
 			// returns bool in al; registerGuid 0049bba0, scopeNames +0x130 StringSender::trySend 004a7ba0 / send 004a7e20
 			// (Name::getNullName 00554270), WriteBits 004a5600 (24 bits). Caller RoundRobinPhysicsSender::sendPhysicsData
-			// 004caaf0 (this = [sender+0x4] = Replicator*, IdSerializer at +0). Body in native-classes/IdSerializerTrySerializeId.cpp.
 			bool trySerializeId(RakNet::BitStream& stream, const Instance* instance);
 			// Donor Streaming.h IdSerializer::serializeRef (thiscall, ret 8; caller Replicator::serializeValue 004b6890
-			// passes the Replicator this unadjusted: IdSerializer at +0). Body in AppUnit49C_2008IdSerializerTemplates.cpp.
 			void serializeRef(const Reflection::ConstProperty& property, RakNet::BitStream& stream); // 004a8b90
 			// Donor Streaming.h IdSerializer::deserializeId (thiscall, ret 8): StringReceiver::receive(const Name*&)
-			// 004a6f70 on scopeNames +0x130 + StringReceiver +0xe24 (= +0xf54). Body in AppUnit49C_2008IdSerializerTemplates.cpp.
 			void deserializeId(RakNet::BitStream& stream, Guid::Data& id);           // 004a70b0
 			// Donor Streaming.h IdSerializer::resolvePendingBindings (thiscall, ret 0xc: Guid::Data by value; callers
-			// Replicator::readInstanceDelete 004b0800 / readInstanceNew 004b7250). Body in AppUnit49C_2008IdSerializerTemplates.cpp.
 			void resolvePendingBindings(Instance* instance, Guid::Data id);          // 004a9250
 			// Donor Streaming.h overload (thiscall, ret 0xc): deserializeId 004a70b0 with `this` passed through, then the
 			// GuidItem<Instance> registry lookup 0049ba80; callers Replicator::readChangedProperty 004b7a30 and

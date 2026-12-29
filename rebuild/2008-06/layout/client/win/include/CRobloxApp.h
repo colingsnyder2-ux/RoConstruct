@@ -12,7 +12,6 @@
 #include "util/boost.hpp"
 
 // Log manager embedded in CRobloxApp at +0xa4 (constructed with "Roblox" by 0042a1c0), sizeof 0x4c.
-// Uses the Dec 2007 client class (rebuild/2008-06/native-donor-2007/LogManager.h, OpenRBX): same size,
 // RBX::ILogProvider + LogManager bases; 2008 split crash-reporter start into startCrashReporter 00428180.
 #include "LogManager.h"
 

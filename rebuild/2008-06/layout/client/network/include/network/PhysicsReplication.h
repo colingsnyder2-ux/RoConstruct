@@ -32,7 +32,6 @@ namespace RBX
 			// InterpolatingPhysicsReceiver::PartItem::receive 004c8150.
 			static void readPosition(RakNet::BitStream& bitStream, G3D::Vector3& position);
 			// 004ca7b0 (cdecl, ret 0: the writer twin of readPosition with the same bounds and widths). Analog name.
-			// Body in native-classes/NetworkPhysics.cpp.
 			static void writePosition(RakNet::BitStream& bitStream, const G3D::Vector3& position, bool fullPrecision);
 		};
 
@@ -63,7 +62,6 @@ namespace RBX
 		public:
 			// The 0x134-byte packet writer local to sendPackets 004cd420 (constructor 004cbd40, destructor 004c9a70,
 			// close 004c9a10, report 004cac30): the 2008 form of the donor Replicator::JobSender. Defined in
-			// native-classes/NetworkPhysics.cpp.
 			class JobSender;
 		private:
 			// 004caaf0 (thiscall (BitStream&, Assembly*), the assembly a SimJob's slot 1 returns; null-checked; reads
@@ -76,7 +74,6 @@ namespace RBX
 			//   q.normalize() 004c9d40; bitStream.WriteNormQuat(q.w, q.x, q.y, q.z) 004a5dd0; n = numMotors() 005e62d0;
 			//   bitStream << (unsigned char)n 004a6350; per motor getMotor(i) 005e6400 -> currentAngle +0x8c (0.0f
 			//   when NULL) -> Math::rotationToByte 005ded60 -> << }.
-			// Body: native-classes/RoundRobinSendPhysicsData.cpp (own unit: it needs v8world/AssemblyLayout.h with
 			// NATIVE_CLUMP_DECL, v8world/Joints2008.h and IdSerializer::trySerializeId 004a8cc0, now declared). It stays
 			// behind ROUNDROBIN_SENDER_HEADERS_DECLARE_ISANCESTOROF until core v8tree/Instance.h declares
 			// Instance::isAncestorOf 004c9c50; Network/Replicator2008.h now has `friend class RoundRobinPhysicsSender;`

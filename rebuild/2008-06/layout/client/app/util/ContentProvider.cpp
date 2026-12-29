@@ -18,7 +18,6 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
 #include <atlpath.h>
 #include "util/FileSystem.h"
 #include "util/MD5Hasher.h"
-#include "ContentPaths.h"
 
 namespace boost
 {

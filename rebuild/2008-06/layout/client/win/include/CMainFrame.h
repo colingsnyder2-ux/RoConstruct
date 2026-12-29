@@ -38,7 +38,13 @@ struct CMainFramePanePointers {
 #include <boost/scoped_ptr.hpp>
 #include "CSelectionCaption.h"
 #include "CPropGrid.h"
-#include "LoginRenewer.h"
+#include "util/boost.hpp"
+// Background thread that keeps the web login alive.
+class LoginRenewer : public RBX::worker_thread {
+public:
+    LoginRenewer();
+    ~LoginRenewer();   // 004273a0
+};
 
 class CFrameResource;
 // Inactive candidate: names, pointer ownership and virtual methods remain unverified.

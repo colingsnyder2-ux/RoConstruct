@@ -13,7 +13,7 @@
 #include "v8datamodel/Workspace.h"
 #include "CRobloxApp.h"
 #include "util/scopedassign.h"
-#include "CameraHistory.h"
+#include "v8datamodel/Camera.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 

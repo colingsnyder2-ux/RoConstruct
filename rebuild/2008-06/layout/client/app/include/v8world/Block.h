@@ -49,7 +49,7 @@ namespace RBX
 
 		virtual G3D::Vector3 getCenterToCorner(const G3D::Matrix3& rotation) const;   // 00648270
 
-		virtual G3D::Matrix3 getMoment(float mass) const; // 005e7390 (body in native-classes/Block.cpp)
+		virtual G3D::Matrix3 getMoment(float mass) const;
 
 		virtual float getGridVolume() const;             // 006478f0
 
@@ -74,7 +74,6 @@ namespace RBX
 			return (NormalId)answer;
 		}
 		// 00606b00 (?getEdgeVertex@Block@RBX@@QBEPBVVector3@G3D@@H@Z, `ret 4`; called by loadGeoPairEdgeEdge 00607ea0
-		// on Primitive +0x9c). Body: native-classes/BlockBallShape.cpp.
 		const G3D::Vector3* getEdgeVertex(int edge) const;   // 00606b00
 
 		// INFERRED: donor v8world/Block.h declares BLOCK_FACE_TO_VERTEX[6][4]; loadGeoPairPointPlane 00607f90

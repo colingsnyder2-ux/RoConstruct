@@ -9,7 +9,7 @@
 #include "v8datamodel/DataModel.h"
 #include "gui/Gui.h"
 #include "DHTMLWindow.h"
-#include "LuaAtomicClassTags.h"
+#include "util/Name.h"
 #include "v8tree/InstanceAncestry.h"
 #include "v8datamodel/Stats.h"
 

@@ -12,7 +12,7 @@
 #include "humanoid/Humanoid.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"
-#include "rbxview/TextureProxyFactory.h"
+#include "RenderLib/TextureProxy.h"
 #include "ViewNew/SphereMesh.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/CylinderMesh.h"
@@ -37,7 +37,6 @@
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>
 #include "rbxview/ViewG3D.h"
-#include "ContentPaths.h"
 #include "RenderLib/RenderSceneRender.h"
 #include "ViewNew/QuadVolumeFace.h"
 // The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard

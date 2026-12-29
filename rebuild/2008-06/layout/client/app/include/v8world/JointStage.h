@@ -19,7 +19,6 @@ namespace RBX
 
 		// INFERRED: the byte-exact analog src/2008-06/00668280.cpp declares the map as a subclass with a
 		// noinline lower_bound wrapper; the binary call at 006682a1 reaches the tree's lower_bound (see
-		// AppUnit664JointMapTemplates.cpp). The wrapper adds no data members, so the +0x30 offset and 0x20
 		// size are unchanged; it only changes removeFromMap's register allocation (prologue esi push).
 		struct JointMap : public std::multimap<Primitive*, Joint*>
 		{

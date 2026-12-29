@@ -25,7 +25,7 @@
 #include "Network/Players.h"
 #include "gui/GuiBuilder.h"
 #include "v8xml/XmlSerializer.h"
-#include "ContentPaths.h"
+#include "util/ContentProvider.h"
 #include <boost/algorithm/string/trim.hpp>
 #include "v8datamodel/Flag.h"
 #include "v8datamodel/FlagStand.h"
@@ -40,7 +40,7 @@
 #include "v8datamodel/Lighting.h"
 #include "v8datamodel/Sky.h"
 #include "v8datamodel/Decal.h"
-#include "CameraHistory.h"
+#include "v8datamodel/Camera.h"
 #include "StandardVerbs.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"

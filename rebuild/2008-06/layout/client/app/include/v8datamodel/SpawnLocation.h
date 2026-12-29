@@ -40,7 +40,6 @@ namespace RBX
 
 	private:
 		// 005d1ec0 (registry placeholder func_005d1ec0): the PartInstance::event_Touched slot bound by onServiceProvider
-		// 005d37d0 (openrbx SpawnLocation.h name). Body: native-classes/SpawnLocationTouched.cpp.
 		void onEvent_spawnerTouched(boost::shared_ptr<Instance> other);
 	};
 }

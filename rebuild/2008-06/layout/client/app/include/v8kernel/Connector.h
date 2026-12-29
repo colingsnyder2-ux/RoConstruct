@@ -4,8 +4,6 @@
 #pragma once
 #include <G3D/Vector3.h>
 #include "v8kernel/KernelIndex.h"
-// The opt-in switch of native-headers/variants/part-embedded/v8world/Primitive.h (undefined by default, so every existing
-// includer compiles exactly as before): a unit on the 2008 Body (native-headers/v8kernel/Body2008.h: root +0x10, pv
 // +0x94) takes the native Body / Point / GeoPair declarations instead of the donor v8kernel/Body.h / Point.h / Pair.h,
 // which cannot sit next to Body2008.h (C2011). Same Connector layout either way: the connectors hold only Point / Body
 // pointers, and GeoPair2008.h keeps the donor 0x24-byte GeoPair (body0 +0xc / body1 +0x10).
@@ -129,7 +127,6 @@ namespace RBX
 
 	public:
 		// Out of line: Contact::createConnector 00606e00 calls 00606d40 inside its EH frame (`call 0x606d40` after
-		// operator new 0x50). Body: native-classes/Contact.cpp (the Contact unit, between deleteConnector 00606d10 and
 		// createConnector 00606e00).
 		ContactConnector(float _k, float _kNeg, float _kFriction);      // 00606d40
 
@@ -152,7 +149,6 @@ namespace RBX
 		// 00606770 (placeholder func_00606770, `add ecx, 8; jmp 00606270`): out of line forwarder to the GeoPair test
 		// GeoPair::isWithinPointPlaneTolerance 00606270 (GeoPair2008.h) of geoPair +0x8; BlockBlockContact::
 		// deleteUnmatchedConnectors 00607e00 calls it on connectors[i] (00607e2f). No donor or registry name: analog
-		// name. Body: native-classes/ContactUnit2008Connector.cpp (needs the 2008 GeoPair, NATIVE_PRIMITIVE_NATIVE_BODY).
 		bool isGeoPairWithinTolerance();                                // 00606770
 
 		// Forwarders to the 2008 GeoPair2008.h inlines (the donor v8kernel/Pair.h has neither): setEdgeEdge is inlined
@@ -191,7 +187,6 @@ namespace RBX
 
 		// The active / inactive counters are incremented only by computeForce 00606780 (00606832 when the normal
 		// force is positive / 00606a1b otherwise) and read and reset by percentConnectorsActive 00606100
-		// (DataModel::evaluate 005762f3, "percentConnectorsActive"). Bodies: native-classes/
 		// ContactUnit2008ConnectorBody.cpp.
 		static int numActiveConnectors;                                 // 0097b878
 		static int numInactiveConnectors;                               // 0097b87c

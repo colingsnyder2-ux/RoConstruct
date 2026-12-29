@@ -145,7 +145,6 @@ namespace RBX
 		// geoPairType == POINT_PLANE_PAIR; then a zeroed PairParams (normal +0x0 / position +0x10), computePointPlane
 		// 00613560 and `length < 0.02f` (00827488, read back from PairParams +0xc). Called only through
 		// ContactConnector::isGeoPairWithinTolerance 00606770 (BlockBlockContact::deleteUnmatchedConnectors 00607e00).
-		// No donor or registry name: analog name. Body: native-classes/ContactUnit2008Connector.cpp.
 		bool isWithinPointPlaneTolerance();               // 00606270
 
 		// inlined into BlockBlockContact::loadGeoPairEdgeEdge 00607ea0 (00607f70..00607f81 store offset0 +0x4,

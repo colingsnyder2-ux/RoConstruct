@@ -4,7 +4,7 @@
 #include "v8xml/XmlSerializer.h"
 #include <fstream>
 #include "util/LDrawEntities.h"
-#include "LuaAtomicClassTags.h"
+#include "util/Name.h"
 
 const RBX::Name& tag_LDraw2RobloxMap = RBX::Name::declare("LDraw2RobloxMap", -1);
 const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);

@@ -139,7 +139,6 @@ namespace RBX
 		bool preventNeighborSleep(Assembly* a);                                 // 0064a740 (donor name)
 		bool computeShouldSleep(Assembly* a);                                   // 0064a6c0 (donor name)
 		bool shouldSleep(Assembly* a);                                          // 0064a950 (donor name)
-		// Donor SleepStage step passes (bodies in native-classes/SleepStage2008.cpp). isMoving / atLeastOneAssemblyMoving /
 		// canThrottle have no code of their own (inlined in 0064bc60 / 0064bd80 / 0064c280).
 		bool isMoving(Assembly* a);
 		bool atLeastOneAssemblyMoving(Assembly* a0, Assembly* a1);

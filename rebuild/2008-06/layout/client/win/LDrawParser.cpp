@@ -4,7 +4,7 @@
 #include "util/LDrawParser.h"
 #include "util/LDrawEntities.h"
 #include <fstream>
-#include "ContentPaths.h"
+#include "util/ContentProvider.h"
 
 namespace RBX
 {

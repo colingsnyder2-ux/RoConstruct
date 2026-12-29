@@ -168,7 +168,6 @@ namespace RBX
 		// 006593d0 (registry placeholder func_006593d0; thiscall `ret 8`, this unread; donor SpatialHash::shareCommonGrid
 		// in its 2008 grid-level form): compares the node levels (+0x20) of both primitives' first nodes (+0x64) and tests
 		// the old spatial boxes (+0x68 / +0x74) for overlap (00659330), the lower-level box first shifted to the other
-		// level (00659370). Body in native-classes/SpatialHash2008.cpp.
 		bool shareCommonGrid(Primitive* me, Primitive* other);
 		// INFERRED names (donor SpatialHash lookup shapes; not in the image): 0065a6f0 appends the primitive of every hash node of
 		// `level` whose gridId equals `grid` (`ret 0xc`); 0065a7d0 repeats it for every level, halving the grid each time (`ret 8`).

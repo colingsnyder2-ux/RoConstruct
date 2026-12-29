@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/TextureProxy.h"
 #include "RenderLib/Material.h" // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
-#include "rbxview/TextureProxyFactory.h"
 #include "RenderLib/RenderSceneNew.h"
 #include "RenderLib/RenderSceneRender.h"
 #include "GlobalSettingsValues.h"

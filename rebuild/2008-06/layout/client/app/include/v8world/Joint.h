@@ -436,7 +436,6 @@ namespace RBX
 
 	private:
 		// Donor v8world/GlueJoint.h private static; no address of its own (inlined into canBuildJoint 00646f60, which
-		// reads surfaceType +0xb8 + 4 * nId of both primitives; body in native-classes/GlueJointKernel.cpp).
 		static bool compatibleSurfaces(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1);
 	};
 

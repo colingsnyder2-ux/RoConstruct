@@ -1874,7 +1874,7 @@ namespace RBX
 }
 
 #include "gui/ProfanityFilter.h"
-#include "ContentPaths.h"
+#include "util/ContentProvider.h"
 #include <fstream>
 #include <vector>
 #include <boost/algorithm/string.hpp>

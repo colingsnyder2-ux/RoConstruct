@@ -109,7 +109,7 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 #include "CInsertObjectDialog.h"
 #include "v8datamodel/Selection.h"
 #include "InsertObject.h"
-#include "CameraHistory.h"
+#include "v8datamodel/Camera.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/SpecialShape.h"
 #include "util/Sound.h"

@@ -70,7 +70,6 @@ namespace RBX
 		virtual StageType getStageType();                             // slot 1 (0077d800; opt-in kernel-stages IStage)
 		// 005fb3f0 is `ret 0x10` and tests a fourth bool argument first (true: 005fae00 with worldStepId, then return),
 		// INFERRED: the fourth bool argument controls whether moveBodiesTest is called; the donor uses a separate 3-argument decoration ?stepWorld@Kernel@RBX@@UAEXHH_N@Z while the 2008 binary has the 4-argument variant ?stepWorld@Kernel@RBX@@UAEXHH_N0@Z, proven by vftable slot 2 matching.
-		// so the 2008 IStage slot 2 takes four arguments. Units that opt in to native-headers/variants/kernel-stages (its
 		// v8kernel/IStage.h defines NATIVE_KERNEL_STAGE_NUMBERING and declares that 4-argument slot 2) get the 2008
 		// override; other units keep the 3-argument override of the donor IStage.h slot 2.
 		virtual void stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest);   // slot 2 (005fb3f0)
@@ -105,11 +104,9 @@ namespace RBX
 		float totalKineticEnergy() const;                             // 00575040 (INFERRED: connectorSpringEnergy + bodyKineticEnergy, the 'energyTotal' stat)
 		void insertConnector(Connector* connector);                    // 005fb160
 		// Callers: Contact::deleteConnector 00606d10, BlockBlockContact::deleteAllConnectors 00607c60 /
-		// deleteUnmatchedConnectors 00607e00 (thiscall `ret 4`; body native-classes/KernelStep.cpp, pending).
 		void removeConnector(Connector* connector);                    // 005fb1f0
 		void deletePoint(Point* point);                                // 005fb3c0
 		// Donor signatures; thiscall `ret 4` (005fad50 / 005fad80) and `ret 8` (005fb260). newPoint news 0x34 and calls
-		// the Point constructor 0064dc00 (native-classes/AppUnit5F8KernelArrays.cpp). Callers: BodyMover /
 		// Humanoid::onAncestorChanged 006308f0 / 005db560 through World::getKernel 005e9150, RotateJoint::putInKernel
 		// 00646550, GlueJoint::putInKernel 00647190.
 		void insertConnector2ndPass(Connector* connector);             // 005fad50

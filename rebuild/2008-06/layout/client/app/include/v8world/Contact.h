@@ -61,7 +61,6 @@ namespace RBX
 	public:
 		Contact(Primitive* prim0, Primitive* prim1);    // 00606c20
 
-		// donor v8world/Contact.h; bodies in native-classes/ContactUnit2008Contact.cpp. step: stepContact slot 6, then
 		// Primitive::onNewTouch 005e7530 on the first touching step. computeIsAdjacent: computeIsColliding slot 7 with
 		// +space, then -space. The hit counters are read by contactPairHitRatio / contactFeatureHitRatio
 		// (DataModel::evaluate 005760a1 / 005760d5) and incremented by BlockBlockContact 00607d3b / 00607d07 /

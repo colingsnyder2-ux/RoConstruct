@@ -4,7 +4,6 @@
 #pragma once
 #define REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER
 // 2008-06 native RBX::Network::Replicator and Replicator::ReplicatorStatsItem (inactive). A new, non-colliding
-// header: the donor-path native-headers/Replicator.h (provisional donor layout) is neither used nor shadowed. Shape
 // after the donor tools/rbxgs Client/Network/Replicator.h; every base, field and size below is read from the 2008-06
 // binary (verified by tests/record_native_network_replicator2008.py).
 //
@@ -16,7 +15,6 @@
 // as the Server::ClientProxy constructor / destructor).
 //   RTTI       vtable 008254fc .?AVReplicator@Network@RBX@@ (23 bases): DescribedNonCreatable<Replicator,
 //              IdSerializer, sReplicator> (name mangled $1?sReplicator@23@3QBDB, a const char array in .rdata at
-//              008244e4 "NetworkReplicator", defined in native-classes/ReplicatorBases.cpp) and PluginInterface at
 //              mdisp 0x2b74 (vtable 00825450), directly after IdSerializer (0x2b74 bytes).
 //   size       0x2d68: create<Replicator> 0049f500 mallocs 0x2d68; create<ClientProxy> 004a21c0 mallocs 0x2d78 and
 //              ClientProxy's first member is at +0x2d68

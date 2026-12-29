@@ -142,3 +142,13 @@ namespace RBX
 		static std::string convertToLegacyHash(std::string hash);
 	};
 }
+
+namespace RBX
+{
+	namespace LDraw2Lua
+	{
+		std::string originalAssetFolder();
+		std::string resolveMapPath(const char* path);
+	}
+	void clearFileCache();
+}

@@ -100,7 +100,6 @@ namespace RBX
 			virtual void setThrottle(float t, float m, bool s, float c);              // 007aa770
 			// 007ab0a0 (body: RenderSceneNew2008.cpp, near miss). Friend access it needs: RenderLib/Material2008.h
 			// RenderNew::Material::Level::ogreMaterial +0x2c, RenderLib/TextureProxy2008.h RenderNew::TextureProxy::ogreTexture
-			// +0x54, AppUnit67C_2008/RbxSubEntity2008.h RbxSubEntity +0xf0 / +0x13c / +0x140, ViewNew/RenderBaseMesh.h Mesh
 			// levels / +0x80 / +0x84 / sharedMesh / varDirty. Still reached by fixed offsets in the unit (headers not owned
 			// here, proposals filed): RbxEntity +0x279 / +0x27c / +0x29c / +0x2a0, RbxSubMesh::bounds +0xcc and
 			// RenderSceneBase::chunkArray +0x8.

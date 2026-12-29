@@ -11,7 +11,7 @@
 #include "CRobloxDoc.h"
 #include "CRobloxView.h"
 
-#include "LoginRenewer.h"
+#include "CMainFrame.h"
 #include <boost/bind.hpp>
 #include <boost/thread/xtime.hpp>
 #include <G3D/format.h>
@@ -26,7 +26,6 @@
 #include "v8datamodel/Selection.h"
 #include "v8tree/ServiceFind.h"
 #include "CChildFrame.h"
-#include "CMainFrame.h"
 #include "CRenderSettings.h"
 #include "CChatPrompt.h"
 #include <afxpriv.h>

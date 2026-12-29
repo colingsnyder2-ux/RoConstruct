@@ -63,7 +63,7 @@ public:
 #include "v8datamodel/ChangeHistoryService.h"
 #include "Network/Players.h"
 #include "rbxview/ViewG3D.h"
-#include "CameraHistory.h"
+#include "v8datamodel/Camera.h"
 #include "v8tree/ServiceFind.h"
 
 #include "util/MarshaledListener.h"

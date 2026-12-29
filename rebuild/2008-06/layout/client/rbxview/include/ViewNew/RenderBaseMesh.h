@@ -76,7 +76,6 @@ namespace RBX
 				void invalidate();                       // inferred name; 005486e0
 				// 00549610 (/Od, thiscall ret 8; name from its log string 0082cf70 "RBX makeHWSubMesh: should not be here"):
 				// builds the Level's hardware index sub-mesh on sharedMesh through engine 0067c020 and the index bounds.
-				// Body: native-classes/RenderBaseMeshLevelSubMesh.cpp (GeometryBuilder::createIndices: OgreRbx/GeometryCreate2008.h).
 				void makeHWSubMesh(Ogre::GeometryBuilder* engine, Ogre::AxisAlignedBox& bounds);
 				// 00549a50 (/Od, thiscall ret 8; only caller RenderScene::render 007ab9c7 with ecx = the detail Level and
 				// (engine, &AxisAlignedBox local), taken when VisualEngine +0x7f5 is false (007ab2ea)): the software
@@ -86,7 +85,6 @@ namespace RBX
 				// engine 0067c130 (createIndexed, ret 0x28) in subMesh +0x24, then sets the bounds and clears dirty.
 				// 2007 analog: openrbx RenderLibNew Mesh::Level::FUN_00533160 (Ogre::VisualEngine* engine). The receiver is
 				// VisualEngine: the same pointer is ecx of the VisualEngine +0x7f4 accessor. INFERRED: the name.
-				// Body: native-classes/RenderBaseMeshLevelSubMesh.cpp.
 				void makeSWSubMesh(Ogre::VisualEngine* engine, Ogre::AxisAlignedBox& bounds);
 				virtual ~Level();                        // 005489b0
 			};
@@ -159,7 +157,6 @@ namespace RBX
 			// Bounds-checked visibleGeometry accessors (thiscall, `this` unused; throw std::exception "RBX Mesh::getVertex()
 			// index out of range" / "RBX Mesh::getNormal() index out of range"). Original out-of-line copies 007a9c90 /
 			// 007a9ce0 in the RenderScene image block (caller RenderScene::render 007ab0a0); bodies in
-			// native-classes/RenderBaseMeshAccessors.cpp.
 			const G3D::Vector3& getVertex(int index) const;                           // 007a9c90
 			const G3D::Vector3& getNormal(int index) const;                           // 007a9ce0
 			// INFERRED: names. RenderScene::render 007ab0a0 is exact only when these fields go through inline accessors.

@@ -101,7 +101,6 @@ public:
 };
 #include "COutputView.h"
 #include "CWebToolbox.h"
-#include "LoginRenewer.h"
 #ifndef _XTP_EXCLUDE_CALENDAR
 #define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
 #endif

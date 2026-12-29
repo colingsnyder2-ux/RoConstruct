@@ -19,7 +19,7 @@ namespace RBX { inline const G3D::Vector3& axisMoveGrid() { static G3D::Vector3 
 #include "tool/RunDragger.h"
 #include "v8datamodel/PartInstance.h"
 #include "util/Units.h"
-#include "CameraHistory.h"
+#include "v8datamodel/Camera.h"
 namespace RBX
 {
 	char sAxisMoveTool[] = "AxisMove";

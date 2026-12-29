@@ -204,7 +204,7 @@ namespace RBX
 		{
 			return clump;
 		}
-		void setClump(Clump* set);                       // 005e7550 (body in native-classes/AppUnit5E4PrimitiveParts.cpp;
+		void setClump(Clump* set);
 		                                                 // callers Clump(Primitive*) 005e6cf0 / 005e5ff0, out of line)
 		Assembly* getAssembly() const;                   // 005e7570 ?getAssembly@Primitive@RBX@@QBEPAVAssembly@2@XZ
 		// 005e7560 (placeholder func_005e7560): `[[prim+0x5c]+0x24]` without the NULL check; SleepStage::onEdgeAdded 0064b1b0 and
@@ -242,7 +242,6 @@ namespace RBX
 		// INFERRED: name of the donor Primitive.h accessor; body the anchored state `dragging || anchored ||
 		// jointAnchored` (+0xa8 / +0xa9 / +0xaa) that setDragging 005e8050 / setAnchor 005e80d0 recompute and
 		// Clump::getAnchored 005e60e0 reads on the root primitive (inlined there); its out-of-line copy is 005e5f00
-		// (Clump unit, byte-identical in native-classes/Clump.cpp).
 		bool getAnchor() const
 		{
 			return dragging || anchored || jointAnchored;
@@ -288,7 +287,6 @@ namespace RBX
 		const G3D::CoordinateFrame& getCoordinateFrame() const;   // 005e82c0
 		Face getFaceInObject(NormalId objectFace);       // 005e76f0 (callers getFaceInWorld 005e81b0, GlueJoint 00647190)
 		Face getFaceInWorld(NormalId objectFace);        // 005e81b0
-		// Donor Primitive.h names (openrbx Primitive.cpp); bodies in native-classes/PrimitiveState.cpp.
 		G3D::CoordinateFrame getGridCorner() const;      // 005e82e0
 		void setGridCorner(const G3D::CoordinateFrame& gridCorner);   // 005e8500 (caller PartInstance 00599730)
 		RigidJoint* getFirstRigid();                     // 005e7c80 (donor name; getFirstRigidAt(first joint edge))
@@ -320,7 +318,6 @@ namespace RBX
 
 		static void onNewTouch(Primitive* p0, Primitive* p1);   // 005e7530 (Contact::step 00606c6f)
 		// 005e7d30 (registry func_005e7d30, cdecl `add esp, 8` at the callers; donor static Primitive::getContact): scans the
-		// smaller contacts list (+0x18); callers SpatialHash 0065a3cf (node insert) and 00659b0d. Body in AppUnit5E4Primitive.cpp.
 		static Contact* getContact(Primitive* p0, Primitive* p1);
 		// Donor Primitive::disableSleep (data 0097abc1, .bss right before the Primitive-unit statics from 0097abc4); its
 		// only readers are SleepStage::computeAssemblyState 0064a795 and 0064a95a (the inline computeCanSleep).
@@ -332,7 +329,6 @@ namespace RBX
 		{
 			return p0.fuzzyExtents.overlapsOrTouches(p1.fuzzyExtents);
 		}
-		// Donor names (tools/rbxgs v8world/Primitive.h); bodies in native-classes/PrimitiveState.cpp. setPrimitiveType
 		// calls newGeometry 005e7d80 and World::onPrimitiveGeometryTypeChanged 005e9230 (call at 005e874b).
 		void setPrimitiveType(Geometry::GeometryType geometryType);   // 005e86f0
 	protected:   // donor Primitive.h: protected static (?newGeometry@Primitive@RBX@@K, as PrimitiveLifetime.cpp references)

@@ -21,7 +21,7 @@ namespace RBX
         static void outlineRect2d(const Rect& rect, float thick, G3D::RenderDevice* rd, const G3D::Color4& color);
     };
 }
-#include "AppDraw/Fonts.h"
+#include "AppDraw/Textures.h"
 #include "GLG3D/Draw.h"
 #include "RenderLib/TextureProxy.h"
 #include "util/IndexBox.h"

@@ -21,7 +21,6 @@
 //              The constructor then calls setName(sServer), rakPeer->SetMaximumIncomingConnections(64) (slot 4) and
 //              rakPeer->SetIncomingPassword(API::version.c_str(), API::version.size()) (slot 7; std::string 00970b88).
 //   vtable     slot 2 askAddChild 004a3640 (dynamic_cast<const ClientProxy*>; declared only), slot 12
-//              onServiceProvider 004a4100 (body in native-classes/NetworkClientServer2008Server.cpp, byte-exact), slot
 //              14 write 00416690 (ICF-shared `return NULL`; declared only), PluginInterface slot 5 OnReceive 004a4dc0
 //              (body in NetworkClientServer2008Server.cpp; not exact yet: it calls ClientProxy::sendTop 004a2ac0, still
 //              open in Network/ClientProxy2008.h); destructor 004a3540.
@@ -67,7 +66,6 @@ namespace RBX
 			Server();                                                               // 004a4b30
 			virtual ~Server();                                                      // 004a3540
 			// 004a1560 (`mov eax, [ecx+0x144]; ret`; identical-code folded with Feature::getTopBottom): the getter of the
-			// "Port" PropDescriptor<Server, int> (static initializer 007f1cf0, AppUnit4A0ServerDescriptors.cpp).
 			int getPort() const { return outgoingPort; } // 004a1560
 			void stop(int blockDuration);                                           // 004a1880 (donor Server::stop, bound as "Stop")
 			void start(int port, int threadSleepTime);                              // 004a1d80 (donor Server::start, bound as "Start" by 007f1c50)
