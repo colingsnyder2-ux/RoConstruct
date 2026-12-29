@@ -3,9 +3,7 @@ client_win_LuaHtmlView.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_network_Replicator.cpp.obj
-client_network_InterpolatingPhysicsReceiver.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
-client_win_CRobloxTreeCtrl.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
@@ -138,7 +136,6 @@ client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_Part.cpp.obj
-client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_g3d_g3dcpp_Aabox.cpp.obj
 client_rendering_g3d_g3dcpp_Capsule.cpp.obj
@@ -185,7 +182,6 @@ client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
 client_rendering_rbxogre_RbxAdornState.cpp.obj
-client_rendering_appdraw_RbxEntity.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_appdraw_Draw.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
