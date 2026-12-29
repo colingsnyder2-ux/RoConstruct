@@ -73,8 +73,6 @@ client/app/include/util/ContentProvider.h
 client/app/include/util/Controller.h
 client/app/include/util/Debug.h
 client/app/include/util/DxUserInput.h
-client/app/include/util/Evaluator.h
-client/app/include/util/EventDataBase.h
 client/app/include/util/Events.h
 client/app/include/util/ExponentialRunningAverage.h
 client/app/include/util/Extents.h
@@ -101,7 +99,6 @@ client/app/include/util/LDrawMapRoot.h
 client/app/include/util/LDrawParser.h
 client/app/include/util/Log.h
 client/app/include/util/MD5Hasher.h
-client/app/include/util/MarshalWindow.h
 client/app/include/util/MarshaledListener.h
 client/app/include/util/Math.h
 client/app/include/util/MeshId.h
@@ -162,7 +159,6 @@ client/app/include/v8datamodel/Hopper.h
 client/app/include/v8datamodel/ICameraOwner.h
 client/app/include/v8datamodel/ICharacterSubject.h
 client/app/include/v8datamodel/IEquipable.h
-client/app/include/v8datamodel/IPrimaryPart.h
 client/app/include/v8datamodel/JointInstance.h
 client/app/include/v8datamodel/JointsService.h
 client/app/include/v8datamodel/Lighting.h
@@ -180,7 +176,6 @@ client/app/include/v8datamodel/SafeChat.h
 client/app/include/v8datamodel/ScriptMouseCommand.h
 client/app/include/v8datamodel/Seat.h
 client/app/include/v8datamodel/Selection.h
-client/app/include/v8datamodel/SelectionChanged.h
 client/app/include/v8datamodel/Sky.h
 client/app/include/v8datamodel/Sparkles.h
 client/app/include/v8datamodel/SpawnLocation.h
@@ -210,11 +205,8 @@ client/app/include/v8kernel/KernelInput.h
 client/app/include/v8kernel/Link.h
 client/app/include/v8kernel/Pair.h
 client/app/include/v8kernel/Point.h
-client/app/include/v8tree/ChildRemovedEvent.h
-client/app/include/v8tree/IDataState.h
 client/app/include/v8tree/Instance.h
 client/app/include/v8tree/InstanceAncestry.h
-client/app/include/v8tree/InstanceDescendantRemoving.h
 client/app/include/v8tree/InstanceEvents.h
 client/app/include/v8tree/PropertyChanged.h
 client/app/include/v8tree/Service.h
@@ -265,7 +257,6 @@ client/network/include/Network/Player.h
 client/network/include/Network/Players.h
 client/network/include/Network/Replicator.h
 client/network/include/Network/Server.h
-client/network/include/Network/SuperSafeChanged.h
 client/rbxgraphics/include/RbxGraphics/Adorn.h
 client/rbxgraphics/include/RbxGraphics/AdornRbxGfx.h
 client/rbxgraphics/include/RbxGraphics/TextureProxyBase.h
@@ -363,7 +354,6 @@ client/win/include/DHTMLWindow.h
 client/win/include/DHTMLWindowService.h
 client/win/include/EventHandler.h
 client/win/include/GlobalSettingsValues.h
-client/win/include/InsertDecal.h
 client/win/include/InsertObject.h
 client/win/include/LogManager.h
 client/win/include/LogReports.h
