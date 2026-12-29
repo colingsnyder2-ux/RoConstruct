@@ -1165,8 +1165,6 @@ namespace RBX
 	}
 }
 
-#pragma float_control(precise, on, push)
-
 namespace PlayerNativeMaterial
 {
 	namespace
@@ -1189,7 +1187,6 @@ void __cdecl initialize(void)
 {
 	PlayerNativeMaterial::cache = new PlayerNativeMaterial::Cache;
 }
-#pragma float_control(pop)
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
@@ -1829,12 +1826,6 @@ template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
 
 template RBX::Reflection::Value::Value(const float&);
 
-#pragma float_control(precise, on, push)
-
-#pragma float_control(pop)
-
-#pragma float_control(precise, on, push)
-
 namespace RBX
 {
 	namespace Reflection
@@ -1852,11 +1843,7 @@ namespace RBX
 			return genericConvert<MeshId>();
 		}
 	}
-}
-#pragma float_control(pop)
 
-namespace RBX
-{
 	ScriptMouseCommand::~ScriptMouseCommand()
 	{
 		mouse->setCommand(NULL);

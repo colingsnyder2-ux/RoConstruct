@@ -508,8 +508,6 @@ namespace RBX
 		}
 	}
 
-#pragma float_control(precise, on, push)
-
 	namespace RenderNew
 	{
 		// Converts a double to a string, throwing on failure.
@@ -533,16 +531,12 @@ namespace RBX
 		}
 	}
 }
-#pragma float_control(pop)
-
-#pragma float_control(precise, on, push)
 
 __declspec(noinline) RenderStats::RenderStats() {}
 
 int RenderStats::chunkCount = 0;
 int RenderStats::aggregatedChunkCount = 0;
 int RenderStats::aggregateChunkCount = 0;
-#pragma float_control(pop)
 
 namespace Ogre
 {

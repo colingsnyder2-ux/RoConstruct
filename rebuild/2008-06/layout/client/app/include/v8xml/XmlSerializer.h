@@ -30,7 +30,7 @@ private:
 	// 00415350/004147c0 construct and destroy this map at +0x28.
 	std::map<std::string, std::string> entities;
 public:
-	__declspec(noinline) TextXmlParser(std::streambuf* buffer)
+	TextXmlParser(std::streambuf* buffer)
 		: XmlParser(buffer)
 	{
 	}
@@ -104,7 +104,7 @@ private:
 	RBX::ContentProvider* contentProvider;
 
 public:
-	__declspec(noinline) TextXmlWriterWithEmbeddedContent(RBX::ContentProvider* provider, std::ostream& stream)
+	TextXmlWriterWithEmbeddedContent(RBX::ContentProvider* provider, std::ostream& stream)
 			: TextXmlWriter(stream), contentProvider(provider)
 	{
 	}

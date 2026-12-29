@@ -21,7 +21,7 @@ namespace RBX
 		KernelData();                                                       // 005fb5f0
 		~KernelData();                                                      // 005fa970
 
-		// The donor IndexArray (single G3D::Array, same layout): bodyKineticEnergy 005faa50 reads the element by value
+		// IndexArray (single G3D::Array, same layout): bodyKineticEnergy 005faa50 reads the element by value
 		// (IndexArray::operator[] returns tInstance*); Body::getKernelIndex is inline (removeBody 005fb110).
 		IndexArray<Body, &Body::getKernelIndex> bodies;                     // +0x0
 		// INFERRED: Array<Body*> (005fabc0 / 005fa770); 005faff0 / 005fb050 maintain Body +0x4 inline.
@@ -34,7 +34,7 @@ namespace RBX
 #else
 		G3D::Array<Body*> leafBodies;                                       // +0xc  (analog name)
 #endif
-		// The donor IndexArray: removePoint 005fb1a0 / newPoint 005fb260 index it through the out-of-line Point::
+		// IndexArray: removePoint 005fb1a0 / newPoint 005fb260 index it through the out-of-line Point::
 		// getKernelIndex 005fa610 and grow / shrink it with Array<Point*>::append 005fac30 / resize 005fa870.
 		IndexArray<Point, &Point::getKernelIndex> points;                   // +0x18
 		IndexArray<Connector, &Connector::getKernelIndex> connectors;       // +0x24
@@ -416,17 +416,10 @@ namespace RBX
 	{
 		return KERNEL_STAGE;
 	}
-}
 
-#pragma float_control(precise, off, push)
-
-namespace RBX
-{
 	void recoveredFrameMultiply(
 	    const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out);
 }
-
-#pragma float_control(pop)
 
 // INFERRED: cache member and function names.
 

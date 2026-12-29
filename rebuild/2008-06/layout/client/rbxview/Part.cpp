@@ -1194,8 +1194,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx
     boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
     DescendantAddedBind;
 
-#pragma float_control(precise, on, push)
-
 namespace RBX
 {
 	ViewBase::ViewBase(boost::shared_ptr<DataModel> dataModel) : dataModel(dataModel), lightingValid(false) {}
@@ -1207,8 +1205,6 @@ namespace RBX
 	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, ViewNew::ViewRbxGfx, boost::shared_ptr<Instance> >,
 	    boost::_bi::list2<boost::_bi::value<ViewNew::ViewRbxGfx*>, boost::arg<1> > >
 	    F;
-
-#pragma float_control(pop)
 
 	namespace ViewNew
 	{
