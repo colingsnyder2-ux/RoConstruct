@@ -885,7 +885,7 @@ namespace RBX
 #include "ViewNew/TorsoMesh.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/MeshFactoryCache.h"
-#include "util/NativeContentProvider.h"
+#include "util/ContentProvider.h"
 
 namespace RBX
 {

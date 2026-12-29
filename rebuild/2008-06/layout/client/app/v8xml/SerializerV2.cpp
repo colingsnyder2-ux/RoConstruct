@@ -4,7 +4,7 @@
 #include "v8xml/SerializerV2.h"
 #include <G3D/Log.h>
 #include "reflection/Metadata.h"
-#include "util/NativeContentProvider.h"
+#include "util/ContentProvider.h"
 #include "v8datamodel/DataModel.h"
 #include "v8tree/ServiceFind.h"
 

@@ -4,7 +4,12 @@
 #include "util/Object.inl"
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-#include "util/NativeContentProvider.h"
+#include "util/ContentProvider.h"
+#include <boost/bind.hpp>
+
+typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
+    boost::_mfi::mf0<RBX::worker_thread::work_result, RBX::ContentProvider>,
+    boost::_bi::list1<boost::_bi::value<RBX::ContentProvider*> > > ContentProviderBind;
 #include "util/Http.h"
 #include "v8xml/SerializerV2.h"
 #include "util/ImageContent.h"

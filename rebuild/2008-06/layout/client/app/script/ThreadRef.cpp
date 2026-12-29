@@ -342,7 +342,7 @@ namespace RBX
 	}
 }
 
-#include "util/NativeContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
+#include "util/ContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/ScriptContext.h"
 #include "v8datamodel/Feature.h"
 #include "v8tree/ServiceFind.h"

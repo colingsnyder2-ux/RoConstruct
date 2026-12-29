@@ -5,7 +5,7 @@
 
 // The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard
 // that util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
-#include "util/NativeContentProvider.h"
+#include "util/ContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase.h"
 #include "RenderLib/Material.h"

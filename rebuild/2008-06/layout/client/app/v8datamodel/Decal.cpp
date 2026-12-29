@@ -1,7 +1,7 @@
 // Decal.cpp
 // Decal and Texture instances and the renderer chunk that draws them on a part face.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/NativeContentProvider.h"
+#include "util/ContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase.h"
 #include "RenderLib/Material.h"

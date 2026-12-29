@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "ViewNew/RenderBaseMesh.h"
-#include "util/NativeContentProvider.h"
+#include "util/ContentProvider.h"
 #include "util/MeshId.h"
 
 namespace RBX

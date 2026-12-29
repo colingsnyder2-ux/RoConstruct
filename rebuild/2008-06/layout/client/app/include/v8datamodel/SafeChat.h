@@ -27,7 +27,10 @@ namespace RBX
 		boost::scoped_ptr<ChatOption> chatRoot;
 
 	public:
-		SafeChat();
+		SafeChat()
+		{
+			loadChatTree();
+		}
 		ChatOption* getChatRoot()
 		{
 			return chatRoot.get();

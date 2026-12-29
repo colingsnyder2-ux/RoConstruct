@@ -9,7 +9,7 @@
 #include "v8datamodel/Lighting.h"
 #include "OgreRbx/VisualEngine.h"
 #include "OgreRbx/RbxSceneManager.h"
-#include "util/NativeContentProvider.h"
+#include "util/ContentProvider.h"
 #include "v8datamodel/Sky.h"
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>

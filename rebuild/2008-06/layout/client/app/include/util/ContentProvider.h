@@ -45,6 +45,7 @@ namespace RBX
 			SyncHttpRequest
 		};
 
+	public:
 		struct CachedContent
 		{
 			boost::shared_ptr<const std::string> data;
@@ -62,13 +63,12 @@ namespace RBX
 			bool expired() const;
 		};
 
-	private:
 		boost::mutex requestSync;                          // +0x130
-		std::list<ContentRequest> requestQueue;            // +0x138 (INFERRED: ContentRequest, NativeContentProvider.h)
+		std::list<ContentRequest> requestQueue;            // +0x138
 		std::list<FailedUrl> failedUrls;                   // +0x154
 		boost::mutex contentCacheMutex;                    // +0x170
 		std::map<ContentId, CachedContent> contentCache;   // +0x178
-		boost::scoped_ptr<worker_thread> requestProcessor; // +0x198 (INFERRED: no assetFolderPath member in 2008)
+		boost::scoped_ptr<worker_thread> requestProcessor; // +0x198
 	  
 	public:   // INFERRED: registry names ??0ContentProvider@RBX@@QAE@XZ 00562c30 / ??1ContentProvider@RBX@@UAE@XZ 00562e60 are public (was private: E/A spellings never bound to the exe symbols)
 		ContentProvider();
@@ -84,20 +84,27 @@ namespace RBX
 		bool isRequestQueueEmpty();
 		bool hasContent(ContentId id);
 		boost::shared_ptr<const std::string> requestContentString(ContentId id);
-		bool requestContentFile(ContentId id, std::string& filename);
-		boost::shared_ptr<const std::string> getContentString(ContentId);
+		::RBX::RequestResult requestContentFile(const ContentId& id, std::string& filename)
+		{
+			::RBX::RequestResult result;
+			requestContentFile(id, result, filename);
+			return result;
+		}
+		void requestContentFile(const ContentId& id, ::RBX::RequestResult& result, std::string& filename);
+		void requestContent(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback);
+		boost::shared_ptr<const std::string> getContentString(const ContentId& id);
+		enum RequestResult { RequestResultNested };
+		void load(const ContentId& id, boost::function<void(RequestResult, boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > >)> callback);
 		std::auto_ptr<std::istream> getContent(ContentId ticket);
 		std::string getFile(ContentId ticket);
 		std::string getAssetFile(const std::string& filePath);
 		static void setAssetFolder(const char* sPath);   // 00560590: no this pointer at the call (InitInstance path)
 		std::string assetFolder() const;
 		ContentId readContent(const char* id, std::istream& stream, unsigned long dataLength);
+		CachedContent* loadContent(ContentId, int, const RequestCallback*);
+		worker_thread::work_result processRequests();
 	private:
 		CachedContent* loadContent(ContentId, HttpRequestType);
-		worker_thread::work_result processRequests();
-		std::string findFile(ContentId contentId);
-		std::string findAsset(ContentId contentId);
-		std::string findHashFile(ContentId contentId);
 		bool registerFile(CachedContent* item);
 	  
 	public:

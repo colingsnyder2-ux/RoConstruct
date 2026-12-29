@@ -9,25 +9,8 @@
 #include <boost/shared_ptr.hpp>
 #include "util/MarshaledListener.h"
 #include "v8tree/Instance.h"
-
-namespace RBX {
-// Event payloads: the definitions of native-classes/InstanceDescendantEvents.cpp (identical tokens, ODR).
-// 16 bytes by value: the listener thunk 004211b0 copies both words pairs with two shared_ptr add-refs and
-// returns with ret 0x14 (source pointer + event); destroyed out of line through 00422c60 (identical-COMDAT fold).
-// Shared-header note: these belong next to the Notifier<Instance, Descendant*> bases in v8tree/Instance.h.
-struct DescendantAdded {
-    const boost::shared_ptr<Instance> instance;
-    const boost::shared_ptr<Instance> parent;
-    DescendantAdded(Instance* value, Instance* owner)
-        : instance(shared_from(value)), parent(shared_from(owner)) {}
-};
-struct DescendantRemoving {
-    const boost::shared_ptr<Instance> instance;
-    const boost::shared_ptr<Instance> parent;
-    DescendantRemoving(const boost::shared_ptr<Instance>& value, const boost::shared_ptr<Instance>& owner)
-        : instance(value), parent(owner) {}
-};
-}
+#include "v8tree/InstanceEvents.h"
+#include "v8tree/InstanceDescendantRemoving.h"
 
 // Inactive layout recovery. CRuntimeClass 0080f638 (DYNCREATE, size 0x3cc, CreateObject 004219f0: operator
 // new(0x3cc), base getter 00420770 -> CXTPReportView). RTTI of vtable 0080f8c4: CXTPReportView +0,
