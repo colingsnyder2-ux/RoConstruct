@@ -240,4 +240,41 @@ namespace RBX
 		static Extents e;
 		return e;
 	}
+
+	// INFERRED: shipped expands Extents::getCorner here.
+	static inline G3D::Vector3 cornerOf(const G3D::Vector3* corners, int i)
+	{
+		return G3D::Vector3(corners[i / 4].x, corners[i / 2 % 2].y, corners[i % 2].z);
+	}
+
+	// INFERRED: row-loaded pointToWorldSpace matches shipped register allocation of Extents::express.
+	static inline G3D::Vector3 pointToWorldRow(const G3D::CoordinateFrame& cf, const G3D::Vector3& v)
+	{
+		float m10 = cf.rotation[1][0];
+		float m11 = cf.rotation[1][1];
+		float m12 = cf.rotation[1][2];
+		float t1 = cf.translation[1];
+		return G3D::Vector3(
+		    cf.rotation[0][0] * v[0] + cf.rotation[0][1] * v[1] + cf.rotation[0][2] * v[2] + cf.translation[0],
+		    m10 * v[0] + m11 * v[1] + m12 * v[2] + t1,
+		    cf.rotation[2][0] * v[0] + cf.rotation[2][1] * v[1] + cf.rotation[2][2] * v[2] + cf.translation[2]);
+	}
+
+	// Returns the box enclosing all eight corners as seen from the other frame.
+	Extents Extents::express(const G3D::CoordinateFrame& myFrame, const G3D::CoordinateFrame& expressInFrame)
+	{
+		G3D::Vector3 minC(Math::inf(), Math::inf(), Math::inf());
+		G3D::Vector3 maxC(-Math::inf(), -Math::inf(), -Math::inf());
+
+		for (int i = 0; i < 8; ++i)
+		{
+			G3D::Vector3 world = pointToWorldRow(myFrame, cornerOf(&low, i));
+			G3D::Vector3 inOther = expressInFrame.pointToObjectSpace(world);
+
+			minC = minC.min(inOther);
+			maxC = maxC.max(inOther);
+		}
+
+		return vv(minC, maxC);
+	}
 }
