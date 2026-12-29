@@ -4110,18 +4110,6 @@
    "rebuild/2008-06/native-classes/RunningBaseForce.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/TreeStage.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_TreeStage.cpp",
-   "rebuild/2008-06/native-classes/AppUnit668TreeStage.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0064ca60.cpp",
-   "rebuild/2008-06/native-classes/Fn_00669f60.cpp",
-   "rebuild/2008-06/native-classes/AppUnit668TreeStage2.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/ijg/jcdctmgr.c": {
   "source": "rebuild/2008-06/native-classes/Jpegjcdctmgr.cpp",
   "build": {
@@ -7188,34 +7176,6 @@
    "work/native-client/layout/roclib-units/005ed620.cpp",
    "work/native-client/layout/roclib-units/005ed690.cpp",
    "rebuild/2008-06/native-classes/SurfacePropDescriptor.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Team.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Team.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Team (inactive); evidence in native-headers/v8datamodel/Team.h."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// Dynamic initializers 007f3240, 007f3280, 007f32c0, 007f3300 (in this order)."
-    ]
-   },
-   {
-    "line": 86,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Tool.cpp": {
@@ -10677,44 +10637,6 @@
    "flags": "/O1 /GS /MD"
   }
  },
- "rebuild/2008-06/layout/client/app/v8world/Contact.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/g3d-cframe-pt",
-     "// =============================================================================",
-     "// Contact.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8world/Contact.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n252_client_app_v8world_Contact.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_Contact.cpp",
-   "rebuild/2008-06/native-classes/BallBlockContactStep.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_BlockBlockContact.cpp",
-   "rebuild/2008-06/native-classes/Leaves2008BlockBlockContact.cpp",
-   "rebuild/2008-06/native-classes/ContactManagerStats.cpp"
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/Common/CXTButtonTheme_DrawButtonThemeBackground_2.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_unclassified_Exact2_007a28f0.cpp",
   "build": {
@@ -12396,54 +12318,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/win/MainFrm.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// 00430bf0 (96%: the original loads the return-slot pointer into ebx at entry): the display mode closest to the requested pixel count with the current mode's",
-     "// aspect ratio (within 10%), colour depth and refresh rate."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 004318b0: switch the frame's monitor to the configured fullscreen resolution."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n266_CMainFrame.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameMemoryLabels.cpp",
-   "rebuild/2008-06/native-classes/Fn_00431160.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameWindow.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameXtp.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameCommands.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameColor.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameCreate.cpp",
-   "rebuild/2008-06/native-classes/CDataModelPropGridUpdate.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameDestructor.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameToolbars.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_004325a0.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameNewDocument.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameShow.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_CMainFrame.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00432520.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameMap.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameSettingsCommand.cpp",
-   "rebuild/2008-06/native-classes/NativeMainFrameLocks.cpp",
-   "rebuild/2008-06/native-classes/CDataModelPropGrid.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxShapes.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sparkle-quat-import"
@@ -12528,16 +12402,6 @@
    "rebuild/2008-06/native-classes/AdornRbxGfxBounds_0066fe30.cpp",
    "rebuild/2008-06/native-classes/AdornRbxGfxRegisterMesh.cpp",
    "rebuild/2008-06/native-classes/AdornRbxGfxCtor.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/TwoDManager.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "sources": [
-   "rebuild/2008-06/native-classes/TwoDManagerRenderFix2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxNodeTwoDManager.cpp",
-   "rebuild/2008-06/native-classes/OgreTwoDVertexBuffer2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/RocketTurn.cpp": {
@@ -13772,11 +13636,6 @@
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/PrimIterator.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
- "rebuild/2008-06/layout/client/app/gui/GuiBuilder.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
