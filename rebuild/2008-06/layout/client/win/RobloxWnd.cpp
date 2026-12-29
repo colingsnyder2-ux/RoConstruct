@@ -4374,8 +4374,6 @@ int CBrowserFrameWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	return 0;
 }
 
-inline CNullDoc::CNullDoc() {}
-
 IMPLEMENT_DYNCREATE(CNullDoc, CDocument)
 
 void CNullDoc::OnUpdateDisabledCommand(CCmdUI* command)

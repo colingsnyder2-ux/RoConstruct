@@ -1,5 +1,5 @@
 // UserInputBase.h
-// Declares __declspec, WrapMode.
+// Declares UserInputBase interface, WrapMode, and MovementKeys.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "RbxGraphics/TextureProxyBase.h"

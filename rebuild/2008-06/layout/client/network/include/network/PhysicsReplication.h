@@ -1,5 +1,5 @@
 // PhysicsReplication.h
-// Declares RakNet, __declspec, DirectPhysicsReceiver and related types.
+// Declares IPhysicsSender, IPhysicsReceiver, and DirectPhysicsReceiver.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <boost/noncopyable.hpp>

@@ -1,5 +1,5 @@
 // ILocation.h
-// Declares __declspec.
+// Declares ILocation interface for objects with a world CoordinateFrame.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <g3d/coordinateframe.h>

@@ -121,8 +121,6 @@ IMPLEMENT_DYNCREATE(CBrowserView, CSecureHtmlView)
 IMPLEMENT_DYNCREATE(CIDEBrowserView, CBrowserView)
 IMPLEMENT_DYNCREATE(CPlayBrowserView, CBrowserView)
 
-inline CNullDoc::CNullDoc() {}
-
 CBrowserDoc::CBrowserDoc() : view(NULL) {}
 IMPLEMENT_DYNCREATE(CBrowserDoc, CNullDoc)
 

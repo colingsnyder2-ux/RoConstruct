@@ -1803,8 +1803,6 @@ void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged ev
 }
 
 // CNullDoc::CNullDoc is inline in the original; CBrowserDoc.h declares it without a body, so it is supplied here.
-inline CNullDoc::CNullDoc() {}
-
 IMPLEMENT_DYNCREATE(CScriptDoc, CNullDoc)
 
 namespace RBX

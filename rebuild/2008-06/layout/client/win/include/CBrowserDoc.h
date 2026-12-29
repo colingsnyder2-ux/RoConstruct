@@ -11,7 +11,7 @@ class CBrowserView;
 class CNullDoc : public CDocument {
     DECLARE_DYNCREATE(CNullDoc)
 public:
-    CNullDoc();
+    CNullDoc() {}
 protected:
     // INFERRED: name from draft (coldek-fork); 004332f0, protected non-virtual (?...@IAE...) per mangled symbol.
     afx_msg void OnUpdateDisabledCommand(CCmdUI* command);

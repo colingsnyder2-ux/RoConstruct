@@ -1,5 +1,5 @@
 // member.h
-// Declares __declspec, MemberDescriptorContainer, Collection and related types.
+// Declares Reflection::MemberDescriptor, MemberDescriptorContainer, and Collection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "reflection/descriptor.h"

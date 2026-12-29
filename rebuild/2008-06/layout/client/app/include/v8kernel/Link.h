@@ -1,5 +1,5 @@
 // Link.h
-// Declares __declspec, RevoluteLink.
+// Declares Link and RevoluteLink physics kinematic constraints.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <G3D/CoordinateFrame.h>

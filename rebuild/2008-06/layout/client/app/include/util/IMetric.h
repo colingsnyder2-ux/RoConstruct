@@ -1,5 +1,5 @@
 // IMetric.h
-// Declares __declspec.
+// Declares IMetric interface for render/simulation statistics queries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <string>

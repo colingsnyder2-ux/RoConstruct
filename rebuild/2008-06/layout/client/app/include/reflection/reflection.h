@@ -1,5 +1,5 @@
 // reflection.h
-// Declares __declspec, DescribedCreatable, DescribedNonCreatable and related types.
+// Declares Reflection::DescribedCreatable, DescribedNonCreatable, and descriptor macros.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <boost/type_traits.hpp>

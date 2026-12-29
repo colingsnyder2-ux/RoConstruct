@@ -1,5 +1,5 @@
 // Debug.h
-// Declares __declspec, AssertAction.
+// Declares Debugable, AssertAction, and RBXASSERT macros.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <ostream>

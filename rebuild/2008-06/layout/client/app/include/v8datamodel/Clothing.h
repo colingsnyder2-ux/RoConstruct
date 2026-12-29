@@ -1,5 +1,5 @@
 // Clothing.h
-// Declares __declspec, Clothing, Shirt and related types.
+// Declares Clothing, Shirt, Pants, and CharacterAppearance instances.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8tree/Instance.h"

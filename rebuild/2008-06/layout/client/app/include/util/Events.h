@@ -1,5 +1,5 @@
 // Events.h
-// Declares RaiseRange, __declspec.
+// Declares Notifier, Listener, RaiseRange, and event dispatch templates.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <vector>
 #include "util/standardout.h"

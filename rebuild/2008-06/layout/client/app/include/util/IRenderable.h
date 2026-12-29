@@ -1,5 +1,5 @@
 // IRenderable.h
-// Declares __declspec, IRenderableBucket.
+// Declares IRenderable and IRenderableBucket rendering interfaces.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "RbxGraphics/Adorn.h"

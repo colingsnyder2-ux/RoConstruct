@@ -1,5 +1,5 @@
 // property.h
-// Declares __declspec, Functionality, ConstProperty and related types.
+// Declares Reflection::PropertyDescriptor, TypedPropertyDescriptor, and Property.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "reflection/member.h"

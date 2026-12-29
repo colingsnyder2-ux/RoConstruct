@@ -1,5 +1,5 @@
 // IEquipable.h
-// Declares __declspec.
+// Declares IEquipable interface for equipable tools and hopper bins.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <boost/shared_ptr.hpp>

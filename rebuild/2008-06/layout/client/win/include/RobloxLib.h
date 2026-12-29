@@ -1,5 +1,5 @@
 // RobloxLib.h
-// Shared declarations of RobloxLib.
+// Declares RobloxLib COM interface and coclass IID/CLSID constants.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <oaidl.h>
