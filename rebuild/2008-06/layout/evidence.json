@@ -6149,20 +6149,6 @@
    "rebuild/2008-06/native-classes/ScriptContextCall.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/script/ThreadRef.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/LuaThreadRef.cpp",
-   "rebuild/2008-06/native-classes/LuaThreadRefRemoveRef.cpp",
-   "rebuild/2008-06/native-classes/LuaFunctionRefPush.cpp",
-   "rebuild/2008-06/native-classes/LuaThreadRefNode.cpp",
-   "rebuild/2008-06/native-classes/Boostslot.cpp",
-   "rebuild/2008-06/native-classes/LuaBridge2008Yield.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005947f0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/tool/ToolsSurface.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -6747,18 +6733,6 @@
    "rebuild/2008-06/native-classes/NMX_ExplosionDoBlast.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/Body.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/BodyPrimitive2008Body.cpp",
-   "rebuild/2008-06/native-classes/BodyBranch.cpp",
-   "rebuild/2008-06/native-classes/ControllerEnums.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005e7370.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00614e00.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8kernel/Link.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/Leaves2008RevoluteLink.cpp",
@@ -6815,82 +6789,6 @@
      "// 00613cb0: real name from the identity registry; body byte-proved against the native headers (named lane)"
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8kernel/Pair.cpp": {
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/materialfactory-surfaces /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// =============================================================================",
-     "// Pair.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8kernel/Pair.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 48,
-    "text": [
-     "// INFERRED: four reference-counted fields from destructor 004d7460; names follow donor."
-    ]
-   },
-   {
-    "line": 62,
-    "text": [
-     "// INFERRED: 004d9aa3 passes textureManager to constructor 004f0920."
-    ]
-   },
-   {
-    "line": 67,
-    "text": [
-     "// INFERRED: 004f0a20 (thiscall, hidden result, Color3 by value, ret 0x10); name and shape follow the donor"
-    ]
-   },
-   {
-    "line": 79,
-    "text": [
-     "// INFERRED: name. The 2007 donor keeps database / megaDatabase as MaterialFactory members; the 2008 lookups instead"
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// 004f0a20. INFERRED: a named null base reference (the donor passes a temporary); with the temporary the load of"
-    ]
-   },
-   {
-    "line": 143,
-    "text": [
-     "// INFERRED: the 2008 body reads the filtered copy (004f1b98 / 004f1bc5 load +0x30 / +0x34, not the arguments)."
-    ]
-   },
-   {
-    "line": 718,
-    "text": [
-     "// 00552e90: std::deque<Wml::EMesh::Edge>::back (registry mangled name; Edge layout INFERRED 4-byte)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n254_client_app_v8kernel_Pair.cpp",
-   "rebuild/2008-06/native-classes/GeoPair.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/Instance.cpp": {
@@ -9990,18 +9888,6 @@
   "source": "rebuild/2008-06/native-classes/Fn_006b6fd0.cpp",
   "build": {
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
-  }
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/RbxEntity.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/OgreRbxEntityAppend2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntity.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntitySetMesh2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntityClear2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntityRemoveSubEntity2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager.cpp": {
