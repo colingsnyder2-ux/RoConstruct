@@ -8,6 +8,14 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8tree/ServiceFind.h"
+#include "CRenderSettings.h"
+#include "RenderLib/SceneManager.h"
+#include <GLG3D/DXCaps.h>
+#include "Network/NetworkSettings.h"
+#include "util/SurfaceType.h"
+#include "v8datamodel/Stats.h"
+#include "RenderLib/RenderStats.h"
+#include "AuthoringSettings.h"
 
 int getSDLModState(const unsigned char* keys);
 SDLKey dikToSDLKey(int key);
@@ -709,15 +717,6 @@ namespace RBX
 	UserInputBase::~UserInputBase() {}
 }
 
-#include "CRenderSettings.h"
-#include "RenderLib/SceneManager.h"
-#include <GLG3D/DXCaps.h>
-#include "Network/NetworkSettings.h"
-#include "util/SurfaceType.h"
-#include "v8datamodel/Stats.h"
-#include "RenderLib/RenderStats.h"
-
-#include "AuthoringSettings.h"
 extern const char sRenderSettings[] = "RenderSettings";
 
 using RBX::Reflection::EnumPropDescriptor;

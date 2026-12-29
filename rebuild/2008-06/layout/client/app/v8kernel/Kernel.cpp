@@ -8,6 +8,10 @@
 #include "util/IndexArray.h"
 #include "v8kernel/Body.h"
 #include "v8kernel/Point.h"
+#include "v8datamodel/BrickColor.h"
+#include <boost/thread/recursive_mutex.hpp>
+#include "v8kernel/Constants.h"
+#include "util/Units.h"
 
 namespace RBX
 {
@@ -54,14 +58,7 @@ namespace RBX
 		// descendant in leafBodies is swap-removed and its +0x4 index reset to -1 (analog name).
 		void removeLeafBodies(Body* b);                                     // 005faf20
 };
-}
-#include "v8datamodel/BrickColor.h"
-#include <boost/thread/recursive_mutex.hpp>
 
-#include "v8kernel/Constants.h"
-#include "util/Units.h"
-namespace RBX
-{
 	// Sums the kinetic energy of all bodies.
 	float Kernel::bodyKineticEnergy() const
 	{

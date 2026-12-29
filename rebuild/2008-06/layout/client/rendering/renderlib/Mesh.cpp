@@ -7,6 +7,7 @@
 #include "OgreRbx/GeometryCreate.h"
 #include "OgreRbx/RbxSubMesh.h"
 #include "OgreRbx/VisualEngine.h"
+#include "ViewNew/RenderBaseMesh.h"
 
 namespace RBX
 {
@@ -759,8 +760,6 @@ namespace RBX
 	}
 }
 #pragma float_control(pop)
-
-#include "ViewNew/RenderBaseMesh.h"
 
 namespace RBX
 {

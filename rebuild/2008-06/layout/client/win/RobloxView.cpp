@@ -4,6 +4,23 @@
 #include "CMainFrame.h"
 #include "RobloxResource.h"
 #include "v8tree/Verb.h"
+#include "ClipboardVerbs.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "v8xml/SerializerV2.h"
+#include "CRobloxView.h"
+#include "CRobloxDoc.h"
+#include "CWorkspace.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "Network/Players.h"
+#include "rbxview/ViewG3D.h"
+#include "v8datamodel/Camera.h"
+#include "v8tree/ServiceFind.h"
+#include "util/MarshaledListener.h"
+#include <map>
+#include <afxwin.h>
+#include "VersionInfo.h"
+#include "RBXImage.h"
 
 class CRobloxView;
 
@@ -37,13 +54,6 @@ public:
     virtual bool isChecked() const;              // 00459080
     virtual void doIt(RBX::IDataState*);         // 004590a0
 };
-#include "ClipboardVerbs.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "v8xml/SerializerV2.h"
-#include "CRobloxView.h"
-#include "CRobloxDoc.h"
-#include "CWorkspace.h"
 
 namespace RBX { class DataModel; }
 
@@ -60,15 +70,6 @@ public:
     virtual bool isChecked() const;           // 00458f90 (slot 3)
     virtual void doIt(RBX::IDataState*);      // 00458fb0 (slot 4)
 };
-#include "v8datamodel/ChangeHistoryService.h"
-#include "Network/Players.h"
-#include "rbxview/ViewG3D.h"
-#include "v8datamodel/Camera.h"
-#include "v8tree/ServiceFind.h"
-
-#include "util/MarshaledListener.h"
-#include <map>
-#include <afxwin.h>
 
 // Non-polymorphic name retained from existing recovery; observed extent is 0x14.
 class CFileVersionInfo {
@@ -86,8 +87,6 @@ public:
     CString GetVersionInfo(const CString&);
     CString GetFileVersion();
 };
-#include "VersionInfo.h"
-#include "RBXImage.h"
 inline const RBX::Name& RBX::Verb::getName() const
 {
 	return name;

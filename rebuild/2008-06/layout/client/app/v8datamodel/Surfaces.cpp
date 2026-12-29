@@ -4,15 +4,30 @@
 #include "v8datamodel/PartInstance.h"
 #include "util/SurfaceType.h"
 #include "reflection/enumconverter.h"
-namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<SurfaceType>() { return EnumDesc<SurfaceType>::singleton(); } } }
-
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/UserController.h"
 #include "v8tree/ServiceFind.h"
-namespace RBX
-{
-	namespace Reflection
-	{
+#include "v8datamodel/DebugSettings.h"
+#include "RenderLib/RenderSpecData.h"
+#include "util/Sound.h"
+#include "CRenderSettings.h"
+#include "GlobalSettingsValues.h"
+#include <setupapi.h>
+#include <G3D/RegistryUtil.h>
+#include "util/FileSystem.h"
+#include "v8xml/SerializerV2.h"
+#include <fstream>
+#include "v8datamodel/GameSettings.h"
+#include "v8datamodel/Visit.h"
+#include "util/Http.h"
+#include <boost/thread.hpp>
+#include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/Explosion.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+
+namespace RBX { namespace Reflection { template<> inline const Type& Type::singleton<SurfaceType>() { return EnumDesc<SurfaceType>::singleton(); }
+
 		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
 		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
 		template <>
@@ -816,29 +831,7 @@ namespace RBX
 			part = static_cast<PVInstance*>(part->getParent());
 		return part;
 	}
-}
 
-#include "v8datamodel/DebugSettings.h"
-#include "RenderLib/RenderSpecData.h"
-#include "util/Sound.h"
-#include "CRenderSettings.h"
-#include "GlobalSettingsValues.h"
-#include <setupapi.h>
-#include <G3D/RegistryUtil.h>
-
-#include "util/FileSystem.h"
-#include "v8xml/SerializerV2.h"
-#include <fstream>
-#include "v8datamodel/GameSettings.h"
-#include "v8datamodel/Visit.h"
-#include "util/Http.h"
-#include <boost/thread.hpp>
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/Explosion.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-namespace RBX
-{
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords;
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle;
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics;

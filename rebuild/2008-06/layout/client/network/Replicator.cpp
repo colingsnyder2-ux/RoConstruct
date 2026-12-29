@@ -20,6 +20,16 @@
 #include "util/Object.h"
 #include <boost/noncopyable.hpp>
 #include <boost/shared_ptr.hpp>
+#include "security/SecurityContext.h"
+#include "Network/Peer.h"
+#include "Network/PhysicsSenders.h"
+#include "util/Log.h"
+#include "GetTime.h"
+#include "util/GuidItemRegistry.h"
+#include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
+#include <vector>
+#include <boost/thread/once.hpp>
 
 struct NativeReplicatorLayout;
 
@@ -48,19 +58,7 @@ namespace RBX
 			}
 		};
 	}
-}
-#include "security/SecurityContext.h"
-#include "Network/Peer.h"
-#include "Network/PhysicsSenders.h"
-#include "util/Log.h"
-#include "GetTime.h"
-#include "util/GuidItemRegistry.h"
-#include "v8tree/ServiceFind.h"
-#include "v8tree/InstanceAncestry.h"
-#include <vector>
-#include <boost/thread/once.hpp>
-namespace RBX
-{
+
 	namespace Reflection
 	{
 		class ClassDescriptor;

@@ -4,6 +4,7 @@
 #include "RenderLib/SceneManager.h"
 #include "RenderLib/Material.h"
 #include "RenderLib/Clusterer.h"
+#include <boost/bind.hpp>
 
 namespace RBX
 {
@@ -499,15 +500,7 @@ namespace RBX
 				rd->endIndexedPrimitives();
 			}
 		}
-	}
-}
 
-#include <boost/bind.hpp>
-
-namespace RBX
-{
-	namespace RenderBase
-	{
 		// Returns the cluster whose centroid is nearest to a sample.
 		Clusterer::Cluster* Clusterer::findClosestCluster(Sample* sample)
 		{

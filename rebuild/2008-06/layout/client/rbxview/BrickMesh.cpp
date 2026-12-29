@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/BrickMesh.h"
 #include "GlobalSettingsValues.h"
-
 #include "ViewNew/SphereMesh.h"
 #include "ViewNew/CylinderMesh.h"
 #include "ViewNew/HeadMesh.h"
@@ -17,6 +16,7 @@
 #include <boost/thread/recursive_mutex.hpp>
 #include <boost/thread/once.hpp>
 #include <map>
+#include "util/ContentProvider.h"
 
 // G3D::Table hashes with ::hashCode(key) and compares keys with ==. The key is the 32-bit surface word itself
 // (the inline lookups in 004edb20 compare node->hashCode and node->key with the same register).
@@ -214,7 +214,6 @@ namespace RBX
 		}
 	}
 }
-#include "util/ContentProvider.h"
 // 0094065c (INFERRED name): a second bevel switch set together with useBevels.
 bool bevelsRequested = true;
 

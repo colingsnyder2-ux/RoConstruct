@@ -38,7 +38,6 @@ struct CMainFramePanePointers {
 #include <boost/scoped_ptr.hpp>
 #include "CSelectionCaption.h"
 #include "CPropGrid.h"
-#include "util/boost.hpp"
 // Background thread that keeps the web login alive.
 class LoginRenewer : public RBX::worker_thread {
 public:

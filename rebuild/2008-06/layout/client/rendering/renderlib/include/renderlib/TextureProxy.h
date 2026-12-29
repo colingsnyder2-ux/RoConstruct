@@ -161,7 +161,6 @@ namespace RBX
 	}
 }
 
-#include <string>
 namespace G3D { class TextureManager; }
 namespace RBX { class TextureProxyBase; }
 RBX::TextureProxyBase* createPartTexture(G3D::TextureManager* textureManager, const std::string& filename, bool tiled);

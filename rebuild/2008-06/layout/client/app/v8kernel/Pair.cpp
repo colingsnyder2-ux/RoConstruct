@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Pair.h"
 #include "v8kernel/Body.h"
+#include "v8kernel/Point.h"
 
 namespace RBX
 {
@@ -13,11 +14,7 @@ namespace RBX
 		force += _force;
 		torque += (worldPos - pv.position.translation).cross(_force);
 	}
-}
 
-#include "v8kernel/Point.h"
-namespace RBX
-{
 	// Starts with no bodies or offsets.
 	GeoPair::GeoPair()
 	{

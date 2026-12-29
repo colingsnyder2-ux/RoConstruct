@@ -1,6 +1,27 @@
 // World.cpp
 // Physics world: owns primitives, joints and contacts and steps the simulation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "v8world/Joint.h"
+#include "v8world/Primitive.h"
+#include "v8world/World.h"
+#include "v8world/ContactManager.h"
+#include "v8world/SleepStage.h"
+#include "v8datamodel/LocalBackpack.h"
+#include "v8datamodel/DebugSettings.h"
+#include "v8kernel/Connector.h"
+#include "v8kernel/Kernel.h"
+#include "v8world/SpatialHash.h"
+#include "v8world/SimJobStage.h"
+#include "v8world/ClumpStage.h"
+#include "v8world/Edge.h"
+#include "v8world/JointStage.h"
+#include "util/RunningAverage.h"
+#include "util/Math.h"
+#include <intrin.h>
+#include "v8world/Ball.h"
+#include "v8world/Block.h"
+#include "v8world/Contact.h"
+
 namespace RBX
 {
 	class Joint;
@@ -13,30 +34,7 @@ namespace RBX
 	public:
 		static Joint* canJoin(Primitive* p0, Primitive* p1);
 	};
-}
-#include "v8world/Joint.h"
-#include "v8world/Primitive.h"
-#include "v8world/World.h"
-#include "v8world/ContactManager.h"
-#include "v8world/SleepStage.h"
-#include "v8datamodel/LocalBackpack.h"
-#include "v8datamodel/DebugSettings.h"
-#include "v8kernel/Connector.h"
-#include "v8kernel/Kernel.h"
-#include "v8world/SpatialHash.h"
-#include "v8world/SimJobStage.h"
 
-#include "v8world/ClumpStage.h"
-#include "v8world/Edge.h"
-#include "v8world/JointStage.h"
-#include "util/RunningAverage.h"
-#include "util/Math.h"
-#include <intrin.h>
-#include "v8world/Ball.h"
-#include "v8world/Block.h"
-#include "v8world/Contact.h"
-namespace RBX
-{
 	static bool inIgnoreGroup(std::set<Primitive*>* ignoreGroup, Primitive* p)
 	{
 		return ignoreGroup != NULL && ignoreGroup->find(p) != ignoreGroup->end();
