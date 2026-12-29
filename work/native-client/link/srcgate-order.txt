@@ -10,6 +10,7 @@ client_win_RobloxView.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
+client_app_v8datamodel_Mouse.cpp.obj
 libraries_crt_StdAllocate_int.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryInput.cpp.obj
 client_rendering_g3d_g3dcpp_NetworkDevice.cpp.obj
@@ -20,7 +21,6 @@ client_rendering_g3d_g3dcpp_Vector3.cpp.obj
 client_rendering_g3d_glg3dcpp_Texture.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureManager.cpp.obj
 client_rendering_appdraw_RbxSceneManager.cpp.obj
-client_rendering_renderlib_RenderScene.cpp.obj
 client_rbxview_BrickMesh.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_win_PropGrid.cpp.obj
@@ -84,7 +84,6 @@ libraries_boost_libs_thread_src_tss_hooks.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
-client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8kernel_Link.cpp.obj
@@ -92,7 +91,6 @@ libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8world_Ball.cpp.obj
 client_app_v8world_Primitive.cpp.obj
-client_app_v8world_World.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
 client_network_Player.cpp.obj
