@@ -436,7 +436,6 @@ client/win/include/PVFrameOps.h
 client/win/include/PropertyGridItems.h
 client/win/include/RBXImage.h
 client/win/include/RbxDocTemplates.h
-client/win/include/RenamedMembers.h
 client/win/include/RobloxCrashReporter.h
 client/win/include/RobloxLib.h
 client/win/include/RobloxModule.h
