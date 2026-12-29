@@ -9508,48 +9508,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Boost.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ThreadNameStorage.cpp",
-   "rebuild/2008-06/native-classes/ThreadPrioritySetter.cpp",
-   "rebuild/2008-06/native-classes/DataModelPrintExceptionInvoker.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00596a50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00596400.cpp",
-   "rebuild/2008-06/native-classes/IostreamsCopyImplReferenceWrapper.cpp",
-   "rebuild/2008-06/native-classes/FamD_Moo2.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00679920.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00678510.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00678780.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00678830.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006791e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006798b0.cpp",
-   "rebuild/2008-06/native-classes/RBX_World_Recovery_005e9170.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0056ab90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0056ac60.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00571540.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005a1220.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004492d0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0045f730.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0045fd80.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005ca1c0.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_00494940.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_005c3e20.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_0040de90.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_0040d690.cpp",
-   "rebuild/2008-06/native-classes/Fn_00651250.cpp",
-   "rebuild/2008-06/native-classes/Inferred_004914f0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp",
-   "rebuild/2008-06/native-classes/Z3_SharedPtrDeleterInst.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d81c0.cpp",
-   "work/native-client/layout/roclib-units/0044bee0.cpp",
-   "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp",
-   "work/native-client/one-build-extras/OneBuildStringPtrs.cpp",
-   "rebuild/2008-06/native-classes/BoostThreadStartup2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/PartInstanceProperties.cpp",
