@@ -17,11 +17,10 @@
 #include <G3D/format.h>
 #include "util/standardout.h"
 #include <guiddef.h>
-#include "CAboutRobloxDialog.h"
+#include "CRobloxDHtmlDialog.h"
 #include "RobloxResource.h"
 #include "VersionInfo.h"
 #include <GLG3D/GLCaps.h>
-#include "CSaveToRobloxDialog.h"
 #include <exdispid.h>
 #include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Selection.h"

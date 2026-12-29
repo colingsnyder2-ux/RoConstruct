@@ -19,7 +19,6 @@ namespace RBX { inline const G3D::Vector3& axisMoveGrid() { static G3D::Vector3 
 #include "tool/RunDragger.h"
 #include "v8datamodel/PartInstance.h"
 #include "util/Units.h"
-#include "humanoid/HumanoidForceLimits.h"
 #include "CameraHistory.h"
 namespace RBX
 {

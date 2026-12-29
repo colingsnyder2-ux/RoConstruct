@@ -4,7 +4,6 @@
 #include "ViewNew/BrickMesh.h"
 #include "GlobalSettingsValues.h"
 
-#include "rbxview/ViewNewPartMeshTables.h"
 #include "ViewNew/SphereMesh.h"
 #include "ViewNew/CylinderMesh.h"
 #include "ViewNew/HeadMesh.h"

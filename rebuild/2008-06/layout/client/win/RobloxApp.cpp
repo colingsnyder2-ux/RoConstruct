@@ -13,7 +13,7 @@
 #include "CRobloxApp.h"
 #include "security/SecurityContext.h"
 #include "Network/API.h"
-#include "CAboutRobloxDialog.h"
+#include "CRobloxDHtmlDialog.h"
 #include <exception>
 #include <boost/scoped_ptr.hpp>
 

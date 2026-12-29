@@ -11680,21 +11680,6 @@
    "rebuild/2008-06/native-classes/EnumItemToString2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/MeshAlg.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshShadow2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Donor RenderLib method; 2008 original 00548150."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/appdraw/Draw.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/DrawSelectionBox.cpp",

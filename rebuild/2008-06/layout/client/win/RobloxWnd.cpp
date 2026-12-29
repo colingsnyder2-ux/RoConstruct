@@ -137,7 +137,7 @@ protected:
 #include "v8datamodel/Visit.h"
 #include "StandardVerbs.h"
 #include "util/Log.h"
-#include "CUploadPlaceDialog.h"
+#include "CRobloxDHtmlDialog.h"
 #include "util/LDrawParser.h"
 #include "ActiveDocView.h"
 #include "ActiveDocument.h"

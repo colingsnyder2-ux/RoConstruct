@@ -5,7 +5,6 @@
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid.h"
 #include "humanoid/HumanoidStates2.h"
-#include "humanoid/HumanoidForceLimits.h"
 
 namespace RBX
 {

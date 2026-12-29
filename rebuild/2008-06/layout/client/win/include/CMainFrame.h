@@ -37,7 +37,7 @@ struct CMainFramePanePointers {
 #include "util/boost.hpp"
 #include <boost/scoped_ptr.hpp>
 #include "CSelectionCaption.h"
-#include "CDataModelPropGrid.h"
+#include "CPropGrid.h"
 #include "LoginRenewer.h"
 
 class CFrameResource;

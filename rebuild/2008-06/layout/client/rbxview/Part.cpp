@@ -13,7 +13,6 @@
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"
 #include "rbxview/TextureProxyFactory.h"
-#include "rbxview/ViewNewPartMeshTables.h"
 #include "ViewNew/SphereMesh.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/CylinderMesh.h"
