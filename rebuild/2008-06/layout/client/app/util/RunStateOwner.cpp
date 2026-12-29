@@ -313,8 +313,6 @@ namespace RBX
 	Reflection::SignalDesc<RunService, void(float, float)> RunService::event_Stepped("Stepped", "time", "step");
 }
 
-// INFERRED: VS2008 rejects an explicit ctor instantiation (C2770); this unreferenced helper instantiates it implicitly.
-
 void RBX::SpatialHash::doStats() const {}
 
 namespace RBX

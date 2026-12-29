@@ -58,9 +58,8 @@ namespace RBX
 		return loadContent(id, 0, 0) != 0;
 	}
 
-	// 00562670 (INFERRED name, from iOS 2013 ContentProvider::requestContentFile)
-
 	// Reports whether content is pending, failed or ready, giving its file name when ready.
+	// INFERRED: name requestContentFile (00562670).
 	void ContentProvider::requestContentFile(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
 	{
 		CachedContent* content = loadContent(id, 1, NULL);

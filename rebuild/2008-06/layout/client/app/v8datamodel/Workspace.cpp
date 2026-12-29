@@ -1066,9 +1066,8 @@ namespace RBX
 	}
 }
 
-// INFERRED: names from BoundFuncDesc N=0 registrations at 007f40b0 ("GetCanUndo",
-
 // Returns whether undo is possible and the name of the step.
+// INFERRED: names from BoundFuncDesc registrations at 007f40b0 ("GetCanUndo", "GetCanRedo").
 RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanUndo()
 {
 	std::string text;
@@ -2938,8 +2937,6 @@ namespace RBX
 			return false;
 		}
 	}
-
-// INFERRED: layout and callee signatures reconstructed from the disassembly.
 
 	std::string DebugSettings::glVendor() const
 	{

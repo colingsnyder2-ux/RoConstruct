@@ -524,7 +524,6 @@ namespace RBX
 	const float Constants::MAX_LEGO_JOINT_FORCES_MEASURED[7] = {0.0f, 1.098f, 2.134f, 2.427f, 3.191f, 4.571f, 4.681f};
 
 	// RBX::Constants::uiDt 006492f0: the 30 Hz UI step. INFERRED: written 1/30 (the exe holds the folded float).
-
 	const float Constants::uiDt()
 	{
 		return 1.0f / 30.0f;

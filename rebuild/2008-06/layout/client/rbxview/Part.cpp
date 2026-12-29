@@ -501,8 +501,6 @@ namespace RBX
 
 		PartChunk::~PartChunk() {}
 
-// INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511.
-
 		static inline float maxf(float a, float b)
 		{
 			return a > b ? a : b;
@@ -1096,8 +1094,6 @@ namespace RBX
 			workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(
 			    dm->getWorkspace(), boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded, this, _1), 10);
 		}
-
-// INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only.
 
 		// Loads the shared part textures.
 		MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager)
@@ -1905,8 +1901,6 @@ namespace RBX
 
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}
-
-// INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.
 
 		class CylinderTransform
 		{

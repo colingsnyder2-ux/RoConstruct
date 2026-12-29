@@ -539,8 +539,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: the dummy filter follows the disassembly; no original source.
-
 bool WriteFileWithDirectories(const char* path, char* data, unsigned dataLength);
 void AddSlash(char* input);
 

@@ -1599,8 +1599,6 @@ bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 	return false;
 }
 
-// INFERRED: free helper, cell index of a point at a hash level: 006594b0 (94 B, cdecl,
-
 namespace RBX
 {
 	// Returns the area of a part's largest face.
@@ -1741,9 +1739,8 @@ namespace RBX
 		return 0;
 	}
 
-	// INFERRED: rsHash (name for 00669f10 chosen from the function's behavior): seed 0xf8c9, multiplier 0x5c6b7.
-
 	// Folds bytes into a running RS string hash.
+	// INFERRED: rsHash (00669f10; seed 0xf8c9, multiplier 0x5c6b7).
 	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
 	{
 		unsigned int a = 63689;
