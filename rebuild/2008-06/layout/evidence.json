@@ -7356,38 +7356,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
   }
  },
- "rebuild/2008-06/layout/client/network/Replicator.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorSendMarker.cpp",
-   "rebuild/2008-06/native-classes/NetworkClientServer2008Peer.cpp",
-   "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
-   "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
-   "rebuild/2008-06/native-classes/FilePacketLoggerOnAttach_004aae80.cpp",
-   "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp",
-   "rebuild/2008-06/native-classes/LiveASignalFire.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorMarker.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorReportNullBinding.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorBases.cpp",
-   "work/native-client/layout/roclib-units/004af9d0.cpp",
-   "rebuild/2008-06/native-classes/Fn_0061ba10.cpp",
-   "rebuild/2008-06/native-classes/SubchatRecovery2008C.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorOnReceive2008.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorOnServiceProvider_004b87f0.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorOnPropertyChanged_004b0540.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
-   "rebuild/2008-06/native-classes/DescriptorDictionarySendRecv2008.cpp",
-   "work/native-client/layout/roclib-units/0049f200.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorReadInstanceNew.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorOnReceiveTimestamp.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorAddReplicationContainer.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BinaryOutput.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_BinaryOutput.cpp",
   "build": {
@@ -9807,7 +9775,32 @@
    "rebuild/2008-06/native-classes/HumanoidGetPrimitives.cpp",
    "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
    "rebuild/2008-06/native-classes/HumanoidStates1Leaves.cpp",
-   "rebuild/2008-06/gated-sources/layout_fix_HumanoidCamera.cpp"
+   "rebuild/2008-06/gated-sources/layout_fix_HumanoidCamera.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorSendMarker.cpp",
+   "rebuild/2008-06/native-classes/NetworkClientServer2008Peer.cpp",
+   "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
+   "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
+   "rebuild/2008-06/native-classes/FilePacketLoggerOnAttach_004aae80.cpp",
+   "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp",
+   "rebuild/2008-06/native-classes/LiveASignalFire.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorMarker.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorReportNullBinding.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorBases.cpp",
+   "work/native-client/layout/roclib-units/004af9d0.cpp",
+   "rebuild/2008-06/native-classes/Fn_0061ba10.cpp",
+   "rebuild/2008-06/native-classes/SubchatRecovery2008C.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorOnReceive2008.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorOnServiceProvider_004b87f0.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorOnPropertyChanged_004b0540.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
+   "rebuild/2008-06/native-classes/DescriptorDictionarySendRecv2008.cpp",
+   "work/native-client/layout/roclib-units/0049f200.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorReadInstanceNew.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorOnReceiveTimestamp.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorAddReplicationContainer.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/NetworkDevice.cpp": {
