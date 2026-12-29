@@ -11,7 +11,6 @@ client_win_CRobloxTreeCtrl.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
-client_app_gui_ChatOutput.cpp.obj
 client_win_RobloxView.cpp.obj
 client_app_reflection_Reflection_object.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
@@ -21,7 +20,6 @@ client_app_humanoid_Humanoid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
 client_network_Players.cpp.obj
-client_app_v8datamodel_Lighting.cpp.obj
 client_app_v8datamodel_PVInstance.cpp.obj
 client_app_v8datamodel_Surfaces.cpp.obj
 client_rbxview_ViewG3D.cpp.obj
@@ -55,13 +53,11 @@ client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_win_MainFrm.cpp.obj
-client_win_RobloxReportView.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
 client_app_v8datamodel_PartInstance.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
 client_app_script_ScriptContext.cpp.obj
 client_app_util_ContentProvider.cpp.obj
-client_app_util_Http.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPImageManager_fr.cpp.obj
 client_app_v8datamodel_BrickColor.cpp.obj
@@ -80,15 +76,12 @@ client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
 client_app_reflection_Signal.cpp.obj
 client_app_reflection_Type.cpp.obj
-client_app_script_LuaMemory.cpp.obj
 client_app_script_ScriptContext_loadfile.cpp.obj
 client_app_script_ThreadRef.cpp.obj
-client_app_v8datamodel_JointInstance.cpp.obj
 client_app_tool_AxisMoveTool.cpp.obj
 client_app_tool_DragUtilities.cpp.obj
 client_app_tool_ToolsArrow.cpp.obj
 client_app_tool_GroupDragTool.cpp.obj
-client_app_tool_MegaDragger.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
 client_app_v8datamodel_RootInstance.cpp.obj
@@ -133,7 +126,6 @@ libraries_boost_libs_thread_src_tss_hooks.cpp.obj
 client_win_RobloxWnd.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_ChangeHistoryService.cpp.obj
-client_app_v8datamodel_CharacterAppearance.cpp.obj
 client_app_v8datamodel_Commands.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
@@ -142,19 +134,15 @@ client_app_v8datamodel_Feature.cpp.obj
 client_app_v8datamodel_Filters.cpp.obj
 client_app_v8datamodel_Flag.cpp.obj
 client_app_v8datamodel_Flagstand.cpp.obj
-client_app_v8datamodel_ForceField.cpp.obj
 client_app_v8datamodel_IEquipable.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
-client_app_v8datamodel_MouseCommand.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_Team.cpp.obj
-client_app_v8datamodel_Teams.cpp.obj
 client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8kernel_Body.cpp.obj
 client_app_v8kernel_Cofm.cpp.obj
-client_app_v8kernel_Connector.cpp.obj
 client_app_v8kernel_Kernel.cpp.obj
 client_app_v8kernel_Link.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
@@ -162,9 +150,7 @@ libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_win_RenderSettings.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8datamodel_ModelInstance.cpp.obj
-client_app_v8tree_Service.cpp.obj
 client_app_v8world_Ball.cpp.obj
-client_app_v8world_Block.cpp.obj
 client_app_v8world_Clump.cpp.obj
 client_app_v8world_Joint.cpp.obj
 client_app_v8world_JointStage.cpp.obj
@@ -175,7 +161,6 @@ client_app_v8world_SleepStage.cpp.obj
 client_app_v8world_SpatialHash.cpp.obj
 client_app_v8world_TreeStage.cpp.obj
 client_app_v8world_World.cpp.obj
-client_app_v8xml_SerializerV2.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
 client_network_Client.cpp.obj
@@ -254,8 +239,6 @@ client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
 client_rendering_rbxogre_RbxAdornState.cpp.obj
 client_rendering_appdraw_RbxEntity.cpp.obj
-client_rendering_rbxogre_RbxGeometryGenerator.cpp.obj
-client_rendering_appdraw_RbxSky.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_renderlib_Clusterer.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
@@ -267,10 +250,8 @@ client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_win_BrowserView.cpp.obj
 client_win_InsertObjectDialog.cpp.obj
-client_win_InstanceExplorer.cpp.obj
 client_win_RobloxApp.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
-client_win_ChatPrompt.cpp.obj
 client_win_DHTMLWindow.cpp.obj
 client_win_Workspace.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
@@ -309,4 +290,3 @@ libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
 client_rendering_g3d_g3dcpp_ConvexPolyhedron.cpp.obj
 client_rendering_g3d_glg3dcpp_UserInput.cpp.obj
-client_rendering_renderlib_EffectSettings.cpp.obj
