@@ -183,3 +183,22 @@ namespace RBX
 		RBX_PTR_TYPE(Instance*)
 		RBX_PTR_TYPE(PartInstance*)
 		}}
+
+#include "reflection/reflection.h"
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		FunctionDescriptor::FunctionDescriptor(ClassDescriptor& classDescriptor, const char* name, Security security)
+		    : MemberDescriptor(classDescriptor, name, "Function"),
+		      security(security)
+		{
+			classDescriptor.FunctionContainer::declare(this);
+		}
+
+		Tuple::Tuple(const Tuple& other) : values(other.values) {}
+
+		Tuple::~Tuple() {}
+	}
+}

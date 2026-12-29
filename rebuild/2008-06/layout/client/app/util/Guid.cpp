@@ -148,4 +148,21 @@ namespace RBX
 			return false;
 		}
 	}
+
+	InstanceHandle::InstanceHandle(Instance* target) : target(shared_from(target)) {}
+
+	void InstanceHandle::linkTo(boost::shared_ptr<Instance> target)
+	{
+		this->target = target;
+	}
+
+	bool InstanceHandle::operatorLess(const InstanceHandle& other) const
+	{
+		return this->target < other.target;
+	}
+
+	bool InstanceHandle::empty() const
+	{
+		return !target;
+	}
 }

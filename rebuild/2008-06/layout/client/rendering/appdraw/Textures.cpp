@@ -21,3 +21,28 @@ namespace RBX
 		}
 	}
 }
+
+#include "AppDraw/Fonts.h"
+#include "ContentPaths.h"
+
+namespace RBX
+{
+	G3D::GFontRef Fonts::fontRef;
+
+	// Loads the Comics font on first use and returns it, ignoring load errors.
+	G3D::GFontRef Fonts::getFont()
+	{
+		if (fontRef.isNull())
+		{
+			try
+			{
+				fontRef = G3D::GFont::fromFile(LDraw2Lua::resolveMapPath("Fonts\\comics.fnt"));
+			}
+			catch (std::exception&)
+			{
+			}
+		}
+
+		return fontRef;
+	}
+}
