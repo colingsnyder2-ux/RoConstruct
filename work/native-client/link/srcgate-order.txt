@@ -70,7 +70,6 @@ client_app_script_ThreadRef.cpp.obj
 client_app_tool_AxisMoveTool.cpp.obj
 client_app_tool_DragUtilities.cpp.obj
 client_app_tool_ToolsArrow.cpp.obj
-client_app_tool_GroupDragTool.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
 libraries_boost_libs_regex_src_cpp_regex_traits.cpp.obj
@@ -104,7 +103,6 @@ client_app_util_Log.cpp.obj
 client_app_util_NormalId.cpp.obj
 client_app_util_Sound_2.cpp.obj
 libraries_zlib_zutil.cpp.obj
-client_app_v8datamodel_BodyMovers.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
 libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
@@ -112,13 +110,11 @@ client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
-client_app_v8datamodel_Feature.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8kernel_Body.cpp.obj
-client_app_v8kernel_Cofm.cpp.obj
 client_app_v8kernel_Kernel.cpp.obj
 client_app_v8kernel_Link.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
@@ -126,7 +122,6 @@ libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_win_RenderSettings.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8world_Ball.cpp.obj
-client_app_v8world_Clump.cpp.obj
 client_app_v8world_Joint.cpp.obj
 client_app_v8world_Primitive.cpp.obj
 client_app_v8world_RotateJoint.cpp.obj
