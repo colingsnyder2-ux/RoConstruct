@@ -1,8 +1,7 @@
 // scopedassign.h
 // Declares ScopedAssign.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#ifndef UTIL_SCOPEDASSIGN_H
-#define UTIL_SCOPEDASSIGN_H
+#pragma once
 
 namespace RBX {
 
@@ -27,4 +26,3 @@ private:
 
 } // namespace RBX
 
-#endif // UTIL_SCOPEDASSIGN_H

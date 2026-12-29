@@ -1,8 +1,7 @@
 // Handle.h
 // Declares InstanceHandle.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#ifndef UTIL_HANDLE_H
-#define UTIL_HANDLE_H
+#pragma once
 
 #include <boost/shared_ptr.hpp>
 
@@ -49,4 +48,3 @@ protected:
 
 } // namespace RBX
 
-#endif // UTIL_HANDLE_H

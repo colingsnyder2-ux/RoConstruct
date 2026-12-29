@@ -2,8 +2,7 @@
 // Declares CVersionInfo, TRANSLATION.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
-#ifndef VERSIONINFO_H
-#define VERSIONINFO_H
+#pragma once
 
 #include <atlstr.h>
 #include <windows.h>
@@ -62,4 +61,3 @@ protected:
 	VS_FIXEDFILEINFO* m_pffi;     // 0x10
 };
 
-#endif // VERSIONINFO_H

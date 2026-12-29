@@ -1132,13 +1132,11 @@ namespace G3D
 	    const class Rect2D& rect, RenderDevice* rd, const Color4& color, float outerBorder, float innerBorder)
 	{
 		//
-		//
 		//   **************************************
 		//   **                                  **
 		//   * **                              ** *
 		//   *   ******************************   *
 		//   *   *                            *   *
-		//
 		//
 		const Rect2D outer = rect.border(outerBorder);
 		const Rect2D inner = rect.border(-innerBorder);
