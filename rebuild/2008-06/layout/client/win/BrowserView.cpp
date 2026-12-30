@@ -2,38 +2,13 @@
 // CBrowserView, CIDEBrowserView, CPlayBrowserView, CBrowserDoc, and CBrowserViewExternal.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define _ATL_APARTMENT_THREADED
-#include <atlbase.h>
-#include <atlcom.h>
 #include "CBrowserView.h"
 #include "CBrowserDoc.h"
 #include <SensAPI.h>
 #include "util/Http.h"
 #include "CRobloxDoc.h"
 #include "LogManager.h"
-#include "CChatPrompt.h"
-#include "Network/Players.h"
-#include "v8datamodel/DataModel.h"
-#include "ChatEnter.h"
-#include "v8tree/ServiceFind.h"
-#include "CSelectionCaption.h"
-#include "COutputView.h"
-#include <atlenc.h>
-#include "CWebToolbox.h"
-#include "DHTMLWindow.h"
-#include "CContent.h"
-#include "Network/Client.h"
 #include "LuaHtmlBinder.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
-#include "v8datamodel/Workspace.h"
-#include "reflection/Metadata.h"
-#include "v8xml/SerializerV2.h"
-#include "CInsertObjectDialog.h"
-#include "InsertObject.h"
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/SpecialShape.h"
-#include "util/Sound.h"
-#include "ClipboardVerbs.h"
-#include <intrin.h>
-#include "util/LDrawEntities.h"
 
 // Declarations only (bodies live in the original's CBrowserViewExternal unit).
 // Bases and offsets from the RTTI of ATL::CComObjectNoLock<CBrowserViewExternal> (vtable 0080d778):
