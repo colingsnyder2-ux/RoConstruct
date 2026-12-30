@@ -16,7 +16,6 @@
 #include "Network/CrashReporter.h"
 #include "v8datamodel/GameSettings.h"
 #include "util/Http.h"
-#include "EventHandler.h"
 #include "DHTMLWindow.h"
 #include "CBrowserView.h"
 #include "v8datamodel/Accoutrement.h"
@@ -43,19 +42,10 @@
 #include "v8datamodel/Feature.h"
 #include "util/Sound.h"
 #include <exdispid.h>
-#include "CRobloxControlColorSelector.h"
 #include "CChildFrame.h"
 #include "CRobloxView.h"
 #include "CRobloxReportView.h"
 #include "CObjectBrowser.h"
-#include "v8datamodel/DataModel.h"
-#include "reflection/Metadata.h"
-#include "CSelectionTreeCtrl.h"
-#include "v8datamodel/Workspace.h"
-#include "util/scopedassign.h"
-#include "v8tree/ServiceFind.h"
-#include "v8tree/InstanceAncestry.h"
-#include "CInstanceExplorer.h"
 
 // CRbxDocTemplate (RTTI of vtable 00816684: CRbxDocTemplate : CMultiDocTemplate : CDocTemplate : CCmdTarget :
 // CObject). No CRuntimeClass (no DECLARE_DYNAMIC: slot 0 is CMultiDocTemplate's GetRuntimeClass).

@@ -1,7 +1,6 @@
 // RobloxWnd.cpp
 // Game render window: renderer setup, drawing, input forwarding and quality throttling.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "CMainFrame.h"
 #include "RobloxResource.h"
 #include "CRenderSettings.h"
 #include "util/DxUserInput.h"
@@ -12,7 +11,6 @@
 #include <OgreRenderWindow.h>
 #include "v8datamodel/DataModel.h"
 #include "RbxGraphics/AdornRbxGfx.h"
-#include "Network/CrashReporter.h"
 #include "CWorkspace.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/UserController.h"
@@ -28,32 +26,16 @@
 #include "v8datamodel/Workspace.h"
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
-#include "v8tree/ServiceFind.h"
 #include "util/Rect.h"
-#include "util/scopedassign.h"
 #include "v8datamodel/ToolsPart.h"
-#include "util/FileSystem.h"
-#include "CRobloxControlColorSelector.h"
 #include "CSelectionTreeCtrl.h"
-#include "COutputView.h"
 #include "v8datamodel/Accoutrement.h"
 #include "DHTMLWindow.h"
 #include "CRobloxApp.h"
 #include "CRobloxReportView.h"
-#include "RBXImage.h"
-#include "VersionInfo.h"
-#include <direct.h>
-#include <boost/iostreams/copy.hpp>
 #include "script/ScriptContext.h"
-#include "v8xml/SerializerV2.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/Visit.h"
-#include "CRobloxDHtmlDialog.h"
-#include "util/LDrawParser.h"
-#include "CameraCommands.h"
-#include "ClipboardVerbs.h"
-#include "InsertObject.h"
-#include "CBrowserDoc.h"
 
 class CRobloxWnd::RenderStatsItem : public RBX::Stats::Item
 {
