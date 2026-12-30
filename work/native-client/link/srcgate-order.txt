@@ -40,6 +40,7 @@ client_win_DxUserInput.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
 client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_util_Sound.cpp.obj
+client_app_util_Extents.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
@@ -47,6 +48,8 @@ client_app_v8datamodel_PartInstance.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
 client_app_script_ScriptContext.cpp.obj
 client_app_util_ContentProvider.cpp.obj
+client_app_util_Guid.cpp.obj
+client_app_util_Math.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPImageManager_fr.cpp.obj
 libraries_jpeg_jerror.cpp.obj
@@ -159,6 +162,7 @@ client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_ViewG3D.cpp.obj
 client_rbxview_MeshBuilders.cpp.obj
+client_rbxview_PBBBuilder.cpp.obj
 client_rbxview_Part.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_g3d_g3dcpp_Aabox.cpp.obj
