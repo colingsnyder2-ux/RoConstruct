@@ -5,6 +5,25 @@
 #include "CPropGrid.h"
 #include "CInstanceExplorer.h"
 
+#include "util/ContentProvider.h"
+#include "util/Http.h"
+#include <atlutil.h>
+#include "v8datamodel/DebugSettings.h"
+#include "CRobloxApp.h"
+#include "CRobloxView.h"
+
+#include "CMainFrame.h"
+#include <boost/thread/xtime.hpp>
+#include "CRobloxDHtmlDialog.h"
+#include "RobloxResource.h"
+#include "VersionInfo.h"
+#include <GLG3D/GLCaps.h>
+#include <exdispid.h>
+#include "v8tree/ServiceFind.h"
+#include "CChildFrame.h"
+#include "CRenderSettings.h"
+#include "CChatPrompt.h"
+
 // CRuntimeClass 0081bdac (DYNCREATE, size 0x3cc == CInstanceExplorer, create 00466b90: the implicit constructor
 // inlined as CInstanceExplorer 00421940 plus the three vtables 0081bdf4/0081bde0/0081bdcc). No members and no
 // destructor of its own: vtable slot 1 and both thunk slots equal CInstanceExplorer's (00421c90/004219d0/004219e0).
@@ -29,25 +48,6 @@ public:
     CSettingsExplorer* explorer;      // +0x18c
     CSettingsPropGrid propGrid;       // +0x190
 };
-
-#include "util/ContentProvider.h"
-#include "util/Http.h"
-#include <atlutil.h>
-#include "v8datamodel/DebugSettings.h"
-#include "CRobloxApp.h"
-#include "CRobloxView.h"
-
-#include "CMainFrame.h"
-#include <boost/thread/xtime.hpp>
-#include "CRobloxDHtmlDialog.h"
-#include "RobloxResource.h"
-#include "VersionInfo.h"
-#include <GLG3D/GLCaps.h>
-#include <exdispid.h>
-#include "v8tree/ServiceFind.h"
-#include "CChildFrame.h"
-#include "CRenderSettings.h"
-#include "CChatPrompt.h"
 
 // Returns a machine ID hashed from the network adapter names.
 STDMETHODIMP CApp::get_ID(BSTR* pVal)
