@@ -12838,5 +12838,29 @@
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast"
   }
+ },
+ "rebuild/2008-06/layout/client/win/MainFrame.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/LogManager.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/RobloxDoc.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/BrowserFrameWnd.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
  }
 }
