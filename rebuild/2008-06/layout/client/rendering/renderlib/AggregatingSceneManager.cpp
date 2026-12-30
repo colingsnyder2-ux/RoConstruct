@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/SceneManager.h"
 #include "RenderLib/Material.h"
+#include <boost/bind.hpp>
 
 namespace RBX {
 namespace RenderBase {
@@ -56,14 +57,7 @@ public:
 
 	Clusters* go(unsigned int maxSteps);
 };
-} // namespace RenderBase
-} // namespace RBX
-#include <boost/bind.hpp>
 
-namespace RBX
-{
-	namespace RenderBase
-	{
 		unsigned int AggregatingSceneManager::aggregationSize = 40;
 
 		// Refreshes invalid chunks and merges buckets until the time budget runs out.

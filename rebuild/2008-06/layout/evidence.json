@@ -13078,5 +13078,29 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
+ },
+ "rebuild/2008-06/layout/client/win/RenderSettings.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/Material.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/VisualEngine.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/CameraCommands.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
  }
 }

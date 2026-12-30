@@ -14,6 +14,12 @@
 #include "ProfiledRakPeer.h"
 #include "GlobalSettingsValues.h"
 #include <boost/thread/tss.hpp>
+#include <boost/thread/once.hpp>
+#include <boost/thread/mutex.hpp>
+#include <vector>
+#if defined(BOOST_HAS_WINTHREADS)
+#include <boost/thread/detail/tss_hooks.hpp>
+#endif
 
 bool ProfiledRakPeer::RunUpdateCycle()
 {
@@ -146,14 +152,6 @@ namespace RBX
 //  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifndef BOOST_THREAD_NO_TSS_CLEANUP
-
-#include <boost/thread/once.hpp>
-#include <boost/thread/mutex.hpp>
-#include <vector>
-
-#if defined(BOOST_HAS_WINTHREADS)
-#include <boost/thread/detail/tss_hooks.hpp>
-#endif
 
 namespace
 {
