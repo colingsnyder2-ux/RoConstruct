@@ -1,34 +1,16 @@
 // PhysicsSender.cpp
 // PhysicsSender and RoundRobinPhysicsSender prioritized part replication.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/ContentProvider.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/TimerService.h"
-#include "v8datamodel/Backpack.h"
 #include "Network/Players.h"
-#include "humanoid/Humanoid.h"
-#include "security/SecurityContext.h"
-#include "v8xml/XmlSerializer.h"
-#include "util/Http.h"
-#include <boost/algorithm/string.hpp>
 #include "v8datamodel/Feature.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Teams.h"
-#include "reflection/signal.inl"
-#include "util/Region2.h"
-#include "v8tree/ServiceFind.h"
-#include "v8datamodel/Accoutrement.h"
 
-#include "Network/Client.h"
 #include "Network/Server.h"
-#include "Network/API.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Replicator.h"
 #include <MessageIdentifiers.h>
 #include "Network/PacketIds.h"
 #include "util/Streaming.h"
-#include "v8datamodel/Message.h"
 #include "Network/PhysicsSenders.h"
 #include "v8world/Assembly.h"
 #include "v8datamodel/PhysicsService.h"
