@@ -12766,5 +12766,29 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Stats.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/RootInstance.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/BodyMovers.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/JointInstance.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
  }
 }
