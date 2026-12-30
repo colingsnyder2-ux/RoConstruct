@@ -2,6 +2,9 @@ libraries_crt___ftol2_sse.cpp.obj
 client_win_LuaHtmlView.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
 client_win_ObjectBrowser.cpp.obj
+client_win_RobloxReportView.cpp.obj
+client_win_LDrawMapRoot.cpp.obj
+client_win_ScriptEditor.cpp.obj
 client_network_Replicator.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
@@ -221,6 +224,7 @@ client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
 client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_win_BrowserView.cpp.obj
+client_win_ReflectionMetadata.cpp.obj
 client_win_InsertObjectDialog.cpp.obj
 client_win_RobloxApp.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
