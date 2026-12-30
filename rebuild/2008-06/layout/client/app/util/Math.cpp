@@ -1,29 +1,9 @@
 // Math.cpp
 // RBX::Math geometry/matrix utilities, Quaternion, and ProfanityFilter.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/RunStateOwner.h"
-#include "v8datamodel/DataModel.h"
-#include "GlobalSettingsValues.h"
-#include "reflection/signal.inl"
-#include <boost/thread/xtime.hpp>
-#include "v8world/SpatialHash.h"
 #include "util/Log.h"
 #include <atlpath.h>
-#include "util/FileSystem.h"
-#include "v8datamodel/Stats.h"
-#include "reflection/Metadata.h"
-#include "CRenderSettings.h"
-#include "v8datamodel/Backpack.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/Feature.h"
-#include "v8datamodel/Flag.h"
 #include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/GameSettings.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Value.h"
-#include "v8datamodel/Lighting.h"
 #include "gui/ProfanityFilter.h"
 #include <boost/algorithm/string.hpp>
 

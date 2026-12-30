@@ -1,24 +1,6 @@
 // Team.cpp
 // Team instance and ScriptMouseCommand.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/Workspace.h"
-#include "v8world/ContactManager.h"
-#include "v8datamodel/Filters.h" // FilterCharacterOcclusion 00660210 (testOcclusion)
-#include "v8tree/ServiceFind.h"
-#include "humanoid/Humanoid.h"
-#include "Network/Players.h"
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/BodyColors.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/Seat.h"
-#include "util/Color.h"
-#include "v8datamodel/Value.h"
-#include "util/Sound.h"
-#include "LuaHtmlBinder.h" // first: MFC/ATL before windows.h; CLuaFunction
-#include "script/ScriptContext.h"
-#include "util/MeshId.h"
-#include "reflection/signal.inl"
 #include <atlsafe.h>
 #include "v8datamodel/ScriptMouseCommand.h"
 #include "v8datamodel/Mouse.h"
