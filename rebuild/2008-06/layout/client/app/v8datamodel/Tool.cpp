@@ -1,13 +1,8 @@
 // Tool.cpp
 // Tool equip/activate lifecycle and ToolMouseCommand input forwarding.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "ViewNew/PartChunk.h"
-#include "RenderLib/ViewBase.h"
 #include "script/ScriptContext.h"
 #include "util/Sound.h"
-#include "AppDraw/DrawAdorn.h"
-#include "RenderLib/TextureProxy.h"
-#include "v8tree/ServiceFind.h"
 #include "v8datamodel/SpecialShape.h"
 #include "v8datamodel/Lighting.h"
 #include "v8datamodel/Sky.h"
@@ -23,10 +18,8 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/Seat.h"
-#include "v8world/Assembly.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Feature.h"
-#include "AppDraw/Draw.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/GameSettings.h"
@@ -38,7 +31,6 @@
 #include "StandardVerbs.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/LocalBackpack.h"
-#include "v8datamodel/DataModel.h"
 
 namespace RBX
 {

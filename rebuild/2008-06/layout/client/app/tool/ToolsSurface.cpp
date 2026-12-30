@@ -13,7 +13,6 @@
 #include "util/Sound.h"
 #include "tool/ResizeTool.h"
 #include "tool/ShootTools.h"
-#include "util/Units.h"
 #include "tool/DecalTool.h"
 #include "tool/SurfaceTools.h"
 #include "tool/FlatTool.h"
@@ -23,16 +22,6 @@
 #include "v8datamodel/Explosion.h"
 #include "humanoid/Humanoid.h"
 #include "AppDraw/HitTest.h"
-#include "v8tree/ServiceFind.h"
-
-#include "v8datamodel/ClickDetector.h"
-#include "tool/NullTool.h"
-#include "v8datamodel/UserController.h"
-#include "Network/Players.h"
-#include "tool/RunDragger.h"
-#include "v8datamodel/Filters.h"
-#include "v8world/ContactManager.h"
-#include "v8world/Contact.h"
 
 namespace RBX
 {

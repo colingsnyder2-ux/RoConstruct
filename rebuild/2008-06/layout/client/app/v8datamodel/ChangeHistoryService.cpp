@@ -1,53 +1,10 @@
 // ChangeHistoryService.cpp
 // ChangeHistoryService undo/redo waypoints, HistoryRecord, and HistoryItem.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/Workspace.h"
-#include "StandardVerbs.h"
-#include "tool/ModelTools.h"
-#include "v8world/SleepStage.h"
-#include "v8datamodel/ToolsPart.h"
-#include "tool/SurfaceTools.h"
-#include "tool/BasicMouseTools.h"
-#include "tool/FlatTool.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/GameSettings.h"
-#include "tool/NullTool.h"
-#include "tool/ResizeTool.h"
-#include "tool/ShootTools.h"
-#include <afxdisp.h>
-#include "util/Http.h"
-#include "v8datamodel/UserController.h"
-#include "Network/Players.h"
 #include "script/ScriptContext.h"
-#include "v8datamodel/Flag.h"
-#include "humanoid/Humanoid.h"
-#include "v8xml/SerializerV2.h"
-#include "tool/DecalTool.h"
-#include "v8datamodel/JointsService.h"
-#include "v8tree/ServiceFind.h"
-#include "v8tree/InstanceAncestry.h"
-#include "v8kernel/Kernel.h"
-#include "v8datamodel/DataModel.h"
-#include "tool/AxisMoveTool.h"
 #include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/HistoryRecord.h"
-#include "v8datamodel/Lighting.h"
 #include "DHTMLWindowService.h"
-#include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/DebugSettings.h"
-#include "RenderLib/RenderSpecData.h"
-#include "util/Sound.h"
-#include "CRenderSettings.h"
-#include "GlobalSettingsValues.h"
-#include <setupapi.h>
-#include <G3D/RegistryUtil.h>
-#include "util/FileSystem.h"
-#include "v8datamodel/Visit.h"
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/Explosion.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
 
 // Returns whether undo is possible and the name of the step.
 // INFERRED: names from BoundFuncDesc registrations at 007f40b0 ("GetCanUndo", "GetCanRedo").

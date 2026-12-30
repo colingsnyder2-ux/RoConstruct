@@ -2,37 +2,17 @@
 // ShootTool, SlingshotTool, RocketTool, NewNullTool, and NullTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
-#include "tool/MegaDragger.h"
-#include "tool/AxisMoveTool.h"
 #include "StandardVerbs.h"
-#include "v8datamodel/Selection.h"
-#include "tool/Dragger.h"
-#include "tool/DragUtilities.h"
-#include "AppDraw/DrawAdorn.h"
-#include "tool/ModelTools.h"
 #include "util/Sound.h"
-#include "tool/ResizeTool.h"
 #include "tool/ShootTools.h"
 #include "util/Units.h"
-#include "tool/DecalTool.h"
 #include "tool/SurfaceTools.h"
-#include "tool/FlatTool.h"
-#include "tool/BasicMouseTools.h"
-#include "tool/PartDragTool.h"
-#include "tool/DragTool.h"
-#include "v8datamodel/Explosion.h"
 #include "humanoid/Humanoid.h"
-#include "AppDraw/HitTest.h"
-#include "v8tree/ServiceFind.h"
 
 #include "v8datamodel/ClickDetector.h"
 #include "tool/NullTool.h"
 #include "v8datamodel/UserController.h"
 #include "Network/Players.h"
-#include "tool/RunDragger.h"
-#include "v8datamodel/Filters.h"
-#include "v8world/ContactManager.h"
-#include "v8world/Contact.h"
 
 namespace RBX
 {
