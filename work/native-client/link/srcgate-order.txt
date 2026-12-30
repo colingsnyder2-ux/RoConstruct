@@ -48,6 +48,9 @@ client_app_v8datamodel_PartInstance.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
 client_app_script_ScriptContext.cpp.obj
 client_app_util_ContentProvider.cpp.obj
+client_app_util_Profiling.cpp.obj
+client_app_util_Http.cpp.obj
+client_app_util_Log.cpp.obj
 client_app_util_Guid.cpp.obj
 client_app_util_Math.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
@@ -118,6 +121,7 @@ client_app_v8datamodel_BodyMovers.cpp.obj
 client_app_v8datamodel_JointInstance.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
+client_app_v8datamodel_ModelInstance.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8datamodel_ChangeHistoryService.cpp.obj
