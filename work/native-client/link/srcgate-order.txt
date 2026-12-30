@@ -109,6 +109,10 @@ client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
+client_app_v8datamodel_ChangeHistoryService.cpp.obj
+client_app_v8datamodel_PVInstance.cpp.obj
+client_app_v8datamodel_DebugSettings.cpp.obj
+client_app_v8datamodel_Visit.cpp.obj
 client_app_v8kernel_Body.cpp.obj
 client_app_v8kernel_Kernel.cpp.obj
 client_app_v8kernel_Link.cpp.obj
