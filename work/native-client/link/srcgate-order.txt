@@ -101,6 +101,10 @@ libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
+client_app_v8datamodel_Stats.cpp.obj
+client_app_v8datamodel_RootInstance.cpp.obj
+client_app_v8datamodel_BodyMovers.cpp.obj
+client_app_v8datamodel_JointInstance.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
