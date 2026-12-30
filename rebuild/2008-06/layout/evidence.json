@@ -12814,5 +12814,29 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
+ },
+ "rebuild/2008-06/layout/client/app/v8world/SpatialHash.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8world/TreeStage.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewG3D.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/rbxview/MeshBuilders.cpp": {
+  "sources": [],
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast"
+  }
  }
 }
