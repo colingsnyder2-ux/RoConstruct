@@ -11,6 +11,7 @@ libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_win_RobloxView.cpp.obj
+client_win_RBXImage.cpp.obj
 client_app_reflection_Reflection_object.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_v8datamodel_Accoutrement.cpp.obj
@@ -69,6 +70,7 @@ client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
 client_app_gui_GUI.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
+client_app_gui_GuiBuilder.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
@@ -123,6 +125,7 @@ client_app_v8datamodel_Value.cpp.obj
 client_app_v8datamodel_Team.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
+client_app_v8datamodel_Message.cpp.obj
 client_app_v8datamodel_Stats.cpp.obj
 client_app_v8datamodel_RootInstance.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
@@ -130,6 +133,7 @@ client_app_v8datamodel_JointInstance.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Selection.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
+client_app_v8datamodel_ControllerService.cpp.obj
 client_app_v8datamodel_ModelInstance.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
