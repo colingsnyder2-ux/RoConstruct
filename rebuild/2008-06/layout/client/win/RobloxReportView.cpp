@@ -22,7 +22,6 @@
 #include "util/ContentProvider.h"
 #include <boost/iostreams/copy.hpp>
 
-
 IMPLEMENT_DYNAMIC(CRobloxReportView, CXTPReportView)
 
 BEGIN_MESSAGE_MAP(CRobloxReportView, CXTPReportView)
@@ -404,4 +403,3 @@ bool isAdSyndicator(const char* address)
 		return false;
 	}
 }
-

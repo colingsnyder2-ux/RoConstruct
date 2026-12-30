@@ -3,9 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/ContentProvider.h"
 
-typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
-    boost::_mfi::mf0<RBX::worker_thread::work_result, RBX::ContentProvider>,
-    boost::_bi::list1<boost::_bi::value<RBX::ContentProvider*> > > ContentProviderBind;
 #include "util/Http.h"
 #include "v8xml/SerializerV2.h"
 #include <boost/iostreams/copy.hpp>
@@ -13,7 +10,6 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
 #include <atlpath.h>
 #include "util/FileSystem.h"
 #include "util/MD5Hasher.h"
-
 
 #include "ProfiledRakPeer.h"
 #include "GlobalSettingsValues.h"

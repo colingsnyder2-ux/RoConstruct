@@ -15,7 +15,6 @@
 #include "v8world/Ball.h"
 #include "v8world/Block.h"
 
-
 namespace RBX
 {
 	void IWorldStage::onEdgeAdded(Edge* e)
@@ -191,10 +190,6 @@ namespace RBX
 		p->removeFromStage(this);
 	}
 
-}
-
-namespace RBX
-{
 	// Clears the point and connector slots.
 	void MultiJoint::init(int numBreaking)
 	{

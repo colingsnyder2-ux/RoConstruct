@@ -44,7 +44,6 @@
 #include "v8datamodel/JointsService.h"
 #include "v8tree/InstanceAncestry.h"
 
-
 namespace RBX
 {
 	char sRootInstance[] = "RootInstance";
@@ -1543,5 +1542,4 @@ namespace RBX
 	FillToolColor::FillToolColor() {}
 
 	FillToolColor FillTool::color;
-
 }

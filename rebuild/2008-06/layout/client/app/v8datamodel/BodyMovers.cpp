@@ -44,7 +44,6 @@
 #include "v8datamodel/JointsService.h"
 #include "v8tree/InstanceAncestry.h"
 
-
 namespace RBX
 {
 	// Adds a force at a world point, with the matching torque about the center.
@@ -55,10 +54,6 @@ namespace RBX
 		torque += (worldPos - pv.position.translation).cross(_force);
 	}
 
-}
-
-namespace RBX
-{
 	char sBodyPosition[] = "BodyPosition";
 	char sBodyVelocity[] = "BodyVelocity";
 	char sBodyGyro[] = "BodyGyro";
@@ -516,5 +511,4 @@ namespace RBX
 			raisePropertyChanged(Rocket::prop_Target);
 		}
 	}
-
 }

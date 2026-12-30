@@ -35,7 +35,6 @@
 #include <intrin.h>
 #include "util/LDrawEntities.h"
 
-
 IMPLEMENT_DYNCREATE(CWebToolbox, CSecureHtmlView)
 
 BEGIN_MESSAGE_MAP(CWebToolbox, CHtmlView)

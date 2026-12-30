@@ -20,7 +20,6 @@
 #include "v8tree/ServiceFind.h"
 #include "v8datamodel/Accoutrement.h"
 
-
 namespace RBX
 {
 	namespace Reflection
@@ -345,5 +344,4 @@ namespace RBX
 				(*instance)(arg1, arg2, arg3);
 		}
 	}
-
 }

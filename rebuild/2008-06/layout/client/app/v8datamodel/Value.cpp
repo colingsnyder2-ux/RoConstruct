@@ -24,7 +24,6 @@
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/Teams.h"
 
-
 namespace RBX
 {
 	namespace Reflection
@@ -243,7 +242,6 @@ ADAPTER1(BrickColor)
 template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
 
 template RBX::Reflection::Value::Value(const float&);
-
 
 namespace RBX
 {

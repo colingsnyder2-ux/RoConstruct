@@ -34,7 +34,6 @@
 #include "v8world/ContactManager.h"
 #include "v8world/Contact.h"
 
-
 namespace RBX
 {
 	char sSlingshotTool[] = "Slingshot";
@@ -283,5 +282,4 @@ namespace RBX
 	{
 		return NativeToolName<NullTool>::get();
 	}
-
 }

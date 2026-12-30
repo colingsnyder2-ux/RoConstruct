@@ -22,7 +22,6 @@
 #include "util/ContentProvider.h"
 #include <boost/iostreams/copy.hpp>
 
-
 namespace RBX
 {
 	// INFERRED: inline copies of the PropertyChanged argument.

@@ -49,7 +49,6 @@
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
 
-
 namespace RBX
 {
 	char sVisit[] = "Visit";

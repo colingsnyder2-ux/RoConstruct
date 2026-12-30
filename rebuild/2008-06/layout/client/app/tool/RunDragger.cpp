@@ -34,7 +34,6 @@
 #include "v8world/ContactManager.h"
 #include "v8world/Contact.h"
 
-
 namespace RBX
 {
 	// Sets the snap surface to the face of the snap part closest to the hit point.

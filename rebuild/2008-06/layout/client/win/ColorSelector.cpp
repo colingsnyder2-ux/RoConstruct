@@ -10,7 +10,6 @@
 #include "CRobloxDHtmlDialog.h"
 #include "CScriptEditor.h"
 #include "v8datamodel/DebugSettings.h"
-#include "CMainFrame.h"
 #include "CRenderSettings.h"
 #include "VersionInfo.h" // PJ Naughter CVersionInfo
 #include "AuthoringSettings.h"
@@ -57,7 +56,6 @@
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 #include "CInstanceExplorer.h"
-
 
 IMPLEMENT_XTP_CONTROL(CRobloxControlColorSelector, CXTPControl)
 
@@ -308,4 +306,3 @@ BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first, std::vector
 {
 	return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
 }
-

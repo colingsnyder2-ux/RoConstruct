@@ -49,7 +49,6 @@
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
 
-
 // Returns whether undo is possible and the name of the step.
 // INFERRED: names from BoundFuncDesc registrations at 007f40b0 ("GetCanUndo", "GetCanRedo").
 RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanUndo()
@@ -681,5 +680,4 @@ namespace RBX
 	    &ChangeHistoryService::play, "Redo", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Undo(
 	    &ChangeHistoryService::unplay, "Undo", Reflection::FunctionDescriptor::AnyCaller);
-
 }

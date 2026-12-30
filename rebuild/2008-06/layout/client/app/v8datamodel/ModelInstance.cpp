@@ -20,7 +20,6 @@
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8tree/InstanceAncestry.h"
 
-
 namespace RBX
 {
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output);

@@ -49,7 +49,6 @@
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
 
-
 namespace RBX
 {
 	namespace Reflection
@@ -861,5 +860,4 @@ namespace RBX
 			part = static_cast<PVInstance*>(part->getParent());
 		return part;
 	}
-
 }

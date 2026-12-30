@@ -27,7 +27,6 @@
 #include "gui/ProfanityFilter.h"
 #include <boost/algorithm/string.hpp>
 
-
 namespace RBX
 {
 	// Asserts the object was removed from its bucket before destruction.

@@ -20,7 +20,6 @@
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8tree/InstanceAncestry.h"
 
-
 namespace RBX
 {
 	extern const char sSelection[] = "Selection";
@@ -337,5 +336,4 @@ namespace RBX
 	{
 		setName("Selection");
 	}
-
 }

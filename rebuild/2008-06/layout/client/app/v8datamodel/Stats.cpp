@@ -44,7 +44,6 @@
 #include "v8datamodel/JointsService.h"
 #include "v8tree/InstanceAncestry.h"
 
-
 namespace RBX
 {
 	namespace Stats
@@ -242,5 +241,4 @@ namespace RBX
 	{
 		template Item* Item::createBoundChildItem<unsigned int>(const char*, const unsigned int&);
 	}
-
 }

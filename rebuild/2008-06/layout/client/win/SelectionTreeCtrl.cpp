@@ -10,7 +10,6 @@
 #include "CRobloxDHtmlDialog.h"
 #include "CScriptEditor.h"
 #include "v8datamodel/DebugSettings.h"
-#include "CMainFrame.h"
 #include "CRenderSettings.h"
 #include "VersionInfo.h" // PJ Naughter CVersionInfo
 #include "AuthoringSettings.h"
@@ -57,7 +56,6 @@
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 #include "CInstanceExplorer.h"
-
 
 using RBX::ScopedAssign;
 

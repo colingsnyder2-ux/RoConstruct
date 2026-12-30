@@ -24,7 +24,6 @@
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/Teams.h"
 
-
 namespace RBX
 {
 	const char sShirt[] = "Shirt";
@@ -346,4 +345,3 @@ void __cdecl initialize(void)
 {
 	PlayerNativeMaterial::cache = new PlayerNativeMaterial::Cache;
 }
-

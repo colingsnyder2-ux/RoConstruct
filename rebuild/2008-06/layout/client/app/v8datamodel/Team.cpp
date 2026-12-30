@@ -24,10 +24,8 @@
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/Teams.h"
 
-
 namespace RBX
 {
-
 	ScriptMouseCommand::~ScriptMouseCommand()
 	{
 		mouse->setCommand(NULL);

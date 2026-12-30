@@ -22,7 +22,6 @@
 #include "util/ContentProvider.h"
 #include <boost/iostreams/copy.hpp>
 
-
 const RBX::Name& tag_LDraw2RobloxMap = RBX::Name::declare("LDraw2RobloxMap", -1);
 const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);
 const RBX::Name& tag_color_map = RBX::Name::declare("color_map", -1);

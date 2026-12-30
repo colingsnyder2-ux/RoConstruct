@@ -15,7 +15,6 @@
 #include "v8world/Ball.h"
 #include "v8world/Block.h"
 
-
 namespace RBX
 {
 	class Joint;
@@ -791,4 +790,3 @@ namespace RBX
 	}
 }
 #pragma float_control(pop)
-

@@ -35,7 +35,6 @@
 #include <intrin.h>
 #include "util/LDrawEntities.h"
 
-
 using namespace RBX;
 
 namespace RBX

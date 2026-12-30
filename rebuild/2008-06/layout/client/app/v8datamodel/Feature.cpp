@@ -40,7 +40,6 @@
 #include "v8datamodel/LocalBackpack.h"
 #include "v8datamodel/DataModel.h"
 
-
 namespace RBX
 {
 	const char sFeature[] = "Feature"; // 00842998 (doDeclare<sFeature> 00609c60)

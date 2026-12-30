@@ -35,7 +35,6 @@
 #include <intrin.h>
 #include "util/LDrawEntities.h"
 
-
 IMPLEMENT_DYNCREATE(CChatPrompt, CEditView)
 
 CChatPrompt::CChatPrompt() : hostWindow(0), players(0) {}
@@ -461,4 +460,3 @@ LRESULT CStandardOutputView::OnStandardOutMessage(WPARAM, LPARAM)
 	}
 	return 0;
 }
-

@@ -20,7 +20,6 @@
 #include "v8world/ContactManager.h"
 #include "util/IndexBox.h"
 
-
 namespace RBX
 {
 	const G3D::Vector3& Face::operator[](int i) const

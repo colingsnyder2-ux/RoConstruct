@@ -25,7 +25,6 @@
 #include "rbxview/ViewG3D.h"
 #include "ViewNew/QuadVolumeFace.h"
 
-
 namespace RBX
 {
 	namespace ViewNew

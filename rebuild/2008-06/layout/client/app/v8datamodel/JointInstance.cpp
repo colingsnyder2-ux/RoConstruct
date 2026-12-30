@@ -44,7 +44,6 @@
 #include "v8datamodel/JointsService.h"
 #include "v8tree/InstanceAncestry.h"
 
-
 namespace RBX
 {
 	const char sWeld[] = "Weld";

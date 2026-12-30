@@ -24,7 +24,6 @@
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/Teams.h"
 
-
 namespace RBX
 {
 	G3D::Color3 BrickColor::color3() const
@@ -449,5 +448,4 @@ namespace RBX
 		static G3D::Color3 c(255 / 255.0f, 205 / 255.0f, 243 / 255.0f);
 		return c;
 	}
-
 }

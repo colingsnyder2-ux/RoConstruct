@@ -49,7 +49,6 @@
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
 
-
 namespace RBX
 {
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords;
@@ -610,5 +609,4 @@ namespace RBX
 	{
 		setName("Game Options");
 	}
-
 }

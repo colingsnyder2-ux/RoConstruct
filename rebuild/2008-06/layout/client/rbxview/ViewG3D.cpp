@@ -25,7 +25,6 @@
 #include "rbxview/ViewG3D.h"
 #include "ViewNew/QuadVolumeFace.h"
 
-
 namespace RBX
 {
 	namespace RenderBase
@@ -853,6 +852,5 @@ namespace RBX
 				new Decal(decal, dynamic_cast<PartInstance*>(decal->getParent()), this);
 			}
 		}
-
 	}
 }

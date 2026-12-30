@@ -27,7 +27,6 @@
 #include "gui/ProfanityFilter.h"
 #include <boost/algorithm/string.hpp>
 
-
 #define LODWORD(x) (*(DWORD*)(&x))
 
 namespace RBX

@@ -3,9 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/ContentProvider.h"
 
-typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
-    boost::_mfi::mf0<RBX::worker_thread::work_result, RBX::ContentProvider>,
-    boost::_bi::list1<boost::_bi::value<RBX::ContentProvider*> > > ContentProviderBind;
 #include "util/Http.h"
 #include "v8xml/SerializerV2.h"
 #include <boost/iostreams/copy.hpp>
@@ -147,7 +144,6 @@ namespace RBX
 		stream << "End Log\n";
 	}
 }
-
 
 using G3D::Matrix3;
 using G3D::Vector3;
