@@ -10,12 +10,6 @@
 #include "v8tree/ServiceFind.h"
 #include "v8datamodel/Visit.h"
 #include "humanoid/Humanoid.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "Network/Client.h"
-#include "util/Sound.h"
-#include "gui/GuiBuilder.h"
-#include "v8datamodel/GameSettings.h"
 
 namespace RBX
 {

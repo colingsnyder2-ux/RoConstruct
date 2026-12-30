@@ -8,17 +8,6 @@
 #include "v8datamodel/DebugSettings.h"
 #include <fmod_errors.h>
 #include "DHTMLWindowService.h"
-#include "v8tree/ServiceFind.h"
-#include "v8tree/InstanceAncestry.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/QuadVolumeFace.h"
-#include "ViewNew/BrickMesh.h"
-#include "util/Rect.h"
-#include "tool/DragUtilities.h"
-#include "tool/Dragger.h"
-#include "v8datamodel/MouseCommand.h"
-#include "v8world/ContactManager.h"
-#include "util/IndexBox.h"
 
 namespace RBX
 {

@@ -1,18 +1,8 @@
 // Extents.cpp
 // Face, Rect, Extents, IndexBox, and DragUtilities geometry helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <fmod.hpp>
-#include "v8datamodel/GameSettings.h"
-#include "SoundChannel/SoundChannel.h"
-#include "v8datamodel/Workspace.h"
 #include "v8datamodel/DebugSettings.h"
-#include <fmod_errors.h>
 #include "DHTMLWindowService.h"
-#include "v8tree/ServiceFind.h"
-#include "v8tree/InstanceAncestry.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/QuadVolumeFace.h"
-#include "ViewNew/BrickMesh.h"
 #include "util/Rect.h"
 #include "tool/DragUtilities.h"
 #include "tool/Dragger.h"
