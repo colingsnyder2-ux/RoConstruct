@@ -103,6 +103,10 @@ libraries_zlib_zutil.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
 libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
+client_app_v8datamodel_Clothing.cpp.obj
+client_app_util_BrickColor.cpp.obj
+client_app_v8datamodel_Value.cpp.obj
+client_app_v8datamodel_Team.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_Stats.cpp.obj
