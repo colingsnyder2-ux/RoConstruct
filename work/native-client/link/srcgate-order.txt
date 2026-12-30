@@ -91,7 +91,11 @@ libraries_xtp_RobloxBuild_CommandBars_XTPDockBar.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
+client_win_MainFrame.cpp.obj
+client_win_LogManager.cpp.obj
 client_win_RobloxWnd.cpp.obj
+client_win_RobloxDoc.cpp.obj
+client_win_BrowserFrameWnd.cpp.obj
 client_win_App.cpp.obj
 client_app_humanoid_MovingNoPhysicsBase.cpp.obj
 client_app_util_Sound_2.cpp.obj
