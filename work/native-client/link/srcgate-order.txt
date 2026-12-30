@@ -122,6 +122,8 @@ client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8world_Ball.cpp.obj
 client_app_v8world_Joint.cpp.obj
 client_app_v8world_Primitive.cpp.obj
+client_app_v8world_SpatialHash.cpp.obj
+client_app_v8world_TreeStage.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
 client_app_v8world_World.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
@@ -147,6 +149,8 @@ client_network_raknet30_source_StringCompressor.cpp.obj
 client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
+client_rbxview_ViewG3D.cpp.obj
+client_rbxview_MeshBuilders.cpp.obj
 client_rbxview_Part.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_g3d_g3dcpp_Aabox.cpp.obj
