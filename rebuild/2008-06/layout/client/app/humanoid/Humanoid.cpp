@@ -825,7 +825,7 @@ namespace RBX
 			PartInstance* part = getTorso();
 			Body* body = part ? part->getPrimitive()->getBody() : NULL;
 			if (body)
-				return (*reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10));
+				return body->getRoot();
 		}
 
 		return NULL;
@@ -870,7 +870,7 @@ namespace RBX
 	Body* Humanoid::getRootBody()
 	{
 		Body* body = getTorsoBody();
-		return body ? (*reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10)) : NULL;
+		return body ? body->getRoot() : NULL;
 	}
 
 	// Returns the compass heading the torso faces, or zero without a torso.
@@ -985,10 +985,10 @@ namespace RBX
 
 			if (body)
 			{
-				if (Body* root = (*reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10)))
+				if (Body* root = body->getRoot())
 				{
 					G3D::Vector3 look =
-						(root->getPV(), *reinterpret_cast<const PV*>(reinterpret_cast<const char*>(root) + 0x94))
+						root->getPV()
 							.position.lookVector();
 					look.y = 0.0f;
 
