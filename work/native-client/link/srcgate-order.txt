@@ -44,6 +44,7 @@ client_rendering_g3d_glg3dcpp_GFont.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_win_DxUserInput.cpp.obj
+client_win_RenderSettings.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
 client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_util_Sound.cpp.obj
@@ -128,6 +129,7 @@ client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_Message.cpp.obj
 client_app_v8datamodel_Stats.cpp.obj
 client_app_v8datamodel_RootInstance.cpp.obj
+client_app_v8datamodel_CameraCommands.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
 client_app_v8datamodel_JointInstance.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
@@ -232,6 +234,7 @@ client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
 client_rendering_rbxogre_RbxAdornState.cpp.obj
+client_rendering_rbxogre_VisualEngine.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_appdraw_Draw.cpp.obj
 client_rendering_appdraw_RbxSubEntity.cpp.obj
@@ -239,6 +242,7 @@ client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
 client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
+client_rendering_renderlib_Material.cpp.obj
 client_win_BrowserView.cpp.obj
 client_win_ChatPrompt.cpp.obj
 client_win_WebToolbox.cpp.obj
