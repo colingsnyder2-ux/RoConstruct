@@ -1,0 +1,94 @@
+// LocalBackpack.h
+// Declares ChildRemoved, DescendantRemoving, LocalBackpackItem, LocalBackpack.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#pragma once
+#include "v8datamodel/Hopper.h"
+#include "Network/Player.h"
+#include "v8tree/InstanceEvents.h"
+
+namespace RBX
+{
+	class Backpack;
+	namespace Network { class Players; }
+
+	extern const char sLocalBackpackItem[];
+	class LocalBackpackItem : public DescribedCreatable<LocalBackpackItem, Widget, sLocalBackpackItem>
+	{
+
+	private:
+		boost::shared_ptr<BackpackItem> myItem;                      // +0x148
+		GuiDrawImage guiImageDraw;                                   // +0x150
+
+		virtual bool askSetParent(const Instance* instance) const    // 00565ff0 (shared `return true`)
+		{
+			return true;
+		}
+
+		virtual G3D::Vector2 getSize() const;                        // slot 23, 005cf190 (ICF with BackpackItem's)
+		virtual void render2d(Adorn* adorn);                         // slot 24, 005fb900
+		virtual void onClick(const GuiEvent& event);                 // slot 25, 005fc090
+	public:
+		LocalBackpackItem();                                         // 005fccd0
+
+		void setItem(BackpackItem* item);       // 005fbf50 (called out of line by 005fd0b0)
+		BackpackItem* getItem()
+		{
+			return myItem.get();
+		}
+	};
+
+	extern const char sLocalBackpack[];
+	class LocalBackpack : public DescribedCreatable<LocalBackpack, RelativePanel, sLocalBackpack>,
+						  public Service,
+						  public Listener<Instance, ChildAdded>,
+						  public Listener<Instance, ChildRemoved>,
+						  public Listener<Instance, DescendantAdded>,
+						  public Listener<Instance, DescendantRemoving>,
+						  public Listener<Network::Player, Network::CharacterAdded>,
+						  public Listener<Network::Player, Network::CharacterRemoving>
+	{
+
+	private:
+		boost::shared_ptr<Network::Players> players;                 // +0x180
+		boost::shared_ptr<Network::Player> localPlayer;              // +0x188
+		boost::shared_ptr<Backpack> localBackpack;                   // +0x190
+		boost::shared_ptr<Instance> localCharacter;                  // +0x198
+		boost::shared_ptr<BackpackItem> pendingClick;                // +0x1a0
+		int lastRemovedIndex;                                        // +0x1a8
+
+		virtual bool askSetParent(const Instance* instance) const    // 00565ff0
+		{
+			return true;
+		}
+		virtual void onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider); // 005fcfb0
+		virtual void onEvent(const Network::Player* source, Network::CharacterRemoving event);   // 005fc330 (+0x17c)
+		virtual void onEvent(const Network::Player* source, Network::CharacterAdded event);      // 005fca40 (+0x178)
+		virtual void onEvent(const Instance* source, DescendantRemoving event);                  // 005fbd10 (+0x174)
+		virtual void onEvent(const Instance* source, DescendantAdded event);                     // 005fd330 (+0x170)
+		virtual void onEvent(const Instance* source, ChildRemoved event);                        // 005fc230 (+0x16c)
+		virtual void onEvent(const Instance* source, ChildAdded event);                          // 005fd220 (+0x168)
+		void onLocalCharacterAdded(Instance* added);                 // 005fc730
+		void onLocalPlayerAdded(Network::Player* added);             // 005fc810
+		void onLocalBackpackAdded(Backpack* added);                  // 005fc940
+		void clearAll();                                             // 005fc3b0
+		void clearLocalCharacter();                                  // 005fc100
+		void clearLocalPlayer();                                     // 005fc150
+		void clearLocalBackpack();                                   // 005fc1d0
+		void insertBackpackItem(BackpackItem* item);                 // 005fd0b0
+		void removeBackpackItem(BackpackItem* item);                 // 005fbc80
+	public:
+		LocalBackpack();                                             // 005fceb0
+		virtual ~LocalBackpack();                                    // 005fc450
+		void onHeartbeat();                                          // 005fbd80 (called by DataModel 00578e50)
+		void onClick(LocalBackpackItem* clickedItem);                // 005fbff0
+		bool onKey(int key);                                         // 005fc0a0 (DataModel key handler 00575890)
+		// INFERRED: 00575890 ']' and '[' cases both emit mov ecx,[this+0x1fc]; call 0x47d410.
+		void cycleUp();
+		void cycleDown();
+
+		virtual XmlElement* write()                                  // slot 14, 00416690
+		{
+			return NULL;
+		}
+	};
+}

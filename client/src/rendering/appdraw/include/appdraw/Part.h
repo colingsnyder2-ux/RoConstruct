@@ -1,0 +1,51 @@
+// Part.h
+// Declares Part, PartType.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#pragma once
+#include <G3D/CoordinateFrame.h>
+#include <G3D/Vector3.h>
+#include <G3D/Color4.h>
+#include "util/SurfaceType.h"
+#include "util/Vector6.h"
+
+namespace RBX
+{
+	class Part
+	{
+	public:
+		enum PartType
+		{
+			BALL_PART,
+			BLOCK_PART,
+			CYLINDER_PART
+		};
+
+		PartType type;
+		G3D::Vector3 gridSize;
+		G3D::Color4 color;
+		Vector6<SurfaceType> surfaceType;
+		mutable G3D::CoordinateFrame coordinateFrame;
+
+		Part(PartType type, const G3D::Vector3& gridSize, const G3D::Color4 color, const Vector6<SurfaceType>& surfaceType, const G3D::CoordinateFrame& c)
+			: type(type),
+			  gridSize(gridSize),
+			  color(color),
+			  surfaceType(surfaceType),
+			  coordinateFrame(c)
+		{
+		}
+
+		Part(PartType _type, const G3D::Vector3& _gridSize, const G3D::Color4 _color, const G3D::CoordinateFrame& c)
+			: type(_type),
+			  gridSize(_gridSize),
+			  color(_color),
+			  surfaceType(NO_SURFACE),
+			  coordinateFrame(c)
+		{
+		}
+
+		Part()
+		{
+		}
+	};
+}

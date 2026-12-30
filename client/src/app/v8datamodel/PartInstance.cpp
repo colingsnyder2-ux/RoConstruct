@@ -1,0 +1,1241 @@
+// PartInstance.cpp
+// The Part class: size, shape, surfaces, physics primitive, serialization and resizing.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Workspace.h"
+#include "tool/Dragger.h"
+#include "v8world/Assembly.h" // 2008 sleepInfo +0x18 / root primitive views (render3dAdorn)
+#include "AppDraw/Draw.h"
+#include "AppDraw/DrawAdorn.h"
+#include "v8world/Contact.h"
+#include "v8tree/PropertyChanged.h"
+#include "Network/PhysicsSenders.h"
+#include "AppDraw/HitTest.h"
+#include <G3D/CollisionDetection.h>
+
+namespace RBX
+{
+	char sPart[] = "Part";
+
+	namespace Sim
+	{
+		enum AssemblyState
+		{
+			ANCHORED,
+			RECURSIVE_WAKE_PENDING,
+			WAKE_PENDING,
+			AWAKE,
+			SLEEPING_CHECKING,
+			SLEEPING_DEEPLY
+		};
+	}
+
+	const Reflection::PropDescriptor<PartInstance, G3D::Color3> PartInstance::prop_Color("Color", "Appearance",
+	    &PartInstance::getColor3, &PartInstance::setColor3, Reflection::PropertyDescriptor::LEGACY);
+	const Reflection::PropDescriptor<PartInstance, BrickColor> PartInstance::prop_BrickColor("BrickColor", "Appearance",
+	    &PartInstance::getColor, &PartInstance::setColor, Reflection::PropertyDescriptor::STANDARD);
+	const char* category_Part = "Part";
+	Reflection::EnumPropDescriptor<PartInstance, Part::PartType> prop_shapeUi("Shape", category_Part,
+	    &PartInstance::getPartType, &PartInstance::setPartTypeUi, Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_SizeUi("Size", category_Part,
+	    &PartInstance::getPartSizeUi, &PartInstance::setPartSizeUi, Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<PartInstance, float> prop_Friction("Friction", category_Part, &PartInstance::getFriction,
+	    &PartInstance::setFriction, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactorUi("formFactor",
+	    category_Part, &PartInstance::getFormFactor, &PartInstance::setFormFactorUi,
+	    Reflection::PropertyDescriptor::UI);
+	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactor("FormFactor", category_Part,
+	    &PartInstance::getFormFactor, &PartInstance::setFormFactorXml, Reflection::PropertyDescriptor::STREAMING);
+	Reflection::PropDescriptor<PartInstance, float> prop_Elasticity("Elasticity", category_Part,
+	    &PartInstance::getElasticity, &PartInstance::setElasticity, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PartInstance, bool> prop_Dragging("DraggingV1", "Behavior", &PartInstance::getDragging,
+	    &PartInstance::setDragging, Reflection::PropertyDescriptor::STREAMING);
+
+	// "CanCollide" getter; Primitive +0xab is the inverted collide flag.
+	bool PartInstance::askSetParent(const Instance* instance) const
+	{
+		return dynamic_cast<const ModelInstance*>(instance) != NULL;
+	}
+
+	bool PartInstance::getCanCollide() const
+	{
+		return !primitive.getDragging() && !primitive.getCanSleep();
+	}
+
+	void PartInstance::setCanCollide(bool value)
+	{
+		value = !value;
+		if (value != primitive.getCanSleep())
+		{
+			primitive.setCanSleep(value);
+			raisePropertyChanged(prop_CanCollide);
+		}
+	}
+
+	Extents PartInstance::getExtentsWorld() const
+	{
+		return primitive.getExtentsWorld();
+	}
+
+	Extents PartInstance::getExtentsLocal() const
+	{
+		return primitive.getExtentsLocal();
+	}
+
+	bool PartInstance::showContactPoints = false;
+
+	// IRenderable override.
+	bool PartInstance::shouldRender3dAdorn() const
+	{
+		return partType == Part::CYLINDER_PART || SurfacesNeedAdorn || showContactPoints || highlightSleepParts ||
+		    highlightAwakeParts || showPartCoord || showAnchoredParts || showUnalignedParts || showSpanningTree;
+	}
+
+	void PartInstance::safeMove()
+	{
+		if (World* world = Workspace::getWorldIfInWorkspace(this))
+		{
+			G3D::Array<Primitive*> temp;
+			temp.append(&primitive);
+			Dragger::safeMoveNoDrop(temp, G3D::Vector3::zero(), world->getContactManager());
+		}
+	}
+
+	// Recursively collects every part at or below the instance.
+	void PartInstance::findParts(Instance* instance, std::vector<boost::weak_ptr<PartInstance> >& parts)
+	{
+		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
+			parts.push_back(shared_from(part));
+
+		for (size_t i = 0; i < instance->numChildren(); i++)
+		{
+			findParts(instance->getChild(i), parts);
+		}
+	}
+
+	void PartInstance::onGuidChanged()
+	{
+		registerGuid();
+		primitive.setGuid(guid);
+	}
+
+	void PartInstance::setPartSizeXml(const G3D::Vector3& rbxSize)
+	{
+		if (rbxSize != primitive.getGridSize())
+		{
+			G3D::Vector3 newRbxSize = partType == Part::BLOCK_PART ? rbxSize : rbxSize.xxx();
+			if (legacyOffset.get())
+			{
+				G3D::CoordinateFrame oldCorner = primitive.getGridCorner();
+				primitive.setGridSize(newRbxSize);
+				primitive.setGridCorner(oldCorner);
+			}
+			else
+			{
+				primitive.setGridSize(newRbxSize);
+			}
+			raisePropertyChanged(prop_Size);
+			raisePropertyChanged(prop_SizeUi);
+			PersistentPart.setDirty();
+			onExtentsChanged();
+		}
+	}
+
+	// setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints 00598c70 / join 00598c90 are expanded inline.
+	void PartInstance::setPartSizeUi(const G3D::Vector3& uiSize)
+	{
+		if (World* world = Workspace::getWorldIfInWorkspace(this))
+			world->destroyJoints(&primitive);
+
+		G3D::Vector3 adjustedUiSize = uiSize;
+
+		switch (formFactor)
+		{
+			case BRICK:
+				adjustedUiSize.y = uiSize.y * 5.0f / 6.0f;
+				break;
+			case PLATE:
+				adjustedUiSize.y = uiSize.y * 2.5f;
+				break;
+		}
+
+		setPartSizeXml(uiToXmlSize(adjustedUiSize));
+		safeMove();
+
+		if (World* world = Workspace::getWorldIfInWorkspace(this))
+			world->createJoints(&primitive);
+	}
+
+	void PartInstance::setDragging(bool value)
+	{
+		if (value != primitive.getDragging())
+		{
+			primitive.setDragging(value);
+			raisePropertyChanged(prop_Dragging);
+		}
+	}
+
+	void PartInstance::setRenderImportance(float value)
+	{
+		if (value != getRenderImportance())
+		{
+			renderImportance = value;
+			raisePropertyChanged(prop_RenderImportance);
+		}
+	}
+
+	void PartInstance::setPartLocked(bool value)
+	{
+		if (value != getPartLocked())
+		{
+			locked = value;
+			raisePropertyChanged(prop_Locked);
+		}
+	}
+
+	void PartInstance::setAnchored(bool value)
+	{
+		if (value != primitive.getAnchorFlag())
+		{
+			primitive.setAnchor(value);
+			raisePropertyChanged(prop_Anchored);
+		}
+	}
+
+	// Sets the transparency and reports the property change.
+	void PartInstance::setTransparency(float value)
+	{
+		if (value != transparency)
+		{
+			transparency = value;
+			raisePropertyChanged(prop_Transparency);
+		}
+	}
+
+	void PartInstance::setAlphaModifier(float value)
+	{
+		if (value != alphaModifier)
+		{
+			alphaModifier = value;
+			raisePropertyChanged(prop_Transparency);
+		}
+	}
+
+	void PartInstance::onCameraNear(float distance)
+	{
+		if (distance < 3.0f)
+			setAlphaModifier(0.0f);
+		else if (distance < 6.0f)
+			setAlphaModifier(0.5f);
+		else
+			setAlphaModifier(1.0f);
+	}
+
+	void PartInstance::setColor(BrickColor value)
+	{
+		if (value != color)
+		{
+			color = value;
+			raisePropertyChanged(prop_BrickColor);
+			raisePropertyChanged(prop_Color);
+		}
+	}
+
+	void PartInstance::setReflectance(float value)
+	{
+		if (value != getReflectance())
+		{
+			reflectance = value;
+			raisePropertyChanged(prop_Reflectance);
+		}
+	}
+
+	void PartInstance::setFormFactorXml(FormFactor value)
+	{
+		if (value != getFormFactor())
+		{
+			formFactor = value;
+			raisePropertyChanged(prop_formFactor);
+		}
+	}
+
+	// setter of the UI "formFactor" property.
+	void PartInstance::setFormFactorUi(FormFactor value)
+	{
+		if (partType != Part::BLOCK_PART)
+			value = SYMETRIC;
+
+		if (value != getFormFactor())
+		{
+			if (World* world = Workspace::getWorldIfInWorkspace(this))
+				world->destroyJoints(&primitive);
+
+			setFormFactorXml(value);
+
+			G3D::Vector3 uiSize = primitive.getGeometry()->getGridSize();
+			uiSize.y = G3D::max<float>(1.0, G3D::iRound(uiSize.y));
+
+			G3D::Vector3 xmlSize = uiToXmlSize(uiSize);
+			setPartSizeXml(xmlSize);
+			safeMove();
+
+			if (World* world = Workspace::getWorldIfInWorkspace(this))
+				world->createJoints(&primitive);
+		}
+	}
+
+	// Friction is clamped to [0, 2].
+	void PartInstance::setFriction(float friction)
+	{
+		float newFriction = G3D::clamp(friction, 0.0f, 2.0f);
+		if (newFriction != primitive.getFriction())
+		{
+			primitive.setFriction(newFriction);
+			raisePropertyChanged(prop_Friction);
+		}
+	}
+
+	// Elasticity is clamped to [0, 1].
+	void PartInstance::setElasticity(float elasticity)
+	{
+		float newElasticity = G3D::clamp(elasticity, 0.0f, 1.0f);
+		if (newElasticity != primitive.getElasticity())
+		{
+			primitive.setElasticity(newElasticity);
+			raisePropertyChanged(prop_Elasticity);
+		}
+	}
+
+	// Draws part adornments and optional sleep state highlighting.
+	void PartInstance::render3dAdorn(Adorn* adorn)
+	{
+		if (partType == Part::CYLINDER_PART || SurfacesNeedAdorn)
+			Draw::partAdorn(
+			    getPart(), adorn, Controller::controllerTypeToColor(getTopPVController()->getControllerType()));
+
+		if (highlightSleepParts && primitive.getAssembly())
+		{
+			Sim::AssemblyState sleepStatus =
+			    (Sim::AssemblyState)AssemblyLayout::getSleepStatus(primitive.getAssembly());
+
+			if (sleepStatus != Sim::ANCHORED && sleepStatus != Sim::AWAKE)
+			{
+				G3D::Color3 sleepColor;
+
+				switch (sleepStatus)
+				{
+					case Sim::RECURSIVE_WAKE_PENDING:
+					case Sim::WAKE_PENDING:
+						sleepColor = G3D::Color3::purple();
+						break;
+					case Sim::SLEEPING_CHECKING:
+						sleepColor = G3D::Color3::orange();
+						break;
+					case Sim::SLEEPING_DEEPLY:
+						sleepColor = G3D::Color3::yellow();
+						break;
+					default:
+						break;
+				}
+
+				Draw::selectionBox(getPart(), adorn, sleepColor);
+			}
+		}
+
+		if (highlightAwakeParts && primitive.getAssembly())
+		{
+			Sim::AssemblyState sleepStatus =
+			    (Sim::AssemblyState)AssemblyLayout::getSleepStatus(primitive.getAssembly());
+
+			if (sleepStatus != Sim::ANCHORED && sleepStatus != Sim::SLEEPING_DEEPLY)
+			{
+				G3D::Color3 wakeColor;
+
+				switch (sleepStatus)
+				{
+					case Sim::AWAKE:
+						wakeColor = G3D::Color3::red();
+						break;
+					case Sim::SLEEPING_CHECKING:
+						wakeColor = G3D::Color3::orange();
+						break;
+					case Sim::RECURSIVE_WAKE_PENDING:
+					case Sim::WAKE_PENDING:
+						wakeColor = G3D::Color3::purple();
+						break;
+					default:
+						break;
+				}
+
+				Draw::selectionBox(getPart(), adorn, wakeColor);
+			}
+		}
+
+		if (showPartCoord)
+			renderCoordinateFrame(adorn);
+
+		if (showAnchoredParts && primitive.getAnchorFlag())
+		{
+			float transparency = 1.0f - alpha();
+			G3D::Color4 color(G3D::Color3::gray(), transparency);
+			const G3D::CoordinateFrame& cframe = primitive.getCoordinateFrame();
+
+			DrawAdorn::partSurface(getPart(),
+			    Math::getClosestObjectNormalId(G3D::Vector3(0.0f, -1.0f, 0.0f), cframe.rotation), adorn, color);
+		}
+
+		if (showUnalignedParts && !aligned())
+			Draw::selectionBox(getPart(), adorn, G3D::Color3::yellow());
+
+		if (showSpanningTree)
+		{
+			setAlphaModifier(0.3f);
+
+			Assembly* assembly = primitive.getAssembly();
+			if (assembly && &primitive == AssemblyLayout::getRootPrimitive(assembly))
+			{
+				adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(primitive.getCoordinateFrame().translation));
+
+				if (primitive.getAnchorFlag())
+				{
+					adorn->sphere(G3D::Sphere(G3D::Vector3::zero(), 0.5f), G3D::Color3::green(), G3D::Color4::clear());
+				}
+				else
+				{
+					G3D::Vector3 boxSize = G3D::Vector3::one() * 0.25f;
+					adorn->box(G3D::AABox(-boxSize, boxSize), G3D::Color3::green(), G3D::Color4::clear());
+				}
+			}
+		}
+
+		if (showContactPoints)
+		{
+			for (int i = 0; i < primitive.getNumContacts(); ++i)
+			{
+				Contact* contact = primitive.getContact(i);
+				for (int j = 0; j < contact->numConnectors(); ++j)
+				{
+					G3D::Vector3 position = contact->getConnector(j)->getGeoPair().computePosition();
+					adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(position));
+					adorn->sphere(G3D::Sphere(G3D::Vector3::zero(), 0.5f), G3D::Color3::red(), G3D::Color4::clear());
+				}
+			}
+		}
+	}
+
+	// Changes the part shape, updating the collision geometry and form factor to match.
+	void PartInstance::setPartTypeXml(Part::PartType _type)
+	{
+		if (getPartType() != _type)
+		{
+			partType = _type;
+			primitive.setPrimitiveType(_type == Part::BLOCK_PART ? Geometry::GEOMETRY_BLOCK : Geometry::GEOMETRY_BALL);
+
+			if (partType != Part::BLOCK_PART)
+				setFormFactorXml(SYMETRIC);
+
+			raisePropertyChanged(prop_shapeXml);
+			raisePropertyChanged(prop_shapeUi);
+
+			PersistentPart.setDirty();
+			shouldRenderSetDirty();
+			onExtentsChanged();
+		}
+	}
+
+	// setter of the UI "Shape" property.
+	void PartInstance::setPartTypeUi(Part::PartType _type)
+	{
+		if (getPartType() != _type)
+		{
+			if (World* world = Workspace::getWorldIfInWorkspace(this))
+				world->destroyJoints(&primitive);
+
+			setPartTypeXml(_type);
+
+			if (_type != Part::BLOCK_PART)
+			{
+				G3D::Vector3 uiSize = primitive.getGeometry()->getGridSize();
+				G3D::Vector3 xmlSize = uiToXmlSize(uiSize);
+				setPartSizeXml(xmlSize);
+				safeMove();
+			}
+
+			safeMove();
+
+			if (World* world = Workspace::getWorldIfInWorkspace(this))
+				world->createJoints(&primitive);
+		}
+	}
+
+	// Registers the names of the part form factor enum values.
+	Reflection::EnumDesc<PartInstance::FormFactor>::EnumDesc()
+	    : EnumDescriptor("FormFactor", typeid(PartInstance::FormFactor))
+	{
+		addPair(PartInstance::SYMETRIC, "Symmetric");
+		addPair(PartInstance::BRICK, "Brick");
+		addPair(PartInstance::PLATE, "Plate");
+		addLegacyName("Block", PartInstance::BRICK);
+	}
+
+	static const Name& name_Part = Name::declare("Part", 1000);
+	static const Name& name_CFrame = Name::declare("CFrame", 1001);
+	static const Name& name_Position = Name::declare("Position", 1002);
+
+	const Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame> PartInstance::prop_CFrame("CFrame", "Data",
+	    &PartInstance::getCoordinateFrame, &PartInstance::setCoordinateFrame, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_PositionUi("Position", "Data",
+	    &PartInstance::getTranslationUi, &PartInstance::setTranslationUi, Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_Velocity("Velocity", "Data",
+	    &PartInstance::getLinearVelocity, &PartInstance::setLinearVelocity, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_RotVelocity("RotVelocity", "Data",
+	    &PartInstance::getRotationalVelocity, &PartInstance::setRotationalVelocity,
+	    Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_breakJoints(
+	    &PartInstance::destroyJoints, "BreakJoints", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_makeJoints(
+	    &PartInstance::join, "MakeJoints", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<PartInstance, float(), 0> desc_GetMass(
+	    &PartInstance::getMass, "GetMass", Reflection::FunctionDescriptor::NeedTrustedCaller);
+
+	// Moves the part, cleaning up the rotation and notifying on change.
+	void PartInstance::setCoordinateFrame(const G3D::CoordinateFrame& value)
+	{
+		Primitive* storage = &primitive;
+		const G3D::CoordinateFrame& current = storage->getCoordinateFrame();
+		const G3D::CoordinateFrame* source = &value;
+		if (*source != current)
+		{
+			G3D::CoordinateFrame newValue = *source;
+			Math::orthonormalizeIfNecessary(newValue.rotation);
+			if (newValue != storage->getCoordinateFrame())
+			{
+				storage->setCoordinateFrame(newValue);
+				PersistentPart.setDirty();
+				onExtentsChanged();
+			}
+			raisePropertyChanged(prop_CFrame);
+			raisePropertyChanged(prop_PositionUi);
+		}
+	}
+
+	// Moves a part from the editor, breaking joints and then rejoining.
+	void PartInstance::setTranslationUi(const G3D::Vector3& value)
+	{
+		G3D::CoordinateFrame current = primitive.getCoordinateFrame();
+		if (current.translation != value)
+		{
+			current.translation = value;
+			World* world = Workspace::getWorldIfInWorkspace(this);
+			if (world)
+				world->destroyJoints(&primitive);
+			setCoordinateFrame(current);
+			safeMove();
+			world = Workspace::getWorldIfInWorkspace(this);
+			if (world)
+				world->createJoints(&primitive);
+		}
+	}
+
+	float PartInstance::getMass()
+	{
+		return primitive.getBody()->getMass();
+	}
+
+	const G3D::Vector3& PartInstance::getTranslationUi() const
+	{
+		return primitive.getBody()->getPos();
+	}
+
+	const G3D::Vector3& PartInstance::getLinearVelocity() const
+	{
+		return primitive.getBody()->getVelocity().linear;
+	}
+
+	const G3D::Vector3& PartInstance::getRotationalVelocity() const
+	{
+		return primitive.getBody()->getVelocity().rotational;
+	}
+
+	void PartInstance::setLinearVelocity(const G3D::Vector3& set)
+	{
+		Velocity vel = primitive.getBody()->getVelocity();
+		if (vel.linear != set)
+		{
+			vel.linear = set;
+			primitive.getBody()->setVelocity(vel);
+			raisePropertyChanged(prop_Velocity);
+		}
+	}
+
+	// Sets angular velocity and notifies on change.
+	void PartInstance::setRotationalVelocity(const G3D::Vector3& set)
+	{
+		Velocity vel = primitive.getBody()->getVelocity();
+		if (vel.rotational != set)
+		{
+			vel.rotational = set;
+			primitive.getBody()->setVelocity(vel);
+			raisePropertyChanged(prop_RotVelocity);
+		}
+	}
+}
+
+// INFERRED: 0059aeb0 builds each child in place (tag at +0x10, FLOAT 7 at +0x14, float at +0x18) with no call and no EH
+// frame, so the (tag, float) constructor that v8xml/XmlElement.h only declares was inline in the original header.
+inline XmlNameValuePair::XmlNameValuePair(const RBX::Name& tag, float value)
+    : tag(tag), valueType(FLOAT), floatValue(value)
+{
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		// Reads a CFrame from its position and rotation XML elements.
+		template <>
+		void TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			if (!element->isXsiNil())
+			{
+				G3D::CoordinateFrame frame;
+				float value;
+				element->findFirstChildByTag(tag_X)->getValue(value);
+				frame.translation.x = value;
+				element->findFirstChildByTag(tag_Y)->getValue(value);
+				frame.translation.y = value;
+				element->findFirstChildByTag(tag_Z)->getValue(value);
+				frame.translation.z = value;
+				element->findFirstChildByTag(tag_R00)->getValue(value);
+				frame.rotation[0][0] = value;
+				element->findFirstChildByTag(tag_R01)->getValue(value);
+				frame.rotation[0][1] = value;
+				element->findFirstChildByTag(tag_R02)->getValue(value);
+				frame.rotation[0][2] = value;
+				element->findFirstChildByTag(tag_R10)->getValue(value);
+				frame.rotation[1][0] = value;
+				element->findFirstChildByTag(tag_R11)->getValue(value);
+				frame.rotation[1][1] = value;
+				element->findFirstChildByTag(tag_R12)->getValue(value);
+				frame.rotation[1][2] = value;
+				element->findFirstChildByTag(tag_R20)->getValue(value);
+				frame.rotation[2][0] = value;
+				element->findFirstChildByTag(tag_R21)->getValue(value);
+				frame.rotation[2][1] = value;
+				element->findFirstChildByTag(tag_R22)->getValue(value);
+				frame.rotation[2][2] = value;
+				getset->setValue(instance, frame);
+			}
+		}
+
+		// Writes a coordinate frame property as position and rotation matrix XML elements.
+		template <>
+		void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(
+		    const DescribedBase* instance, XmlElement* element) const
+		{
+			G3D::CoordinateFrame frame = getValue(instance);
+			element->addChild(new XmlElement(tag_X, frame.translation.x));
+			element->addChild(new XmlElement(tag_Y, frame.translation.y));
+			element->addChild(new XmlElement(tag_Z, frame.translation.z));
+			element->addChild(new XmlElement(tag_R00, frame.rotation[0][0]));
+			element->addChild(new XmlElement(tag_R01, frame.rotation[0][1]));
+			element->addChild(new XmlElement(tag_R02, frame.rotation[0][2]));
+			element->addChild(new XmlElement(tag_R10, frame.rotation[1][0]));
+			element->addChild(new XmlElement(tag_R11, frame.rotation[1][1]));
+			element->addChild(new XmlElement(tag_R12, frame.rotation[1][2]));
+			element->addChild(new XmlElement(tag_R20, frame.rotation[2][0]));
+			element->addChild(new XmlElement(tag_R21, frame.rotation[2][1]));
+			element->addChild(new XmlElement(tag_R22, frame.rotation[2][2]));
+		}
+
+		// Sets an enum property from an integer if it is a valid value.
+		template <class Class, typename Enum>
+		bool EnumPropDescriptor<Class, Enum>::setIntValue(DescribedBase* instance, int intValue) const
+		{
+			if (enumDescPtr->isValue(intValue))
+			{
+				setValue(instance, static_cast<Enum>(intValue));
+				return true;
+			}
+			return false;
+		}
+	}
+}
+
+void RBX::recoveredPVLocalFrame(const PV& source, const G3D::CoordinateFrame& local, PV& result)
+{
+	recoveredFrameMultiply(source.position, local, result.position);
+	result.velocity = source.velocityAtPoint(result.position.translation);
+}
+
+namespace RBX
+{
+	void PartInstance::onTouchThisStep(boost::shared_ptr<PartInstance> other)
+	{
+		event_Touched.fire(this, other);
+	}
+
+	const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> PartInstance::prop_shapeXml("shape", category_Part,
+	    &PartInstance::getPartType, &PartInstance::setPartTypeXml, Reflection::PropertyDescriptor::STREAMING);
+	const Reflection::PropDescriptor<PartInstance, G3D::Vector3> PartInstance::prop_Size("size", category_Part,
+	    &PartInstance::getPartSizeXml, &PartInstance::setPartSizeXml, Reflection::PropertyDescriptor::STREAMING);
+	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Anchored("Anchored", "Behavior",
+	    &PartInstance::getAnchored, &PartInstance::setAnchored, Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_CanCollide("CanCollide", "Behavior",
+	    &PartInstance::getCanCollide, &PartInstance::setCanCollide, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::SignalDesc<PartInstance, void(boost::shared_ptr<Instance>)> PartInstance::event_Touched(
+	    "Touched", "part");
+
+	// Sets Locked on a part, or on every part below another object.
+	void PartInstance::setLocked(Instance* object, bool value)
+	{
+		if (PartInstance* part = dynamic_cast<PartInstance*>(object))
+		{
+			if (value != part->locked)
+			{
+				part->locked = value;
+				part->raisePropertyChanged(prop_Locked);
+			}
+		}
+		else
+		{
+			for (unsigned int i = 0; i < object->numChildren(); ++i)
+				setLocked(object->getChild(i), value);
+		}
+	}
+
+	// Creates a default grey brick with studs on top and inlets below.
+	PartInstance::PartInstance()
+	    : Base("Part"),
+	      partType(Part::BLOCK_PART),
+	      formFactor(BRICK),
+	      color(BrickColor::lego_194),
+	      transparency(0.0f),
+	      reflectance(0.0f),
+	      locked(false),
+	      surfaces(this),
+	      renderImportance(0.0f),
+	      primitive(Geometry::GEOMETRY_BLOCK),
+	      myWorld(NULL),
+	      alphaModifier(1.0f),
+	      PersistentPart(this, &PartInstance::computePersistentPart),
+	      SurfacesNeedAdorn(this, &PartInstance::computeSurfacesNeedAdorn)
+	{
+		primitive.setSurfaceType(NORM_Y, STUDS);
+		primitive.setSurfaceType(NORM_Y_NEG, INLET);
+		primitive.setGridSize(G3D::Vector3(4.0f, 1.2f, 2.0f));
+		primitive.setFriction(0.3f);
+		primitive.setElasticity(0.5f);
+		primitive.setAnchor(false);
+		primitive.setCanSleep(false);
+		primitive.setOwner(this);
+		registerGuid();
+		primitive.setGuid(guid);
+	}
+
+	// Returns the part that owns a physics primitive.
+	PartInstance* PartInstance::fromPrimitive(Primitive* p)
+	{
+		if (p)
+			return static_cast<PartInstance*>(p->getOwner());
+		else
+			return NULL;
+	}
+
+	// Converts an array of primitives into an array of their parts.
+	void PartInstance::primitivesToParts(
+	    const G3D::Array<Primitive*>& primitives, G3D::Array<boost::shared_ptr<PartInstance> >& parts)
+	{
+		for (int i = 0; i < primitives.size(); i++)
+		{
+			PartInstance* part = fromPrimitive(primitives[i]);
+			parts.append(shared_from(part));
+		}
+	}
+
+	Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("OutfitChanged");
+
+	void PartInstance::outfitChanged()
+	{
+		event_OutfitChanged.fire(this);
+	}
+
+	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
+
+	inline PropertyChanged::PropertyChanged(const PropertyChanged& other) : property(other.property) {}
+
+	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
+
+	bool PartInstance::highlightSleepParts = false;
+	bool PartInstance::highlightAwakeParts = false; // INFERRED: 00975f8b (next byte), zero
+	bool PartInstance::showAnchoredParts = false;
+	bool PartInstance::showPartCoord = false; // INFERRED: 00975f8d/8e, zero
+	bool PartInstance::showUnalignedParts = false;
+	bool PartInstance::showSpanningTree = false;
+	bool Workspace::showWorldCoord = false;
+	bool Workspace::showHashGrid = false; // INFERRED: zero
+
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_RenderImportance("RenderImportance",
+	    "Behavior", &PartInstance::getRenderImportance, &PartInstance::setRenderImportance,
+	    Reflection::PropertyDescriptor::LEGACY);
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Transparency("Transparency", "Appearance",
+	    &PartInstance::getTransparencyXml, &PartInstance::setTransparency,
+	    Reflection::PropertyDescriptor::STANDARD); // 00976128 (init 007f46f0)
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Reflectance("Reflectance", "Appearance",
+	    &PartInstance::getReflectance, &PartInstance::setReflectance,
+	    Reflection::PropertyDescriptor::STANDARD); // 0097601c (init 007f4750)
+	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Locked("Locked", "Behavior",
+	    &PartInstance::getPartLocked, &PartInstance::setPartLocked,
+	    Reflection::PropertyDescriptor::STANDARD); // 009760cc (init 007f47b0)
+
+	namespace Reflection
+	{
+		// Declares the Ball, Block and Cylinder enum names.
+		template <>
+		EnumDesc<Part::PartType>::EnumDesc() : EnumDescriptor("PartType", typeid(Part::PartType))
+		{
+			addPair(Part::BALL_PART, "Ball");
+			addPair(Part::BLOCK_PART, "Block");
+			addPair(Part::CYLINDER_PART, "Cylinder");
+		}
+	} // namespace Reflection
+
+	extern const char sSnap[];
+}
+
+// INFERRED: util/SurfaceType.h stops at GLUE = 4; 00599640 compares 6/8/7 (also 00645e40).
+namespace
+{
+	const RBX::SurfaceType ROTATE = static_cast<RBX::SurfaceType>(6);
+	const RBX::SurfaceType ROTATE_V = static_cast<RBX::SurfaceType>(7);
+	const RBX::SurfaceType ROTATE_P = static_cast<RBX::SurfaceType>(8);
+}
+
+namespace RBX
+{
+	PartInstance::~PartInstance() {}
+
+	Surfaces& PartInstance::getSurfaces()
+	{
+		return surfaces;
+	}
+
+	bool PartInstance::nonNullInWorkspace(boost::shared_ptr<PartInstance> part)
+	{
+		return part.get() && part->myWorld;
+	}
+
+	void PartInstance::destroyJoints()
+	{
+		World* world = Workspace::getWorldIfInWorkspace(this);
+		if (world)
+			world->destroyJoints(&primitive);
+	}
+
+	void PartInstance::join()
+	{
+		World* world = Workspace::getWorldIfInWorkspace(this);
+		if (world)
+			world->createJoints(&primitive);
+	}
+
+	bool PartInstance::computeSurfacesNeedAdorn() const
+	{
+		for (int i = 0; i < 6; i++)
+		{
+			Surface& current = surfaces[(NormalId)i];
+			if (current.getSurfaceType() == ROTATE || current.getSurfaceType() == ROTATE_P ||
+			    current.getSurfaceType() == ROTATE_V)
+				return true;
+		}
+		return false;
+	}
+
+	void PartInstance::legacyTraverseState(const G3D::CoordinateFrame& parentState)
+	{
+		G3D::CoordinateFrame myState = parentState * *legacyOffset;
+		primitive.setGridCorner(myState);
+	}
+
+	// the IControllable override (this = PartInstance + 0x130)
+	bool PartInstance::isControllable() const
+	{
+		for (int i = 0; i < 6; i++)
+		{
+			Surface& current = surfaces[(NormalId)i];
+			if ((current.getSurfaceType() == ROTATE_P || current.getSurfaceType() == ROTATE_V) &&
+			    current.isControllable())
+				return true;
+		}
+		return false;
+	}
+
+	void PartInstance::onSurfaceChanged(NormalId surfId)
+	{
+		PersistentPart.setDirty();
+		IsControllable.setDirty();
+		SurfacesNeedAdorn.setDirty();
+		shouldRenderSetDirty();
+	}
+
+	// Sets the part's transform from the physics side and marks the change for saving.
+	void PartInstance::setPhysics(const G3D::CoordinateFrame& value)
+	{
+		if (value != getCoordinateFrame())
+		{
+			primitive.setCoordinateFrame(value);
+			PersistentPart.setDirty();
+			onExtentsChanged();
+		}
+	}
+
+	const G3D::CoordinateFrame& PartInstance::getCoordinateFrame() const
+	{
+		return primitive.getCoordinateFrame();
+	}
+
+	// Geometry grid size (Primitive geometry +0x9c, i.e. PartInstance +0x2c4)
+	const G3D::Vector3& PartInstance::getPartSizeXml() const
+	{
+		return primitive.getGeometry()->getGridSize();
+	}
+
+	G3D::Vector3 PartInstance::getPartSizeUi() const
+	{
+		return getPartSizeXml();
+	}
+
+	// Primitive dragging +0xa8 (+0x2d0)
+	bool PartInstance::getDragging() const
+	{
+		return primitive.getDragging();
+	}
+
+	// Primitive anchored +0xa9 (+0x2d1)
+	bool PartInstance::getAnchored() const
+	{
+		return primitive.getAnchorFlag();
+	}
+
+	// Primitive friction +0xb0 (+0x2d8)
+	float PartInstance::getFriction() const
+	{
+		return primitive.getFriction();
+	}
+
+	// Primitive elasticity +0xb4 (+0x2dc)
+	float PartInstance::getElasticity() const
+	{
+		return primitive.getElasticity();
+	}
+
+	// Returns the point on the part's bottom face used to align it to the grid.
+	G3D::CoordinateFrame PartInstance::worldSnapLocation() const
+	{
+		G3D::Vector3 halfSize = getPartSizeXml() * 0.5f;
+
+		G3D::Vector3 snapInPart;
+		snapInPart.y = -halfSize.y;
+		snapInPart.x = halfSize.x - G3D::iRound(floorf(halfSize.x));
+		snapInPart.z = halfSize.z - G3D::iRound(floorf(halfSize.z));
+
+		G3D::CoordinateFrame localSnapLocation(snapInPart);
+		return primitive.getCoordinateFrame() * localSnapLocation;
+	}
+
+	bool PartInstance::aligned() const
+	{
+		G3D::CoordinateFrame myCoord = worldSnapLocation();
+		G3D::CoordinateFrame myCoordSnapped = Math::snapToGrid(myCoord, Dragger::dragSnap());
+
+		return Math::fuzzyEq(myCoord, myCoordSnapped, 0.00001, 0.00001);
+	}
+
+	// Returns the surface types of all six faces.
+	Vector6<SurfaceType> Surfaces::surf6() const
+	{
+		Vector6<SurfaceType> answer;
+		for (int i = 0; i < 6; i++)
+			answer[i] = (*const_cast<Surfaces*>(this))[(NormalId)i].getSurfaceType();
+		return answer;
+	}
+
+	Part PartInstance::computePersistentPart() const
+	{
+		const G3D::CoordinateFrame& cframe = primitive.getCoordinateFrame();
+		float transparency = 1.0f - alpha();
+
+		return Part(partType, getPartSizeXml(), G3D::Color4(getColor3(), transparency), surfaces.surf6(), cframe);
+	}
+
+	G3D::Vector3 PartInstance::uiToXmlSize(const G3D::Vector3& uiSize) const
+	{
+		G3D::Vector3 gridUiSize = Math::iRoundVector3(uiSize.max(G3D::Vector3(1.0f, 1.0f, 1.0f)));
+		G3D::Vector3 xmlSize = gridUiSize;
+
+		switch (formFactor)
+		{
+			case BRICK:
+				xmlSize.y *= 1.2f;
+				break;
+			case PLATE:
+				xmlSize.y *= 0.4f;
+				break;
+		}
+
+		return xmlSize;
+	}
+
+	const Part& PartInstance::getPart() const
+	{
+		const Part& part = PersistentPart.getValueRef();
+		part.coordinateFrame = primitive.getCoordinateFrame();
+		return part;
+	}
+
+	// Primitive myOwner +0xa4 is the IMoving base at PartInstance +0x1c0
+	const PartInstance* PartInstance::fromPrimitiveConst(const Primitive* p)
+	{
+		if (p)
+			return static_cast<const PartInstance*>(p->getOwner());
+		else
+			return NULL;
+	}
+
+	bool PartInstance::getLocked(Instance* instance)
+	{
+		PartInstance* thisPart = dynamic_cast<PartInstance*>(instance);
+
+		if (thisPart)
+		{
+			return thisPart->locked;
+		}
+		else
+		{
+			for (size_t i = 0; i < instance->numChildren(); i++)
+			{
+				if (getLocked(instance->getChild(i)))
+					return true;
+			}
+			return false;
+		}
+	}
+
+	void PartInstance::onParentControllerChanged()
+	{
+		PVInstance::onParentControllerChanged();
+		PersistentPart.setDirty();
+		primitive.setController(getTopPVController());
+	}
+
+	void PartInstance::onCanAggregateChanged(bool canAggregate)
+	{
+		Notifier<PartInstance, CanAggregateChanged>::raise(canAggregate);
+		shouldRenderSetDirty();
+	}
+
+	// Adds or removes the part's primitive as it moves into or out of a workspace world.
+	void PartInstance::onAncestorChanged(const AncestorChanged& event)
+	{
+		Instance::onAncestorChanged(event);
+
+		World* world = Workspace::getWorldIfInWorkspace(this);
+		if (world != myWorld)
+		{
+			if (myWorld)
+			{
+				setMovingManager(NULL);
+				myWorld->removePrimitive(&primitive);
+			}
+
+			myWorld = world;
+
+			if (world)
+			{
+				world->insertPrimitive(&primitive);
+				setMovingManager(Workspace::getMyWorkspaceFast(this));
+				primitive.setController(getTopPVController());
+			}
+		}
+	}
+
+	void PartInstance::onChildAdded(Instance* child)
+	{
+		PVInstance::onChildAdded(child);
+	}
+
+	void PartInstance::render3dSelect(Adorn* adorn, SelectState selectState)
+	{
+		Draw::selectionBox(getPart(), adorn, selectState);
+	}
+
+	bool PartInstance::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint)
+	{
+		const G3D::CoordinateFrame& cframe = primitive.getCoordinateFrame();
+		G3D::Ray rayInPartCoords = cframe.toObjectSpace(worldRay);
+		G3D::Vector3 hitPointInPartCoords;
+
+		if (HitTest::hitTest(getPart(), rayInPartCoords, hitPointInPartCoords, 1.0f))
+		{
+			const G3D::CoordinateFrame& cframe = primitive.getCoordinateFrame();
+			worldHitPoint = cframe.pointToWorldSpace(hitPointInPartCoords);
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+	}
+
+	bool PartInstance::reportTouches() const
+	{
+		return !event_Touched.empty(this);
+	}
+
+	// INFERRED: the value of sSnap, declared in v8datamodel/JointInstance.h.
+
+	const char sSnap[] = "Snap";
+
+	static inline const G3D::Vector3& partSizeXml(const Primitive& primitive)
+	{
+		return primitive.getGeometry()->getGridSize();
+	}
+
+	static inline const G3D::CoordinateFrame& partCoordinateFrame(const Primitive& primitive)
+	{
+		return primitive.getCoordinateFrame();
+	}
+
+	// Resizes a part along one face, moving it so the opposite face stays put.
+	bool PartInstance::resize(NormalId normal, int amount)
+	{
+		if (amount == 0)
+			return false;
+		G3D::Vector3 oldSize = partSizeXml(primitive);
+		const G3D::CoordinateFrame& current = partCoordinateFrame(primitive);
+		G3D::CoordinateFrame oldFrame = current;
+		G3D::Vector3 ui;
+		G3D::Vector3 delta;
+		float sign = normal < 3 ? 1.0f : -1.0f;
+		if (partType == Part::BLOCK_PART)
+			delta[normal % 3] = static_cast<float>(amount);
+		else
+			delta = G3D::Vector3(static_cast<float>(amount), static_cast<float>(amount), static_cast<float>(amount));
+		ui = oldSize;
+		switch (formFactor)
+		{
+			case BRICK:
+				ui.y *= 5.0f / 6.0f;
+				break;
+			case PLATE:
+				ui.y *= 2.5f;
+				break;
+		}
+		G3D::Vector3 newUiSize = ui + delta;
+		G3D::Vector3 convertedSize = uiToXmlSize(newUiSize);
+		G3D::Vector3 t;
+		{
+			G3D::Vector3 xmlDelta = convertedSize - oldSize;
+			t = oldFrame.vectorToWorldSpace(xmlDelta) * 0.5f * sign;
+			t += oldFrame.translation;
+		}
+		G3D::CoordinateFrame desired(oldFrame.rotation, t);
+		setCoordinateFrame(desired);
+		{
+			G3D::Vector3 finalSize = uiToXmlSize(newUiSize);
+			setPartSizeXml(finalSize);
+		}
+		safeMove();
+		if (Math::fuzzyEq(partCoordinateFrame(primitive), desired, 0.00001f, 0.00001f))
+			return true;
+		setCoordinateFrame(oldFrame);
+		setPartSizeXml(oldSize);
+		return false;
+	}
+}
+
+// INFERRED: std::allocator<boost::function_base> (boost default).
+
+typedef boost::_bi::bind_t<RBX::worker_thread::work_result, RBX::worker_thread::work_result (*)(std::string),
+    boost::_bi::list1<boost::_bi::value<std::string> > >
+    F;
+template boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
+    F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+
+typedef boost::_bi::bind_t<RBX::worker_thread::work_result, RBX::worker_thread::work_result (*)(std::string, int),
+    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<int> > >
+    PingF;
+template boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
+    PingF, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<PingF>::value)>::value), int>::type);
+
+namespace RBX
+{
+	// Returns the face and surface hit by a ray.
+	Surface* PartInstance::getSurface(const G3D::Ray& source, int& faceIndex)
+	{
+		const G3D::CoordinateFrame& frame = primitive.getCoordinateFrame();
+		G3D::Ray ray = frame.toObjectSpace(source);
+		const G3D::Vector3& size = primitive.getGridSize();
+		float x = size.x * 0.5f;
+		float y = size.y * 0.5f;
+		float z = size.z * 0.5f;
+		Extents bounds(G3D::Vector3(-x, -y, -z), G3D::Vector3(x, y, z));
+		const G3D::Vector3& low = bounds.min();
+		const G3D::Vector3& high = bounds.max();
+		G3D::Vector3 point(0.0f, 0.0f, 0.0f);
+		G3D::CollisionDetection::collisionLocationForMovingPointFixedAABox(
+		    ray.origin, ray.direction, G3D::AABox(low, high), point);
+		for (int i = 0; i < 3; ++i)
+		{
+			if (point[i] == high[i])
+			{
+				faceIndex = i;
+				return &surfaces[static_cast<NormalId>(i)];
+			}
+			if (point[i] == low[i])
+			{
+				faceIndex = i + 3;
+				return &surfaces[static_cast<NormalId>(i + 3)];
+			}
+		}
+		return NULL;
+	}
+
+	// Returns true if the part is held by rigid joints from above and below.
+	bool PartInstance::lockedInPlace() const
+	{
+		bool above = false, below = false;
+		const Primitive* p = &primitive;
+		Joint* joint = p->getFirstJoint();
+		while (joint)
+		{
+			Edge* edge = joint;
+			int type;
+			if ((edge->getEdgeType() == Edge::JOINT &&
+			        ((type = joint->getJointType()) == Joint::WELD_JOINT || type == Joint::SNAP_JOINT)) ||
+			    (edge->getEdgeType() == Edge::JOINT && joint->getJointType() == Joint::MOTOR_JOINT))
+			{
+				NormalId normal = p == edge->getPrimitive(0)
+				    ? Matrix3ToNormalId(joint->getJointCoord(0).rotation)
+				    : normalIdOpposite(Matrix3ToNormalId(joint->getJointCoord(1).rotation));
+				if (normal == NORM_Y)
+					above = true;
+				else if (normal == NORM_Y_NEG)
+					below = true;
+			}
+			joint = p->getNextJoint(joint);
+		}
+		return above && below;
+	}
+
+	// Renames the part and gives a torso a different primitive setting from other parts.
+	void PartInstance::setName(const std::string& name)
+	{
+		Instance::setName(name);
+		if (name == "Torso")
+			primitive.setSizeMultiplier(5);
+		else
+			primitive.setSizeMultiplier(1);
+	}
+}

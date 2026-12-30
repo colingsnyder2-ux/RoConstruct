@@ -1,0 +1,368 @@
+// ToolsArrow.cpp
+// The pointer tool: hovering, box selection, part and group dragging, and resize handle hit tests.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "AppDraw/HitTest.h"
+#include "tool/BasicMouseTools.h"
+#include "tool/PartDragTool.h"
+#include "tool/ToolsArrow.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/GeometryService.h"
+#include "tool/DragTool.h"
+#include "tool/GroupDragTool.h"
+#include "tool/DragUtilities.h"
+#include <G3D/CollisionDetection.h>
+#include "AppDraw/Textures.h"
+#include "v8datamodel/ToolsPart.h"
+#include "v8datamodel/Decal.h"
+#include "v8tree/ServiceFind.h"
+
+namespace RBX
+{
+	char sArrowTool[] = "Arrow";
+
+	char sBoxSelectCommand[] =
+	    "BoxSelect"; // 0095a9b8 (INFERRED: the only "BoxSelect" string in .data, one code reference)
+
+	char sGameTool[] = "GameTool";
+
+	GameTool::GameTool(Workspace* workspace) : Named<MouseCommand, sGameTool>(workspace) {}
+
+	GameTool::~GameTool() {}
+
+	MouseCommand* GameTool::isSticky() const
+	{
+		return new GameTool(workspace);
+	}
+
+	void GameTool::onMouseIdle(const UIEvent& event)
+	{
+		onMouseHover(event);
+	}
+
+	// Chooses the cursor by whether the part under the mouse can be dragged.
+	void GameTool::onMouseHover(const UIEvent& event)
+	{
+		if (event.windowSize.x && event.windowSize.y)
+		{
+			G3D::Vector3 point;
+			PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
+			if (!part)
+				cursor = "ArrowFarCursor";
+			else if (!canDrag(part, point))
+				cursor = "ArrowCursor";
+			else
+				cursor = "DragCursor";
+		}
+	}
+
+	// Starts a part drag if the clicked part is unlocked and within the character's reach.
+	MouseCommand* GameTool::onMouseDown(const UIEvent& event)
+	{
+		G3D::Vector3 point;
+		PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
+		if (part && !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(point))
+			return (new PartDragTool(part, point, workspace, boost::shared_ptr<Instance>()))->onMouseDown(event);
+		return NULL;
+	}
+
+	bool GameTool::canDrag(PartInstance* part, const G3D::Vector3& hitPoint)
+	{
+		return !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(hitPoint);
+	}
+
+	// Collects the selectable workspace objects that fall inside the screen selection box.
+	void BoxSelectCommand::getMouseInstances(
+	    std::set<Instance*>& instances, const UIEvent& uiEvent, G3D::Rect2D& selectBox)
+	{
+		Camera* camera = workspace->getCamera();
+		G3D::Rect2D viewport = G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y);
+
+		for (size_t i = 0; i < workspace->numChildren(); i++)
+		{
+			ILocation* location = dynamic_cast<ILocation*>(workspace->getChild(i));
+			ISelectable3d* selectable3d = dynamic_cast<ISelectable3d*>(workspace->getChild(i));
+
+			if (location && selectable3d)
+			{
+				Instance* instance = workspace->getChild(i);
+				if (!PartInstance::getLocked(instance))
+				{
+					G3D::Vector3 gridPos = location->getLocation().translation;
+					G3D::Vector3 projection = camera->getGCamera().project(gridPos, viewport);
+
+					if (selectBox.contains(projection.xy()))
+						instances.insert(instance);
+				}
+			}
+		}
+	}
+
+	void BoxSelectCommand::render2d(Adorn* adorn)
+	{
+		G3D::Rect2D temp = G3D::Rect2D::xyxy(mouseDownView.x, mouseDownView.y, mouseCurrentView.x, mouseCurrentView.y);
+		adorn->outlineRect2d(temp, 0.5f, G3D::Color3::gray());
+	}
+
+	// Updates the box selection while the mouse moves.
+	void BoxSelectCommand::onMouseMove(const UIEvent& uiEvent)
+	{
+		mouseCurrentView = uiEvent.mousePosition;
+
+		std::set<Instance*> instances;
+		getMouseInstances(instances, uiEvent,
+		    G3D::Rect2D::xyxy(mouseDownView.x, mouseDownView.y, mouseCurrentView.x, mouseCurrentView.y));
+
+		if (reverseSelecting)
+			selectReverse(instances);
+		else
+			selectAnd(instances);
+	}
+
+	// Starts a box selection, clearing the selection unless shift is held.
+	MouseCommand* BoxSelectCommand::onMouseDown(const UIEvent& uiEvent)
+	{
+		previousItemsInBox.clear();
+		capture();
+
+		UserInputBase* input = uiEvent.userInput;
+		reverseSelecting = input->keyDown(SDLK_RSHIFT) || input->keyDown(SDLK_LSHIFT);
+
+		if (!reverseSelecting)
+			selection->clearSelection();
+
+		mouseDownView = uiEvent.mousePosition;
+		mouseCurrentView = uiEvent.mousePosition;
+		return this;
+	}
+
+	BoxSelectCommand::BoxSelectCommand(Workspace* workspace) : Base(workspace), selection(workspace) {}
+
+	// Updates the selection by adding items newly inside the box and removing those that left it.
+	void BoxSelectCommand::selectAnd(const std::set<Instance*>& newItemsInBox)
+	{
+		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(),
+		    previousItemsInBox.end(), Selection::AddIterator(selection.operator->()));
+		std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(),
+		    newItemsInBox.end(), Selection::RemoveIterator(selection.operator->()));
+		previousItemsInBox = newItemsInBox;
+	}
+
+	// Toggles selection of items that entered or left the box since last update.
+	void BoxSelectCommand::selectReverse(const std::set<Instance*>& newItemsInBox)
+	{
+		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(),
+		    previousItemsInBox.end(), Selection::ToggleIterator(selection.operator->()));
+		std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(),
+		    newItemsInBox.end(), Selection::ToggleIterator(selection.operator->()));
+		previousItemsInBox = newItemsInBox;
+	}
+
+	template<>
+	const Name& Named<MouseCommand, sBoxSelectCommand>::getName() const
+	{
+		return Name::declare<sBoxSelectCommand>();
+	}
+
+	// Starts a single part drag or a group drag depending on how many parts are selected.
+	MouseCommand* DragTool::onMouseDown(PartInstance* hitPart, const G3D::Vector3& hitWorld,
+	    const std::vector<Instance*>& instances, const UIEvent& input, Workspace* workspace,
+	    boost::shared_ptr<Instance> decal)
+	{
+		std::vector<boost::weak_ptr<PartInstance> > parts;
+		DragUtilities::instancesToParts(instances, parts);
+		if (parts.size() == 1)
+			return static_cast<MouseCommand*>(new PartDragTool(hitPart, hitWorld, workspace, decal))
+			    ->onMouseDown(input);
+		else
+			return static_cast<MouseCommand*>(new GroupDragTool(hitPart, hitWorld, parts, workspace))
+			    ->onMouseDown(input);
+	}
+
+	// Ray tests the six face handle spheres of a box and reports the face hit.
+	bool HandleHitTest::hitTestHandleLocal(const Extents& box, const G3D::CoordinateFrame& frame, const G3D::Ray& ray,
+	    G3D::Vector3& result, NormalId& face)
+	{
+		for (int i = 0; i < 6; ++i)
+		{
+			G3D::Vector3 center = box.faceCenter((NormalId)i);
+			center += normalIdToVector3((NormalId)i) * 3.f;
+			G3D::Vector3 point = frame.pointToWorldSpace(center);
+			float radius = HitTest::distanceToHandleRadius(ray.origin, point);
+			G3D::Vector3 hit;
+			bool found = G3D::CollisionDetection::collisionTimeForMovingPointFixedSphere(
+			                 ray.origin, ray.direction, G3D::Sphere(point, radius), hit) != G3D::inf();
+			if (found)
+			{
+				face = (NormalId)i;
+				result = point;
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// Ray tests the move handles of a world space box.
+	bool hitMoveHandles(const Extents& box, const G3D::Ray& ray, G3D::Vector3& point, NormalId& face)
+	{
+		G3D::CoordinateFrame frame(box.center());
+		Extents local = Extents::fromCenterCorner(G3D::Vector3::zero(), box.size() * 0.5f);
+		return HandleHitTest::hitTestHandleLocal(local, frame, ray, point, face);
+	}
+
+	// Reads the current state of arrow keys, WASD and space.
+	void UserInputBase::getMovementKeys(MovementKeys& keys) const
+	{
+		keys.up = keyDown(SDLK_UP);
+		keys.down = keyDown(SDLK_DOWN);
+		keys.left = keyDown(SDLK_LEFT);
+		keys.right = keyDown(SDLK_RIGHT);
+		keys.w = keyDown(SDLK_w);
+		keys.s = keyDown(SDLK_s);
+		keys.a = keyDown(SDLK_a);
+		keys.d = keyDown(SDLK_d);
+		keys.space = keyDown(SDLK_SPACE);
+	}
+
+	void UserInputBase::init(Adorn* adorn)
+	{
+		setCursorId(adorn, TextureId(ContentId::fromAssets("Textures\\ArrowCursor.png")));
+	}
+
+	// Returns the cursor texture, loading it on first use with an arrow fallback.
+	G3D::ReferenceCountedPointer<TextureProxyBase> UserInputBase::getGameCursor(Adorn* adorn)
+	{
+		if (!currentCursor.notNull())
+		{
+			currentCursor = Textures::getTextureProxy(adorn, currentCursorId);
+			if (!currentCursor.notNull())
+				currentCursor = Textures::getTextureProxy(adorn, ContentId::fromAssets("Textures\\ArrowCursor.png"));
+		}
+		return currentCursor;
+	}
+
+	// Changes the cursor texture ID and drops the cached texture.
+	void UserInputBase::setCursorId(Adorn*, const TextureId& id)
+	{
+		if (currentCursorId != id)
+		{
+			currentCursorId = id;
+			currentCursor = NULL;
+		}
+	}
+
+	// Draws the game cursor at the mouse position.
+	void UserInputBase::renderGameCursor(Adorn* adorn)
+	{
+		G3D::ReferenceCountedPointer<TextureProxyBase> texture = getGameCursor(adorn);
+		if (texture.notNull())
+		{
+			G3D::Rect2D rect = adorn->getTextureSize(texture);
+			rect = (rect - rect.center()) + getCursorPosition();
+			adorn->setTexture(0, texture);
+			adorn->rect2d(rect, G3D::Color4(1, 1, 1, 1));
+			adorn->setTexture(0, G3D::ReferenceCountedPointer<TextureProxyBase>());
+		}
+	}
+
+	bool UserInputBase::ctrlKeyDown() const
+	{
+		return keyDown(SDLK_RCTRL) || keyDown(SDLK_LCTRL);
+	}
+
+	PartTool::PartTool(Workspace* workspace) : MouseCommand(workspace) {}
+
+	void PartTool::onMouseHover(const UIEvent& input)
+	{
+		partInstance = shared_from<PartInstance>(getPart(input, NULL));
+	}
+
+	void PartTool::render3dAdorn(Adorn* adorn)
+	{
+		if (partInstance)
+			partInstance->render3dSelect(adorn, SELECT_NORMAL);
+	}
+
+	const std::string ArrowToolBase::getCursorName() const
+	{
+		return overInstance ? "DragCursor" : "ArrowCursor";
+	}
+
+	// Returns the decal on the part face under the mouse, if any.
+	Decal* MouseCommand::getDecal(PartInstance* part, const UIEvent& input)
+	{
+		int normal;
+		Surface* surface = getSurface(input, part, normal);
+		if (surface && part->children)
+		{
+			std::vector<boost::shared_ptr<Instance> >::const_iterator end = part->children->end();
+			std::vector<boost::shared_ptr<Instance> >::const_iterator it = part->children->begin();
+			for (; it != end; ++it)
+			{
+				Decal* decal = dynamic_cast<Decal*>(it->get());
+				if (decal && decal->getFace() == surface->getNormalId())
+					return decal;
+			}
+		}
+		return NULL;
+	}
+
+	void ArrowToolBase::onMouseIdle(const UIEvent& uiEvent)
+	{
+		overInstance = getUnlockedPart(uiEvent) != NULL;
+	}
+
+	void ArrowToolBase::onMouseHover(const UIEvent& uiEvent)
+	{
+		onMouseIdle(uiEvent);
+	}
+
+	// The FilteredSelection client and the DragTool call sit in their own block: the stack frame layout needs it.
+	MouseCommand* ArrowToolBase::onMouseDown(const UIEvent& uiEvent)
+	{
+		RBXASSERT(uiEvent.eventType == UIEvent::MOUSE_LEFT_BUTTON_DOWN);
+
+		G3D::Vector3 hitWorld;
+
+		PartInstance* part = getUnlockedPart(uiEvent, hitWorld);
+		if (part)
+		{
+			Instance* top = getTopSelectable3d(part);
+			UserInputBase* input = uiEvent.userInput;
+
+			ServiceClient<Selection> selection(workspace);
+
+			if (!input->keyDown(SDLK_RSHIFT) && !input->keyDown(SDLK_LSHIFT) && !input->keyDown(SDLK_RCTRL) &&
+			    !input->keyDown(SDLK_LCTRL))
+			{
+				boost::shared_ptr<Decal> decal;
+				if (selection->isSelected(top))
+				{
+					decal = shared_from(getDecal(part, uiEvent));
+				}
+				else
+				{
+					selection->setSelection(top);
+				}
+				{
+					ServiceClient<FilteredSelection<Instance> > instanceSelection(workspace);
+					return DragTool::onMouseDown(part, hitWorld, instanceSelection->items(), uiEvent, workspace, decal);
+				}
+			}
+			else
+			{
+				if (selection->isSelected(top))
+					selection->removeFromSelection(top);
+				else
+					selection->addToSelection(top);
+			}
+
+			return NULL;
+		}
+		else
+		{
+			MouseCommand* newCommand = new BoxSelectCommand(workspace);
+			return newCommand->onMouseDown(uiEvent);
+		}
+	}
+}

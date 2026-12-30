@@ -1,0 +1,164 @@
+// BodyMovers.h
+// Declares BodyMover, BodyGyro, BodyPosition and related types.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#pragma once
+#include "v8tree/Instance.h"
+#include "util/RunStateOwner.h"
+#include "v8kernel/Connector.h"
+#include <G3D/CoordinateFrame.h>
+
+namespace RBX
+{
+	class World;
+	class PartInstance;
+
+	class BodyMover : public Instance, public Connector, public Listener<RunService, Stepped>
+	{
+	protected:
+		World* world;                                  // +0x13c
+		boost::weak_ptr<PartInstance> part;            // +0x140
+
+		BodyMover(const char* name);                   // 0062e320
+	public:
+		virtual ~BodyMover();                          // 0062e460 (deleting 0062f980)
+		virtual bool askSetParent(const Instance* instance) const; // 0062e190 (ICF-shared with Sparkles)
+	protected:
+		virtual void onAncestorChanged(const AncestorChanged& event); // 006308f0
+		virtual void onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider); // 00632db0
+		virtual bool preventBodySleep() const          // slot 16
+		{
+			return true;                               // 00565950 (ICF-shared)
+		}
+		virtual void onEvent(const RunService* source, Stepped event); // 0062fae0 (not recovered: needs Primitive at PartInstance+0x228)
+		// Connector slot 4 (analog name of native v8kernel/Connector.h): 0062fa10 (`ret 4`) returns the part's Body for
+		// index 0 and NULL otherwise. Without this override every BodyMover subclass is abstract (Connector.h declares
+		virtual Body* getBody(int i);
+	};
+
+	extern char sBodyGyro[];
+
+	class BodyGyro : public DescribedCreatable<BodyGyro, BodyMover, sBodyGyro>
+	{
+	private:
+		float kP;                                      // +0x148 (3000)
+		float kD;                                      // +0x14c (500)
+		G3D::Vector3 maxTorque;                        // +0x150 (400000, 0, 400000)
+		G3D::CoordinateFrame cframe;                   // +0x15c
+	public:
+		static Reflection::BoundProp<float, 1> prop_kP;
+		static Reflection::BoundProp<float, 1> prop_kD;
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_maxTorque;
+		static Reflection::BoundProp<G3D::CoordinateFrame, 1> prop_cframe;
+
+	private:
+		void computeBalance(Body* body);
+		void computeOrientation(Body* body);
+	public:
+		BodyGyro();                                    // 00632070
+		virtual void computeForce(const float dt, bool throttling); // 006300d0 (BodyMovers.cpp, part-embedded)
+	};
+
+	extern char sBodyPosition[];
+
+	class BodyPosition : public DescribedCreatable<BodyPosition, BodyMover, sBodyPosition>
+	{
+	private:
+		float kP;                                      // +0x148 (10000)
+		float kD;                                      // +0x14c (1250)
+		G3D::Vector3 maxForce;                         // +0x150 (4000, 4000, 4000)
+		G3D::Vector3 position;                         // +0x15c (0, 50, 0)
+		G3D::Vector3 lastForce;                        // +0x168
+	public:
+		static Reflection::BoundProp<float, 1> prop_kP;
+		static Reflection::BoundProp<float, 1> prop_kD;
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_maxForce;
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_position;
+
+		BodyPosition();                                // 00632190
+		G3D::Vector3 getLastForce();                   // 0062e090
+		virtual void computeForce(const float dt, bool throttling);
+	};
+
+	extern char sBodyVelocity[];
+
+	class BodyVelocity : public DescribedCreatable<BodyVelocity, BodyMover, sBodyVelocity>
+	{
+	private:
+		float kP;                                      // +0x148 (1250)
+		G3D::Vector3 maxForce;                         // +0x14c (4000, 4000, 4000)
+		G3D::Vector3 velocity;                         // +0x158 (0, 2, 0)
+		G3D::Vector3 lastForce;                        // +0x164
+	public:
+		static Reflection::BoundProp<float, 1> prop_kP;
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_maxForce;
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_velocity;
+
+	protected:
+		virtual bool preventBodySleep() const;         // 00632370 (ICF-shared with BodyAngularVelocity)
+	public:
+		BodyVelocity();                                // 00632290
+		G3D::Vector3 getLastForce();                   // 0062e0c0
+		virtual void computeForce(const float dt, bool throttling);
+	};
+
+	// Not in the donor. Same shape as BodyVelocity (constructor 00632400, size 0x170); the descriptors 007f8490..
+	// 007f84f0 name +0x148 "P", +0x14c "maxTorque", +0x158 "angularvelocity". +0x164 has no descriptor: the constructor
+	// zeroes it and computeForce 00630420 stores the torque clamped by maxTorque there (Connector this +0x34) before
+	// adding it to the body's torque (name after BodyVelocity::lastForce).
+	extern char sBodyAngularVelocity[];
+
+	class BodyAngularVelocity : public DescribedCreatable<BodyAngularVelocity, BodyMover, sBodyAngularVelocity>
+	{
+	private:
+		float kP;                                      // +0x148 (1250)
+		G3D::Vector3 maxTorque;                        // +0x14c (4000, 4000, 4000)
+		G3D::Vector3 angularVelocity;                  // +0x158 (0, 2, 0)
+		G3D::Vector3 lastTorque;                       // +0x164
+	public:
+		static Reflection::BoundProp<float, 1> prop_kP;
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_maxTorque;
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_angularVelocity;
+
+	protected:
+		virtual bool preventBodySleep() const;         // 00632370 (ICF-shared with BodyVelocity)
+	public:
+		BodyAngularVelocity();                         // 00632400
+		virtual void computeForce(const float dt, bool throttling);
+	};
+
+	extern char sBodyForce[];
+
+	class BodyForce : public DescribedCreatable<BodyForce, BodyMover, sBodyForce>
+	{
+	private:
+		G3D::Vector3 force;                            // +0x148 (Vector3::unitY())
+	public:
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_Force;
+
+	protected:
+		virtual bool preventBodySleep() const;         // 00632720 (ICF-shared with BodyThrust)
+	public:
+		BodyForce();                                   // 006324f0
+		virtual void computeForce(const float dt, bool throttling);
+	};
+
+	extern char sBodyThrust[];
+
+	class BodyThrust : public DescribedCreatable<BodyThrust, BodyMover, sBodyThrust>
+	{
+	private:
+		G3D::Vector3 force;                            // +0x148 (Vector3::unitY())
+		G3D::Vector3 location;                         // +0x154 (Vector3::zero())
+	public:
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_force;
+		static Reflection::BoundProp<G3D::Vector3, 1> prop_location;
+
+	protected:
+		virtual bool preventBodySleep() const;         // 00632720 (ICF-shared with BodyForce)
+	public:
+		BodyThrust();                                  // 006325e0
+		virtual void computeForce(const float dt, bool throttling);
+	};
+
+	void registerBodyMovers();                         // 00630860
+}

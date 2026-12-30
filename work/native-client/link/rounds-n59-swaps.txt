@@ -1,4 +1,0 @@
-out/one-build/fresh/Q2SmallThunks.obj=out/one-build/native-sources/cand/dm/Q2SmallThunks.obj
-out/one-build/native-sources/cand/cprov/ContentProvider.obj=out/one-build/native-sources/cand/dm/ContentProvider.obj
-work/native-client/layout/gates/compile-layout/obj/client_app_v8datamodel_GlueRotateCtors.cpp.obj=out/one-build/native-sources/cand/dm/client_app_v8datamodel_GlueRotateCtors.cpp.obj
-out/one-build/native-sources/cand/heap5-layout/client_app_v8kernel_LeavesPoint.cpp.obj=out/one-build/native-sources/cand/dm/client_app_v8kernel_LeavesPoint.cpp.obj

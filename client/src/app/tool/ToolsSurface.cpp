@@ -1,0 +1,754 @@
+// ToolsSurface.cpp
+// Studio mouse tools: move, resize, surface, decal, lock, anchor, clone, grab, and hammer.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "v8datamodel/Workspace.h"
+#include "tool/MegaDragger.h"
+#include "tool/AxisMoveTool.h"
+#include "StandardVerbs.h"
+#include "v8datamodel/Selection.h"
+#include "tool/Dragger.h"
+#include "tool/DragUtilities.h"
+#include "AppDraw/DrawAdorn.h"
+#include "tool/ModelTools.h"
+#include "util/Sound.h"
+#include "tool/ResizeTool.h"
+#include "tool/ShootTools.h"
+#include "tool/DecalTool.h"
+#include "tool/SurfaceTools.h"
+#include "tool/FlatTool.h"
+#include "tool/BasicMouseTools.h"
+#include "tool/PartDragTool.h"
+#include "tool/DragTool.h"
+#include "v8datamodel/Explosion.h"
+#include "humanoid/Humanoid.h"
+#include "AppDraw/HitTest.h"
+
+namespace RBX
+{
+	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@
+
+	char sLockTool[] = "Lock";
+
+	char sAnchorTool[] = "Anchor";
+
+	SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
+
+	bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
+
+	template <>
+	const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const
+	{
+		return NativeToolName<AxisMoveTool>::get();
+	}
+
+	inline void __cdecl collectPart(boost::shared_ptr<Instance> value, std::vector<Primitive*>* parts)
+	{
+		DragUtilities::getPrimitives(value.get(), *parts);
+	}
+
+	struct AxisBoundsCallback
+	{
+		void(__cdecl* function)(boost::shared_ptr<Instance>, std::vector<Primitive*>*);
+		std::vector<Primitive*>* parts;
+
+		AxisBoundsCallback(
+		    void(__cdecl* f)(boost::shared_ptr<Instance>, std::vector<Primitive*>*), std::vector<Primitive*>* p)
+		    : function(f), parts(p)
+		{
+		}
+
+		void operator()(const boost::shared_ptr<Instance>& p)
+		{
+			function(p, parts);
+		}
+	};
+
+	// Gets the bounding box of the selected parts, if any.
+	inline bool AxisMoveTool::bounds(Extents& out)
+	{
+		ServiceClient<Selection> selection(workspace);
+		std::vector<Primitive*> parts;
+		std::for_each(
+		    selection->selection->begin(), selection->selection->end(), AxisBoundsCallback(collectPart, &parts));
+		if (parts.size() > 0)
+		{
+			out = Dragger::computeExtents(parts);
+			return true;
+		}
+		return false;
+	}
+
+	// Tests whether the mouse ray hits one of the move handles.
+	bool AxisMoveTool::hitHandle(const UIEvent& event, G3D::Vector3& point, NormalId& face)
+	{
+		Extents box;
+		if (bounds(box))
+		{
+			if (hitMoveHandles(box, getUnitMouseRay(event), point, face))
+				return true;
+		}
+		return false;
+	}
+
+	ModelTool::ModelTool(Workspace* workspace) : MouseCommand(workspace) {}
+
+	// Targets the top-level model under the mouse.
+	void ModelTool::onMouseHover(const UIEvent& input)
+	{
+		if (PartInstance* part = getPart(input, NULL))
+			target = shared_from(Workspace::findTopInstance(part));
+		else
+			target.reset();
+	}
+
+	// Draws the selection outline around the hovered target.
+	void ModelTool::render3dAdorn(Adorn* adorn)
+	{
+		if (target)
+			if (IRenderable* renderable = dynamic_cast<IRenderable*>(target.get()))
+				renderable->render3dSelect(adorn, SELECT_NORMAL);
+	}
+
+	// Finds the first part in an instance tree that is not anchored.
+	Instance* findUnanchoredPart(Instance* instance)
+	{
+		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
+			if (!part->getAnchored())
+				return part;
+		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > children = instance->children.read();
+		if (children)
+		{
+			std::vector<boost::shared_ptr<Instance> >::const_iterator end = children->end();
+			std::vector<boost::shared_ptr<Instance> >::const_iterator it = children->begin();
+			for (; it != end; ++it)
+				if (findUnanchoredPart(it->get()))
+					return it->get();
+		}
+		return NULL;
+	}
+
+	// Sets the anchored flag on a part, or on all parts below a non-part instance.
+	void applyAnchored(Instance* instance, const bool& value)
+	{
+		bool local = value;
+		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
+			part->setAnchored(local);
+		else
+		{
+			Instance::AnchorAction action = {local};
+			instance->applyAnchoredToChildren(action);
+		}
+	}
+
+	// Tracks the hovered target and whether all of it is already anchored.
+	void AnchorTool::onMouseHover(const UIEvent& input)
+	{
+		boost::shared_ptr<Instance> previous = target;
+		ModelTool::onMouseHover(input);
+		if (previous != target)
+		{
+			bool value = target ? findUnanchoredPart(target.get()) == NULL : false;
+			anchored = value;
+		}
+	}
+
+	// Toggles anchoring of the target and plays a ping.
+	MouseCommand* AnchorTool::onMouseDown(const UIEvent&)
+	{
+		if (target && !PartInstance::getLocked(target.get()))
+		{
+			bool value = findUnanchoredPart(target.get()) != NULL;
+			applyAnchored(target.get(), value);
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(PING_SOUND);
+		}
+		return this;
+	}
+
+	// Picks the anchor or unanchor cursor for the target.
+	const std::string AnchorTool::getCursorName() const
+	{
+		if (target)
+		{
+			if (anchored)
+				return "UnAnchorCursor";
+			return "AnchorCursor";
+		}
+		return "AnchorCursor";
+	}
+
+	// Picks the lock or unlock cursor for the target.
+	const std::string LockTool::getCursorName() const
+	{
+		if (target)
+		{
+			bool locked = PartInstance::getLocked(target.get());
+			if (locked)
+				return "UnlockCursor";
+			return "LockCursor";
+		}
+		return "LockCursor";
+	}
+
+	// Toggles the target's lock and plays a ping.
+	MouseCommand* LockTool::onMouseDown(const UIEvent&)
+	{
+		if (target)
+		{
+			bool value = PartInstance::getLocked(target.get());
+			PartInstance::setLocked(target.get(), !value);
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(PING_SOUND);
+		}
+		return this;
+	}
+
+	// Finds the selected part whose resize handle is under the mouse.
+	void ResizeTool::findTargetPV(const UIEvent& inputObject)
+	{
+		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
+		std::vector<boost::shared_ptr<Instance> >::const_iterator it;
+		for (it = selection->selection->begin(); it != selection->selection->end(); ++it)
+		{
+			if (PartInstance* part = dynamic_cast<PartInstance*>(it->get()))
+			{
+				G3D::Ray gridRay(getUnitMouseRay(inputObject));
+				if (HandleHitTest::hitTestHandleLocal(
+				        part->getExtentsLocal(), part->getLocation(), gridRay, hitPointGrid, localNormalId))
+				{
+					targetPV = shared_from(part);
+					return;
+				}
+			}
+		}
+		targetPV.reset();
+	}
+
+	MouseCommand* ResizeTool::isSticky() const
+	{
+		return new ResizeTool(workspace);
+	}
+
+	const std::string ResizeTool::getCursorName() const
+	{
+		return overHandle ? "ResizeCursor" : ArrowToolBase::getCursorName();
+	}
+
+	// Notes whether the mouse is over a resize handle.
+	void ResizeTool::onMouseHover(const UIEvent& inputObject)
+	{
+		findTargetPV(inputObject);
+		overHandle = !targetPV.expired();
+		ArrowToolBase::onMouseHover(inputObject);
+	}
+
+	// Starts a resize drag on a handle, otherwise behaves like the arrow tool.
+	MouseCommand* ResizeTool::onMouseDown(const UIEvent& inputObject)
+	{
+		findTargetPV(inputObject);
+		if (targetPV.expired())
+			return ArrowToolBase::onMouseDown(inputObject);
+		down = inputObject.mousePosition;
+		moveAxis = 0;
+		movePerp = 0;
+		overHandle = true;
+		capture();
+		return this;
+	}
+
+	// Returns the world direction of a face of a frame.
+	static inline G3D::Vector3 directNormal(NormalId id, const G3D::CoordinateFrame& f)
+	{
+		const G3D::Matrix3& m = f.rotation;
+		int c = id % 3;
+		int sign = 1 - (id / 3) * 2;
+		return sign * G3D::Vector3(m[0][c], m[1][c], m[2][c]);
+	}
+
+	// Turns mouse motion along the handle axis into whole-stud resize steps.
+	void ResizeTool::onMouseMove(const UIEvent& event)
+	{
+		if (targetPV.expired())
+			return;
+		G3D::Vector3 direction = directNormal(localNormalId, targetPV.lock()->getLocation());
+		G3D::Ray axis = G3D::Ray::fromOriginAndDirection(hitPointGrid, direction);
+		G3D::Ray mouse = getUnitMouseRay(event);
+		G3D::Vector3 hit = Math::closestPointOnRay(axis, mouse);
+		float dot = (hit - hitPointGrid).dot(axis.direction);
+		float delta = dot - moveAxis;
+		if (delta > 1.0f)
+		{
+			int steps = G3D::iRound(std::floor(delta));
+			moveAxis += steps;
+			capturedDrag(steps);
+		}
+		if (delta < -1.0f)
+		{
+			int steps = -G3D::iRound(std::floor(-delta));
+			moveAxis += steps;
+			capturedDrag(steps);
+		}
+	}
+
+	// Captures the mouse and fires if the weapon is ready.
+	MouseCommand* ShootTool::onMouseDown(const UIEvent& input)
+	{
+		capture();
+		if (!remaining)
+			shoot(input);
+		return this;
+	}
+
+	// Counts down the reload delay and keeps tracking while the button is held.
+	void ShootTool::onMouseIdle(const UIEvent& input)
+	{
+		if (remaining > 0)
+			--remaining;
+		if (captured())
+			onMouseMove(input);
+	}
+
+	void ShootTool::onMouseMove(const UIEvent& input)
+	{
+		if (enabled && !remaining)
+			shoot(input);
+	}
+
+	MouseCommand* ShootTool::onMouseUp(const UIEvent&)
+	{
+		releaseCapture();
+		return this;
+	}
+
+	// Shows the wait cursor during a long reload, otherwise the gun cursor.
+	const std::string ShootTool::getCursorName() const
+	{
+		if (remaining && delay > 10)
+			return "GunWaitCursor";
+		return "GunCursor";
+	}
+
+	MouseCommand* SlingshotTool::isSticky() const
+	{
+		return new SlingshotTool(workspace);
+	}
+
+	// Tracks the surface and part under the mouse.
+	void SurfaceTool::onMouseHover(const UIEvent& input)
+	{
+		PartInstance* part;
+		surface = getSurface(input, part, surfaceId);
+		partInstance = shared_from(surface ? part : NULL);
+	}
+
+	void SurfaceTool::render3dAdorn(Adorn* adorn)
+	{
+		if (partInstance)
+			DrawAdorn::partSurface(partInstance->getPart(), surfaceId, adorn, G3D::Color4(G3D::Color3::orange(), 1.0f));
+	}
+
+	// Ends decal placement and records an undo point.
+	MouseCommand* DecalTool::onMouseDown(const UIEvent&)
+	{
+		releaseCapture();
+		recordCameraHistory(getName().c_str(), workspace);
+		return NULL;
+	}
+
+	// Keeps the decal attached to the hovered face, or detaches it when off an unlocked part.
+	void DecalTool::onMouseMove(const UIEvent& event)
+	{
+		PartInstance* part;
+		int surfaceId;
+		Surface* surface = getSurface(event, part, surfaceId);
+		if (part && decal && surface && !part->getPartLocked())
+		{
+			decal->setParent(part);
+			decal->setFace(surface->getNormalId());
+		}
+		else if (decal)
+		{
+			decal->setParent(NULL);
+		}
+	}
+
+	// Delete or Escape cancels decal placement and removes the decal.
+	MouseCommand* DecalTool::onKeyDown(const UIEvent& event)
+	{
+		if (event.key == SDLK_DELETE || event.key == SDLK_ESCAPE)
+		{
+			releaseCapture();
+			if (decal)
+				decal->setParent(NULL);
+			return NULL;
+		}
+		return this;
+	}
+
+	// Finishes the drag and records an undo point.
+	MouseCommand* AxisMoveTool::onMouseUp(const UIEvent&)
+	{
+		if (dragging)
+		{
+			megaDragger->finishDragging();
+			megaDragger.release();
+			dragging = false;
+			recordCameraHistory(getName().c_str(), workspace);
+		}
+		releaseCapture();
+		return NULL;
+	}
+
+	// Applies the tool's surface type to the clicked face, pings and marks the place changed.
+	MouseCommand* SurfaceTool::onMouseDown(const UIEvent& input)
+	{
+		onMouseHover(input);
+		if (surface)
+		{
+			applyToSurface(surface);
+			ServiceProvider::create<Soundscape::SoundService>(workspace)
+			    ->playSound(PING_SOUND);
+			recordCameraHistory(cursor.c_str(), workspace);
+			workspace->getDataState().setDirty(true);
+		}
+		return NULL;
+	}
+
+#define RBX_SURFACE_CURSOR(Class, Cursor) \
+	const std::string Class::getCursorName() const \
+	{ \
+		return Cursor; \
+	} \
+	MouseCommand* Class::isSticky() const \
+	{ \
+		return new Class(workspace); \
+	}
+
+	RBX_SURFACE_CURSOR(GlueTool, "GlueCursor")
+	void GlueTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->setSurfaceType(GLUE);
+		surface->getPartInstance()->join();
+		ServiceProvider::create<Soundscape::SoundService>(workspace)
+		    ->playSound(PING_SOUND);
+	}
+	RBX_SURFACE_CURSOR(WeldTool, "WeldCursor")
+	void WeldTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->setSurfaceType(WELD);
+		surface->getPartInstance()->join();
+		ServiceProvider::create<Soundscape::SoundService>(workspace)
+		    ->playSound(PING_SOUND);
+	}
+	RBX_SURFACE_CURSOR(StudsTool, "StudsCursor")
+	void StudsTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->setSurfaceType(STUDS);
+		surface->getPartInstance()->join();
+		ServiceProvider::create<Soundscape::SoundService>(workspace)
+		    ->playSound(PING_SOUND);
+	}
+	RBX_SURFACE_CURSOR(InletTool, "InletCursor")
+	void InletTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->setSurfaceType(INLET);
+		surface->getPartInstance()->join();
+		ServiceProvider::create<Soundscape::SoundService>(workspace)
+		    ->playSound(PING_SOUND);
+	}
+	RBX_SURFACE_CURSOR(HingeTool, "HingeCursor")
+	void HingeTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->setSurfaceType(ROTATE);
+		surface->setSurfaceInput(Controller::NO_INPUT);
+		surface->setParamA(0.0f);
+		surface->setParamB(0.0f);
+		surface->getPartInstance()->join();
+	}
+
+#define RBX_MOTOR_TOOL(Class, Input) \
+	const std::string Class::getCursorName() const \
+	{ \
+		return "MotorCursor"; \
+	} \
+	MouseCommand* Class::isSticky() const \
+	{ \
+		return NULL; \
+	} \
+	void Class::applyToSurface(Surface* surface) \
+	{ \
+		surface->getPartInstance()->destroyJoints(); \
+		surface->setSurfaceType(ROTATE_V); \
+		surface->setSurfaceInput(Input); \
+		surface->setParamA(-0.1f); \
+		surface->setParamB(0.1f); \
+		surface->getPartInstance()->join(); \
+	}
+	RBX_MOTOR_TOOL(RightMotorTool, Controller::RIGHT_TRACK_INPUT)
+	RBX_MOTOR_TOOL(LeftMotorTool, Controller::LEFT_TRACK_INPUT)
+	RBX_MOTOR_TOOL(OscillateMotorTool, Controller::SIN_INPUT)
+
+	char sFlatTool[] = "FlatTool";
+
+	const std::string FlatTool::getCursorName() const
+	{
+		return "FlatCursor";
+	}
+
+	MouseCommand* FlatTool::isSticky() const
+	{
+		return new FlatTool(workspace);
+	}
+
+	// Breaks the part's joints, makes the face smooth and rejoins it.
+	void FlatTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->getPartInstance()->join();
+	}
+
+	char sCloneTool[] = "Clone";
+
+	CloneTool::CloneTool(Workspace* workspace) : Named<MouseCommand, sCloneTool>(workspace) {}
+
+	MouseCommand* CloneTool::isSticky() const
+	{
+		return new CloneTool(workspace);
+	}
+
+	void CloneTool::onMouseIdle(const UIEvent& input)
+	{
+		partInstance = shared_from(getUnlockedPartByLocalCharacter(input));
+	}
+
+	// Picks the clone cursor depending on whether a part is under the mouse.
+	const std::string CloneTool::getCursorName() const
+	{
+		if (partInstance)
+			return "CloneOverCursor";
+		return "CloneCursor";
+	}
+
+	// Clones the clicked part into the workspace and starts dragging the copy.
+	MouseCommand* CloneTool::onMouseDown(const UIEvent& input)
+	{
+		if (partInstance)
+		{
+			partInstance->getCoordinateFrame();
+			boost::shared_ptr<PartInstance> part = boost::shared_polymorphic_downcast<PartInstance>(partInstance->clone());
+			std::vector<boost::shared_ptr<Instance> > instances;
+			instances.push_back(part);
+			workspace->insertInstances(instances, workspace, INSERT_TO_TREE, SUPPRESS_PROMPTS);
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(PING_SOUND);
+			return (new PartDragTool(
+			            part.get(), part->getCoordinateFrame().translation, workspace, boost::shared_ptr<Instance>()))
+			    ->onMouseDown(input);
+		}
+		return NULL;
+	}
+
+	char sGrabTool[] = "Grab";
+
+	GrabTool::GrabTool(Workspace* workspace) : Named<MouseCommand, sGrabTool>(workspace), cursor("ArrowCursor") {}
+
+	GrabTool::~GrabTool() {}
+
+	void GrabTool::onMouseIdle(const UIEvent& input)
+	{
+		onMouseHover(input);
+	}
+
+	// Picks the grab cursor based on whether the character can drag the hovered part.
+	void GrabTool::onMouseHover(const UIEvent& input)
+	{
+		PartInstance* part = getUnlockedPartByLocalCharacter(input);
+		if (!part)
+			cursor = "ArrowFarCursor";
+		else if (part->getPartLocked())
+			cursor = "ArrowCursor";
+		else
+			cursor = "DragCursor";
+	}
+
+	// Starts dragging an unlocked part the local character clicked.
+	MouseCommand* GrabTool::onMouseDown(const UIEvent& input)
+	{
+		G3D::Vector3 point;
+		PartInstance* part = getUnlockedPartByLocalCharacter(input, point);
+		if (part)
+		{
+			std::vector<Instance*> dragInstances;
+			dragInstances.push_back(getTopSelectable3d(part));
+			return DragTool::onMouseDown(part, point, dragInstances, input, workspace, boost::shared_ptr<Instance>());
+		}
+		return NULL;
+	}
+
+	MouseCommand* GrabTool::isSticky() const
+	{
+		return new GrabTool(workspace);
+	}
+
+	char sHammerTool[] = "Hammer";
+
+	void HammerTool::onMouseIdle(const UIEvent& input)
+	{
+		partInstance = shared_from(getUnlockedPartByLocalCharacter(input));
+	}
+
+	void HammerTool::render3dAdorn(Adorn* adorn)
+	{
+		if (partInstance)
+			partInstance->render3dSelect(adorn, SELECT_LIMIT);
+	}
+
+	const std::string HammerTool::getCursorName() const
+	{
+		return partInstance ? "HammerOverCursor" : "HammerCursor";
+	}
+
+	MouseCommand* HammerTool::isSticky() const
+	{
+		return new HammerTool(workspace);
+	}
+
+	// Destroys the clicked part with a harmless explosion and a bomb sound.
+	MouseCommand* HammerTool::onMouseDown(const UIEvent&)
+	{
+		if (partInstance)
+		{
+			boost::shared_ptr<Explosion> explosion = Creatable<Instance>::create<Explosion>();
+			Explosion::propPosition.setValue(explosion.get(), partInstance->getCoordinateFrame().translation);
+			Explosion::propBlastPressure.setValue(explosion.get(), 0.0f);
+			explosion->setParent(workspace);
+			partInstance->setParent(NULL);
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(BOMB_SOUND);
+		}
+		return NULL;
+	}
+
+	char sLaserTool[] = "Laser";
+
+	const std::string LaserTool::getCursorName() const
+	{
+		return "GunCursor";
+	}
+
+	MouseCommand* LaserTool::isSticky() const
+	{
+		return new LaserTool(workspace);
+	}
+
+	// Draws the red laser line for a few frames after a shot.
+	void LaserTool::render3dAdorn(Adorn* adorn)
+	{
+		if (frames > 0)
+		{
+			--frames;
+			adorn->setObjectToWorldMatrix(G3D::CoordinateFrame());
+			G3D::Color4 color(G3D::Color3::red(), 1.0f);
+			adorn->lineSegment(G3D::LineSegment::fromTwoPoints(origin, target), color, 5.0f);
+		}
+	}
+
+	// Fires a laser from the head and explodes what it hits.
+	MouseCommand* LaserTool::onMouseDown(const UIEvent& input)
+	{
+		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
+		if (head)
+		{
+			origin = head->getCoordinateFrame().translation;
+			G3D::Vector3 hit(0, 0, 0);
+			PartInstance* part = getPart(input, NULL, hit);
+			if (part)
+			{
+				boost::shared_ptr<Explosion> explosion = Creatable<Instance>::create<Explosion>();
+				Explosion::propPosition.setValue(explosion.get(), hit);
+				Explosion::propBlastPressure.setValue(explosion.get(), 0.0f);
+				explosion->setParent(workspace);
+				if (!part->getPartLocked())
+					part->remove();
+				ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(SNAP_SOUND);
+			}
+			frames = 4;
+		}
+		return this;
+	}
+
+	// Resizes the target part by the dragged amount and rejoins it.
+	void ResizeTool::capturedDrag(int axisDelta)
+	{
+		if (!targetPV.expired())
+		{
+			PartInstance* part = static_cast<PartInstance*>(targetPV.lock().get());
+			part->destroyJoints();
+			if (part->resize(localNormalId, axisDelta))
+				ServiceProvider::create<Soundscape::SoundService>(static_cast<Instance*>(workspace))
+				    ->playSound(CLICK_SOUND);
+			part->join();
+		}
+	}
+
+	char sResizeTool[] = "Resize";
+
+	ResizeTool::ResizeTool(Workspace* w)
+	    : Named<ArrowToolBase, sResizeTool>(w), overHandle(false), moveAxis(0), movePerp(0)
+	{
+	}
+
+	// Releases the resize drag and records an undo point.
+	MouseCommand* ResizeTool::onMouseUp(const UIEvent&)
+	{
+		if (captured())
+		{
+			releaseCapture();
+			if (!targetPV.expired())
+			{
+				recordCameraHistory(getName().c_str(), workspace);
+				workspace->getDataState().setDirty(true);
+			}
+		}
+		return NULL;
+	}
+
+	// Draws resize handles on each selected part.
+	void ResizeTool::render3dAdorn(Adorn* adorn)
+	{
+		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
+		std::vector<boost::shared_ptr<Instance> >::const_iterator it;
+		for (it = selection->selection->begin(); it != selection->selection->end(); ++it)
+		{
+			if (PartInstance* part = dynamic_cast<PartInstance*>(it->get()))
+			{
+				DrawAdorn::handles3d(part->getPartSizeXml(), part->getCoordinateFrame(), adorn, HANDLE_RESIZE,
+				    workspace->getGCamera().getCoordinateFrame().translation);
+			}
+		}
+	}
+
+	// Launches a copy of the projectile from the local head toward the mouse.
+	void ShootTool::shoot(const UIEvent& input)
+	{
+		remaining = delay;
+		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
+		if (head)
+		{
+			if (!projectile)
+				projectile = createProjectile();
+			boost::shared_ptr<PartInstance> part =
+			    boost::shared_polymorphic_downcast<PartInstance>(projectile->clone());
+			part->setParent(workspace);
+			part->getPrimitive()->setPV(launch(input, head->getCoordinateFrame()));
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(
+			    static_cast<SoundType>(getShootSound()));
+		}
+	}
+}

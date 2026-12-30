@@ -1,0 +1,182 @@
+// AdornRbxGfxShapes.cpp
+// Sparkle particle effect for adornments.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "RbxGraphics/AdornRbxGfx.h"
+#include "OgreRbx/VisualEngine.h"
+#include <OgreSceneManager.h>
+#include <OgreParticleEmitter.h>
+#include <OgreParticleSystemManager.h>
+#include <OgreMaterialManager.h>
+#include <OgreLogManager.h>
+#include <OgreStringConverter.h>
+
+namespace RBX
+{
+	namespace LDraw2Lua
+	{
+		std::string resolveMapPath(const char* path);
+	}
+
+	static std::string sparkleMaterialScript = "material sparkle/sparkleMatl\n"
+	                                           "{\n"
+	                                           "\ttechnique\n"
+	                                           "\t{\n"
+	                                           "\t\tpass\n"
+	                                           "\t\t{\n"
+	                                           "\t\t\tlighting off\n"
+	                                           "\t\t\tdepth_write off\n"
+	                                           "\t\t\tscene_blend add\n"
+	                                           "\n"
+	                                           "\t\t\ttexture_unit\n"
+	                                           "\t\t\t{\n"
+	                                           "\t\t\t\ttexture sparkle.png\n"
+	                                           "\t\t\t\tcolour_op modulate\n"
+	                                           "\t\t\t}\n"
+	                                           "\t\t}\n"
+	                                           "\t}\n"
+	                                           "}\n";
+	static std::string sparkleParticleScript = "sparkle/sparkle1\n"
+	                                           "{\n"
+	                                           "\tquota\t40\n"
+	                                           "\tmaterial\tsparkle/sparkleMatl\n"
+	                                           "\tparticle_width\t1\n"
+	                                           "\tparticle_height\t1\n"
+	                                           "\tcull_each\tfalse\n"
+	                                           "\trenderer\tbillboard\n"
+	                                           "\tsorted\tfalse\n"
+	                                           "\tlocal_space\tfalse\n"
+	                                           "\titeration_interval\t0\n"
+	                                           "\tnonvisible_update_timeout\t0\n"
+	                                           "\tbillboard_type\tpoint\n"
+	                                           "\tbillboard_origin\tcenter\n"
+	                                           "\tbillboard_rotation_type\tvertex\n"
+	                                           "\tcommon_up_vector\t0 1 0\n"
+	                                           "\tpoint_rendering\tfalse\n"
+	                                           "\taccurate_facing\tfalse\n"
+	                                           "\n"
+	                                           "\temitter Point\n"
+	                                           "\t{\n"
+	                                           "\t\tangle\t180\n"
+	                                           "\t\tcolour\t0.3 0.3 0.3 .6\n"
+	                                           "\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
+	                                           "\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
+	                                           "\t\tdirection\t0 -1 0\n"
+	                                           "\t\temission_rate\t160\n"
+	                                           "\t\tposition\t0 0 0\n"
+	                                           "\t\tvelocity_min\t5\n"
+	                                           "\t\tvelocity_max\t10\n"
+	                                           "\t\tduration\t.2\n"
+	                                           "\t\ttime_to_live\t1\n"
+	                                           "\t}\n"
+	                                           "\n"
+	                                           "\taffector Rotator\n"
+	                                           "\t{\n"
+	                                           "\t\trotation_speed_range_end 360\n"
+	                                           "\t\trotation_range_start 0\n"
+	                                           "\t\trotation_range_end   360\n"
+	                                           "\t}\n"
+	                                           "\n"
+	                                           "}\n";
+
+	// Creates or reuses a sparkle particle system at the current position.
+	void AdornRbxGfx::sparkle()
+	{
+		Ogre::Vector3 pos;
+		{
+			const Ogre::Matrix3& rotation = reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation);
+			Ogre::Quaternion orientation(1, 0, 0, 0);
+			orientation.FromRotationMatrix(rotation);
+			pos = rootNode
+			          ->createChildSceneNode(
+			              reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), orientation)
+			          ->getPosition();
+		}
+		char key[64];
+		_snprintf(key, sizeof(key), "%.1f %.1f %.1f", pos.x, pos.y, pos.z);
+
+		if (sparkles.find(key) != sparkles.end())
+		{
+			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(sparkles[key]->getAttachedObject(0));
+			if (system->getNumParticles())
+				return;
+			system->getEmitter(0)->setEnabled(false);
+			system->setParticleQuota(1);
+			sparkles.erase(sparkles.find(key));
+			return;
+		}
+
+		std::vector<std::map<std::string, Ogre::SceneNode*>::iterator> finished;
+		std::map<std::string, Ogre::SceneNode*>::iterator it;
+		for (it = sparkles.begin(); it != sparkles.end(); ++it)
+		{
+			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
+			if (system->getNumParticles() == 0)
+				finished.push_back(it);
+		}
+		for (unsigned int j = 0; j < finished.size(); ++j)
+		{
+			Ogre::ParticleSystem* system =
+			    static_cast<Ogre::ParticleSystem*>(finished[j]->second->getAttachedObject(0));
+			system->getEmitter(0)->setEnabled(false);
+			sparkles.erase(finished[j]);
+			system->setParticleQuota(1);
+		}
+
+		Ogre::SceneNode* node;
+		unsigned int i;
+		for (i = 0; i < sparkleNodes.size(); ++i)
+		{
+			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(sparkleNodes[i]->getAttachedObject(0));
+			if (!system->getEmitter(0)->getEnabled())
+			{
+				node = sparkleNodes[i];
+				sparkles[key] = node;
+				node->setPosition(pos.x, pos.y, pos.z);
+				Ogre::ParticleSystem* reused = static_cast<Ogre::ParticleSystem*>(node->getAttachedObject(0));
+				reused->getEmitter(0)->setEnabled(true);
+				reused->_update(0.001f);
+				break;
+			}
+		}
+
+		if (i == sparkleNodes.size())
+		{
+			if (!Ogre::MaterialManager::getSingleton().resourceExists("sparkle/sparkleMatl"))
+			{
+				Ogre::DataStreamPtr materialStream(new Ogre::MemoryDataStream(
+				    (void*)sparkleMaterialScript.c_str(), sparkleMaterialScript.size() + 1, false));
+				Ogre::MaterialManager::getSingleton().parseScript(materialStream, "General");
+				Ogre::MaterialPtr material = Ogre::MaterialManager::getSingleton().getByName("sparkle/sparkleMatl");
+				material->getTechnique(0)->getPass(0)->getTextureUnitState(0)->setTextureName(
+				    LDraw2Lua::resolveMapPath("textures\\sparkle.png"));
+				if (Ogre::ParticleSystemManager::getSingleton().getTemplate("sparkle/sparkle1") == NULL)
+				{
+					Ogre::DataStreamPtr particleStream(new Ogre::MemoryDataStream(
+					    (void*)sparkleParticleScript.c_str(), sparkleParticleScript.size() + 1, false));
+					Ogre::ParticleSystemManager::getSingleton().parseScript(particleStream, "General");
+				}
+			}
+			if (sparkleRoot == NULL)
+			{
+				sparkleRoot = visualEngine->getSceneManager()->getRootSceneNode()->createChildSceneNode(
+				    visualEngine->getSceneManager()->getName() + "rbxsparkle", Ogre::Vector3::ZERO,
+				    Ogre::Quaternion::IDENTITY);
+			}
+			Ogre::ParticleSystem* system = visualEngine->getSceneManager()->createParticleSystem(
+			    visualEngine->getSceneManager()->getName() + "sparkle" + Ogre::StringConverter::toString(i),
+			    "sparkle/sparkle1");
+			if (system == NULL)
+			{
+				Ogre::LogManager::getSingleton().logMessage("RBX Error creating psys. John is an idiot.");
+				return;
+			}
+			system->getEmitter(0);
+			node = sparkleRoot->createChildSceneNode(Ogre::Vector3::ZERO, Ogre::Quaternion::IDENTITY);
+			node->attachObject(system);
+			sparkleNodes.push_back(node);
+			sparkles[key] = node;
+			Ogre::LogManager::getSingleton().logMessage("RBX created " + system->getName());
+		}
+		node->setPosition(pos.x, pos.y, pos.z);
+	}
+}

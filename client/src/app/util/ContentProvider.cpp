@@ -1,0 +1,700 @@
+// ContentProvider.cpp
+// ContentProvider asset loading, LDraw2Lua converter, and MD5Hasher.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+#include "util/ContentProvider.h"
+
+typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
+    boost::_mfi::mf0<RBX::worker_thread::work_result, RBX::ContentProvider>,
+    boost::_bi::list1<boost::_bi::value<RBX::ContentProvider*> > > ContentProviderBind;
+#include "util/Http.h"
+#include "v8xml/SerializerV2.h"
+#include <boost/iostreams/copy.hpp>
+#include "util/LDrawMapRoot.h"
+#include <atlpath.h>
+#include "util/FileSystem.h"
+#include "util/MD5Hasher.h"
+
+namespace boost
+{
+	template <>
+	template <>
+	function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
+	    ContentProviderBind target, int) throw()
+	    : function_base()
+	{
+		assign_to(target);
+	}
+}
+
+namespace RBX
+{
+	// Orders content ids by their text.
+	inline bool operator<(const ContentId& a, const ContentId& b)
+	{
+		return a.toString() < b.toString();
+	}
+
+	// Returns the content's data as a string, reading it from the cached file if needed.
+	boost::shared_ptr<const std::string> ContentProvider::getContentString(const ContentId& id)
+	{
+		CachedContent* content = loadContent(id, 1, NULL);
+		if (!content)
+			return boost::shared_ptr<const std::string>();
+		boost::mutex::scoped_lock lock(contentCacheMutex);
+		if (!content->data)
+		{
+			std::ifstream file(content->filename->c_str(), std::ios::in | std::ios::binary, _SH_DENYNO);
+			std::ostringstream data(std::ios::out);
+			boost::iostreams::copy(file, data);
+			content->data.reset(new std::string(data.str()));
+		}
+		return content->data;
+	}
+
+	bool ContentProvider::hasContent(ContentId id)
+	{
+		return loadContent(id, 0, 0) != 0;
+	}
+
+	// Reports whether content is pending, failed or ready, giving its file name when ready.
+	// INFERRED: name requestContentFile (00562670).
+	void ContentProvider::requestContentFile(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
+	{
+		CachedContent* content = loadContent(id, 1, NULL);
+		if (!content)
+		{
+			if (id.isHttp() && !isUrlBad(id.c_str()))
+			{
+				result = (::RBX::RequestResult)0;
+				return;
+			}
+			result = (::RBX::RequestResult)2;
+			return;
+		}
+		if (!registerFile(content))
+		{
+			result = (::RBX::RequestResult)2;
+			return;
+		}
+		filename = *content->filename;
+		result = (::RBX::RequestResult)1;
+	}
+
+	ContentId ContentId::fromAssets(const char* path)
+	{
+		std::string prefix("rbxasset://");
+		return ContentId(prefix + path);
+	}
+
+	// Worker step that downloads the next queued request and runs its callbacks.
+	worker_thread::work_result ContentProvider::processRequests()
+	{
+		ContentRequest request;
+		{
+			boost::mutex::scoped_lock lock(requestSync);
+			if (requestQueue.empty())
+				return worker_thread::done;
+			request = requestQueue.front();
+		}
+		boost::shared_ptr<std::string> text(new std::string);
+		::RBX::RequestResult result;
+		try
+		{
+			try
+			{
+				Http(request.id.toString()).get(*text);
+				result = Succeeded;
+			}
+			catch (std::exception&)
+			{
+				result = Failed;
+				boost::mutex::scoped_lock lock(requestSync);
+				{
+					FailedUrl failed(request.id.c_str());
+					failedUrls.push_front(failed);
+				}
+				throw;
+			}
+			boost::mutex::scoped_lock lock(contentCacheMutex);
+			contentCache[request.id].data = text;
+		}
+		catch (std::exception& error)
+		{
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Content failed for %s because %s", request.id.c_str(), error.what());
+		}
+		std::for_each(
+		    request.callbacks.begin(), request.callbacks.end(), boost::bind(&::RBX::readContent, _1, result, text));
+		boost::mutex::scoped_lock lock(requestSync);
+		requestQueue.erase(requestQueue.begin());
+		return worker_thread::more;
+	}
+	template <>
+	Reflection::ClassDescriptor& Reflection::Described<ContentProvider, sContentProvider,
+	    NonFactoryProduct<Instance, sContentProvider> >::classDescriptor()
+	{
+		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), sContentProvider);
+		return descriptor;
+	}
+	ContentProvider::ContentProvider()
+	{
+		requestProcessor.reset(new worker_thread(boost::bind(&ContentProvider::processRequests, this), "rbx_content"));
+	}
+	ContentProvider::~ContentProvider()
+	{
+		requestProcessor->join();
+	}
+
+	ContentProvider::FailedUrl::FailedUrl(const char* value)
+	    : url(value), expiration(boost::posix_time::second_clock::local_time() + boost::posix_time::minutes(5))
+	{
+	}
+
+	// True if the URL failed recently; also drops expired failure entries.
+	bool ContentProvider::isUrlBad(const char* url)
+	{
+		boost::mutex::scoped_lock lock(requestSync);
+		std::list<FailedUrl>::iterator end = failedUrls.end();
+		std::list<FailedUrl>::iterator iter = failedUrls.begin();
+		for (; iter != end; iter++)
+		{
+			if (boost::posix_time::second_clock::local_time() >= iter->expiration)
+			{
+				failedUrls.erase(iter, end);
+				return false;
+			}
+			else if (iter->url == url)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// Loads content synchronously and returns a file path for it, throwing on failure.
+	std::string ContentProvider::getFile(ContentId ticket)
+	{
+		CachedContent* content = loadContent(ticket, /* SyncHttpRequest */ 2, 0);
+		if (content && registerFile(content))
+			return *content->filename;
+		throw std::runtime_error(G3D::format("Unable to load %s", ticket.c_str()));
+	}
+
+	// Parses the content as an XML model and loads its instances.
+	void ContentProvider::load(ContentId id, std::vector<boost::shared_ptr<Instance> >& instances)
+	{
+		boost::scoped_ptr<std::istream> stream(getContent(id));
+		TextXmlParser machine(stream->rdbuf());
+		boost::scoped_ptr<XmlElement> root(machine.parse());
+		SerializerV2().loadInstances(root.get(), instances);
+	}
+
+	// Makes sure a cached item has a file on disk, writing its data out by hash.
+	bool ContentProvider::registerFile(CachedContent* item)
+	{
+		CachedContent temp;
+		{
+			boost::mutex::scoped_lock lock(contentCacheMutex);
+			temp = *item;
+		}
+		if (!temp.filename)
+		{
+			std::istringstream stream(*temp.data);
+			ContentId hash = registerImageContent(stream, Name::getNullName());
+			std::string filename = findHashFile(hash);
+			if (filename.empty())
+				return false;
+			temp.filename.reset(new std::string(filename));
+			boost::mutex::scoped_lock lock(contentCacheMutex);
+			*item = temp;
+		}
+		return true;
+	}
+
+	boost::shared_ptr<const std::string> ContentProvider::requestContentString(ContentId id)
+	{
+		CachedContent* content = loadContent(id, 1, NULL);
+		if (!content)
+			return boost::shared_ptr<const std::string>();
+
+		boost::mutex::scoped_lock lock(contentCacheMutex);
+		if (!content->data)
+		{
+			std::ifstream stream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary);
+			std::ostringstream data;
+			boost::iostreams::copy(stream, data);
+			content->data.reset(new std::string(data.str()));
+		}
+		return content->data;
+	}
+
+	// Calls a content callback with the data as a stream and logs any exception.
+	void readContent(RequestCallback callback, RequestResult result, boost::shared_ptr<const std::string> text)
+	{
+		try
+		{
+			std::istringstream input(*text);
+			callback(result, input);
+		}
+		catch (std::exception& error)
+		{
+			StandardOut::singleton()->print(MESSAGE_ERROR, "ContentProvider callback exception: %s", error.what());
+		}
+	}
+
+	namespace LDraw2Lua
+	{
+		extern boost::once_flag assetFolderOnce;
+		extern std::string assetFolder;
+		void initializeAssetFolder();
+
+		std::string originalAssetFolder()
+		{
+			boost::call_once(&initializeAssetFolder, assetFolderOnce);
+			return assetFolder;
+		}
+
+		// Returns the full path of a file under the asset folder.
+		std::string resolveMapPath(const char* path)
+		{
+			typedef std::string(__cdecl * Append)(const std::string&, const char*);
+			Append append = &std::operator+ <char, std::char_traits<char>, std::allocator<char> >;
+			return static_cast<const std::string&>(append(originalAssetFolder(), path));
+		}
+	}
+}
+
+// Requests content and calls back immediately if cached, otherwise once it arrives.
+void RBX::ContentProvider::requestContent(
+    const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
+{
+	CachedContent* content = loadContent(id, 1, &callback);
+	if (content)
+	{
+		if (content->data)
+		{
+			callback((::RBX::RequestResult)1,
+			    static_cast<std::istream&>(std::istringstream(*content->data, std::ios_base::in)));
+		}
+		else
+		{
+			callback((::RBX::RequestResult)1,
+			    static_cast<std::istream&>(
+			        std::ifstream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary, _SH_DENYNO)));
+		}
+	}
+}
+
+// True for strings starting with http or https.
+bool RBX::ContentProvider::isUrl(const std::string& value)
+{
+	if (value.find("http://") == 0)
+		return true;
+	bool https = value.find("https://") == 0;
+	return https;
+}
+
+namespace RBX
+{
+	// Converts an MD5 hex string to the old form that drops leading zeros in each byte.
+	std::string MD5Hasher::convertToLegacyHash(std::string hash)
+	{
+		std::string result;
+		for (int i = 0; i < 32; i += 2)
+		{
+			if (hash[i] != '0')
+				result += hash[i];
+			result += hash[i + 1];
+		}
+		return result;
+	}
+
+	// Returns a stream over the content, from memory or from its cached file.
+	std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
+	{
+		CachedContent* content = loadContent(id, 2, 0);
+		if (!content)
+			throw std::runtime_error(G3D::format("Unable to load %s", id.c_str()));
+		if (content->data)
+			return std::auto_ptr<std::istream>(new std::istringstream(*content->data, std::ios::in));
+		return std::auto_ptr<std::istream>(
+		    new std::ifstream(content->filename->c_str(), std::ios::in | std::ios::binary));
+	}
+
+	ContentId ContentId::fromAssets(const std::string& filePath)
+	{
+		return fromAssets(filePath.c_str());
+	}
+
+	namespace LDraw2Lua
+	{
+		std::auto_ptr<LDraw2RobloxMapRoot> currentMap;
+		boost::once_flag assetFolderOnce = BOOST_ONCE_INIT;
+		std::string assetFolder;
+
+		// Sets the asset folder to Roblox content under the common application data path.
+		void initializeAssetFolder()
+		{
+			char path[MAX_PATH];
+			if (SHGetFolderPathAndSubDirA(NULL, CSIDL_COMMON_APPDATA, NULL, 0, "Roblox\\content\\", path) == S_OK)
+				assetFolder = path;
+			else
+				StandardOut::singleton()->print(MESSAGE_WARNING, "Failed to get asset folder from registry");
+		}
+	}
+
+	// Looks up content in the cache, or loads it from asset, file or web as the mode asks.
+	ContentProvider::CachedContent* ContentProvider::loadContent(
+	    ContentId id, int mode, const RequestCallback* callback)
+	{
+		if (id.isNull())
+			return NULL;
+		{
+			boost::mutex::scoped_lock lock(contentCacheMutex);
+			std::map<ContentId, CachedContent>::iterator found = contentCache.find(id);
+			if (found != contentCache.end())
+				return &found->second;
+		}
+		if (id.isAsset())
+		{
+			boost::shared_ptr<const std::string> filename(new std::string(findAsset(id)));
+			if (filename->empty())
+				return NULL;
+			boost::mutex::scoped_lock lock(contentCacheMutex);
+			CachedContent& content = contentCache[id];
+			content.filename = filename;
+			return &content;
+		}
+		else
+		{
+			boost::shared_ptr<const std::string> filename(new std::string(findHashFile(id)));
+			if (!filename->empty())
+			{
+				boost::mutex::scoped_lock lock(contentCacheMutex);
+				CachedContent& content = contentCache[id];
+				content.filename = filename;
+				return &content;
+			}
+		}
+		if (id.isHttp())
+		{
+			switch (mode)
+			{
+				case 1:
+				{
+					boost::mutex::scoped_lock lock(requestSync);
+					if (!isUrlBad(id.c_str()))
+					{
+						std::list<ContentRequest>::iterator found =
+						    std::find(requestQueue.begin(), requestQueue.end(), id);
+						if (found == requestQueue.end())
+						{
+							requestQueue.push_back(ContentRequest());
+							ContentRequest& request = requestQueue.back();
+							request.id = id;
+							if (callback)
+								request.callbacks.push_back(*callback);
+						}
+						else if (callback)
+						{
+							found->callbacks.push_back(*callback);
+						}
+					}
+					requestProcessor->wake();
+					break;
+				}
+				case 2:
+				{
+					boost::shared_ptr<std::string> text(new std::string);
+					try
+					{
+						Http(id.toString()).get(*text);
+					}
+					catch (std::exception&)
+					{
+						boost::mutex::scoped_lock lock(requestSync);
+						{
+							FailedUrl failed(id.c_str());
+							failedUrls.push_front(failed);
+						}
+						throw;
+					}
+					boost::mutex::scoped_lock lock(contentCacheMutex);
+					CachedContent& content = contentCache[id];
+					content.data = text;
+					return &content;
+				}
+			}
+		}
+		return NULL;
+	}
+
+	// Returns the cache directory, optionally creating it.
+	static ATL::CPath getLocalCachePath(bool createPath)
+	{
+		ATL::CPath path;
+		if (createPath)
+		{
+			static std::string cached = FileSystem::getCacheDirectory(true);
+			path.m_strPath = cached.c_str();
+		}
+		else
+		{
+			static std::string cached = FileSystem::getCacheDirectory(false);
+			path.m_strPath = cached.c_str();
+		}
+		return path;
+	}
+
+	// Reads embedded content from a stream into the cache file, skipping it if already present.
+	ContentId ContentProvider::readContent(const char* id, std::istream& stream, unsigned long dataLength)
+	{
+		ContentId result(id);
+
+		if (hasContent(result))
+		{
+			stream.clear();
+			stream.seekg(dataLength, std::ios_base::cur);
+		}
+		else
+		{
+			ATL::CPath filePath = getLocalCachePath(true);
+			filePath.Append(result.c_str());
+
+			std::ofstream content;
+			content.open(filePath, std::ios_base::out | std::ios_base::binary);
+
+			for (; dataLength > 0; --dataLength)
+			{
+				char data;
+				stream.get(data);
+				content << data;
+			}
+		}
+
+		return result;
+	}
+
+	// Opens a Windows crypto provider and creates an MD5 hash.
+	MD5HasherImpl::MD5HasherImpl() : hProv(NULL), hHash(NULL), result()
+	{
+		if (!CryptAcquireContextA(&hProv, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT))
+		{
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Error during CryptAcquireContext. GetLastError = %d", GetLastError());
+		}
+
+		if (!CryptCreateHash(hProv, CALG_MD5, NULL, NULL, &hHash))
+		{
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Error during CryptCreateHash. GetLastError = %d", GetLastError());
+		}
+	}
+
+	// Adds a byte buffer to the hash.
+	void MD5HasherImpl::addData(const char* data, size_t nBytes)
+	{
+		if (!CryptHashData(hHash, (const BYTE*)data, (DWORD)nBytes, 0))
+		{
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Error during CryptHashData. GetLastError = %d", GetLastError());
+		}
+	}
+
+	// Adds a string's bytes to the hash.
+	void MD5HasherImpl::addData(const std::string& data)
+	{
+		if (!CryptHashData(hHash, (const BYTE*)data.c_str(), (DWORD)data.length(), 0))
+		{
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Error during CryptHashData. GetLastError = %d", GetLastError());
+		}
+	}
+
+	// Hashes a whole stream from the start in 1 KB blocks.
+	void MD5HasherImpl::addData(std::istream& data)
+	{
+		data.clear();
+		data.seekg(0, std::ios_base::beg);
+
+		char buffer[1024];
+		do
+		{
+			data.read(buffer, sizeof(buffer));
+			addData(buffer, data.gcount());
+		} while (data.gcount() > 0);
+	}
+
+	std::string MD5HasherImpl::toString()
+	{
+		c_str();
+		return result;
+	}
+
+	// Finishes the hash and returns it as a hex string, computed once.
+	const char* MD5HasherImpl::c_str()
+	{
+		if (result.size() == 0)
+		{
+			DWORD hashSize;
+			DWORD hashSizeLen = sizeof(DWORD);
+			if (!CryptGetHashParam(hHash, HP_HASHSIZE, (BYTE*)&hashSize, &hashSizeLen, 0))
+			{
+				StandardOut::singleton()->print(
+				    MESSAGE_ERROR, "Error during CryptGetHashParam. GetLastError = %d", GetLastError());
+			}
+
+			char* hashValue = new char[hashSize];
+			if (!CryptGetHashParam(hHash, HP_HASHVAL, (BYTE*)hashValue, &hashSize, 0))
+			{
+				StandardOut::singleton()->print(
+				    MESSAGE_ERROR, "Error during CryptGetHashParam. GetLastError = %d", GetLastError());
+			}
+
+			for (DWORD i = 0; i < hashSize; ++i)
+			{
+				ATL::CString temp;
+				temp.Format("%02x", (unsigned char)hashValue[i]);
+				result += temp.GetString();
+			}
+
+			delete[] hashValue;
+		}
+
+		return result.c_str();
+	}
+
+	MD5Hasher* MD5Hasher::create()
+	{
+		return new MD5HasherImpl();
+	}
+
+	ContentRequest::ContentRequest(const ContentRequest& other) : id(other.id), callbacks(other.callbacks) {}
+
+	ContentRequest::ContentRequest() {}
+
+	ContentRequest::~ContentRequest() {}
+
+	// Deletes the files in the local content cache folder.
+	// INFERRED: name after the 2007 client ContentProvider::clearFileCache
+	void clearFileCache()
+	{
+		ATL::CPath path = getLocalCachePath(false);
+		if (path.m_strPath != "")
+		{
+			WIN32_FIND_DATA FindFileData;
+			HANDLE hFind = FindFirstFile(path.m_strPath + "*.*", &FindFileData);
+			if (hFind != INVALID_HANDLE_VALUE)
+			{
+				do
+				{
+					if (!(FindFileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+						DeleteFile(path.m_strPath + FindFileData.cFileName);
+				} while (FindNextFile(hFind, &FindFileData));
+			}
+		}
+	}
+
+	// Stores image data in the cache under its MD5 hash and returns that content id.
+	ContentId registerImageContent(std::istream& content, const Name& mimeType)
+	{
+		ContentId id;
+		{
+			boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
+			hasher->addData(content);
+			id = ContentId(hasher->toString(), mimeType);
+		}
+		ATL::CPath filePath = getLocalCachePath(true);
+		filePath.Append(id.c_str());
+		if (!filePath.FileExists())
+		{
+			std::ofstream output(filePath, std::ios::binary | std::ios::out);
+			content.clear();
+			content.seekg(0, std::ios::beg);
+			do
+			{
+				char buffer[1024];
+				content.read(buffer, sizeof(buffer));
+				output.write(buffer, content.gcount());
+			} while (content.gcount() > 0);
+		}
+		return id;
+	}
+
+	// Returns the cached file path for a content id, or empty if missing.
+	std::string findHashFile(ContentId contentId)
+	{
+		ATL::CPath cachePath = getLocalCachePath(true);
+		ATL::CPath filePath = cachePath;
+		filePath.Append(contentId.c_str());
+		if (!filePath.FileExists())
+			return "";
+		return std::string(filePath);
+	}
+
+	// Returns the asset-folder path for an asset id, or empty if missing.
+	std::string findAsset(ContentId contentId)
+	{
+		const char* suffix = contentId.c_str();
+		suffix += 11;
+		ATL::CPath path((LDraw2Lua::originalAssetFolder() + suffix).c_str());
+		if (!path.FileExists())
+			return "";
+		return std::string(path);
+	}
+
+	typedef std::vector<boost::shared_ptr<Instance> > LoadedInstances;
+	typedef boost::function<void(ContentProvider::RequestResult, boost::shared_ptr<LoadedInstances>)> LoadedCallback;
+
+	// Parses downloaded XML into instances and passes them with the result to the callback.
+	static void loadInstances(::RBX::RequestResult result, std::istream& stream, LoadedCallback callback)
+	{
+		boost::shared_ptr<LoadedInstances> instances(new LoadedInstances());
+		if (result == Succeeded)
+		{
+			TextXmlParser machine(stream.rdbuf());
+			boost::scoped_ptr<XmlElement> root(machine.parse());
+			SerializerV2().loadInstances(root.get(), *instances);
+		}
+		callback(static_cast<ContentProvider::RequestResult>(result), instances);
+	}
+
+	void ContentProvider::load(const ContentId& id, LoadedCallback callback)
+	{
+		requestContent(id, boost::bind(&loadInstances, _1, _2, callback));
+	}
+
+	// Changes the asset folder, rejecting relative or missing paths.
+	void ContentProvider::setAssetFolder(const char* sPath)
+	{
+		LDraw2Lua::originalAssetFolder();
+		StandardOut::singleton()->print(MESSAGE_INFO, "setAssetFolder %s", sPath);
+		ATL::CPath path(sPath);
+		if (PathIsRelative(path))
+			throw std::runtime_error(G3D::format("The path '%s' is a relative path", (const char*)path));
+		if (!PathIsDirectory(path))
+			throw std::runtime_error(G3D::format("The path '%s' does not exist", (const char*)path));
+		path.AddBackslash();
+		LDraw2Lua::assetFolder = path;
+	}
+
+	std::string ContentProvider::assetFolder() const
+	{
+		return LDraw2Lua::assetFolder;
+	}
+
+	bool operator!=(const ContentId& a, const ContentId& b)
+	{
+		return a.toString() != b.toString();
+	}
+
+	// INFERRED: operator== has no out-of-line copy in the exe (< 0055bd50 and != 0055bd60 do)
+	bool operator==(const ContentId& a, const ContentId& b)
+	{
+		return a.toString() == b.toString();
+	}
+
+	char sContentProvider[] = "ContentProvider";
+}

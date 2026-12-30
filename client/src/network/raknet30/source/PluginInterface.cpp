@@ -1,0 +1,59 @@
+// PluginInterface.cpp
+// RakNet library: default no-op hooks for network plugins.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "PluginInterface.h"
+#include "v8datamodel/LocalBackpack.h"
+#include "util/Name.h"
+
+PluginInterface::~PluginInterface()
+{
+}
+
+void PluginInterface::OnAttach(RakPeerInterface*)
+{
+}
+
+void PluginInterface::OnDetach(RakPeerInterface*)
+{
+}
+
+void PluginInterface::OnStartup(RakPeerInterface*)
+{
+}
+
+void PluginInterface::Update(RakPeerInterface*)
+{
+}
+
+PluginReceiveResult PluginInterface::OnReceive(RakPeerInterface*, Packet*)
+{
+	return RR_CONTINUE_PROCESSING;
+}
+
+void PluginInterface::OnShutdown(RakPeerInterface*)
+{
+}
+
+void PluginInterface::OnCloseConnection(RakPeerInterface*, SystemAddress)
+{
+}
+
+void PluginInterface::OnDirectSocketSend(const char*, const unsigned, SystemAddress)
+{
+}
+
+void PluginInterface::OnDirectSocketReceive(const char*, const unsigned, SystemAddress)
+{
+}
+
+void PluginInterface::OnInternalPacket(InternalPacket*, unsigned, SystemAddress, RakNetTime, bool)
+{
+}
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+
+PluginInterface::PluginInterface() {}
+
+struct Q2Global9336b0 { void forward(int); };
+extern Q2Global9336b0 g_q2_9336b0;

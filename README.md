@@ -58,13 +58,21 @@ Recovered sources, portable agent evidence and historical research reports are p
 in [RoConstruct-findings](https://github.com/colingsnyder2-ux/RoConstruct-findings)
 ([latest source ZIP](https://github.com/colingsnyder2-ux/RoConstruct-findings/releases/download/findings-latest/roconstruct-findings-src.zip)).
 
-## Native rebuild
+## Repository Layout & Branches
 
-Work locally in `rebuild/2008-06/`. Its `Source/App`, `Source/Network`, `Source/RbxView`, and `Source/Rendering` views expose the shared Roblox source tree; `native-headers/` and `native-classes/` hold recovered declarations and implementations. See `rebuild/2008-06/SOURCE_LAYOUT.txt` for build inputs and audit locations.
+- **`main`**: Clean recovered 2008-06 client source (`client/`), build/verification gate (`work/native-client/{link,layout}`), trimmed function-mining toolkit (`roc/`), mods (`mods/`), tests (`tests/`), and docs (`docs/`).
+- **`banland`**: Self-contained `banland.dev` web/WASM build (`rebuild/`).
+- **`gh-pages`**: Static progress website.
+- **`archive/*` tags**: Read-only snapshots of retired historical branches (`archive/pre-reorg-main-20261230`, `archive/layout-2008-06-20261230`, `archive/native-search-20261230`, etc.).
 
-The [findings source package](https://github.com/colingsnyder2-ux/RoConstruct-findings/tree/main/2008-06) exports assembled C++, configs, patches, runtime harnesses and verification metadata. Native runtime integration remains partial. Run its `compile_test.bat` with `ROC_ROOT` pointing to this configured tooling checkout.
+## Recovered 2008-06 Client (`client/`)
 
-Keep current native work under `rebuild/2008-06/`; source exports are maintained in findings. `integration-status.json` distinguishes source-only recovery, inactive compiler probes, linked code, and scoped runtime evidence. `roc rebuild 2008-06 install` restores missing build inputs from findings while preserving existing files; generated build artifacts remain local.
+The clean, byte-equivalent, Play-Solo-verified Roblox 2008-06 client lives directly in `client/`:
+
+- `client/src/` — 140 non-vendor `.cpp` files + 321 headers (`app/`, `network/`, `rbxview/`, `rendering/`, `win/`)
+- `client/libraries/` — vendored 2008 third-party libraries (Boost, G3D, JPEG, Lua, MFC/ATL, Ogre, RakNet, Scintilla, XTP, zlib)
+- `client/variants/` — the 21 active single-file header variants referenced by `client/evidence.json`
+- `scripts/run_client.cmd` — launches the latest built `out/one-build/run/srcgate-*.exe` visibly for local testing
 
 ## Rules
 

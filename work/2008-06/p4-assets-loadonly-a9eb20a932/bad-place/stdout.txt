@@ -1,1 +1,0 @@
-could not read place: C:\Users\colin\RoConstruct\work\2008-06\p4-assets-loadonly-a9eb20a932\bad-place\absent.rbxl

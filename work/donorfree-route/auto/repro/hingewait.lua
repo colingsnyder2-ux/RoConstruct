@@ -1,1 +1,0 @@
-local h=Instance.new("Part") h.TopSurface=Enum.SurfaceType.Hinge h.Anchored=true h.Parent=workspace wait(2) local v=Instance.new("StringValue") v.Parent=workspace

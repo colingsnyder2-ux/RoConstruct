@@ -44,9 +44,14 @@ dist/
 docs/data/
 docs/integration.json
 
-# Native rebuild build output stays local; the mined Source tree is published in RoConstruct-findings.
+# Native rebuild build output & banland-branch shared trees stay local on main.
+/out/
 /rebuild/*/out/
 /rebuild/*/Source/
+/rebuild/2008-06/layout/
+/rebuild/2008-06/native-classes/
+/rebuild/2008-06/native-headers/
+/rebuild/2008-06/wasm-client/
 
 # Compiler scratch belongs under work/.
 /*.obj

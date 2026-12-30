@@ -1,3 +1,0 @@
-Camera.cpp
-Unknown compiler version - please run the configure tests and report the results
-cl : Command line warning D9025 : overriding '/D_RELEASEASSERT' with '/U_RELEASEASSERT'

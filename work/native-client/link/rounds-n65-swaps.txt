@@ -1,4 +1,0 @@
-pre5961_pre5871_unplaced.lib=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dls/2/pre5961_pre5871_unplaced.lib
-CreateObjFix.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dls/2/CreateObjFix.obj
-GuiItem.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dls/2/GuiItem.obj
-pre5962_pre5872_analog_nodz.lib=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dls/3/pre5962_pre5872_analog_nodz.lib

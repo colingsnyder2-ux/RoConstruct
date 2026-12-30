@@ -1,1 +1,0 @@
-rgmain.lib=C:\Users\colin\RoConstruct\work\native-client\link\implibs\fmodex_setud.lib
