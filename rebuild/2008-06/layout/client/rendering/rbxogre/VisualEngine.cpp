@@ -1,8 +1,6 @@
 // VisualEngine.cpp
 // Ogre FrameHistory, VisualEngine setup/rendering, and RBX::OgreUtil.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreRbx/RbxAdornState.h"
-#include <OgreManualObject.h>
 #include "ViewNew/RenderBaseMesh.h"
 
 #include <ddraw.h>

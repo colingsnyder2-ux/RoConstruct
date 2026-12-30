@@ -12,18 +12,7 @@
 #include "RenderLib/TextureProxy.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/BrickMesh.h"
-#include "v8tree/ServiceFind.h"
-#include "OgreRbx/OgreException.h"
-#include "RenderLib/RenderSceneNew.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Lighting.h"
-#include "OgreRbx/VisualEngine.h"
-#include "OgreRbx/RbxSceneManager.h"
-#include "v8datamodel/Sky.h"
-#include <OgreMaterialManager.h>
-#include <OgreLogManager.h>
 #include "rbxview/ViewG3D.h"
-#include "ViewNew/QuadVolumeFace.h"
 
 // The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard
 // that util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).

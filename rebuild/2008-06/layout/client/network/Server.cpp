@@ -1,26 +1,10 @@
 // Server.cpp
 // NetworkServer, Server::ClientProxy replicator, and incoming client packet dispatch.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/ContentProvider.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/TimerService.h"
 #include "v8datamodel/Backpack.h"
 #include "Network/Players.h"
-#include "humanoid/Humanoid.h"
-#include "security/SecurityContext.h"
-#include "v8xml/XmlSerializer.h"
-#include "util/Http.h"
-#include <boost/algorithm/string.hpp>
-#include "v8datamodel/Feature.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Teams.h"
-#include "reflection/signal.inl"
-#include "util/Region2.h"
 #include "v8tree/ServiceFind.h"
-#include "v8datamodel/Accoutrement.h"
 
-#include "Network/Client.h"
 #include "Network/Server.h"
 #include "Network/API.h"
 #include "Network/NetworkSettings.h"
@@ -61,13 +45,7 @@ namespace RBX
 			// PluginInterface slot 5 override for incoming client packets.
 			virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet) override; // 004a2c20
 		};
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		char sServer[] = "NetworkServer";
 
 		// Allows 64 connections and requires the version as password.

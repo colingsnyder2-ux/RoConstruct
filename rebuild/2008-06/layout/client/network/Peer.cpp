@@ -1,29 +1,20 @@
 // Peer.cpp
 // NetworkPeer and FilePacketLogger.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "../../libraries/raknet30-2008/Source/BitStream.h"
 #include "Network/PhysicsSenders.h"
 #include "Network/NetworkSettings.h"
 #include "util/Streaming.h"
 #include "v8datamodel/ModelInstance.h"
 #include "Network/Replicator.h"
-#include "v8world/Assembly.h"
 #include "v8datamodel/Backpack.h"
-#include "v8tree/InstanceAncestry.h"
-#include "util/scopedassign.h"
-#include <boost/algorithm/string.hpp>
 #include "Network/Players.h"
-#include "MessageIdentifiers.h"
 #include "Network/PacketIds.h"
 #include "v8datamodel/Lighting.h"
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/Teams.h"
-#include "security/SecurityContext.h"
 #include "Network/Peer.h"
 #include "util/Log.h"
 #include "GetTime.h"
-#include "util/GuidItemRegistry.h"
-#include "v8tree/ServiceFind.h"
 
 void checkDisconnect(RBX::Instance* instance);
 
@@ -282,7 +273,6 @@ namespace RBX
 		static Reflection::BoundFuncDesc<Peer, void(bool), 1> f_logPackets(
 		    &Peer::logPackets, "LogPackets", "value", Reflection::FunctionDescriptor::AnyCaller);
 	}
-
 }
 
 void FilePacketLogger::OnAttach(RakPeerInterface* peer)

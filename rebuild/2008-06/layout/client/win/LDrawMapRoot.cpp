@@ -1,26 +1,10 @@
 // LDrawMapRoot.cpp
 // LDraw2Lua XML map root loader and LuaWriter.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "reflection/Metadata.h"
-#include "RobloxResource.h"
-#include "CObjectBrowser.h"
-#include "AuthoringSettings.h"
-#include "CClassImages.h"
-#include "CRobloxReportView.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Stats.h"
-#include "CRobloxDoc.h"
-#include "v8tree/ServiceFind.h"
-#include "CSecureHtmlView.h"
-#include <mshtmdid.h>
-#include <atlutil.h>
-#include "util/Http.h"
 #include "v8xml/XmlSerializer.h"
 #include "util/LDrawEntities.h"
 #include "CScriptEditor.h"
-#include "script/Script.h"
 #include "util/ContentProvider.h"
-#include <boost/iostreams/copy.hpp>
 
 const RBX::Name& tag_LDraw2RobloxMap = RBX::Name::declare("LDraw2RobloxMap", -1);
 const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);

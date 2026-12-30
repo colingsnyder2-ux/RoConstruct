@@ -3,25 +3,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define CHUNK_HEADER_INLINES_SORT_VALUE
 
-#include "ViewNew/PartChunk.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/SpecialShape.h"
-#include "humanoid/Humanoid.h"
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/Workspace.h"
-#include "RenderLib/TextureProxy.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/BrickMesh.h"
-#include "v8tree/ServiceFind.h"
-#include "OgreRbx/OgreException.h"
-#include "RenderLib/RenderSceneNew.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Lighting.h"
-#include "OgreRbx/VisualEngine.h"
-#include "OgreRbx/RbxSceneManager.h"
-#include "v8datamodel/Sky.h"
-#include <OgreMaterialManager.h>
-#include <OgreLogManager.h>
 #include "rbxview/ViewG3D.h"
 #include "ViewNew/QuadVolumeFace.h"
 
