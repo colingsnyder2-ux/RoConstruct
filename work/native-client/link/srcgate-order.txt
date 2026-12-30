@@ -76,6 +76,8 @@ client_app_tool_AxisMoveTool.cpp.obj
 client_app_tool_DragUtilities.cpp.obj
 client_app_tool_ToolsArrow.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
+client_app_tool_ShootTools.cpp.obj
+client_app_tool_RunDragger.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
 libraries_boost_libs_regex_src_cpp_regex_traits.cpp.obj
 libraries_boost_libs_date_time_src_gregorian_greg_month.cpp.obj
@@ -234,6 +236,8 @@ client_win_ChatPrompt.cpp.obj
 client_win_WebToolbox.cpp.obj
 client_win_ReflectionMetadata.cpp.obj
 client_win_InsertObjectDialog.cpp.obj
+client_win_ColorSelector.cpp.obj
+client_win_SelectionTreeCtrl.cpp.obj
 client_win_RobloxApp.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_Workspace.cpp.obj
