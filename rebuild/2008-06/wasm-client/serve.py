@@ -17,6 +17,7 @@ Identity = a client-chosen 16-hex uid; there are no accounts or passwords.
     python serve.py [port] [dir]     (defaults: 8795 work/wasm-client/stable-build)
 """
 import atexit
+import base64
 import hashlib
 import http.server
 import ipaddress
@@ -32,12 +33,14 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from functools import partial
 from pathlib import Path
 
 import game_comments   # game card comments: /comments*
+import asset_convert
 import gameinfo   # cached Roblox descriptions/badges (gameinfo.py fetch)
 
 HERE = Path(__file__).resolve().parent
@@ -76,6 +79,90 @@ def read_visits():
 # ---- bans: persistent owner-managed name and real client-IP blocks (no accounts/passwords required)
 BANS = Path(os.environ.get('BANS_FILE') or ROOT / 'work/wasm-client/bans.json')
 BANS_LOCK = threading.Lock()
+AC_LOG = Path(os.environ.get('AC_LOG') or ROOT / 'work/wasm-client/ac_alerts.jsonl')
+SB_ARCHIVE_JSON = ROOT / 'work/wasm-client/stable-build/games/uploads/8dfb10ae9bb10bd1/sb_archive_scripts.json'
+SB_PUBLIC_JSON = DATA / 'sb_public_scripts.json'
+SB_LOCK = threading.Lock()
+SB_RL = {}
+
+def sb_read_list(path):
+    try:
+        d = json.loads(path.read_text(encoding='utf-8'))
+        return d if isinstance(d, list) else []
+    except Exception:
+        return []
+AC_SHOTS = ROOT / 'work/wasm-client/ac_shots'
+AC_RL = {}
+AC_SHOT_RE = re.compile(r'^[a-z0-9_.-]+\.jpg$')
+AC_HTML = """<!doctype html><meta charset="utf-8"><title>Banland Anticheat Alerts</title>
+<style>
+  body{margin:0;background:#111;color:#eee;font:13px/1.4 Consolas,monospace;padding:16px}
+  h1{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  button{background:#222;color:#eee;border:1px solid #444;padding:4px 10px;font:inherit;cursor:pointer}
+  button.on{background:#355;border-color:#6aa}
+  button.ban{padding:2px 7px;font-size:12px;border-color:#633;color:#ff8787}
+  button.ban:hover{background:#422}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #262626;vertical-align:top}
+  th{color:#999;font-weight:normal;position:sticky;top:0;background:#111}
+  .tamper{color:#ff4d6d;font-weight:bold}.dom{color:#da77f2;font-weight:bold}.infyield{color:#ff6b6b;font-weight:bold}.script{color:#ffa94d}.godmode{color:#ff8787}.walkspeed{color:#ffd43b}.oob{color:#74c0fc}.shot{color:#69db7c}
+  .dim{color:#888;font-size:11px}
+  .thumb{width:110px;height:62px;object-fit:cover;border:1px solid #444;cursor:pointer;display:block}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:99;cursor:pointer}
+  #lb.on{display:grid}#lb img{max-width:94vw;max-height:92vh;border:1px solid #555}
+</style>
+<h1>Banland Anticheat Alerts <span id="cnt" class="dim"></span>
+  <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+    <button data-f="all" class="on">All</button><button data-f="tamper">Tamper</button><button data-f="dom">DOM</button><button data-f="shot">Shot</button><button data-f="infyield">InfYield</button><button data-f="script">Script</button><button data-f="walkspeed">WalkSpeed</button><button data-f="godmode">Godmode</button><button data-f="oob">OOB</button>
+    <button id="clr">Clear</button>
+  </span>
+</h1>
+<table><thead><tr><th>Time</th><th>Kind</th><th>Player</th><th>Detail / Code / Meta</th><th>Shot</th><th>Server / Map</th><th>IP / UID</th><th>Action</th></tr></thead><tbody id="tb"></tbody></table>
+<div id="lb"><img id="lbImg"></div>
+<script>
+let filt='all', rows=[];
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('lb').onclick=()=>document.getElementById('lb').classList.remove('on');
+function render(){
+  const list=filt==='all'?rows:rows.filter(r=>r.kind===filt);
+  document.getElementById('cnt').textContent='('+list.length+' / '+rows.length+')';
+  document.getElementById('tb').innerHTML=list.map((r,i)=>{
+    const ip=r.ip||(r.ips&&r.ips.length===1?r.ips[0]:'');
+    const uid=r.uid||(r.uids&&r.uids.length===1?r.uids[0]:'');
+    const id=ip||uid?[ip,uid].filter(Boolean).join(' / '):[...(r.ips||[])].join(', ');
+    const ua=r.ua||(r.uas&&r.uas[0])||'';
+    const meta=[r.screen,r.tz,ua].filter(Boolean).join(' · ');
+    const shot=r.shot?'<img class=thumb src="/ac/shot/'+esc(r.shot)+'" data-s="/ac/shot/'+esc(r.shot)+'">':'';
+    const canBan=!!(ip||uid||r.player);
+    const btn=canBan?'<button class=ban data-i='+i+'>Ban</button>':'';
+    return '<tr><td class=dim>'+esc((r.ts||'').replace('T',' ').slice(0,19))+'</td><td class='+esc(r.kind)+'>'+esc(r.kind)+'</td><td>'+esc(r.player||'-')+'</td><td><div>'+esc(r.detail)+'</div>'+(meta?'<div class=dim>'+esc(meta)+'</div>':'')+'</td><td>'+shot+'</td><td class=dim>'+(r.port?':'+esc(r.port)+' ':'')+esc((r.map||'').split('/').pop())+'</td><td class=dim>'+esc(id||'-')+'</td><td>'+btn+'</td></tr>';
+  }).join('')||'<tr><td colspan=8 class=dim>No alerts yet.</td></tr>';
+  document.querySelectorAll('img.thumb').forEach(im=>im.onclick=()=>{ document.getElementById('lbImg').src=im.dataset.s; document.getElementById('lb').classList.add('on'); });
+  document.querySelectorAll('button.ban').forEach(b=>b.onclick=async()=>{
+    const r=(filt==='all'?rows:rows.filter(x=>x.kind===filt))[+b.dataset.i]; if(!r) return;
+    const ip=r.ip||(r.ips&&r.ips.length===1?r.ips[0]:'');
+    const uid=r.uid||(r.uids&&r.uids.length===1?r.uids[0]:'');
+    const name=r.player||'';
+    if(!confirm('Ban '+[name,ip,uid].filter(Boolean).join(' / ')+'?')) return;
+    const res=await fetch('/ac/ban',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ip,uid,name})});
+    b.textContent=res.ok?'Banned':'Err'; b.disabled=true;
+  });
+}
+async function poll(){ try{ rows=(await (await fetch('/ac/events')).json()).reverse(); render(); }catch(e){} }
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{ filt=b.dataset.f; document.querySelectorAll('button[data-f]').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+document.getElementById('clr').onclick=async()=>{ await fetch('/ac/clear',{method:'POST'}); poll(); };
+poll(); setInterval(poll,2000);
+</script>"""
+
+
+def is_local_direct(handler):
+    if handler.headers.get('CF-Connecting-IP') or handler.headers.get('X-Forwarded-For') or handler.headers.get('X-Real-IP'):
+        return False
+    peer = norm_ip(handler.client_address[0] if handler.client_address else '')
+    try:
+        return ipaddress.ip_address(peer).is_loopback
+    except ValueError:
+        return False
 
 
 def norm_name(value):
@@ -201,11 +288,13 @@ def send_banned(handler):
 
 
 CACHE = ROOT / 'work/wasm-client/asset-cache'
-ASSET = re.compile(r'^/rbxasset/(\d+)$')
+ASSET = re.compile(r'^/(rbxasset|assets)/(\d+)$')
+SCRIPT_LUA = re.compile(r'^/scripts/(\d+)\.lua$')
+CACHE_2008 = ROOT / 'work/wasm-client/asset-cache-2008'   # bodies asset_convert.py had to change
 NOVETUS_INDEX = {}
 NOVETUS_INDEX_AT = 0.0
 NOVETUS_INDEX_LOCK = threading.Lock()
-NOVETUS_SHARED = Path(os.environ.get('PLACE_ASSET_ROOT', 'C:/Users/<you>/OneDrive/Documents/roblox junk')) / 'novetus-windows-beta/data/shareddata'
+NOVETUS_SHARED = Path(os.environ.get('PLACE_ASSET_ROOT', 'C:/Users/colin/OneDrive/Documents/roblox junk')) / 'novetus-windows-beta/data/shareddata'
 SHARED_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.bmp', '.gif', '.dds', '.tga', '.mesh',
                      '.wav', '.mp3', '.ogg', '.rbxm', '.rbxmx', '.lua', '.xml'}
 
@@ -250,7 +339,80 @@ def roblox_asset(asset_id):
             return Path(source).read_bytes()
         except OSError:
             return None
+    return roblox_download(asset_id)
+
+
+ASSET_FETCH_SLOTS = threading.Semaphore(6)   # a place load asks for every referenced id at once
+ASSET_MISS = {}                              # id -> monotonic expiry: ids Roblox refused/timed out recently
+ASSET_MAX = 40 << 20
+
+
+def roblox_download(asset_id):
+    """Owner decision 2026-12-21: public assets a map references and we do not have are fetched once from Roblox's
+    asset delivery (anonymous, no credentials), cached in CACHE, and served from there afterwards."""
+    if ASSET_MISS.get(asset_id, 0) > time.monotonic():
+        return None
+    with ASSET_FETCH_SLOTS:
+        path = CACHE / asset_id
+        if path.is_file():
+            return path.read_bytes()
+        try:
+            req = urllib.request.Request(f'https://assetdelivery.roblox.com/v1/asset/?id={asset_id}',
+                                         headers={'User-Agent': 'Mozilla/5.0', 'Accept-Encoding': 'identity'})
+            with urllib.request.urlopen(req, timeout=12) as r:
+                data = r.read(ASSET_MAX + 1)
+            if data[:2] == b'\x1f\x8b':   # delivery may gzip despite Accept-Encoding: identity
+                import gzip
+                data = gzip.decompress(data)
+            if not data or len(data) > ASSET_MAX or data.lstrip()[:1] == b'{':   # empty, oversize, or a JSON error body
+                raise ValueError('unusable asset body')
+            CACHE.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix('.part')
+            tmp.write_bytes(data)
+            os.replace(tmp, path)
+            return data
+        except urllib.error.HTTPError as e:
+            ASSET_MISS[asset_id] = time.monotonic() + (60 if e.code == 429 else 6 * 3600)
+        except Exception:
+            ASSET_MISS[asset_id] = time.monotonic() + 600
     return None
+
+
+def _ungzip(data):
+    """Asset bodies stored raw from delivery are sometimes still gzipped (the client cannot read those: FMOD/decode fails silently)."""
+    if data[:2] == b'\x1f\x8b':
+        try:
+            import gzip
+            return gzip.decompress(data)
+        except Exception:
+            return data
+    return data
+
+
+def asset_2008(asset_id, staged=False, depth=0):
+    """The asset as the 2008 client can read it: newer meshes converted, a decal id replaced by its picture. None = not found."""
+    done = CACHE_2008 / asset_id
+    if done.is_file():
+        return _ungzip(done.read_bytes())
+    data = None
+    if staged:
+        try:
+            data = (DIST / 'assets' / asset_id).read_bytes()
+        except OSError:
+            return None   # the page asks /rbxasset/<id> next
+    data = data or roblox_asset(asset_id)
+    if data is None:
+        return None
+    kind, out = asset_convert.to_2008(data)
+    if kind == 'id':
+        return (asset_2008(out, depth=depth + 1) if depth < 3 and out != asset_id else None) or _ungzip(data)
+    out = _ungzip(out)
+    if out is not data:
+        CACHE_2008.mkdir(parents=True, exist_ok=True)
+        tmp = done.with_suffix('.%d.part' % threading.get_ident())
+        tmp.write_bytes(out)
+        os.replace(tmp, done)
+    return out
 
 
 # ---- economy: tix ledger + upload records (one JSON file, one lock, atomic writes)
@@ -574,7 +736,8 @@ def thumb_worker():
         try:
             png.unlink(missing_ok=True)
             subprocess.run([node, str(HERE / 'render_game_thumbs.cjs'), f'http://127.0.0.1:{SERVE_PORT}', str(DIST)],
-                           env={**os.environ, 'THUMB_FILE': f}, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                           env={**os.environ, 'THUMB_FILE': f}, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
             if png.is_file():
                 stage_games.webp(png, DIST / thumb_rel(f))
                 lg = THUMB_CACHE / (f + '.lg.png')
@@ -595,7 +758,8 @@ def convert_binary(body):
         src.write_bytes(body)
         try:
             subprocess.run([sys.executable, '-I', str(HERE / 'convert_binary_place.py'), str(src), str(dst)],
-                           cwd=td, timeout=120, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                           cwd=td, timeout=120, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
             out = dst.read_bytes()
         except (OSError, subprocess.SubprocessError):
             return None
@@ -678,6 +842,81 @@ def game_social(game, uid, secret):
     return {'favorites': len(fav), 'fav': mine_ok and uid in fav, 'follow': mine_ok and uid in follow}
 
 
+EVENT_UID = {}   # uid -> last event time; the server-wide cooldown lives in the Discord bot
+EVENT_UID_COOLDOWN = 3600   # one event per player per hour, so one player cannot hold the shared slot
+
+
+def event_bot_secret():
+    try:
+        for l in (ROOT / 'work/discord-bot/.env').read_text(encoding='utf-8').splitlines():
+            if l.startswith('BOT_SECRET='):
+                return l.split('=', 1)[1].strip()
+    except OSError:
+        pass
+    return ''
+
+
+def event_avatar(data):
+    """The host's character render (a 112x140 PNG data URL from the page) -> '/event-av/<hash>.png', or '' if it is anything else."""
+    m = re.fullmatch(r'data:image/png;base64,([A-Za-z0-9+/=]{1,60000})', data if isinstance(data, str) else '')
+    if not m:
+        return ''
+    try:
+        raw = base64.b64decode(m.group(1), validate=True)
+    except ValueError:
+        return ''
+    if raw[:8] != b'\x89PNG\r\n\x1a\n' or raw[12:16] != b'IHDR' or int.from_bytes(raw[16:20], 'big') != 112 or int.from_bytes(raw[20:24], 'big') != 140:
+        return ''
+    name = hashlib.sha256(raw).hexdigest()[:16] + '.png'
+    d = DIST / 'event-av'
+    d.mkdir(exist_ok=True)
+    (d / name).write_bytes(raw)
+    return '/event-av/' + name
+
+
+def event_post(uid, game, name, avatar=''):
+    """Ask the Discord bot (127.0.0.1:8796) to post an event -> (reply, status)."""
+    secret = os.environ.get('EVENT_BOT_SECRET') or event_bot_secret()
+    if not secret:
+        return {'error': 'events are not set up'}, 503
+    wait = EVENT_UID.get(uid, 0) + EVENT_UID_COOLDOWN - time.time()
+    if wait > 0:
+        return {'error': 'you hosted an event recently', 'retry_after': int(wait)}, 429
+    tidy = lambda s, n: clean(re.sub(r'[\x00-\x1f\x7f<>@`*_~|\\]', ' ', s)).strip()[:n]
+    body = json.dumps({'game': game, 'host': tidy(name, 32) or 'Someone', 'icon': event_avatar(avatar)}).encode()
+    rq = urllib.request.Request('http://127.0.0.1:8791/create', body, {'X-Secret': secret, 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(rq, timeout=15) as r:
+            out, code = json.load(r), 200
+    except urllib.error.HTTPError as e:
+        try:
+            out, code = json.load(e), e.code
+        except ValueError:
+            return {'error': 'event bot error'}, 502
+    except OSError:
+        return {'error': 'events are offline right now'}, 503
+    if code == 200:
+        EVENT_UID[uid] = time.time()
+        EVENT_ACTIVE[game] = {'host': tidy(name, 32) or 'Someone', 'at': time.time()}   # Popular tab pins live events
+        try: EVENT_FILE.write_text(json.dumps(EVENT_ACTIVE), encoding='utf8')
+        except OSError: pass
+    return out, code
+
+
+EVENT_FILE = Path(__file__).with_name('events-active.json')   # survives a serve restart (bot cards outlive it)
+try:
+    EVENT_ACTIVE = json.loads(EVENT_FILE.read_text(encoding='utf8'))
+except (OSError, ValueError):
+    EVENT_ACTIVE = {}   # game file -> {host, at}; the bot closes a card after EVENT_HOURS (2)
+
+
+def active_events():
+    now = time.time()
+    for g in [g for g, e in EVENT_ACTIVE.items() if now - e['at'] > 2 * 3600]:
+        del EVENT_ACTIVE[g]
+    return [{'game': g, 'host': e['host'], 'at': int(e['at'])} for g, e in EVENT_ACTIVE.items()]
+
+
 def game_post(path, b, ip, secret):
     """POST /game/{play,vote,claim,edit,fav} -> (reply, status)."""
     uid, game = b.get('uid'), b.get('game') if isinstance(b.get('game'), str) else ''
@@ -685,7 +924,7 @@ def game_post(path, b, ip, secret):
         return {'error': 'bad uid'}, 400
     if uid_banned(uid):
         return {'error': 'forbidden'}, 403
-    cap, window = {'/game/play': (60, 600), '/game/vote': (20, 60), '/game/claim': (120, 3600), '/game/edit': (20, 600), '/game/fav': (30, 60)}.get(path, (0, 1))
+    cap, window = {'/game/play': (60, 600), '/game/vote': (20, 60), '/game/claim': (120, 3600), '/game/edit': (20, 600), '/game/fav': (30, 60), '/game/event': (5, 600)}.get(path, (0, 1))
     if not cap:
         return {'error': 'not found'}, 404
     if ip_upload_limited(path + ' ' + ip, cap, window):
@@ -745,6 +984,20 @@ def game_post(path, b, ip, secret):
                 rows.pop(uid, None)
             social_save(d)
         return game_social(game, uid, secret), 200
+    if path == '/game/event':   # {uid, game, token, name, avatar}: only someone who has played the game
+        if not owner_ok(uid, secret):
+            return {'error': 'this browser does not hold the owner key'}, 403
+        with PRESENCE_LOCK:
+            who = (PRESENCE.get(uid) or {}).get('name') or ''
+        who = who or (b.get('name') if isinstance(b.get('name'), str) else '')
+        if not who or re.match(r'guest\b', who, re.I):
+            return {'error': "guests can't host events; pick a username first"}, 403
+        tok = b.get('token') if isinstance(b.get('token'), str) else ''
+        with SOCIAL_LOCK:
+            pl = social_load()['plays'].get(uid + '|' + game)
+        if not pl or not secrets.compare_digest(pl['h'], sha(tok)):
+            return {'error': 'play this game before hosting an event'}, 403
+        return event_post(uid, game, who, b.get('avatar'))
     if not owner_ok(uid, secret):
         return {'error': 'this browser does not hold the owner key'}, 403
     token = b.get('token') if isinstance(b.get('token'), str) else ''
@@ -1107,7 +1360,8 @@ def start_server(game, slot=None, extra=(), tc=None, ready_mark=b'Started networ
             logp.write_bytes(b'')
             log = open(logp, 'ab')
             proc = subprocess.Popen([node, str(HERE / 'mp_server.cjs'), '--map', game, '--port', str(port), *extra],
-                                    env={**os.environ, 'MP_BUILD': str(DIST)}, stdout=log, stderr=log, stdin=subprocess.DEVNULL)
+                                    env={**os.environ, 'MP_BUILD': str(DIST)}, stdout=log, stderr=log, stdin=subprocess.DEVNULL,
+                                    creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
             SERVERS[slot] = {'proc': proc, 'port': port, 'idle': time.time()}
             if tc:
                 SERVERS[slot]['tc'] = tc
@@ -1322,6 +1576,137 @@ MP_PATH = re.compile(r'^/mp/(\d+)(/.*)?$')
 ROUTE = re.compile(r'^/(?:(?:solo|play|studio)(?:/[A-Za-z0-9_%.-]+)?/?|team/[a-f0-9]{32})(?:\?.*)?$')
 
 
+DEFAULT_OG_THUMB = 'games/thumbs/2006/2006M_-_Crossroads.rbxl.lg.webp'
+
+
+def _slug_part(t):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', str(t or '')).lower()
+    return re.sub(r'^_+|_+$', '', re.sub(r'[^a-z0-9]+', '_', s))
+
+
+def _resolve_game_for_og(arg):
+    """Resolve a URL slug or games/<key> to a game metadata dict (same slug order as index.html)."""
+    if not arg:
+        return None
+    arg = urllib.parse.unquote(arg).strip().lower()
+    try:
+        games = list(json.loads((DIST / 'games.json').read_text(encoding='utf-8')))
+    except Exception:
+        games = []
+    with ECON_LOCK:
+        d = econ_load()
+        for u in d.get('uploads', []):
+            if not is_tc(u):
+                games.append(upload_entry(u, d))
+    taken = set()
+    for g in games:
+        base = _slug_part(g.get('title')) or 'place'
+        own = _slug_part(g.get('owner'))
+        cands = [base]
+        if own:
+            cands.append(base + '_' + own)
+        yr = _slug_part(g.get('year'))
+        cands.append(base + ('_' + own if own else '') + ('_' + yr if yr else ''))
+        slug = next((c for c in cands if c and c not in taken), None)
+        n = 2
+        while not slug:
+            if f'{base}_{n}' not in taken:
+                slug = f'{base}_{n}'
+            n += 1
+        taken.add(slug)
+        key = str(g.get('file', '')).removeprefix('games/').removesuffix('.rbxl').lower()
+        if slug == arg or key == arg:
+            return g
+    return None
+
+
+def _og_thumb_url(origin, file_rel):
+    """Return absolute https URL of the large .lg.webp (or .webp) thumb for file_rel, else Crossroads."""
+    if file_rel and file_rel.startswith('games/'):
+        sub = file_rel[6:]
+        for suf in ('.lg.webp', '.webp'):
+            rel = 'games/thumbs/' + sub + suf
+            if (DIST / rel).is_file():
+                return origin + '/' + urllib.parse.quote(rel)
+    return origin + '/' + urllib.parse.quote(DEFAULT_OG_THUMB)
+
+
+def _og_desc(g, fallback):
+    desc = (g.get('description') or '').strip() if g else ''
+    if not desc and g:
+        try:
+            gi = json.loads((DATA / 'gameinfo' / 'gameinfo.json').read_text(encoding='utf-8')).get(g.get('file', ''))
+            if gi and gi.get('description'):
+                desc = str(gi['description']).strip()
+        except Exception:
+            pass
+    desc = re.sub(r'\s+', ' ', desc or fallback).strip()
+    return desc[:240]
+
+
+def build_og_tags(raw_path, host):
+    """Open Graph + Twitter card meta tags for Discord embeds across /, /play, /solo, /studio, /team."""
+    import html as _html
+    proto = 'http' if host.startswith(('127.0.0.1', 'localhost')) else 'https'
+    origin = f'{proto}://{host}'
+    path = urllib.parse.urlparse(raw_path).path.rstrip('/') or '/'
+    m = re.match(r'^/(solo|play|studio|team)(?:/([^/]+))?$', path)
+    title = 'Banland — Classic 2008 ROBLOX'
+    desc = 'Play classic 2008 ROBLOX places in your browser — Crossroads and hundreds more.'
+    img = origin + '/' + urllib.parse.quote(DEFAULT_OG_THUMB)
+    if m:
+        kind, arg = m.group(1), m.group(2) or ''
+        if kind == 'team':
+            title = 'Team Create — Banland Studio'
+            desc = 'Join a live collaborative 2008 ROBLOX Studio session on Banland.'
+            with SERVERS_LOCK:
+                s = tc_session(arg)
+            if s and s.get('tc'):
+                f = s['tc'].get('file', '')
+                img = _og_thumb_url(origin, f)
+                host_name = s['tc'].get('host') or ''
+                if host_name:
+                    desc = f'Join {host_name}\'s live 2008 ROBLOX Studio Team Create session on Banland.'
+        elif kind == 'studio' and not arg:
+            title = 'Banland Studio'
+            desc = 'Build and script classic 2008 ROBLOX places right in your browser.'
+        elif kind == 'play' and not arg:
+            title = 'Crossroads — Banland'
+            desc = 'Join the live Crossroads multiplayer server on Banland.'
+        else:
+            g = _resolve_game_for_og(arg)
+            if g:
+                gtitle = g.get('title') or 'Place'
+                owner = g.get('owner') or ''
+                by = f' by {owner}' if owner else ''
+                if kind == 'studio':
+                    title = f'{gtitle} — Banland Studio'
+                    desc = _og_desc(g, f'Edit {gtitle}{by} in 2008 ROBLOX Studio on Banland.')
+                elif kind == 'solo':
+                    title = f'{gtitle} (Play Solo) — Banland'
+                    desc = _og_desc(g, f'Play {gtitle}{by} solo on Banland.')
+                else:
+                    title = f'{gtitle} — Banland'
+                    desc = _og_desc(g, f'Play {gtitle}{by} on Banland.')
+                img = _og_thumb_url(origin, g.get('file', ''))
+    esc = lambda v: _html.escape(str(v), quote=True)
+    url = origin + (path if path != '/' else '/')
+    return (
+        f'\n<meta property="og:site_name" content="Banland">'
+        f'\n<meta property="og:type" content="website">'
+        f'\n<meta property="og:url" content="{esc(url)}">'
+        f'\n<meta property="og:title" content="{esc(title)}">'
+        f'\n<meta property="og:description" content="{esc(desc)}">'
+        f'\n<meta property="og:image" content="{esc(img)}">'
+        f'\n<meta name="twitter:card" content="summary_large_image">'
+        f'\n<meta name="twitter:title" content="{esc(title)}">'
+        f'\n<meta name="twitter:description" content="{esc(desc)}">'
+        f'\n<meta name="twitter:image" content="{esc(img)}">'
+        f'\n<meta name="theme-color" content="#cc2222">'
+    )
+
+
 UI_FILES = ('studio/studio.js', 'studio/studio.css', 'studio/menu.json', 'studio/meta.json', 'script_compat.js', 'avatar3d.js', 'postfx.js', 'host_worker.js', 'index.html')
 
 
@@ -1358,6 +1743,10 @@ def ui_stamp():
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    def setup(self):
+        super().setup()
+        self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)   # headers+body go out as separate sends: Nagle + delayed ACK = ~200 ms per request
+
     def send_json(self, obj, code=200):
         data = json.dumps(obj).encode()
         self.send_response(code)
@@ -1407,6 +1796,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         except OSError:
             return self.send_error(502, 'game server not running')
         up.settimeout(None)
+        for sk in (up, self.connection): sk.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)   # Nagle + delayed ACK added tens of ms per relayed game packet
         head = f'{self.command} {m.group(2) or "/"} HTTP/1.1\r\n'
         ws = 'upgrade' in (self.headers.get('Connection') or '').lower()
         for k, v in self.headers.items():
@@ -1505,6 +1895,39 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             except OSError:
                 self.close_connection = True
             return
+        if url.path.startswith('/ac/shot/'):
+            if not is_local_direct(self):
+                return self.send_error(404)
+            name = url.path[len('/ac/shot/'):]
+            if not AC_SHOT_RE.match(name):
+                return self.send_error(404)
+            fp = AC_SHOTS / name
+            if not fp.is_file():
+                return self.send_error(404)
+            body = fp.read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type', 'image/jpeg')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            return self.wfile.write(body)
+        if url.path in ('/ac', '/ac/events'):
+            if not is_local_direct(self):
+                return self.send_error(404)
+            if url.path == '/ac/events':
+                out = []
+                if AC_LOG.exists():
+                    for line in AC_LOG.read_text(encoding='utf-8', errors='replace').splitlines()[-200:]:
+                        try:
+                            out.append(json.loads(line))
+                        except ValueError:
+                            pass
+                return self.send_json(out)
+            body = AC_HTML.encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            return self.wfile.write(body)
         if url.path == '/build.txt':   # '<engine stamp>_<newest page-script mtime>': page scripts reload when they change, the engine only on rebuilds
             body = f'{read_stamp() or "dev"}_{ui_stamp()}'.encode()
             self.send_response(200)
@@ -1518,6 +1941,20 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if url.path == '/visits':
             with VISITS_LOCK:
                 return self.send_json(read_visits())
+        if url.path == '/sb/scripts':
+            with SB_LOCK:
+                arch = sb_read_list(SB_ARCHIVE_JSON)
+                pub = sb_read_list(SB_PUBLIC_JSON)
+            meta = lambda arr, src: [{'id': s.get('id',''), 'name': s.get('name',''), 'cat': s.get('cat','Other'), 'year': s.get('year',''), 'author': s.get('author',''), 'tip': s.get('tip',''), 'size': len(s.get('code','')), 'src': src} for s in arr]
+            return self.send_json({'archive': meta(arch, 'archive'), 'public': meta(pub, 'public')})
+        if url.path == '/sb/script':
+            sid = q.get('id', [''])[0]
+            with SB_LOCK:
+                for src_name, path in (('archive', SB_ARCHIVE_JSON), ('public', SB_PUBLIC_JSON)):
+                    for s in sb_read_list(path):
+                        if s.get('id') == sid:
+                            return self.send_json({**s, 'src': src_name})
+            return self.send_json({'error': 'not found'}, 404)
         if url.path in ('/mcp/poll', '/mcp/status', '/mcp/heartbeat'):
             code = q.get('code', [''])[0]
             if not MCP_CODE_RE.match(code):
@@ -1551,6 +1988,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return self.send_json([upload_entry(u, d, me) for u in d['uploads'] if not is_tc(u)])
         if url.path == '/comments':
             return game_comments.handle_get(sys.modules[__name__], self, url)
+        if url.path == '/events/active':
+            return self.send_json(active_events())
         if url.path == '/people':
             if ip_upload_limited('people ' + request_ip(self), 600, 600):
                 return self.send_json({'error': 'too many requests; try again later'}, 429)
@@ -1649,11 +2088,48 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(data)
             return
         m = ASSET.match(self.path)
-        if not m and ROUTE.match(self.path) and not (DIST / urllib.parse.urlparse(self.path).path.lstrip('/')).is_file():
-            self.path = '/index.html'   # after every API path above: /visits, /servers, ... are never pages
+        sm = SCRIPT_LUA.match(url.path)
+        if sm and not m:
+            # Linked gear scripts the engine fetches at run time (shareddata/scripts/N.lua): serve the cached/staged
+            # Lua for any id a place links, not only the ones baked into scripts/ at build time. Non-Lua bodies
+            # (a gear model XML, a sound) are not scripts: fall through to the static file / 404.
+            lua = asset_2008(sm.group(1))
+            if lua is None:   # Novetus shareddata/scripts/<id>.lua (index_sources skips the scripts folder, so roblox_asset never sees it)
+                try:
+                    lua = (NOVETUS_SHARED / 'scripts' / (sm.group(1) + '.lua')).read_bytes()
+                except OSError:
+                    lua = None
+            if lua is not None and b'\x00' not in lua[:4096] and not lua.lstrip()[:7] == b'<roblox' and not lua.lstrip()[:1] in (b'{', b'\x1f'):
+                body = lua.encode('utf-8', 'replace') if isinstance(lua, str) else lua
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/plain; charset=utf-8')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+        orig_path = self.path
+        is_route_page = not m and (url.path in ('/', '/index.html') or (ROUTE.match(self.path) and not (DIST / url.path.lstrip('/')).is_file()))
+        if is_route_page:
+            raw = (DIST / 'index.html').read_bytes()
+            host = self.headers.get('Host') or 'banland.dev'
+            og = build_og_tags(orig_path, host).encode('utf-8')
+            body = raw.replace(b'<base href="/">', b'<base href="/">' + og, 1)
+            use_gz = 'gzip' in (self.headers.get('Accept-Encoding') or '')
+            if use_gz:
+                import gzip
+                body = gzip.compress(body, compresslevel=5)
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            if use_gz:
+                self.send_header('Content-Encoding', 'gzip')
+                self.send_header('Vary', 'Accept-Encoding')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if not m:
             return None if self.send_gzip() else super().do_GET()
-        data = roblox_asset(m.group(1))
+        data = asset_2008(m.group(2), staged=m.group(1) == 'assets')
         if data is None:
             return self.send_error(404)
         self.send_response(200)
@@ -1709,7 +2185,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         else:
             # Uploaded places are mutable (POST /upload/replace overwrites the same URL in place),
             # so they must revalidate instead of sitting in browser/edge cache for a day.
-            self.send_header('Cache-Control', 'public, max-age=86400' if cacheable and not path.startswith('/mp/') and not path.startswith('/games/uploads/') else 'no-cache')
+            self.send_header('Cache-Control', 'public, max-age=86400' if cacheable and not path.startswith('/mp/') and not path.startswith('/retro/') and not path.startswith('/games/uploads/') else 'no-cache')
         # Cross-origin isolation: SharedArrayBuffer for the threaded engine. The site loads nothing from other origins.
         self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
         self.send_header('Cross-Origin-Embedder-Policy', 'require-corp')
@@ -1841,6 +2317,129 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if MP_PATH.match(self.path):
             return self.proxy_mp()
         url = urllib.parse.urlparse(self.path)
+        if url.path == '/sb/publish':
+            ip = request_ip(self)
+            now = time.time()
+            hist = [t for t in SB_RL.get(ip, []) if now - t < 60]
+            if len(hist) >= 10:
+                return self.send_json({'ok': False, 'error': 'Rate limited (10/min)'}, 429)
+            try:
+                b = json.loads(self.read_body(280 << 10) or b'{}')
+            except ValueError:
+                return self.send_json({'ok': False, 'error': 'Bad JSON'}, 400)
+            name = str(b.get('name') or '').strip()[:64]
+            author = str(b.get('author') or 'Guest').strip()[:32]
+            tip = str(b.get('tip') or '').strip()[:240]
+            cat = str(b.get('cat') or 'Community').strip()[:24]
+            code = str(b.get('code') or '')
+            if not name or not code.strip():
+                return self.send_json({'ok': False, 'error': 'Name and code required'}, 400)
+            if len(code) > 250000:
+                return self.send_json({'ok': False, 'error': 'Script too large (max 250 KB)'}, 400)
+            hist.append(now)
+            SB_RL[ip] = hist
+            rec = {
+                'id': 'pub_' + secrets.token_hex(4),
+                'name': name,
+                'author': author or 'Guest',
+                'cat': cat or 'Community',
+                'year': time.strftime('%Y', time.gmtime(now)),
+                'tip': tip,
+                'code': code,
+                'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now)),
+            }
+            with SB_LOCK:
+                pub = sb_read_list(SB_PUBLIC_JSON)
+                pub.insert(0, rec)
+                pub = pub[:200]
+                SB_PUBLIC_JSON.parent.mkdir(parents=True, exist_ok=True)
+                SB_PUBLIC_JSON.write_text(json.dumps(pub, ensure_ascii=False), encoding='utf-8')
+            return self.send_json({'ok': True, 'script': {k: v for k, v in rec.items() if k != 'code'}})
+        if url.path == '/ac/report':
+            ip = request_ip(self)
+            now = time.time()
+            hist = [t for t in AC_RL.get(ip, []) if now - t < 60]
+            if len(hist) >= 24:
+                return self.send_json({'ok': False}, 429)
+            hist.append(now)
+            AC_RL[ip] = hist
+            try:
+                b = json.loads(self.read_body(220 << 10) or b'{}')
+            except ValueError:
+                return self.send_json({'ok': False}, 400)
+            if not isinstance(b, dict):
+                return self.send_json({'ok': False}, 400)
+            shot_name = ''
+            shot = b.get('shot')
+            if isinstance(shot, str) and shot.startswith('data:image/jpeg;base64,'):
+                try:
+                    raw = base64.b64decode(shot.split(',', 1)[1], validate=True)
+                    if 100 < len(raw) <= 150000 and raw[:2] == b'\xff\xd8':
+                        AC_SHOTS.mkdir(parents=True, exist_ok=True)
+                        shot_name = f'{int(now)}_{secrets.token_hex(4)}.jpg'
+                        (AC_SHOTS / shot_name).write_bytes(raw)
+                        files = sorted(AC_SHOTS.glob('*.jpg'), key=lambda p: p.stat().st_mtime)
+                        for old in files[:-200]:
+                            try:
+                                old.unlink()
+                            except OSError:
+                                pass
+                except Exception:
+                    shot_name = ''
+            entry = {
+                'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now)),
+                'action': 'logged',
+                'kind': str(b.get('kind') or 'client')[:24],
+                'player': str(b.get('player') or '')[:40],
+                'detail': str(b.get('detail') or '')[:500],
+                'map': str(b.get('map') or '')[:120],
+                'ip': ip,
+                'uid': str(b.get('uid') or '')[:40],
+                'ua': str(self.headers.get('User-Agent') or '')[:160],
+                'screen': str(b.get('screen') or '')[:32],
+                'tz': str(b.get('tz') or '')[:48],
+                'shot': shot_name,
+            }
+            try:
+                AC_LOG.parent.mkdir(parents=True, exist_ok=True)
+                with AC_LOG.open('a', encoding='utf-8') as f:
+                    f.write(json.dumps(entry) + '\n')
+            except OSError:
+                pass
+            return self.send_json({'ok': True})
+        if url.path in ('/ac/clear', '/ac/ban'):
+            if not is_local_direct(self):
+                return self.send_error(404)
+            if url.path == '/ac/clear':
+                try:
+                    AC_LOG.write_text('', encoding='utf-8')
+                    if AC_SHOTS.exists():
+                        for fp in AC_SHOTS.glob('*.jpg'):
+                            try:
+                                fp.unlink()
+                            except OSError:
+                                pass
+                except OSError:
+                    pass
+                return self.send_json({'ok': True})
+            b = self.body_json()
+            ip = norm_ip(b.get('ip') or '')
+            uid = str(b.get('uid') or '').strip().lower()
+            name = str(b.get('name') or '').strip()
+            with BANS_LOCK:
+                d = ban_load()
+                if ip:
+                    try:
+                        if not ipaddress.ip_address(ip).is_loopback and ip not in d['ips']:
+                            d['ips'].append(ip)
+                    except ValueError:
+                        pass
+                if uid and uid not in [str(x).lower() for x in d['uids']]:
+                    d['uids'].append(uid)
+                if name and norm_name(name) not in [norm_name(x) for x in d['names']]:
+                    d['names'].append(name)
+                ban_save(d)
+            return self.send_json({'ok': True, 'ip': ip, 'uid': uid, 'name': name})
         if url.path == '/upload':
             return self.upload(urllib.parse.parse_qs(url.query))
         if url.path == '/upload/replace':
@@ -2109,8 +2708,10 @@ if __name__ == '__main__':
     DIST = Path(root).resolve()
     SERVE_PORT = port
     threading.Thread(target=thumb_worker, daemon=True).start()
-    for _u in econ_load()['uploads']:   # backfill: uploads saved before thumbnails were rendered automatically
-        if not (DIST / thumb_rel(_u['file'])).is_file() and (DIST / _u['file']).is_file():
+    for _u in econ_load()['uploads']:   # backfill missing or stale thumbnails for uploaded/updated games
+        _src = DIST / _u['file']
+        _th = DIST / thumb_rel(_u['file'])
+        if _src.is_file() and (not _th.is_file() or _src.stat().st_mtime > _th.stat().st_mtime + 2):
             queue_thumb(_u['file'])
     threading.Thread(target=reaper, daemon=True).start()
     threading.Thread(target=selfhost_watch, daemon=True).start()
