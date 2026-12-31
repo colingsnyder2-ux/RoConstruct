@@ -5,6 +5,7 @@ hand in your own shell; serve.py only reads the cache and never uses credentials
     python rebuild/2008-06/wasm-client/fetch_assets.py [maps_dir]   (searched recursively; .rbxl/.rbxlx/.rbxm/.rbxmx)
     python rebuild/2008-06/wasm-client/fetch_assets.py --place 3435799 2008 "Owner - Title"   (one place into the games list)
     python rebuild/2008-06/wasm-client/fetch_assets.py --avatar     (clothing/hats/faces found in the games; then restage avatar)
+    python rebuild/2008-06/wasm-client/fetch_assets.py --refused    (what asset_bake.py could not get without a login; then asset_bake.py publish)
 """
 import gzip
 import json
@@ -27,7 +28,9 @@ def ids_in(data):
 
 
 def fetch(asset_id, headers):
-    req = urllib.request.Request(f'https://assetdelivery.roblox.com/v1/asset/?id={asset_id}', headers=headers)
+    req = urllib.request.Request(f'https://assetdelivery.roblox.com/v1/asset/?id={asset_id}')
+    for k, v in headers.items():
+        req.add_unredirected_header(k, v)   # the login goes to assetdelivery only, not to the file host it redirects to
     with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
     return gzip.decompress(data) if data[:2] == b'\x1f\x8b' else data
@@ -65,6 +68,11 @@ def main():
     if sys.argv[1:] == ['--avatar']:   # shirts/pants/t-shirts/hats/faces the games use (stage_avatar_assets.py scan cache)
         cache = json.loads((ROOT / 'work/wasm-client/avatar-place-cache.json').read_text('utf-8'))
         todo = {i for items in cache.values() for it in items for i in it['ids']}
+    elif sys.argv[1:] == ['--refused']:
+        import asset_bake
+        refused = set(json.loads((ROOT / 'work/wasm-client/asset-audit/refused.json').read_text('utf-8')))
+        use = asset_bake.wanted()
+        todo = {i for i in refused if use[i] & (asset_bake.SOLID | asset_bake.PIC)}
     else:
         maps = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'work/wasm-client/browser-build/maps'
         for f in [p for p in maps.rglob('*') if p.suffix.lower() in ('.rbxl', '.rbxlx', '.rbxm', '.rbxmx')]:
@@ -79,12 +87,21 @@ def main():
             data = path.read_bytes() if path.is_file() else (LOCAL / asset_id).read_bytes()
         else:
             try:
-                data = fetch(asset_id, headers)
+                for wait in (10, 30, 60, 0):
+                    try:
+                        data = fetch(asset_id, headers)
+                        break
+                    except urllib.error.HTTPError as e:
+                        if e.code != 429 or not wait:
+                            raise
+                        time.sleep(wait)
             except (urllib.error.URLError, OSError) as e:
                 missing.append((asset_id, getattr(e, 'code', str(e))))
                 continue
             path.write_bytes(data)
             ok += 1
+            if ok % 100 == 0:
+                print(f'{ok} fetched, {len(todo)} to go', flush=True)
             time.sleep(0.1)   # stay well under asset delivery rate limits
         todo |= ids_in(data) - seen   # models/meshes reference further textures, meshes and sounds
     print(f'fetched {ok}, cached total {len(list(CACHE.iterdir()))}, missing {len(missing)}')

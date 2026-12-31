@@ -7,6 +7,7 @@
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Teams.h"
+#include "script/ScriptContext.h"
 
 namespace RBX
 {
@@ -16,5 +17,8 @@ namespace RBX
 	RBX_BROWSER_CREATE_FROM_CONTEXT(StarterPackService)
 	RBX_BROWSER_CREATE_FROM_CONTEXT(Teams)
 	RBX_BROWSER_CREATE_FROM_CONTEXT(FilteredSelection<Instance>)
+	// BrowserDhtmlCompat.cpp's JS->Lua callback (CLuaFunction::Call without VARIANT) creates the
+	// ScriptContext the same way: ServiceProvider::create<ScriptContext>(dataModel.get()) 0042e229.
+	RBX_BROWSER_CREATE_FROM_CONTEXT(ScriptContext)
 #undef RBX_BROWSER_CREATE_FROM_CONTEXT
 }

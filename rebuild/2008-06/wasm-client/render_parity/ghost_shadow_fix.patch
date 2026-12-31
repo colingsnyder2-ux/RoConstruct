@@ -1,0 +1,35 @@
+--- opencode/t5/bigmap/src/shadow_batch.inl	2026-12-21 12:05:11.277465500 -0500
++++ rcparity_fix/src/shadow_batch.inl	2026-12-21 12:33:33.552230900 -0500
+@@ -57,6 +57,7 @@
+ 		mRenderOp.vertexData->vertexCount = v.size() / 3;
+ 		mRenderOp.indexData->indexCount = idx.size();
+ 	}
++	void resetCount() { mRenderOp.indexData->indexCount = 0; }   // PARITY: an emptied stream must not redraw its stale buffer via sbDrawKeep
+ 	unsigned indexCount() const { return mRenderOp.indexData->indexCount; }   // BIGMAP z6: retained count for skip-upload redraws
+ 	void getWorldTransforms(Ogre::Matrix4* m) const { *m = Ogre::Matrix4::IDENTITY; }
+ 	const Ogre::Quaternion& getWorldOrientation(void) const { return Ogre::Quaternion::IDENTITY; }
+--- opencode/t5/bigmap/src/BrowserOgreRenderer.cpp	2026-12-21 12:05:16.823018700 -0500
++++ rcparity_fix/src/BrowserOgreRenderer.cpp	2026-12-21 12:46:13.986972200 -0500
+@@ -538,6 +538,7 @@
+ 				sbDrawKeep(*streams[0], false, two, lights);
+ 				sbDrawKeep(*streams[1], true, two, lights);
+ 			} else {
++				streams[0]->resetCount(); streams[1]->resetCount();   // PARITY: empty caster set leaves no draw (else the next equal-hash frame redraws the old volumes)
+ 				bool split[2] = {false, false};
+ 				for (size_t k = 0; k < sbItems.size(); ++k) {
+ 					SbItem& it = sbItems[k];
+@@ -903,6 +904,14 @@
+ namespace RBXBrowserOgre {
+ void renderFrame() {
+ 	if (!gWindow || !gCamera || !gVisualEngine || !gView || !gAdorn) return;
++	{	// PARITY: CRobloxWnd::doRender re-applies settings().Rendering.Shadow every frame (Off clears shadowsEnabled -> no stencil pass); this host only applied it once at load.
++		static int lastShadow = -1;
++		const int shadowOn = CRenderSettings::singleton().getShadowMode() != CRenderSettings::ShadowModeOff;
++		if (shadowOn != lastShadow) {
++			lastShadow = shadowOn; RBX::shadowsEnabled = shadowOn != 0;
++			gView->updateSettings(CRenderSettings::singleton().getMaxShadingQuality(), CRenderSettings::singleton().getMaxMeshDetail(), RBX::shadowsEnabled, 0.0f);
++		}
++	}
+ 	double w = 0, h = 0;
+ 	rbx_canvas_css_size(&w, &h);
+ 	if (w > 1.0 && h > 1.0 && (unsigned(w) != gWindow->getWidth() || unsigned(h) != gWindow->getHeight())) {

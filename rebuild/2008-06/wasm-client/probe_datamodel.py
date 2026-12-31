@@ -20,7 +20,7 @@ BROWSER_INCLUDE = OUT / 'browser-include'
 BROWSER_MFC = Path(__file__).resolve().parent / 'browser-mfc'
 NATIVE_HEADERS = ROOT / 'rebuild/2008-06/native-headers'
 BODY_PROFILE = OUT / 'body-profile'
-PART_EMBEDDED_HEADERS = ROOT / 'rebuild/2008-06/native-headers/part-embedded'
+PART_EMBEDDED_HEADERS = ROOT / 'rebuild/2008-06/native-headers/variants/part-embedded'   # was part-embedded/ before the variants/ rename (9dce67d2af)
 BODY_PROFILE_UNITS = ('BodyMovers.cpp', 'PartInstanceProperties.cpp', 'HumanoidCamera.cpp',
                       'PartInstanceCoordinate.cpp', 'PrimitiveLifetime.cpp', 'PrimitiveState.cpp',
                       'RocketControl.cpp', 'HumanoidStateFloor.cpp', 'HumanoidStateFloorVelocity.cpp',
@@ -217,9 +217,9 @@ command = [sys.executable, str(sdk / 'upstream/emscripten/em++.py'), '-std=c++11
            '-fexceptions', '-fms-extensions', '-D__forceinline=inline', '-DNDEBUG', '-DNO_SSE',
            '-DBOOST_HAS_THREADS', '-DBOOST_HAS_PTHREADS', '-DHOST_ENDIAN_IS_LITTLE', '-DLITTLE_ENDIAN', '-ferror-limit=30',
            '-include', 'cstdlib', '-include', 'cmath', '-include', str(Path(__file__).with_name('browser_types.h')), '-include', str(BROWSER_INCLUDE / 'gl4es_routing.h'),
-           *('-I' + str(path) for path in (native / 'kernel-stages', native / 'engine-world', native, g3d, gl,
-               native / 'datamodel-2008',
-               native / 'uievent-native',
+           *('-I' + str(path) for path in (native / 'variants/kernel-stages', native / 'engine-world', native, g3d, gl,
+               native / 'variants/datamodel-2008',
+               native / 'variants/uievent-native',
                ROOT / 'rebuild/2008-06/wasm-castle/compat',
                ROOT / 'tools/rbxgs/Client/Rendering/AppDraw/include',
                ROOT / 'tools/rbxgs/Client/Rendering/RenderLib/include',
@@ -320,10 +320,10 @@ def _source_profile_native(source):
         overlay_name = 'openrbx' if 'openrbx' in str(raknet_root).lower() else 'rbxgs'
         extra.extend(['-include', str(OUT / 'raknet-overlay' / overlay_name / 'BitStream.h')])
     if source.name == 'DataModelStep.cpp':
-        include_dirs.insert(0, native / '_scratch_wsstep')
+        include_dirs.insert(0, native / 'variants/wsstep')   # was _scratch_wsstep/ before the variants/ rename (9dce67d2af)
     variant_dir = {
-        'SignalDescImplTemplates2008.cpp': native / 'signal-any-direct',
-        'GenericSlotWrapperDtor.cpp': native / '_scratch_signal',
+        'SignalDescImplTemplates2008.cpp': native / 'variants/signal-any-direct',
+        'GenericSlotWrapperDtor.cpp': native / 'variants/signal',
     }.get(source.name)
     if variant_dir in include_dirs:
         include_dirs.remove(variant_dir)
@@ -466,7 +466,7 @@ for name in arguments or manifest['sources'] + manifest.get('recovered_wasm_sour
                   'NetworkID.cpp', 'AppUnit57C_2008Script.cpp', 'ClassStaticsHumanoid2008.cpp', 'AppUnit5B4SoundReflection.cpp', 'PhysicsService.cpp',
                   'EnumDescriptorRegistry.cpp', 'Lighting2008.cpp', 'SimJob2008.cpp',
                   'ReplicatorBases.cpp', 'NetworkPhysicsSenders2008.cpp',
-                  'AppUnit424_2008ScriptContextTemplates.cpp', 'AppUnit418_2008Creators.cpp',
+                  'AppUnit424_2008ScriptContextTemplates.cpp', 'AppUnit418_2008Creators.cpp', 'AppLeaves2008DHTMLWindow.cpp', 'AppLeaves2008Marshaller.cpp', 'BoundFuncDescDHTMLBind2008.cpp', 'Inferred_005aed40.cpp',
                   'AppUnit5BC_2008Visit.cpp', 'ScriptApp2008SoundType.cpp', 'NetworkSettings.cpp',
                   'BlockBlockContactStep.cpp', 'RenderSceneNew2008.cpp', 'RenderSceneBase2008.cpp',
                   'AdornRbxGfx.cpp', 'AdornRbxGfxCtor.cpp', 'AdornRbxGfx2d.cpp', 'AdornRbxGfx3.cpp',
@@ -1591,7 +1591,7 @@ struct Fn00578ca0State {   // INFERRED: copy of the shared state (array + two fl
     # AppUnit57C_2008ModelInstance.cpp: its native-flags carry {headers}/part-embedded, the 2008 Primitive (geometry at +0x9c, donor +0x70).
     # Without them computeLocalGridExtents 00584d80 / render3dSelect 00583da0 dereferenced the wrong field and trapped (chaos-canyon edit
     # mode: selecting the second Mast / yardarm Model).
-    if native_profile or name in ('AppUnit57C_2008ModelInstance.cpp', 'RakNetProcessNetworkPacket.cpp', 'ReplicatorBaseVirtuals.cpp', 'SignalFire3_004a0f00.cpp', 'DescriptorDictionarySendReceive.cpp', 'ReplicatorReceiveTimestampData2008.cpp', 'GuidItemUnregister.cpp', 'RakNetReliabilityHelpers.cpp', 'WorkspaceSaveBrowser.cpp', 'RectPointInRect.cpp', 'CameraVerbRows.cpp','MathRotateAboutY.cpp', 'LightingMinutesFuncs.cpp', 'BoxSelectCommandName.cpp', 'ScriptContextWrite.cpp', 'NetworkWriteNull.cpp', 'UnifiedWidgetVirtuals.cpp', 'AppUnit58CXmlSerializer.cpp', 'SleepStageStepContacts.cpp', 'Flag.cpp', 'AppUnit48C_2008Services.cpp', 'RunServiceSubs.cpp', 'GlueJointKernel.cpp', 'Q3_RaiseHeartbeat.cpp', 'Q5_RaiseStepped.cpp', 'WorkspaceStep005a2580.cpp', 'AppUnit5E4PrimitiveParts.cpp', 'WF_RBX_Profiling_Mark_005c3f80.cpp', 'Q3_WorldStepsPerSec.cpp', 'ViewNewFileMesh.cpp', 'ViewNewPartMaterial.cpp', 'ViewNewSurfaceMaterial2008.cpp', 'ViewNewPartMesh2008.cpp', 'ViewNewBrickCacheRecovery2008.cpp', 'ViewNewBrickMeshCtor.cpp', 'V2_bevelPlain.cpp'):
+    if native_profile or name in ('AppUnit57C_2008ModelInstance.cpp', 'RakNetProcessNetworkPacket.cpp', 'ReplicatorBaseVirtuals.cpp', 'SignalFire3_004a0f00.cpp', 'DescriptorDictionarySendReceive.cpp', 'ReplicatorReceiveTimestampData2008.cpp', 'GuidItemUnregister.cpp', 'RakNetReliabilityHelpers.cpp', 'WorkspaceSaveBrowser.cpp', 'RectPointInRect.cpp', 'CameraVerbRows.cpp','MathRotateAboutY.cpp', 'LightingMinutesFuncs.cpp', 'BoxSelectCommandName.cpp', 'ScriptContextWrite.cpp', 'NetworkWriteNull.cpp', 'UnifiedWidgetVirtuals.cpp', 'AppUnit58CXmlSerializer.cpp', 'SleepStageStepContacts.cpp', 'Flag.cpp', 'AppUnit48C_2008Services.cpp', 'RunServiceSubs.cpp', 'GlueJointKernel.cpp', 'Q3_RaiseHeartbeat.cpp', 'Q5_RaiseStepped.cpp', 'WorkspaceStep005a2580.cpp', 'AppUnit5E4PrimitiveParts.cpp', 'WF_RBX_Profiling_Mark_005c3f80.cpp', 'Q3_WorldStepsPerSec.cpp', 'ViewNewFileMesh.cpp', 'ViewNewPartMaterial.cpp', 'ViewNewSurfaceMaterial2008.cpp', 'ViewNewPartMesh2008.cpp', 'ViewNewBrickCacheRecovery2008.cpp', 'ViewNewBrickMeshCtor.cpp', 'V2_bevelPlain.cpp', 'BoundFuncDescDHTMLBind2008.cpp', 'Inferred_005aed40.cpp'):
         native_dirs, profile_extra = source_profile(source)
         profile_dirs.extend(native_dirs)
     if name in ('ViewNewPartUpdateMesh.cpp', 'ViewNewBrickCacheRecovery2008.cpp', 'ViewNewBrickMeshCtor.cpp'):
@@ -1618,14 +1618,14 @@ struct Fn00578ca0State {   // INFERRED: copy of the shared state (array + two fl
     if name == 'G3Dfileutils.cpp':
         # IJG libjpeg 6b headers, as the 2008 jpeg module recipe (rebuild/2008-06/modules/jpeg.json) uses.
         profile_extra.append('-I' + str(ROOT / 'tools/libs/jpeg-6b'))
-    if name in ('BrowserOgreRenderer.cpp', 'RenderSceneNew2008.cpp', 'RenderSceneBase2008.cpp',
+    if name in ('BrowserOgreRenderer.cpp', 'BrowserSunFlare.cpp', 'RenderSceneNew2008.cpp', 'RenderSceneBase2008.cpp',
                 'AdornRbxGfx.cpp', 'AdornRbxGfxCtor.cpp', 'AdornRbxGfx2d.cpp', 'AdornRbxGfx3.cpp',
                 'AdornRbxGfxShapes.cpp', 'AdornRbxGfxMeshLookup.cpp',
                 'MegaTextureProxyResolve2008.cpp', 'RenderMaterialNew.cpp', 'TextureProxyResolve2008.cpp',
                 'ViewRbxGfxLighting2008.cpp', 'ViewRbxGfxSkybox2008.cpp', 'RenderBaseMeshLevelLifetime2008.cpp', 'OgreVRbxFont.cpp', 'AdornRbxGfxBounds_0066fe30.cpp', 'AdornRbxGfxCylX_006726a0.cpp',
                 'RbxSubEntityShadowCacheBrowserCompat.cpp'):
         if name == 'AdornRbxGfxCtor.cpp':
-            profile_dirs.append(native / '_scratch_adorn')
+            profile_dirs.append(native / 'variants/adorn')   # was _scratch_adorn/ before the variants/ rename (9dce67d2af)
         profile_dirs.extend([
             ROOT / 'work/wasm-castle/build/include',
             ROOT / 'work/wasm-castle/build/gl-include',

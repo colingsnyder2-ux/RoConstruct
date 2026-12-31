@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_onrecv /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/onrecv /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 DescriptorDictionary<T>::send(BitStream&) 004addb0 (class) / 004adec0 (prop) and
 // DescriptorDictionary<T>::Receiver::receive(BitStream&) 004b1710 / 004b17f0, as declared by the scratch header
 // _scratch_onrecv/Network/Replicator2008.h that Replicator::OnReceive 004b8c20 (ID_DICTIONARIES, 0x4d) is built with.

@@ -9,7 +9,7 @@
 //
 // sX are `extern char sX[]` class-name arrays; ctors match the recovered
 // Metadata.h shapes (MetadataContainersLifetime.cpp uses empty bodies;
-// Class::Class stores unknown_150=-1, unknown_154=0).
+// Class::Class stores explorerOrderIndex=-1, explorerImageIndex=0).
 #include "reflection/Metadata.h"
 
 namespace RBX
@@ -25,7 +25,7 @@ namespace RBX
 			char sFunctions[] = "Functions";
 			char sEvents[] = "Events";
 
-			Class::Class() : unknown_150(-1), unknown_154(0) {}
+			Class::Class() : explorerOrderIndex(-1), explorerImageIndex(0) {}
 			Classes::Classes() {}
 
 			Member::Member() {}

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "minesweeper",
+  "title": "Minesweeper",
+  "icon": "minesweeper/icon.png",
+  "url": "minesweeper/index.html",
+  "width": 180,
+  "height": 262,
+  "resizable": false,
+  "startMenuFolder": "Games",
+  "desktopIcon": true
+ },
+ {
+  "id": "paint",
+  "title": "Paint",
+  "icon": "paint/icon.png",
+  "url": "paint/index.html",
+  "width": 660,
+  "height": 500,
+  "resizable": true,
+  "startMenuFolder": "Accessories",
+  "desktopIcon": true
+ },
+ {
+  "id": "notepad",
+  "title": "Notepad",
+  "icon": "notepad/icon.png",
+  "url": "notepad/index.html",
+  "width": 560,
+  "height": 400,
+  "resizable": true,
+  "startMenuFolder": "Accessories",
+  "desktopIcon": false
+ },
+ {
+  "id": "calculator",
+  "title": "Calculator",
+  "icon": "calculator/icon.png",
+  "url": "calculator/index.html",
+  "width": 264,
+  "height": 258,
+  "resizable": false,
+  "startMenuFolder": "Accessories",
+  "desktopIcon": false
+ },
+ {
+  "id": "solitaire",
+  "title": "Solitaire",
+  "icon": "solitaire/icon.png",
+  "url": "solitaire/index.html",
+  "width": 620,
+  "height": 470,
+  "resizable": true,
+  "startMenuFolder": "Games",
+  "desktopIcon": true
+ },
+ {
+  "id": "winamp",
+  "title": "Winamp",
+  "icon": "winamp/icon.png",
+  "url": "winamp/index.html",
+  "width": 283,
+  "height": 492,
+  "resizable": false,
+  "startMenuFolder": "Accessories/Entertainment",
+  "desktopIcon": true
+ },
+ {
+  "id": "pipes",
+  "title": "3D Pipes",
+  "icon": "pipes/icon.png",
+  "url": "pipes/index.html",
+  "width": 640,
+  "height": 480,
+  "resizable": true,
+  "startMenuFolder": "Accessories/Screen Savers",
+  "desktopIcon": false
+ },
+ {
+  "id": "skifree",
+  "title": "SkiFree",
+  "icon": "skifree/icon.png",
+  "url": "skifree/index.html",
+  "width": 640,
+  "height": 480,
+  "resizable": true,
+  "startMenuFolder": "Games",
+  "desktopIcon": true
+ },
+ {
+  "id": "wordpad",
+  "title": "WordPad",
+  "icon": "wordpad/icon.svg",
+  "url": "wordpad/index.html",
+  "width": 700,
+  "height": 520,
+  "resizable": true,
+  "startMenuFolder": "Accessories",
+  "desktopIcon": false
+ }
+]

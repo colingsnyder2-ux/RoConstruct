@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world
 // Header-compiled 2008-06 RBX::World::step(float, unsigned, bool) matching WorldLifetime.cpp's real Wasm32 layout
 // (replaces MSVC-offset-hardcoded L2_WorldStep_005e9fd0.cpp).
 #undef _RELEASEASSERT
@@ -128,7 +128,7 @@ float World::step(float desiredInterval) {
 	for (int i = 0; i < steps; ++i) {
 		_ZN3RBX5World12sub_005e9bb0Ev(this);
 		if (!skipBroadphase && contactManager)
-			_ZN3RBX14ContactManager9stepWorldERKN3G3D5ArrayIPNS_9PrimitiveEEE(contactManager, &unknownB8);
+			_ZN3RBX14ContactManager9stepWorldERKN3G3D5ArrayIPNS_9PrimitiveEEE(contactManager, &movingPrimitives);
 		if (jointStage) jointStage->stepWorld(worldStepId, uiStep, throttling, skipBroadphase);
 		unthrottled += !throttling;
 		switch (environmentalThrottleMode) {

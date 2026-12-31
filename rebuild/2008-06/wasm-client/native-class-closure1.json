@@ -1,7 +1,7 @@
 {
   "base_manifest": "rebuild/2008-06/wasm-client/native-class-roster.json",
   "added_source_root": "rebuild/2008-06/native-classes",
-  "link_errors": "C:/Users/<you>/AppData/Local/Temp/codex-wake-run-_g6x0b7v/9a26d2f89630.log",
+  "link_errors": "C:/Users/colin/AppData/Local/Temp/codex-wake-run-_g6x0b7v/9a26d2f89630.log",
   "unique_unresolved_scanned": 340,
   "symbols_with_candidate_definer": 82,
   "added_sources": [

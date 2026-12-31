@@ -48,7 +48,7 @@ end
       const t = m.text(); if ((m.type() === 'error' && !/Failed to load resource/.test(t)) || /Aborted|RuntimeError|Crash logged/.test(t)) errs.push(t.split('\n')[0].slice(0, 200)); });
     await p.goto(url, { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.__ROCONSTRUCT_STATE && window.__ROCONSTRUCT_STATE.ready, null, { timeout: 120000 });
-    await p.addStyleTag({ content: '#gear,#gBtn,#fps,#menu,#games,#tixBadge,#tixToast,#avModal,#loading,#chat,#touch,#crashBanner,#studio{display:none!important}' });
+    await p.addStyleTag({ content: '#gear,#gBtn,#fps,#menu,#games,#tixBadge,#tixToast,#avModal,#loading,#chat,#touch,#crashBanner,#studio,#sbBar,#sbPanel,#mcpBtn{display:none!important}' });
   };
   await fresh();
   let count = 0;
@@ -60,12 +60,12 @@ end
     try {
       const names = playerNames(g.file);
       // loadMapUrl(..., true) = fromStudio: keeps play-solo off, so no player character is in the shot.
-      await Promise.race([p.evaluate(async (u) => { window.__mod._rbx_set_play_solo(0); await window.__loadMapUrl(u, 'thumb', true); }, encodeURI(g.file)), new Promise((_, rj) => setTimeout(() => rj(new Error('timeout')), 90000))]);
-      await p.evaluate((l) => { const m = window.__mod; if (m._rbx_set_render2d) m._rbx_set_render2d(0); const n = m.lengthBytesUTF8(l) + 1, q = m._malloc(n); m.stringToUTF8(l, q, n); m._rbx_exec_script(q); m._free(q); }, GUI_LUA);
+      await Promise.race([p.evaluate(async (u) => { window.__thumbBridge.setPlaySolo(0); await window.__loadMapUrl(u, 'thumb', true); }, encodeURI(g.file)), new Promise((_, rj) => setTimeout(() => rj(new Error('timeout')), 90000))]);
+      await p.evaluate((l) => { window.__thumbBridge.setRender2d(0); window.__thumbBridge.exec(l); }, GUI_LUA);
       if (names.length) await p.evaluate((ns) => {   // Lua: destroy Workspace Models with a Humanoid named like a saved Player
         const lua = 'local names = {' + ns.map(x => '[' + JSON.stringify(x) + ']=true').join(',') + '}; ' +
           'for _, m in ipairs(game.Workspace:GetChildren()) do if names[m.Name] and m:FindFirstChild("Humanoid") then m.Parent = nil end end';
-        const m = window.__mod, n = m.lengthBytesUTF8(lua) + 1, ptr = m._malloc(n); m.stringToUTF8(lua, ptr, n); m._rbx_exec_script(ptr); m._free(ptr);
+        window.__thumbBridge.exec(lua);
       }, names);
       await p.waitForTimeout(3500);
       // A page crash (window.__reportCrash) is a failed load even when nothing reached the console as an error.

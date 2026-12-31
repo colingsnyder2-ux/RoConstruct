@@ -1,0 +1,38 @@
+{
+ "enabled": true,
+ "places": [
+  "games/2011/Roblox_-_default_baseplate.rbxl",
+  "games/uploads/01216e903214c229/watch-party-c2e8d4.rbxl"
+ ],
+ "screens": {
+  "games/uploads/01216e903214c229/watch-party-c2e8d4.rbxl": {
+   "x": 0,
+   "y": 10.5,
+   "z": -31,
+   "w": 26,
+   "h": 14.625,
+   "box": [-25, 25, -2, 28, -34, 26],
+   "start": "youtu.be/UkgK8eUdpAo",
+   "loop": 219
+  }
+ },
+ "sites": [
+  "youtube.com",
+  "youtu.be",
+  "wikipedia.org"
+ ],
+ "more": [
+  "banland.dev",
+  "tiktok.com",
+  "vimeo.com",
+  "twitch.tv",
+  "open.spotify.com"
+ ],
+ "screen": {
+  "x": -589,
+  "y": 61,
+  "z": -750,
+  "w": 24,
+  "h": 13.5
+ }
+}

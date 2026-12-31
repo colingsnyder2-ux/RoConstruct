@@ -16,7 +16,7 @@ import shutil
 import sys
 from pathlib import Path
 
-JUNK = Path(os.environ.get('PLACE_ASSET_ROOT', 'C:/Users/<you>/OneDrive/Documents/roblox junk'))
+JUNK = Path(os.environ.get('PLACE_ASSET_ROOT', 'C:/Users/colin/OneDrive/Documents/roblox junk'))
 ROOTS = [JUNK / 'novetus-windows-beta/data/shareddata', JUNK / 'novetus-windows-beta/data/assets',
          JUNK / 'OnlyRetroRobloxHere-v1.2.0.1/data/assets', JUNK / 'OnlyRetroRobloxHere-v1.2.0.1/data/sets']
 SKIP_DIRS = {'scripts', 'thumbnails', 'thumbnails2', 'charcustom'}   # scripts/charcustom are preloaded separately

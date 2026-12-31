@@ -3,7 +3,7 @@
 // (e.g. the part-extents corner transform) reference it. Same body as the G3D 6.x Matrix3.cpp.
 // Units that call it are built with native-headers/part-resize (out-of-line declaration); the generated g3d include
 // defines it inline, so this TU takes the same header they do.
-#include "../native-headers/part-resize/G3D/Matrix3.h"
+#include "../native-headers/variants/part-resize/G3D/Matrix3.h"   // was part-resize/ before the variants/ rename (9dce67d2af)
 
 namespace G3D
 {

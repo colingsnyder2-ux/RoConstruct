@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 STAGE = ROOT / 'work/wasm-client/avatar-stage'
 SOURCE = Path(os.environ.get('AVATAR_ASSET_ROOT',
-              'C:/Users/<you>/OneDrive/Documents/roblox junk/novetus-windows-beta/data/shareddata/charcustom'))
+              'C:/Users/colin/OneDrive/Documents/roblox junk/novetus-windows-beta/data/shareddata/charcustom'))
 CURATED = {
     'hats': ['BlueBaseballCap', 'RedBaseballCap', 'GreenBaseballCap', 'YellowBaseballCap', 'Fedora', 'BusinessFedora',
              'BrownCowboyHat', 'PirateHat', 'WizardsHat', 'VikingHelm', 'PurpleTopHat', 'WhiteTopHat', 'PartyHat',

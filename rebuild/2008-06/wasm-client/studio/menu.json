@@ -37,10 +37,10 @@
      "tt": "Save As"
     },
     {
-     "t": "Publish to ROBLOX...",
+     "t": "Publish to My &Places...",
      "id": 32950,
-     "tip": "Save the active document to Roblox",
-     "tt": ""
+     "tip": "Save or publish this place to your uploaded places",
+     "tt": "Publish to My Places"
     },
     {
      "sep": 1

@@ -55,6 +55,98 @@ void place(Ogre::BillboardSet* set, int i, const G3D::Vector3& at, float radius,
 	billboard->setDimensions(radius * 2 * kDistance, radius * 2 * kDistance);
 	billboard->setColour(Ogre::ColourValue(G3D::min(r, 1.0f), G3D::min(g, 1.0f), G3D::min(b, 1.0f)));
 }
+
+// Shared screen (page feature): Module.rbxScreen = [cx,cy,cz,w,h] is a world rectangle facing +z. The page's video sits behind
+// the canvas and the engine punches a see-through (colour and alpha 0), depth-tested hole there after the world.
+// Both canvases are alpha-composited for this, so queue 80 first puts alpha 1 on every pixel (adds black, alpha 1).
+Ogre::ManualObject* screenQuad(Ogre::SceneManager* sm, const char* name, bool isFill, Ogre::uint8 queue) {
+	if (sm->hasManualObject(name)) return sm->getManualObject(name);
+	Ogre::MaterialPtr material = Ogre::MaterialManager::getSingleton().getByName(name);
+	if (material.isNull()) material = Ogre::MaterialManager::getSingleton().create(name, "General");
+	Ogre::Pass* pass = material->getTechnique(0)->getPass(0);
+	pass->setLightingEnabled(false);
+	pass->setFog(true, Ogre::FOG_NONE);
+	pass->setDepthCheckEnabled(!isFill);
+	pass->setDepthWriteEnabled(!isFill);
+	if (isFill) pass->setSceneBlending(Ogre::SBF_ONE, Ogre::SBF_ONE);
+	Ogre::ManualObject* object = sm->createManualObject(name);
+	object->setDynamic(true);
+	object->setUseIdentityProjection(isFill);
+	object->setUseIdentityView(isFill);
+	object->setRenderQueueGroup(queue);
+	object->setCastShadows(false);
+	object->begin(name, Ogre::RenderOperation::OT_TRIANGLE_LIST);
+	for (int i = 0; i < 6; ++i) {   // fill: the whole screen; hole: placed by screenHole
+		static const float full[6][2] = { {-1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, -1}, {1, 1} };
+		object->position(full[i][0], full[i][1], 0);
+		object->colour(0, 0, 0, isFill ? 1.0f : 0.0f);
+	}
+	object->end();
+	object->setBoundingBox(Ogre::AxisAlignedBox(-1e6f, -1e6f, -1e6f, 1e6f, 1e6f, 1e6f));
+	sm->getRootSceneNode()->attachObject(object);
+	return object;
+}
+
+// The camera is the one this frame renders with: the page calls rbx_sun_flare and then rbx_render, no step between.
+void screenHole(Ogre::SceneManager* sm, RBX::Workspace* ws, RBX::Lighting* light) {
+	sm->getRenderQueue()->getQueueGroup(Ogre::RENDER_QUEUE_8)->setShadowsEnabled(false);
+	sm->getRenderQueue()->getQueueGroup(Ogre::RENDER_QUEUE_9)->setShadowsEnabled(false);
+	screenQuad(sm, "rbxScreenFill", true, Ogre::RENDER_QUEUE_8);
+	Ogre::ManualObject* hole = screenQuad(sm, "rbxScreenHole", false, Ogre::RENDER_QUEUE_9);
+	double v[5];
+	const int on = EM_ASM_INT({
+		const r = Module.rbxScreen;
+		if (!r) return 0;
+		for (let i = 0; i < 5; i++) HEAPF64[($0 >> 3) + i] = +r[i];
+		return 1;
+	}, v);
+	hole->setVisible(on != 0 && ws != NULL);
+	if (!on || !ws) return;
+	const float x = v[0], y = v[1], z = v[2], hw = v[3] * 0.5f, hh = v[4] * 0.5f;
+	const G3D::Vector3 c[4] = { G3D::Vector3(x - hw, y + hh, z), G3D::Vector3(x + hw, y + hh, z),
+		G3D::Vector3(x + hw, y - hh, z), G3D::Vector3(x - hw, y - hh, z) };   // TL, TR, BR, BL
+	static const int order[6] = { 0, 3, 2, 0, 2, 1 };
+	hole->beginUpdate(0);
+	// Premultiplied black with alpha 1 - L shows the video at L, lightly influenced by ambient + sun (never below 82%).
+	float lit = 1;
+	if (light) {
+		const G3D::LightingParameters& sky = light->getSkyParameters();
+		const G3D::Color3 sum = sky.ambient + sky.lightColor * G3D::max(0.0f, sky.lightDirection.direction().z);
+		lit = G3D::clamp(0.75f + 0.25f * (0.3f * sum.r + 0.59f * sum.g + 0.11f * sum.b), 0.82f, 1.0f);
+	}
+	for (int i = 0; i < 6; ++i) { hole->position(c[order[i]].x, c[order[i]].y, c[order[i]].z); hole->colour(0, 0, 0, 1 - lit); }
+	hole->end();
+	const G3D::CoordinateFrame frame = ws->getGCamera().getCoordinateFrame();
+	const double t = tan(ws->getGCamera().getFieldOfView() * 0.5);
+	double px[8], clip[12];   // px, clip x/y: fractions of the view height from its centre; clip w: view depth
+	bool behind = false;
+	for (int i = 0; i < 4; ++i) {
+		const G3D::Vector3 local = frame.pointToObjectSpace(c[i]);
+		clip[i * 3] = local.x / t * 0.5;
+		clip[i * 3 + 1] = -local.y / t * 0.5;
+		clip[i * 3 + 2] = -local.z;
+		if (local.z > -0.5f) { behind = true; continue; }
+		px[i * 2] = clip[i * 3] / clip[i * 3 + 2];
+		px[i * 2 + 1] = clip[i * 3 + 1] / clip[i * 3 + 2];
+	}
+	// Homogeneous corners, every frame (W may be <= 0): X/W, Y/W are the canvas CSS pixel.
+	EM_ASM({
+		if (!Module.rbxScreenClip) return;
+		const b = Module.canvas.getBoundingClientRect(); const a = [];
+		for (let i = 0; i < 4; i++) {
+			const v = ($0 >> 3) + i * 3; const w = HEAPF64[v + 2];
+			a.push(HEAPF64[v] * b.height + w * b.width / 2); a.push(HEAPF64[v + 1] * b.height + w * b.height / 2); a.push(w);
+		}
+		Module.rbxScreenClip(...a);
+	}, clip);
+	if (behind) return;   // rbxScreenCorners: nothing while a corner is behind the camera
+	EM_ASM({
+		if (!Module.rbxScreenCorners) return;
+		const b = Module.canvas.getBoundingClientRect(); const a = [];
+		for (let i = 0; i < 8; i++) a.push(HEAPF64[($0 >> 3) + i] * b.height + (i & 1 ? b.height : b.width) / 2);
+		Module.rbxScreenCorners(...a);
+	}, px);
+}
 }
 
 // Called by the page before each rbx_render. ids are rbx_tree_children ids of the Workspace and Lighting services;
@@ -67,6 +159,7 @@ static float sunFlare(uintptr_t workspaceId, uintptr_t lightingId, int on, int c
 	if (!sm) return 0;
 	RBX::Workspace* ws = static_cast<RBX::Workspace*>(reinterpret_cast<RBX::Instance*>(workspaceId));
 	RBX::Lighting* light = static_cast<RBX::Lighting*>(reinterpret_cast<RBX::Instance*>(lightingId));
+	try { screenHole(sm, ws, light); } catch (const std::exception& e) { static bool told = false; if (!told) { told = true; std::fprintf(stderr, "[screen] %s\n", e.what()); } }
 	G3D::Vector3 sun, look, eye;
 	float brightness = 0, target = 0;
 	G3D::Color3 emissive;

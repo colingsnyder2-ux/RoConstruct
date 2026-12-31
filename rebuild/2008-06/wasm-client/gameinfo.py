@@ -40,13 +40,38 @@ def info(data, game):
                         'icon': f'/badge-icon/{int(b["id"])}.png' if b['icon'] else ''} for b in g['badges']]}
 
 
+_miss_icons = set()   # badge ids whose icon failed/404'd this run: never re-query Roblox per page load
+
+
 def icon(data, path):
-    """'/badge-icon/<digits>.png' -> PNG bytes or None."""
+    """'/badge-icon/<digits>.png' -> PNG bytes or None (fetches & caches missing icons on demand)."""
     m = re.fullmatch(r'/badge-icon/(\d{1,20})\.png', path)
-    try:
-        return (Path(data) / 'gameinfo' / 'icons' / f'{m[1]}.png').read_bytes() if m else None
-    except OSError:
+    if not m:
         return None
+    bid = m[1]
+    p = Path(data) / 'gameinfo' / 'icons' / f'{bid}.png'
+    try:
+        return p.read_bytes()
+    except OSError:
+        pass
+    if bid in _miss_icons:
+        return None
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(
+            f'https://thumbnails.roblox.com/v1/badges/icons?badgeIds={bid}&size=150x150&format=Png',
+            headers={'User-Agent': 'gameinfo-cache'}), timeout=10)
+        rows = json.loads(r.read(65536)).get('data') or []
+        url = next((t.get('imageUrl', '') for t in rows if t.get('state') == 'Completed'), '')
+        if re.match(r'https://[a-z0-9]+\.rbxcdn\.com/', url):
+            png = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'gameinfo-cache'}), timeout=10).read(300_000)
+            if png.startswith(b'\x89PNG'):
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(png)
+                return png
+    except (OSError, ValueError):
+        pass
+    _miss_icons.add(bid)
+    return None
 
 
 def earned(data, uid):

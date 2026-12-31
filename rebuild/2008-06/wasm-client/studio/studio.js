@@ -37,7 +37,7 @@
   const histDo = (redo) => { const ok = D.mod._rbx_history_do(redo); if (!ok) prompt(D.hooks.lastErr() || 'Nothing to ' + (redo ? 'redo' : 'undo')); };
   // Page-side commands (file dialogs, docked panes, settings, Play Solo).
   const ACTIONS = {
-    57600: () => D.hooks.newPlace(), 57601: () => D.hooks.openFile(), 57603: () => D.hooks.save(), 57604: () => D.hooks.save(),
+    57600: () => D.hooks.newPlace(), 57601: () => D.hooks.openFile(), 57603: () => D.hooks.save(), 57604: () => D.hooks.save(), 32950: () => publishDialog(),
     32800: () => D.hooks.insertModelFile(), 32895: () => insertDialog(),
     33028: () => D.tc ? prompt('Play Solo is not available during Team Create (Save the place and open it to play)') : D.hooks.playSolo(), 32989: () => D.hooks.openSettings(), 57643: () => histDo(0), 57644: () => histDo(1),
     // Run toolbar: Play Solo is the page's document swap (spawn fallback included), and Reset
@@ -572,6 +572,82 @@ if math.abs(l.x) > math.abs(l.z) then rot(CFrame.fromEulerAnglesXYZ(0, 0, l.x > 
   const myName = () => { try { return JSON.parse(localStorage.getItem('rc2008.avatar')).name || 'Player'; } catch (e) { return 'Player'; } };
   const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j; });
+  async function publishDialog() {
+    const dlg = $('stPubDlg'), body = $('stPubPop');
+    if (!dlg || !body) return;
+    body.innerHTML = '<div class="row">Loading your places...</div>';
+    dlgShow(dlg);
+    const me = uid();
+    const list = await fetch('/uploads', { headers: { 'X-Uid': me }, cache: 'no-store' }).then((r) => r.ok ? r.json() : []).catch(() => []);
+    const mine = list.filter((u) => u && u.uid === me);
+    const routeArg = window.__route && window.__route.kind === 'studio' ? window.__route.arg : '';
+    const curSlug = routeArg && window.__keyOf ? (window.__keyOf[routeArg] || routeArg) : routeArg;
+    const curFile = curSlug ? 'games/' + curSlug + '.rbxl' : '';
+    const curMatch = mine.find((u) => u.file === curFile);
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:300px;padding:4px">
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:12px">Target place
+          <select id="stPubTarget" style="padding:4px">
+            <option value="">+ Publish as new place</option>
+            ${mine.map((u) => `<option value="${esc(u.file)}"${curMatch && curMatch.file === u.file ? ' selected' : ''}>Update: ${esc(u.title)}</option>`).join('')}
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:12px">Name
+          <input id="stPubName" maxlength="60" style="padding:4px" placeholder="Place name">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:12px">Description
+          <textarea id="stPubDesc" maxlength="500" rows="3" style="padding:4px;resize:vertical" placeholder="Optional description"></textarea>
+        </label>
+        <div id="stPubMsg" style="font-size:12px;min-height:16px"></div>
+        <div style="display:flex;gap:6px;justify-content:flex-end">
+          <button id="stPubGo" type="button" class="tcMain">Save to My Places</button>
+          <button id="stPubClose" type="button">Close</button>
+        </div>
+      </div>`;
+    const sel = $('stPubTarget'), nm = $('stPubName'), ds = $('stPubDesc'), msg = $('stPubMsg'), go = $('stPubGo');
+    const syncFields = () => {
+      const u = mine.find((x) => x.file === sel.value);
+      nm.value = u ? u.title : (window.__gameTitle || 'My Place');
+      ds.value = u ? (u.description || '') : '';
+      go.textContent = u ? 'Update Place' : 'Publish New Place';
+    };
+    sel.onchange = syncFields;
+    syncFields();
+    $('stPubClose').onclick = () => { dlg.style.display = 'none'; };
+    go.onclick = async () => {
+      const title = nm.value.trim();
+      if (!title) { msg.style.color = '#f66'; msg.textContent = 'Enter a place name'; return; }
+      const xml = window.__studio && window.__studio.savePlace();
+      if (!xml) { msg.style.color = '#f66'; msg.textContent = 'Could not serialize place: ' + (D.hooks.lastErr() || 'empty'); return; }
+      go.disabled = true; msg.style.color = ''; msg.textContent = 'Uploading...';
+      try {
+        const target = sel.value;
+        const url = target
+          ? '/upload/replace?uid=' + encodeURIComponent(me) + '&game=' + encodeURIComponent(target)
+          : '/upload?uid=' + encodeURIComponent(me) + '&title=' + encodeURIComponent(title);
+        const up = await fetch(url, { method: 'POST', body: xml }).then(async (r) => {
+          const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j;
+        });
+        const file = target || up.file;
+        const ed = await post('/game/edit', { uid: me, game: file, title, description: ds.value }).catch(() => null);
+        const saved = ed || up;
+        if (window.__games) {
+          const idx = window.__games.findIndex((x) => x.file === file);
+          if (idx >= 0) Object.assign(window.__games[idx], saved); else window.__games.push(saved);
+          if (window.__gamesRender) window.__gamesRender();
+        }
+        const key = file.replace(/^games\//, '').replace(/\.rbxl$/, '');
+        const playHref = window.__gameUrl ? window.__gameUrl('solo', key) : ('/solo/' + encodeURIComponent(key));
+        msg.style.color = '#6e6';
+        msg.innerHTML = `Saved "${esc(saved.title || title)}"! <a href="${esc(playHref)}" style="color:#8cf">Play Solo</a>`;
+        prompt('Published "' + (saved.title || title) + '"');
+      } catch (e) {
+        msg.style.color = '#f66'; msg.textContent = e.message || 'Publish failed';
+      } finally {
+        go.disabled = false;
+      }
+    };
+  }
   async function tcShare() {
     const xml = window.__studio && window.__studio.savePlace();
     if (!xml) { prompt('Team Create: could not save the place (' + (D.hooks.lastErr() || 'empty') + ')'); return; }
@@ -778,7 +854,7 @@ print('[tcp] ' .. f(workspace.CurrentCamera.CoordinateFrame) .. '|' .. table.con
       <div id="stChat" class="stPane hide"><div class="cap"><span>Team Create Chat</span><b data-close="chat">&times;</b></div><div class="body" id="stChatLog"></div><input id="stChatIn" maxlength="200" placeholder="Say something to the other editors (Enter)"></div></div>
     <div id="stCmdBar"><span>Command:</span><input id="stCmdIn" placeholder="Lua command (Enter runs it in this document)"><button id="stCmdRun" type="button" title="Run command">Run</button><button id="stCmdFile" type="button" title="Run a .lua file in this document">Run .lua…</button></div>
     <div id="stStatus"><span id="stMsg">Ready</span><span id="stEditors"></span><span id="stTheme" title="Switch between the Classic (2008) and Dark theme"></span><span id="stFps">000FPS</span></div>
-    <div id="stBcPop"></div><div id="stInsert" class="stDlg"></div><div id="stTCDlg" class="stDlg"><div class="cap"><span>Team Create</span><b data-x title="Close">&times;</b></div><div id="stTCPop"></div></div><div id="stScript"></div><div id="stCtx" class="stPopup"></div><div id="stDockHint"></div>`;
+    <div id="stBcPop"></div><div id="stInsert" class="stDlg"></div><div id="stTCDlg" class="stDlg"><div class="cap"><span>Team Create</span><b data-x title="Close">&times;</b></div><div id="stTCPop"></div></div><div id="stPubDlg" class="stDlg"><div class="cap"><span>Publish to My Places</span><b data-x title="Close">&times;</b></div><div id="stPubPop"></div></div><div id="stScript"></div><div id="stCtx" class="stPopup"></div><div id="stDockHint"></div>`;
   window.__studioUI = {
     init(mod, hooks) {
       D.mod = mod; D.hooks = hooks;

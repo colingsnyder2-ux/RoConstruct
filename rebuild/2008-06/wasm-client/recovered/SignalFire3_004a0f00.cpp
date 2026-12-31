@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_onrecv
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/onrecv
 // 2008-06 Client::event_ConnectionFailed support. 004a0f00: the out-of-line arity-3 fire, SignalDescImpl<3, void(std::string, int, std::string)>::fire
 // (thiscall, ret 0x40), raised by Client::OnReceive 004a1070 (event_ConnectionFailed 00970bb4). The scratch header
 // _scratch_onrecv/reflection/signal.h declares it; LiveASignalFire.cpp only provides an MSVC __fastcall alias.

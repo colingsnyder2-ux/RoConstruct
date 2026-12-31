@@ -1009,7 +1009,6 @@
     "ScriptContextAddScript.cpp",
     "ScriptContextSetTimeout.cpp",
     "Seat.cpp",
-    "SeatTouched.cpp",
     "SelectionBack.cpp",
     "SelectionFront.cpp",
     "SelectionGroup.cpp",
@@ -1450,6 +1449,16 @@
     "SurfaceToolSiblings.cpp",
     "AdornRbxGfxCylX_006726a0.cpp",
     "ReplicatorUpdate2008.cpp",
-    "Q1RegionRenderer.cpp"
+    "Q1RegionRenderer.cpp",
+    "AppLeaves2008DHTMLWindow.cpp",
+    "AppLeaves2008DHTMLWindowService.cpp",
+    "AppLeaves2008Marshaller.cpp",
+    "NativeDhtmlDescriptorProviders.cpp",
+    "FactoryProductCreators2008Html.cpp",
+    "BoundFuncDescDHTMLBind2008.cpp",
+    "LiveADHTMLWindowClassName.cpp",
+    "Inferred_005947f0.cpp",
+    "OgreAuto_RBX_Lua_FunctionRef.cpp",
+    "Inferred_005aed40.cpp"
   ]
 }

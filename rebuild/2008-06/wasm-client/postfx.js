@@ -101,7 +101,7 @@ void main(){
   tap(aC,aW,vec2(1,1)-pp,dir,len2,lob,clp,k);tap(aC,aW,vec2(2,1)-pp,dir,len2,lob,clp,l);
   tap(aC,aW,vec2(2,0)-pp,dir,len2,lob,clp,h);tap(aC,aW,vec2(1,0)-pp,dir,len2,lob,clp,g);
   tap(aC,aW,vec2(1,2)-pp,dir,len2,lob,clp,o);tap(aC,aW,vec2(0,2)-pp,dir,len2,lob,clp,n);
-  gl_FragColor=vec4(min(max4,max(min4,aC/aW)),1.);}`,
+  gl_FragColor=vec4(min(max4,max(min4,aC/aW)),texture2D(t,uv).a);}`,
     // FSR 1 RCAS (robust contrast-adaptive sharpening), FsrRcasF with denoise.
     rcas: HDR + `uniform vec2 sz;uniform float sharp;
 vec3 at(vec2 o){return texture2D(t,(gl_FragCoord.xy+o)/sz).rgb;}
@@ -115,7 +115,7 @@ void main(){
   vec3 hitMin=min(mn,e)/(4.*mx+1e-5),hitMax=(vec3(1.)-max(mx,e))/(4.*mn-vec3(4.)-1e-5);
   vec3 lobe3=max(-hitMin,hitMax);
   float lobe=max(-.1875,min(max(lobe3.r,max(lobe3.g,lobe3.b)),0.))*sharp*nz;
-  gl_FragColor=vec4((lobe*(b+d+h+f)+e)/(4.*lobe+1.),1.);}`,
+  float a=texture2D(t,uv).a;gl_FragColor=a<.99?vec4(0.):vec4((lobe*(b+d+h+f)+e)/(4.*lobe+1.),1.);}`,
     bright: HDR + `uniform vec2 px;uniform float thr;
 void main(){vec3 c=(texture2D(t,uv+px*vec2(-.5,-.5)).rgb+texture2D(t,uv+px*vec2(.5,-.5)).rgb+texture2D(t,uv+px*vec2(-.5,.5)).rgb+texture2D(t,uv+px*vec2(.5,.5)).rgb)*.25;
   gl_FragColor=vec4(max(c-thr,0.)/(1.-thr),1.);}`,
@@ -124,7 +124,7 @@ void main(){vec3 s=texture2D(t,uv).rgb*.227027;
   s+=(texture2D(t,uv+d*1.3846).rgb+texture2D(t,uv-d*1.3846).rgb)*.3162162;
   s+=(texture2D(t,uv+d*3.2308).rgb+texture2D(t,uv-d*3.2308).rgb)*.0702703;
   gl_FragColor=vec4(s,1.);}`,
-    main: HDR + `uniform sampler2D bl;uniform vec2 px;uniform float sharp,bloom,edge,dith,flt;uniform vec2 res;vec2 U;
+    main: HDR + `uniform sampler2D bl,src;uniform vec2 px;uniform float sharp,bloom,edge,dith,flt;uniform vec2 res;vec2 U;
 float lm(vec3 c){return dot(c,vec3(.299,.587,.114));}
 vec3 at(vec2 o){return texture2D(t,U+o*px).rgb;}
 float bayer(vec2 p){p=mod(floor(p),4.);vec2 a=mod(p,2.),b=floor(p/2.);
@@ -159,7 +159,7 @@ void main(){
   else if(flt>4.5&&flt<5.5){float l=lm(c);c=clamp(vec3(l*1.2,l*.95,l*.7),0.,1.);}
   else if(flt>7.5&&flt<8.5)c=vec3(1.)-c;
   else if(flt>8.5&&flt<9.5)c*=smoothstep(1.1,.3,length(uv-.5)*1.4);
-  gl_FragColor=vec4(c,1.);}`,
+  gl_FragColor=vg>.5&&texture2D(src,U).a<.99?vec4(0.):vec4(c,1.);}`,
     jpg_fh: 'precision mediump float;precision mediump int;varying vec2 uv;uniform sampler2D t;uniform vec2 res;\n#define PI 3.14159265359\nvoid main(){vec2 fc=gl_FragCoord.xy-0.5; float bx=floor(fc.x/8.)*8.; float u=mod(fc.x,8.);\n vec3 sum=vec3(0.); for(int n=0;n<8;n++){ vec3 s=texture2D(t,vec2(bx+float(n)+0.5,fc.y+0.5)/res).rgb; float Y=dot(s,vec3(0.299,0.587,0.114)); vec3 ycc=vec3(Y,0.564*(s.b-Y)+0.5,0.713*(s.r-Y)+0.5)*255.0-128.0; sum+=cos((2.0*float(n)+1.0)*u*PI/16.0)*ycc; }\n float cu=(u<0.5)?0.70710678:1.0; gl_FragColor=vec4(0.5*cu*sum,1.0); }',
     jpg_fv: 'precision mediump float;precision mediump int;varying vec2 uv;uniform sampler2D t;uniform vec2 res;\n#define PI 3.14159265359\nvoid main(){vec2 fc=gl_FragCoord.xy-0.5; float by=floor(fc.y/8.)*8.; float v=mod(fc.y,8.);\n vec3 sum=vec3(0.); for(int n=0;n<8;n++){ vec3 s=texture2D(t,vec2(fc.x+0.5,by+float(n)+0.5)/res).rgb; sum+=cos((2.0*float(n)+1.0)*v*PI/16.0)*s; }\n float cv=(v<0.5)?0.70710678:1.0; gl_FragColor=vec4(0.5*cv*sum,1.0); }',
     jpg_q: 'precision mediump float;precision mediump int;varying vec2 uv;uniform sampler2D t;uniform vec2 res;uniform float quality;\nfloat QY(float i){ if(i<8.)return (i<1.)?16.:(i<2.)?11.:(i<3.)?10.:(i<4.)?16.:(i<5.)?24.:(i<6.)?40.:(i<7.)?51.:61.; if(i<16.){float j=i-8.; return (j<1.)?12.:(j<2.)?12.:(j<3.)?14.:(j<4.)?19.:(j<5.)?26.:(j<6.)?58.:(j<7.)?60.:55.;} if(i<24.){float j=i-16.; return (j<1.)?14.:(j<2.)?13.:(j<3.)?16.:(j<4.)?24.:(j<5.)?40.:(j<6.)?57.:(j<7.)?69.:56.;} if(i<32.){float j=i-24.; return (j<1.)?14.:(j<2.)?17.:(j<3.)?22.:(j<4.)?29.:(j<5.)?51.:(j<6.)?87.:(j<7.)?80.:62.;} if(i<40.){float j=i-32.; return (j<1.)?18.:(j<2.)?22.:(j<3.)?37.:(j<4.)?56.:(j<5.)?68.:(j<6.)?109.:(j<7.)?103.:77.;} if(i<48.){float j=i-40.; return (j<1.)?24.:(j<2.)?35.:(j<3.)?55.:(j<4.)?64.:(j<5.)?81.:(j<6.)?104.:(j<7.)?113.:92.;} if(i<56.){float j=i-48.; return (j<1.)?49.:(j<2.)?64.:(j<3.)?78.:(j<4.)?87.:(j<5.)?103.:(j<6.)?121.:(j<7.)?120.:101.;} float j=i-56.; return (j<1.)?72.:(j<2.)?92.:(j<3.)?95.:(j<4.)?98.:(j<5.)?112.:(j<6.)?100.:(j<7.)?103.:99.; }\nfloat QC(float i){ if(i<8.)return (i<1.)?17.:(i<2.)?18.:(i<3.)?24.:(i<4.)?47.:99.; if(i<16.){float j=i-8.; return (j<1.)?18.:(j<2.)?21.:(j<3.)?26.:(j<4.)?66.:99.;} if(i<24.){float j=i-16.; return (j<1.)?24.:(j<2.)?26.:(j<3.)?56.:99.;} if(i<32.){float j=i-24.; return (j<1.)?47.:(j<2.)?66.:99.;} return 99.; }\nvoid main(){vec2 fc=gl_FragCoord.xy-0.5; float u=mod(fc.x,8.); float v=mod(fc.y,8.); float idx=v*8.+u; vec3 c=texture2D(t,(fc+0.5)/res).rgb; float qScale=mix(0.15,50.0,pow(quality/100.,3.0)); vec3 q=vec3(QY(idx)*qScale, QC(idx)*qScale, QC(idx)*qScale); q=max(q,vec3(1.)); gl_FragColor=vec4(floor(c/q+0.5)*q,1.0); }',
@@ -199,12 +199,13 @@ void main(){
     t.w = w; t.h = h; t.type = type; return t;
   }
   // One full-screen pass: program `name`, texture(s) bound to units 0 (and 1), uniforms via cb, into target `dst` (null = the overlay canvas).
-  function pass(name, src, dst, w, h, cb, src2) {
+  function pass(name, src, dst, w, h, cb, src2, src3) {
     const gl = S.gl, P = prog(gl, name);
     gl.bindFramebuffer(gl.FRAMEBUFFER, dst ? dst.fbo : null); gl.viewport(0, 0, w, h);
     gl.useProgram(P.p);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform1i(P.u.t, 0);
     if (src2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, src2); gl.uniform1i(P.u.bl, 1); gl.activeTexture(gl.TEXTURE0); }
+    if (src3) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, src3); gl.uniform1i(P.u.src, 2); gl.activeTexture(gl.TEXTURE0); }
     if (cb) cb(P.u, gl);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -214,7 +215,7 @@ void main(){
     const ov = document.createElement('canvas'); ov.id = 'fxcanvas';
     ov.style.cssText = 'position:fixed;pointer-events:none;z-index:1;display:none';
     S.canvas.insertAdjacentElement('afterend', ov);
-    const gl = ov.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
+    const gl = ov.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: false });
     if (!gl) return false;
     S.ov = ov; S.gl = gl;
     S.floatExt = gl.getExtension('OES_texture_float'); S.floatBufExt = gl.getExtension('WEBGL_color_buffer_float') || gl.getExtension('EXT_color_buffer_float');
@@ -288,7 +289,7 @@ void main(){
     pass('main', cur, null, ow, oh, (u) => {
       gl.uniform2f(u.px, 1 / w, 1 / h); gl.uniform1f(u.sharp, c.sharpen / 100); gl.uniform1f(u.bloom, c.bloom / 100 * 1.5);
       gl.uniform1f(u.edge, c.edges ? 1 : 0); gl.uniform1f(u.dith, D); gl.uniform2f(u.res, ow, oh); gl.uniform1f(u.flt, FLT.indexOf(c.filter) + 1);
-    }, bloomTex || cur);
+    }, bloomTex || cur, S.srcTex);
   }
 
   const FLT = ['crt', 'scanlines', 'lcd', 'mono', 'sepia', 'pixelate', 'vhs', 'invert', 'vignette'];   // indexOf+1 = shader id; 0 = off

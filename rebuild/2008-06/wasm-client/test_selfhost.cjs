@@ -3,7 +3,7 @@
 //   node test_selfhost.cjs [base=http://localhost:8863] [outdir]
 // The page files come from this directory (index.html, host_worker.js, script_compat.js) over whatever build the server serves.
 'use strict';
-const { chromium } = require('C:/Users/<you>/RoConstruct/work/codejock-wasm/browser-test/node_modules/playwright');
+const { chromium } = require('C:/Users/colin/RoConstruct/work/codejock-wasm/browser-test/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const BASE = process.argv[2] || 'http://localhost:8863', OUT = process.argv[3] || __dirname;
 const SRC = process.env.SELFHOST_SRC || __dirname;   // where script_compat.js is read from (a dev copy while testing)

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_onrecv /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/onrecv /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // The two Replicator::OnReceive 004b8c20 helpers declared by _scratch_onrecv/Network/Replicator2008.h:
 //  * 004abc00 OnReceive_ID_TIMESTAMP (thiscall (Packet*), ret 4), read from the target: BitStream(data, length, false)
 //    004a5120, IgnoreBits(8) 004a5470, >> unsigned timestamp 004a62d0, >> unsigned char id 004a6380; id != 0x50 ->

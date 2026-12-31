@@ -202,7 +202,7 @@ def main() -> int:
     snapshot_command = list(receipt['command']['arguments'])
     world_header = next(i for i, value in enumerate(snapshot_command)
                         if value.startswith('-I') and 'engine-world' in value)
-    snapshot_command.insert(world_header, '-I' + str(PROBE_OUT / 'native-include/part-embedded'))
+    snapshot_command.insert(world_header, '-I' + str(PROBE_OUT / 'native-include/variants/part-embedded'))   # was part-embedded/ before the variants/ rename (9dce67d2af)
     mode_sources = ['solver_mode.cpp'] + (['world2008_snapshot.cpp'] if args.experimental_solvers else [])
     if args.experimental_solvers:
         # BROWSER DEVIATION: link isolated solver APIs for integration work.
@@ -314,6 +314,8 @@ def main() -> int:
     index_src = HERE / 'index.html'
     if index_src.is_file():
         shutil.copy2(index_src, DIST / 'index.html')
+    if (HERE / 'retro').is_dir():   # retro desktop theme shell (Settings > Appearance)
+        shutil.copytree(HERE / 'retro', DIST / 'retro', dirs_exist_ok=True)
     if (HERE / 'script_compat.js').is_file():   # Lua source compat shared by index.html and mp_server.cjs
         shutil.copy2(HERE / 'script_compat.js', DIST / 'script_compat.js')
     if (HERE / 'host_worker.js').is_file():   # browser self-hosting: the game server Worker (Settings > Help host games)

@@ -159,6 +159,86 @@ def patch_browser_source(name, text):
         if len(removed) != 4:
             raise SystemExit(name + ' DHTML creator block changed; review browser-only split')
         text = ''.join(line for line in lines if line not in removed)
+    if name == 'AppLeaves2008DHTMLWindow.cpp':
+        # Embedded DHTML: the recovered DHTMLWindow workers/descriptors run against the browser
+        # CLuaHtmlView (browser-mfc/BrowserLuaHtmlView.h, implemented in BrowserDhtmlCompat.cpp)
+        # instead of the COM/MSHTML LuaHtmlBinder2008.h, which has no browser surface.
+        old = '#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"   // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)'
+        if text.count(old) != 1:
+            raise SystemExit(name + ' LuaHtmlBinder include changed; review browser DHTML split')
+        text = text.replace(old, '#include "BrowserLuaHtmlView.h"   // BROWSER: embedded CLuaHtmlView (see BrowserDhtmlCompat.cpp)')
+        # The browser reflection.h spells the descriptor security enum FunctionDescriptor::Security
+        # (same fix as AppUnit5BC_2008Visit.cpp) and member access in declareSignature needs this->.
+        if text.count('\t\t\tSecurity security)') != 3:
+            raise SystemExit(name + ' BoundFuncDesc security spellings changed; review browser DHTML split')
+        text = text.replace('\t\t\tSecurity security)', '\t\t\tFunctionDescriptor::Security security)')
+        old = ('\t\t\tsignature.resultType = &Type::singleton<typename result_type>();\n'
+               '\t\t\tsignature.addArgument(Name::declare(arg1Name, -1), Type::singleton<typename Arg1>(), default1);\n'
+               '\t\t\tsignature.addArgument(Name::declare(arg2Name, -1), Type::singleton<typename Arg2>(), default2);\n'
+               '\t\t\tsignature.addArgument(Name::declare(arg3Name, -1), Type::singleton<typename Arg3>(), default3);')
+        if text.count(old) != 1:
+            raise SystemExit(name + ' declareSignature body changed; review browser DHTML split')
+        text = text.replace(old, old.replace('\t\t\tsignature.', '\t\t\tthis->signature.'))
+        # G3D::format is variadic: passing std::string for %s is an error under clang (native MSVC took it).
+        old = 'G3D::format("Instance does not have property %s", property)'
+        if text.count(old) != 1:
+            raise SystemExit(name + ' bind format call changed; review browser DHTML split')
+        text = text.replace(old, 'G3D::format("Instance does not have property %s", property.c_str())')
+        # The DocumentComplete raiser lived in the unrecovered CLuaHtmlView unit; the browser view
+        # (BrowserDhtmlCompat.cpp) fires it from the embedded frame's load event.
+        anchor = 'event_DocumentComplete("DocumentComplete", "url")'
+        if text.count(anchor) != 1:
+            raise SystemExit(name + ' DocumentComplete descriptor changed; review browser DHTML split')
+        text += ('\n// BROWSER ONLY: raised by BrowserDhtmlCompat when the embedded iframe fires load\n'
+                 '// (original: CLuaHtmlView::OnDocumentComplete in the unrecovered view unit).\n'
+                 'void browserRaiseDocumentComplete(DHTMLWindow* window, const char* url)\n'
+                 '{\n'
+                 '\tevent_DocumentComplete.fire(window, std::string(url ? url : ""));\n'
+                 '}\n')
+    if name == 'AppLeaves2008Marshaller.cpp':
+        # Single-threaded WASM: no hidden ATL window or message pump, so the Marshaller constructor
+        # creates nothing and post() runs the function inline exactly like onExecute (0041a410).
+        old = '    Create(NULL, NULL, NULL, WS_POPUP);'
+        if text.count(old) != 1:
+            raise SystemExit(name + ' window creation changed; review browser Marshaller split')
+        text = text.replace(old, '    // BROWSER: no hidden ATL window - post() runs inline (see below).')
+        old = ('void Marshaller::post(boost::function0<void> function)\n'
+               '{\n'
+               '    {\n'
+               '        boost::mutex::scoped_lock lock(mutex);\n'
+               '        queue.push_back(function);\n'
+               '    }\n'
+               '    ::PostMessage(m_hWnd, 0x465, 0, 0);\n'
+               '}')
+        if text.count(old) != 1:
+            raise SystemExit(name + ' post body changed; review browser Marshaller split')
+        text = text.replace(old, 'void Marshaller::post(boost::function0<void> function)\n'
+                                 '{\n'
+                                 '    // BROWSER: inline, like onExecute, instead of queue + PostMessage(0x465).\n'
+                                 '    try\n'
+                                 '    {\n'
+                                 '        function();\n'
+                                 '    }\n'
+                                 '    catch (std::exception& e)\n'
+                                 '    {\n'
+                                 '        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);\n'
+                                 '    }\n'
+                                 '}')
+    if name == 'BoundFuncDescDHTMLBind2008.cpp':
+        # Arguments is inherited through the dependent base FuncDesc<Class>; clang's two-phase
+        # lookup does not find it and picks the namespace-scope typedef std::vector<boost::any>
+        # Arguments of reflection/signal.h instead (MSVC delayed lookup found the base member).
+        old = 'void BoundFuncDesc<Class, Function, 3>::execute(DescribedBase* instance, Arguments& arguments) const'
+        if text.count(old) != 1:
+            raise SystemExit(name + ' execute signature changed; review browser syntax patch')
+        text = text.replace(old, 'void BoundFuncDesc<Class, Function, 3>::execute(DescribedBase* instance, FunctionDescriptor::Arguments& arguments) const')
+    if name == 'Inferred_005aed40.cpp':
+        # ScriptContext.h declares the closures as function1<size_t,...>/function2<void,size_t,...>
+        # (PushArgumentsClosure/ReadResultsClosure); the unit spells them unsigned int (same on wasm32).
+        old = 'boost::function1<unsigned int, lua_State*, std::allocator<boost::function_base> > pushArguments, boost::function2<void, lua_State*, unsigned int, std::allocator<boost::function_base> > readResults'
+        if text.count(old) != 1:
+            raise SystemExit(name + ' call closure signature changed; review browser syntax patch')
+        text = text.replace(old, old.replace('unsigned int', 'size_t'))
     if name == 'AppUnit5BC_2008Visit.cpp':
         old = 'const char* arg1Name, const char* arg2Name, Security security)'
         if text.count(old) != 1:
@@ -254,10 +334,10 @@ def patch_browser_source(name, text):
     if name == 'Kernel2008.cpp':
         text = text.replace('#include "v8kernel/KernelData.h"', '#define NATIVE_PRIMITIVE_NATIVE_BODY\n#include "v8kernel/Connector2008.h"\n#include "v8kernel/KernelData2008.h"')
     if name == 'WorkspaceStep005a2580.cpp':
-        text = text.replace('/I{headers}/_scratch_wsstep', '/I{headers}/engine-world')
+        text = text.replace('/I{headers}/_scratch_wsstep', '/I{headers}/engine-world').replace('/I{headers}/variants/wsstep', '/I{headers}/engine-world')
         text = text.replace('world->step(timeInterval, n, GameSettings::singleton().funnyPhysics)', 'world->step(timeInterval)')
     if name == 'AppUnit5E4PrimitiveParts.cpp':
-        text = text.replace('// native-flags:', '// native-flags: /I{headers}/part-embedded /I{headers}/engine-world')
+        text = text.replace('// native-flags:', '// native-flags: /I{headers}/variants/part-embedded /I{headers}/engine-world')
     if name == 'AppUnit5E4Primitive.cpp':
         text = text.replace(
             'if (touch->getOwner()->reportTouches() && (clumpIsMoving(clumpTouch) || clumpIsMoving(clumpOTouch)))',

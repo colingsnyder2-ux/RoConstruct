@@ -1,5 +1,5 @@
 // Browser override of the native physics receiver's packet handler.
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 #include "Network/PhysicsSenders2008.h"
 #include "Network/NetworkSettings.h"
 #include "AppUnit49C_2008/Streaming2008.h"

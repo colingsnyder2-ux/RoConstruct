@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="en" data-os="none">
+<head>
+<meta charset="utf-8">
+<base href="/retro/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Banland</title>
+<meta name="robots" content="noindex">
+<style>@layer vendor;</style>
+<link id="VendorCSS" rel="stylesheet" href="vendor/themes/win98.css">
+<script>document.write('<link rel="stylesheet" href="css/desktop.css?v=' + Date.now() + '">');</script>   <!-- Cloudflare re-caches .css/.js for 4h whatever the origin says: a fresh query string per load beats it -->
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png">
+<script>
+  // Apply the saved theme (and its vendor stylesheet: 98.css / XP.css / 7.css) before first paint.
+  // "none" is the default: just the website, no desktop chrome.
+  try {
+    const t = new URLSearchParams(location.search).get("t") || localStorage.getItem("rc.retro");
+    if (t && /^(win95|win98|winxp|win7|vaporwave)$/.test(t)) {
+      document.documentElement.dataset.os = t;
+      document.getElementById("VendorCSS").href = "vendor/themes/" + t + ".css";
+    } else {
+      document.documentElement.dataset.os = "win98";
+    }
+  } catch {}
+</script>
+</head>
+<body>
+<div id="Desktop">
+  <div id="Wallpaper" aria-hidden="true">
+    <div class="wp-vapor">
+      <div class="vw-sun"></div>
+      <svg class="vw-palm vw-palm-l" viewBox="0 0 120 220" aria-hidden="true"><path d="M58 220 C62 170 66 120 60 70" stroke="#2a0b3d" stroke-width="7" fill="none"/>
+        <path d="M60 70 C40 50 15 52 2 66 C20 56 40 60 58 74Z M60 70 C78 46 104 44 118 58 C100 50 80 56 62 74Z M60 70 C52 40 30 22 10 22 C30 30 46 48 57 72Z M60 70 C70 38 92 22 112 24 C92 32 76 48 63 72Z M60 70 C58 44 62 20 70 4 C66 26 64 48 62 72Z" fill="#2a0b3d"/></svg>
+      <svg class="vw-palm vw-palm-r" viewBox="0 0 120 220" aria-hidden="true"><path d="M58 220 C62 170 66 120 60 70" stroke="#2a0b3d" stroke-width="7" fill="none"/>
+        <path d="M60 70 C40 50 15 52 2 66 C20 56 40 60 58 74Z M60 70 C78 46 104 44 118 58 C100 50 80 56 62 74Z M60 70 C52 40 30 22 10 22 C30 30 46 48 57 72Z M60 70 C70 38 92 22 112 24 C92 32 76 48 63 72Z M60 70 C58 44 62 20 70 4 C66 26 64 48 62 72Z" fill="#2a0b3d"/></svg>
+      <div class="vw-grid"></div>
+      <div class="vw-title"><b>ï¼²ï¼¢ï¼¸ã€€ï¼¢ï¼¡ï¼®ï¼¬ï¼¡ï¼®ï¼¤</b><span>ãƒ–ãƒ­ãƒƒã‚¯ã€€ãƒŽã‚¹ã‚¿ãƒ«ã‚¸ã‚¢ã€€ï¼‘ï¼™ï¼™ï¼˜</span></div>
+    </div>
+      </div>
+  <ul id="Icons" role="listbox" aria-label="Desktop"></ul>
+  <div id="Windows"></div>
+</div>
+
+<div id="Taskbar">
+  <button id="StartButton" type="button" aria-haspopup="menu" aria-expanded="false">
+    <img data-icon="start" data-size="16" src="img/icons/win98/start-16.png" alt=""><span>Start</span>
+  </button>
+  <div id="QuickLaunch">
+    <button type="button" data-quick="desktop" title="Show Desktop"><img data-icon="desktop" data-size="16" src="img/icons/win98/desktop-16.png" alt="Show Desktop"></button>
+    <button type="button" data-quick="roblox" title="Banland"><img data-icon="roblox" data-size="16" src="img/icons/win98/roblox-16.png" alt="Banland"></button>
+    <button type="button" data-quick="readme" title="Notepad"><img data-icon="notepad" data-size="16" src="img/icons/win98/notepad-16.png" alt="Notepad"></button>
+  </div>
+  <div id="Tasks" role="tablist" aria-label="Open windows"></div>
+  <div id="Tray">
+    <span id="TrayMoney" title="Your ROBUX and Tix"></span>
+    <span id="Clock" title=""></span>
+  </div>
+  <button id="ShowDesktop" type="button" title="Show desktop" aria-label="Show desktop"></button>
+</div>
+
+<div id="StartMenu" role="menu" hidden>
+  <div class="sm-banner" aria-hidden="true"><span><b>Windows</b><i class="sm-ver">98</i></span></div>
+  <div class="sm-main">
+    <div class="sm-user"><div class="sm-avatar" id="SmAvatar"></div><b id="SmUser">Guest</b></div>
+    <ul class="sm-programs" id="SmPrograms"></ul>
+    <ul class="sm-system" id="SmSystem"></ul>
+    <div class="sm-footer">
+      <input type="search" id="SmSearch" placeholder="Search programs and files" aria-label="Search programs">
+      <button type="button" class="sm-logoff" title="Log Off"><img data-icon="logoff" data-size="32" src="img/icons/win98/logoff.png" alt=""><span>Log Off</span></button>
+      <button type="button" class="sm-shutdown" title="Shut down"><img data-icon="shutdown" data-size="32" src="img/icons/win98/shutdown.png" alt=""><span class="sd-xp">Turn Off Computer</span><span class="sd-7">Shut down</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="Overlay" hidden></div>
+
+<script>document.write('<script src="js/common.js?v=' + Date.now() + '"><\/script><script src="js/desktop.js?v=' + Date.now() + '"><\/script>');</script>
+</body>
+</html>
