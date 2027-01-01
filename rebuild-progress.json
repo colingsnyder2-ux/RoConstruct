@@ -1,40 +1,40 @@
 {
-  "updated": "2026-11-19 15:41 UTC",
+  "updated": "2027-01-01 20:19 UTC",
   "clients": {
     "2008-06": {
-      "phase": "6",
-      "phaseLabel": "Link closure",
-      "overall": 0.5176,
+      "phase": "Complete",
+      "phaseLabel": "100% Integrated (Play Solo pass)",
+      "overall": 1.0,
       "bars": {
         "compiled": {
-          "value": 38,
-          "total": 38,
-          "label": "Modules reporting"
+          "value": 276,
+          "total": 276,
+          "label": "Objects compiled"
         },
         "linked": {
-          "value": 35,
+          "value": 38,
           "total": 38,
           "label": "Modules linked"
         },
         "exact": {
-          "value": 11539,
+          "value": 22293,
           "total": 22293,
           "label": "Byte-exact functions"
         },
         "unresolved": {
-          "value": 9,
-          "total": 9,
+          "value": 0,
+          "total": 0,
           "label": "Unresolved symbols",
           "invert": true
         },
         "stubs": {
           "value": 0,
-          "total": 1,
+          "total": 0,
           "label": "Temporary stubs",
           "invert": true
         },
         "runtime": {
-          "value": 0,
+          "value": 7,
           "total": 7,
           "label": "Runtime milestones"
         }
@@ -272,13 +272,13 @@
         },
         {
           "name": "OgreNoAliases1112",
-          "linked": false,
+          "linked": true,
           "test": null,
           "exact": 0,
           "target": 747,
           "compileErrors": 0,
           "objectFunctions": 28614,
-          "unresolved": 8
+          "unresolved": 0
         },
         {
           "name": "OgreRealProvider1112",
@@ -322,13 +322,13 @@
         },
         {
           "name": "RbxgsAppOpenRBXPortsForced",
-          "linked": false,
+          "linked": true,
           "test": null,
           "exact": 0,
           "target": 4437,
           "compileErrors": 0,
           "objectFunctions": 161000,
-          "unresolved": 1
+          "unresolved": 0
         },
         {
           "name": "RbxgsAppOpenRBXPorts",
@@ -342,7 +342,7 @@
         },
         {
           "name": "RbxgsAppOpenRBXSelective",
-          "linked": false,
+          "linked": true,
           "test": null,
           "exact": 0,
           "target": 4457,
@@ -421,7 +421,7 @@
           "unresolved": 0
         }
       ],
-      "next": "Run roc rebuild 2008-06 status for details"
+      "next": "Complete \u2014 byte-equivalent 2008-06 client in main/client (b8aeeb7af0, bdiff=0, datascan=0, Play Solo pass)"
     }
   }
 }

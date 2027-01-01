@@ -443,8 +443,8 @@ const sourceLinks = (client, f, short = false) => {
   const links = [];
   const au = integrationData?.client === client && integrationData.authentic?.[hex(f[0])];
   const og = integrationData?.client === client && integrationData.organized?.[hex(f[0])];
-  if (og) links.push(`<a href="${REPO}/blob/layout/2008-06/rebuild/2008-06/layout/${authPath(og).split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">${short ? "Organized" : "Organized source"} ↗</a>`);
-  if (au) links.push(`<a href="${REPO}/blob/layout/2008-06/rebuild/2008-06/layout/${authPath(au).split('/').map(encodeURIComponent).join('/')}${authLine(au)}" target="_blank" rel="noopener">${short ? "Authentic" : "Authentic source"} ↗</a>`);
+  if (og) links.push(`<a href="${REPO}/blob/archive/layout-2008-06-20261230/rebuild/2008-06/layout/${authPath(og).split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">${short ? "Organized" : "Organized source"} ↗</a>`);
+  if (au) links.push(`<a href="${REPO}/blob/archive/layout-2008-06-20261230/rebuild/2008-06/layout/${authPath(au).split('/').map(encodeURIComponent).join('/')}${authLine(au)}" target="_blank" rel="noopener">${short ? "Authentic" : "Authentic source"} ↗</a>`);
   if (!indexed && candidate) links.push(`<a href="${FINDINGS}/blob/work/${candidate.path.split('/').map(encodeURIComponent).join('/')}#L${candidate.line}" target="_blank" rel="noopener">${integrationData.inactive?.[hex(f[0])]?.[1] ? "Inactive native" : "Draft native"}${short ? "" : " source"} ↗</a>`);
   if (indexed) links.push(`<a href="${esc(indexed.url || FINDINGS + "/blob/work/" + indexed.path.split('/').map(encodeURIComponent).join('/'))}#L${indexed.line}" target="_blank" rel="noopener">${short ? "Integrated" : "Integrated source"} ↗</a>`);
   if (f[4]) links.push(`<a href="${sourceUrl(client, f[0])}" target="_blank" rel="noopener">${f[2] === 100 ? "Mined" : "Candidate"}${short ? "" : " source"} ↗</a>`);
@@ -1360,7 +1360,7 @@ async function client(name) {
       const [path, st, bytes, exp, tags, tiers, alt, pct] = b.p, lib = path.startsWith("libraries/");
       const statusText = ({a: "Organized", i: "Organized", m: "Missing · no native source", x: "Template machinery / unplaced", g: "Library file · matched", u: "Library file · unmatched"})[st] || "Missing";
       const meta = `${fmt(bytes || 0)} bytes${(st === "a" || st === "i") ? (pct != null ? " · " + pct + "% native exact" : " · no exe code tied to this path yet (source exported, completion not measurable)") : ""}`;
-      const srcLink = exp ? `<span class="source-links"><a href="${REPO}/blob/layout/2008-06/rebuild/2008-06/layout/${exp.split("/").map(encodeURIComponent).join("/")}" target="_blank" rel="noopener">Native source ↗</a></span>` : "";
+      const srcLink = exp ? `<span class="source-links"><a href="${REPO}/blob/archive/layout-2008-06-20261230/rebuild/2008-06/layout/${exp.split("/").map(encodeURIComponent).join("/")}" target="_blank" rel="noopener">Native source ↗</a></span>` : "";
       const techDetails = (tags || tiers || alt) ? `<details><summary style="cursor:pointer;color:var(--accent2)">Technical details</summary>${tags ? `<p class="note">Seen by: ${esc(tagText(tags))}</p>` : ""}${tiers ? `<p class="note">Functions assigned by: ${tiers.split(",").map(t => { const [k, n] = t.split(":"); return esc((fileData.tier_names || {})[k] || k) + " " + fmt(+n) + " B"; }).join(" · ")}</p>` : ""}${alt ? `<p class="note">Other places listed: ${alt.split(";").map(x => { const [p, n] = x.split("|"); return `<code>${esc(p)}</code> (${/^[a-z]+$/.test(n) ? "also listed by " + tagText(n) : n + " functions"})`; }).join(", ")}</p>` : ""}</details>` : "";
       document.getElementById("detail").innerHTML = `<div class="function-card"><strong>${esc(path)}</strong><br><span class="function-status">${esc(statusText)}</span><div class="function-meta">${meta}</div>${srcLink}${techDetails}</div>`;
     }
